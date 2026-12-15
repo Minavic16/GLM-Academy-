@@ -1,0 +1,3817 @@
+{
+  "contract": "quira.lesson.v1",
+  "lesson_id": "lesson.linear_equations_one_var",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.linear_equations_one_var",
+  "prerequisite_kcs": [
+    "kc.integer_arithmetic",
+    "kc.algebraic_expressions"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/mathematics",
+      "waecsyllabus.com/mathematics",
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: linear and simultaneous linear equations, J and W, covered)"
+    ],
+    "note": "Third-party syllabus sources only. The official IBASS and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain that an equation stays true when the same operation is done to both sides, and that moving a term across the equals sign is a shortcut for this, so the term changes sign.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Solve linear equations of the form ax + b = c, including negative coefficients and answers, and check the answer by substitution.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Solve linear equations with the variable on both sides, ax + b = cx + d.",
+      "bloom": "apply"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Keep it balanced",
+        "scene_ids": [
+          "sc_balance",
+          "sc_undo",
+          "sc_both_sides",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "The shortcut and an example",
+        "scene_ids": [
+          "sc_transpose",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 3,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.integer_arithmetic",
+      "trigger": "warm-up probe q_p1 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Quick warm-up: two equations.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick equations."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Predict first: what was Chidi's number?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Chidi thinks of a number. He multiplies it by four, then adds seven. He gets thirty one."
+        },
+        {
+          "id": "s2",
+          "speak": "What number did Chidi start with? Make a guess before we work it out."
+        },
+        {
+          "id": "s3",
+          "speak": "Here is the answer: six. Soon you will see how to find it every time."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Chidi's number",
+          "lines": [
+            "× 4, then + 7, gives 31",
+            "Start number: ?",
+            "Start number: 6"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "multiplies"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "guess"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "six"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "What number did Chidi start with?",
+          "speak": "What number did Chidi start with?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A level scale stays level if both pans change the same way.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of the two-pan scale from your Basic Science lab. On the left pan are three bags of garri, all the same weight, and two one kilogram weights. On the right pan are eleven one kilogram weights."
+        },
+        {
+          "id": "s2",
+          "speak": "The scale is level, so both pans hold the same weight."
+        },
+        {
+          "id": "s3",
+          "speak": "Now take two kilograms off each pan. The scale stays level. So three bags weigh nine kilograms, and one bag weighs three kilograms."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "3 bags + 2 kg",
+          "right": "11 kg",
+          "operation": "take 2 kg off each pan",
+          "reveal": "3 bags = 9 kg, so 1 bag = 3 kg"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "left"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "right",
+          "on_word": "right"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "take"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "nine"
+        }
+      ]
+    },
+    {
+      "id": "sc_balance",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "An equation is like a level scale. Do the same to both sides.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "An equation works like that scale. The equals sign says both sides have the same value. Call the weight of one bag x. Then three x plus two equals eleven."
+        },
+        {
+          "id": "s2",
+          "speak": "Whatever you do to one side, do the same to the other side. Then the two sides stay equal."
+        },
+        {
+          "id": "s3",
+          "speak": "Subtract two from both sides: three x equals nine. Then divide both sides by three: x equals three."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "e0",
+              "display": "3x + 2 = 11"
+            },
+            {
+              "id": "e1",
+              "display": "3x = 9",
+              "note": "− 2 on both sides"
+            },
+            {
+              "id": "e2",
+              "display": "x = 3",
+              "note": "÷ 3 on both sides"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "e0",
+          "on_word": "eleven"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "e0",
+          "on_word": "same"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "e1",
+          "on_word": "Subtract"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "e2",
+          "on_word": "divide"
+        }
+      ]
+    },
+    {
+      "id": "sc_undo",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Undo the steps in reverse order: last done, first undone.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Back to Chidi. He multiplied his number by four, then added seven, and got thirty one. As an equation: four x plus seven equals thirty one."
+        },
+        {
+          "id": "s2",
+          "speak": "To find x, undo his steps in reverse order. He added seven last, so first subtract seven from both sides. Four x equals twenty four."
+        },
+        {
+          "id": "s3",
+          "speak": "He multiplied by four first, so undo that last. Divide both sides by four. x equals six."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "u0",
+              "display": "4x + 7 = 31"
+            },
+            {
+              "id": "u1",
+              "display": "4x = 24",
+              "note": "− 7 on both sides"
+            },
+            {
+              "id": "u2",
+              "display": "x = 6",
+              "note": "÷ 4 on both sides"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "u0",
+          "on_word": "equation"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "u1",
+          "on_word": "subtract"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "u2",
+          "on_word": "Divide"
+        }
+      ]
+    },
+    {
+      "id": "sc_both_sides",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "x on both sides? First gather the x terms on one side.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes x appears on both sides, like five x plus three equals two x plus fifteen."
+        },
+        {
+          "id": "s2",
+          "speak": "Use the same balance idea. Subtract two x from both sides. Now x is only on the left: three x plus three equals fifteen."
+        },
+        {
+          "id": "s3",
+          "speak": "This is now a two-step equation. Subtract three from both sides: three x equals twelve. Divide both sides by three: x equals four."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "v0",
+              "display": "5x + 3 = 2x + 15"
+            },
+            {
+              "id": "v1",
+              "display": "3x + 3 = 15",
+              "note": "− 2x on both sides"
+            },
+            {
+              "id": "v2",
+              "display": "3x = 12",
+              "note": "− 3 on both sides"
+            },
+            {
+              "id": "v3",
+              "display": "x = 4",
+              "note": "÷ 3 on both sides"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "v0",
+          "on_word": "both"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "v1",
+          "on_word": "Subtract"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "v2",
+          "on_word": "twelve"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "v3",
+          "on_word": "Divide"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the scale picture stops helping.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The scale shows why we do the same thing to both sides. But a real scale has limits."
+        },
+        {
+          "id": "s2",
+          "speak": "You cannot put negative two kilograms on a pan, and x does not have to be a weight. In an equation, x can be a negative number or a fraction."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the scale: do the same operation to both sides. The rule works for every number."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Picture versus rule",
+          "lines": [
+            "Picture: a level scale.",
+            "Rule: the same operation on both sides, for any number."
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "scale"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "line1",
+          "on_word": "negative"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line2",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_transpose",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Moving a term across the equals sign changes its sign.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Many teachers say: move the term to the other side and change its sign. This is a shortcut for the balance rule, not a new rule."
+        },
+        {
+          "id": "s2",
+          "speak": "Take seven x plus four equals three x plus twenty four. Subtract three x from both sides. It disappears on the right and appears on the left as minus three x."
+        },
+        {
+          "id": "s3",
+          "speak": "So plus three x became minus three x. If you move it and keep the plus sign, the two sides are no longer equal."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "7x + 4 = 3x + 24"
+            },
+            {
+              "id": "t1",
+              "display": "7x − 3x + 4 = 24",
+              "note": "+3x moves left as −3x"
+            },
+            {
+              "id": "t2",
+              "display": "7x + 3x + 4 = 24",
+              "note": "sign not changed"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t0",
+          "on_word": "shortcut"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t1",
+          "on_word": "appears"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "t1",
+          "on_word": "became"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "t2",
+          "on_word": "keep"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "strike",
+          "target": "t2",
+          "on_word": "longer"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Gather x terms, then numbers, then divide. Then check.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us solve six x minus five equals two x plus seven. Remember the warm-up, where three x and two x joined to make five x? We join x terms the same way."
+        },
+        {
+          "id": "s2",
+          "speak": "Step one: subtract two x from both sides. Six x minus two x is four x. We get four x minus five equals seven."
+        },
+        {
+          "id": "s3",
+          "speak": "Step two: add five to both sides. Four x equals twelve. Step three: divide both sides by four. x equals three."
+        },
+        {
+          "id": "s4",
+          "speak": "Now check. Put three into the original equation. The left side is eighteen minus five, which is thirteen. The right side is six plus seven, also thirteen. Both sides match."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "6x − 5 = 2x + 7"
+            },
+            {
+              "id": "w1",
+              "display": "4x − 5 = 7",
+              "note": "− 2x on both sides"
+            },
+            {
+              "id": "w2",
+              "display": "4x = 12",
+              "note": "+ 5 on both sides"
+            },
+            {
+              "id": "w3",
+              "display": "x = 3",
+              "note": "÷ 4 on both sides"
+            },
+            {
+              "id": "w4",
+              "display": "x = 3:  18 − 5 = 13 and 6 + 7 = 13  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "subtract"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "add"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "divide"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "If you are unsure, put your answer back into the first equation and see whether both sides match."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "9x + 2 = 4x + 17"
+            },
+            {
+              "id": "f1",
+              "display": "5x = 15",
+              "note": "− 4x and − 2 on both sides"
+            },
+            {
+              "id": "f2",
+              "display": "?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Three questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Three questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Three"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Remember: same operation on both sides, then check.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: do the same operation to both sides. Two: gather the x terms on one side, the numbers on the other. Three: a term that moves across the equals sign changes its sign. Four: check by putting your answer back in."
+        },
+        {
+          "id": "s2",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Same operation on both sides",
+            "x terms on one side, numbers on the other",
+            "Moving across changes the sign",
+            "Check by putting the answer back"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s1",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve x + 9 = 4.",
+        "speak": "Solve x plus nine equals four."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "1",
+          "b": "9"
+        },
+        "op": "=",
+        "rhs": "4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 13",
+          "speak": "x equals thirteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "13"
+          },
+          "possible_interpretations": [
+            "Possible: added 9 instead of taking it away. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "5"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when taking a larger number from a smaller one."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −13",
+          "speak": "x equals negative thirteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-13"
+          },
+          "possible_interpretations": [
+            "Possible: sign slips on both numbers. Guessing is not excluded."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = −5",
+          "speak": "x equals negative five",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "-5"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works with signed numbers: finds the number that gives 4 when 9 is added."
+      },
+      "hints": [
+        {
+          "display": "Which number, with 9 added, gives 4?",
+          "speak": "Which number, with nine added, gives four?"
+        },
+        {
+          "display": "Take 9 away from both sides.",
+          "speak": "Take nine away from both sides."
+        },
+        {
+          "display": "You need 4 − 9. Start at 4 on a number line and move 9 steps left.",
+          "speak": "You need four minus nine. Start at four on a number line and move nine steps left."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x + 9 = 4  (start)",
+          "speak": "We start with x plus nine equals four."
+        },
+        {
+          "display": "x = 4 − 9  (subtract 9 on both sides)",
+          "speak": "Subtract nine on both sides. x equals four minus nine."
+        },
+        {
+          "display": "x = −5",
+          "speak": "x equals negative five."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 3x + 2x = 20.",
+        "speak": "Solve three x plus two x equals twenty."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "5",
+          "b": "0"
+        },
+        "op": "=",
+        "rhs": "20"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "15"
+          },
+          "possible_interpretations": [
+            "Possible: took 3 and 2 away from 20 instead of joining the x terms. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 100",
+          "speak": "x equals one hundred",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "100"
+          },
+          "possible_interpretations": [
+            "Possible: multiplied by 5 instead of dividing."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "4"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = 10/3",
+          "speak": "x equals ten over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "10/3"
+          },
+          "possible_interpretations": [
+            "Possible: multiplied the coefficients to get 6x instead of adding them."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Collects like terms (3x + 2x = 5x) before solving."
+      },
+      "hints": [
+        {
+          "display": "Can the two x terms on the left be joined into one?",
+          "speak": "Can the two x terms on the left be joined into one?"
+        },
+        {
+          "display": "3x and 2x are like terms. Add the numbers in front of x.",
+          "speak": "Three x and two x are like terms. Add the numbers in front of x."
+        },
+        {
+          "display": "3x + 2x = 5x, so 5x = 20. Now divide both sides by 5.",
+          "speak": "Three x plus two x is five x, so five x equals twenty. Now divide both sides by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3x + 2x = 20  (start)",
+          "speak": "We start with three x plus two x equals twenty."
+        },
+        {
+          "display": "5x = 20  (join the like terms)",
+          "speak": "Join the like terms. Three x plus two x is five x. We get five x equals twenty."
+        },
+        {
+          "display": "x = 4  (divide both sides by 5)",
+          "speak": "Divide both sides by five. x equals four."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "fill_step",
+      "stem": {
+        "display": "Complete the solution.\n9x + 2 = 4x + 17\n5x = 15\nWhat is the last line?",
+        "speak": "Complete the solution. We start with nine x plus two equals four x plus seventeen. The next line is five x equals fifteen. What is the last line?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "5",
+          "b": "2"
+        },
+        "op": "=",
+        "rhs": "17"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "3"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "x = 10",
+          "speak": "x equals ten",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "10"
+          },
+          "possible_interpretations": [
+            "Possible: took 5 away instead of dividing by 5."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 75",
+          "speak": "x equals seventy five",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "75"
+          },
+          "possible_interpretations": [
+            "Possible: multiplied by 5 instead of dividing."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 1/3",
+          "speak": "x equals one over three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "1/3"
+          },
+          "possible_interpretations": [
+            "Possible: divided the wrong way round, 5 ÷ 15."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes an equation with the variable on both sides, with the earlier steps modelled."
+      },
+      "hints": [
+        {
+          "display": "What is still attached to x? Undo it with the opposite operation.",
+          "speak": "What is still attached to x? Undo it with the opposite operation."
+        },
+        {
+          "display": "x is being multiplied. The opposite of multiplying is dividing.",
+          "speak": "x is being multiplied. The opposite of multiplying is dividing."
+        },
+        {
+          "display": "Divide both sides by 5.",
+          "speak": "Divide both sides by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9x + 2 = 4x + 17  (start)",
+          "speak": "We start with nine x plus two equals four x plus seventeen."
+        },
+        {
+          "display": "5x = 15  (subtract 4x and subtract 2 on both sides)",
+          "speak": "Subtract four x and subtract two on both sides. We get five x equals fifteen."
+        },
+        {
+          "display": "x = 3  (divide both sides by 5)",
+          "speak": "Divide both sides by five. x equals three."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "fill_step",
+      "stem": {
+        "display": "Complete the solution.\n2x − 9 = 5x + 3\n−3x = 12\nWhat is the last line?",
+        "speak": "Complete the solution. We start with two x minus nine equals five x plus three. The next line is negative three x equals twelve. What is the last line?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-3",
+          "b": "-9"
+        },
+        "op": "=",
+        "rhs": "3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "15"
+          },
+          "possible_interpretations": [
+            "Possible: added 3 instead of dividing by −3."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −1/4",
+          "speak": "x equals negative one over four",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "-1/4"
+          },
+          "possible_interpretations": [
+            "Possible: divided the wrong way round, −3 ÷ 12."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "-4"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing by a negative number."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes an equation with a negative coefficient, with the earlier steps modelled."
+      },
+      "hints": [
+        {
+          "display": "What is still attached to x? Undo it with the opposite operation.",
+          "speak": "What is still attached to x? Undo it with the opposite operation."
+        },
+        {
+          "display": "x is multiplied by a negative number. What happens to the sign of the answer when you divide by it?",
+          "speak": "x is multiplied by a negative number. What happens to the sign of the answer when you divide by it?"
+        },
+        {
+          "display": "Divide both sides by −3. A positive number divided by a negative number is negative.",
+          "speak": "Divide both sides by negative three. A positive number divided by a negative number is negative."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2x − 9 = 5x + 3  (start)",
+          "speak": "We start with two x minus nine equals five x plus three."
+        },
+        {
+          "display": "−3x = 12  (subtract 5x and add 9 on both sides)",
+          "speak": "Subtract five x and add nine on both sides. We get negative three x equals twelve."
+        },
+        {
+          "display": "x = −4  (divide both sides by −3)",
+          "speak": "Divide both sides by negative three. x equals negative four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 5x − 4 = 21.",
+        "speak": "Solve five x minus four equals twenty one."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "5",
+          "b": "-4"
+        },
+        "op": "=",
+        "rhs": "21"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "5"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "x = 17/5",
+          "speak": "x equals seventeen over five",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "17/5"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 25",
+          "speak": "x equals twenty five",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "25"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 20",
+          "speak": "x equals twenty",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "20"
+          },
+          "possible_interpretations": [
+            "Possible: took the coefficient away instead of dividing by it."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have 5x = 25. Now divide both sides by 5.",
+          "speak": "After the first step you have five x equals twenty five. Now divide both sides by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5x − 4 = 21  (start)",
+          "speak": "We start with five x minus four equals twenty one."
+        },
+        {
+          "display": "5x = 25  (add 4 on both sides)",
+          "speak": "Add four on both sides. We get five x equals twenty five."
+        },
+        {
+          "display": "x = 5  (divide both sides by 5)",
+          "speak": "Now divide both sides by five. x equals five."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve −3x + 8 = 20.",
+        "speak": "Solve negative three x plus eight equals twenty."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-3",
+          "b": "8"
+        },
+        "op": "=",
+        "rhs": "20"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing by a negative number."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "-4"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x = −28/3",
+          "speak": "x equals negative twenty eight over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-28/3"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 12",
+          "speak": "x equals twelve",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "12"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have −3x = 12. Now divide both sides by −3.",
+          "speak": "After the first step you have negative three x equals twelve. Now divide both sides by negative three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "−3x + 8 = 20  (start)",
+          "speak": "We start with negative three x plus eight equals twenty."
+        },
+        {
+          "display": "−3x = 12  (subtract 8 on both sides)",
+          "speak": "Subtract eight on both sides. We get negative three x equals twelve."
+        },
+        {
+          "display": "x = −4  (divide both sides by −3)",
+          "speak": "Now divide both sides by negative three. x equals negative four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 7x + 9 = −5.",
+        "speak": "Solve seven x plus nine equals negative five."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "7",
+          "b": "9"
+        },
+        "op": "=",
+        "rhs": "-5"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 4/7",
+          "speak": "x equals four over seven",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "4/7"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −14",
+          "speak": "x equals negative fourteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-14"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "2"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip in the last step. Guessing is not excluded."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = −2",
+          "speak": "x equals negative two",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "-2"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have 7x = −14. Now divide both sides by 7.",
+          "speak": "After the first step you have seven x equals negative fourteen. Now divide both sides by seven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "7x + 9 = −5  (start)",
+          "speak": "We start with seven x plus nine equals negative five."
+        },
+        {
+          "display": "7x = −14  (subtract 9 on both sides)",
+          "speak": "Subtract nine on both sides. We get seven x equals negative fourteen."
+        },
+        {
+          "display": "x = −2  (divide both sides by 7)",
+          "speak": "Now divide both sides by seven. x equals negative two."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 11 − 2x = 3.",
+        "speak": "Solve eleven minus two x equals three."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-2",
+          "b": "11"
+        },
+        "op": "=",
+        "rhs": "3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = −8",
+          "speak": "x equals negative eight",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-8"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing by a negative number."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "4"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = −7",
+          "speak": "x equals negative seven",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-7"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have −2x = −8. Now divide both sides by −2.",
+          "speak": "After the first step you have negative two x equals negative eight. Now divide both sides by negative two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "11 − 2x = 3  (start)",
+          "speak": "We start with eleven minus two x equals three."
+        },
+        {
+          "display": "−2x = −8  (subtract 11 on both sides)",
+          "speak": "Subtract eleven on both sides. We get negative two x equals negative eight."
+        },
+        {
+          "display": "x = 4  (divide both sides by −2)",
+          "speak": "Now divide both sides by negative two. x equals four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "6x + 5 = 2x + 21",
+          "speak": "six x plus five equals two x plus twenty one",
+          "relation": {
+            "lhs": {
+              "a": "4",
+              "b": "5"
+            },
+            "op": "=",
+            "rhs": "21"
+          }
+        },
+        {
+          "display": "6x + 2x + 5 = 21",
+          "speak": "six x plus two x plus five equals twenty one",
+          "relation": {
+            "lhs": {
+              "a": "8",
+              "b": "5"
+            },
+            "op": "=",
+            "rhs": "21"
+          }
+        },
+        {
+          "display": "8x = 16",
+          "speak": "eight x equals sixteen",
+          "relation": {
+            "lhs": {
+              "a": "8",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "16"
+          }
+        },
+        {
+          "display": "x = 2",
+          "speak": "x equals two",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "2"
+          }
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that a term moved across the equals sign must change its sign."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. What was done to both sides?",
+          "speak": "Check each line against the line before it. What was done to both sides?"
+        },
+        {
+          "display": "When a term moves to the other side of the equals sign, does its sign change?",
+          "speak": "When a term moves to the other side of the equals sign, does its sign change?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Line 2 should be 6x − 2x + 5 = 21, so 4x = 16 and x = 4.",
+          "speak": "Line two should be six x minus two x plus five equals twenty one, so four x equals sixteen and x equals four."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "4x − 7 = 2x + 9",
+          "speak": "four x minus seven equals two x plus nine",
+          "relation": {
+            "lhs": {
+              "a": "2",
+              "b": "-7"
+            },
+            "op": "=",
+            "rhs": "9"
+          }
+        },
+        {
+          "display": "2x − 7 = 9",
+          "speak": "two x minus seven equals nine",
+          "relation": {
+            "lhs": {
+              "a": "2",
+              "b": "-7"
+            },
+            "op": "=",
+            "rhs": "9"
+          }
+        },
+        {
+          "display": "2x = 2",
+          "speak": "two x equals two",
+          "relation": {
+            "lhs": {
+              "a": "2",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "2"
+          }
+        },
+        {
+          "display": "x = 1",
+          "speak": "x equals one",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "1"
+          }
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that a term moved across the equals sign must change its sign."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. What was done to both sides?",
+          "speak": "Check each line against the line before it. What was done to both sides?"
+        },
+        {
+          "display": "When a term moves to the other side of the equals sign, does its sign change?",
+          "speak": "When a term moves to the other side of the equals sign, does its sign change?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Line 3 should be 2x = 9 + 7 = 16, so x = 8.",
+          "speak": "Line three should be two x equals nine plus seven, which is sixteen, so x equals eight."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "3x + 4 = 5x − 8",
+          "speak": "three x plus four equals five x minus eight",
+          "relation": {
+            "lhs": {
+              "a": "-2",
+              "b": "4"
+            },
+            "op": "=",
+            "rhs": "-8"
+          }
+        },
+        {
+          "display": "3x − 5x + 4 = −8",
+          "speak": "three x minus five x plus four equals negative eight",
+          "relation": {
+            "lhs": {
+              "a": "-2",
+              "b": "4"
+            },
+            "op": "=",
+            "rhs": "-8"
+          }
+        },
+        {
+          "display": "−2x = −12",
+          "speak": "negative two x equals negative twelve",
+          "relation": {
+            "lhs": {
+              "a": "-2",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "-12"
+          }
+        },
+        {
+          "display": "x = −6",
+          "speak": "x equals negative six",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "-6"
+          }
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that a term moved across the equals sign must change its sign."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. What was done to both sides?",
+          "speak": "Check each line against the line before it. What was done to both sides?"
+        },
+        {
+          "display": "When a term moves to the other side of the equals sign, does its sign change?",
+          "speak": "When a term moves to the other side of the equals sign, does its sign change?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Line 4 should be x = −12 ÷ −2 = 6.",
+          "speak": "Line four should be x equals negative twelve divided by negative two, which is six."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "10 − 3x = 2x + 25",
+          "speak": "ten minus three x equals two x plus twenty five",
+          "relation": {
+            "lhs": {
+              "a": "-5",
+              "b": "10"
+            },
+            "op": "=",
+            "rhs": "25"
+          }
+        },
+        {
+          "display": "10 = 5x + 25",
+          "speak": "ten equals five x plus twenty five",
+          "relation": {
+            "lhs": {
+              "a": "5",
+              "b": "25"
+            },
+            "op": "=",
+            "rhs": "10"
+          }
+        },
+        {
+          "display": "5x = 35",
+          "speak": "five x equals thirty five",
+          "relation": {
+            "lhs": {
+              "a": "5",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "35"
+          }
+        },
+        {
+          "display": "x = 7",
+          "speak": "x equals seven",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "7"
+          }
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that a term moved across the equals sign must change its sign."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. What was done to both sides?",
+          "speak": "Check each line against the line before it. What was done to both sides?"
+        },
+        {
+          "display": "When a term moves to the other side of the equals sign, does its sign change?",
+          "speak": "When a term moves to the other side of the equals sign, does its sign change?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Line 3 should be 5x = 10 − 25 = −15, so x = −3.",
+          "speak": "Line three should be five x equals ten minus twenty five, which is negative fifteen, so x equals negative three."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 8x + 3 = 5x + 18.",
+        "speak": "Solve eight x plus three equals five x plus eighteen."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "3",
+          "b": "3"
+        },
+        "op": "=",
+        "rhs": "18"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 15/13",
+          "speak": "x equals fifteen over thirteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "15/13"
+          },
+          "possible_interpretations": [
+            "Possible: added the x term to the other side instead of subtracting it. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 7",
+          "speak": "x equals seven",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "7"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "15"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "5"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an equation with the variable on both sides independently, moving terms with the correct sign."
+      },
+      "hints": [
+        {
+          "display": "Gather the x terms on one side and the plain numbers on the other.",
+          "speak": "Gather the x terms on one side and the plain numbers on the other."
+        },
+        {
+          "display": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign.",
+          "speak": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign."
+        },
+        {
+          "display": "After gathering you have 3x = 15. Now divide both sides by 3.",
+          "speak": "After gathering you have three x equals fifteen. Now divide both sides by three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "8x + 3 = 5x + 18  (start)",
+          "speak": "We start with eight x plus three equals five x plus eighteen."
+        },
+        {
+          "display": "3x + 3 = 18  (subtract 5x on both sides)",
+          "speak": "Subtract five x on both sides. We get three x plus three equals eighteen."
+        },
+        {
+          "display": "3x = 15  (subtract 3 on both sides)",
+          "speak": "Subtract three on both sides. We get three x equals fifteen."
+        },
+        {
+          "display": "x = 5  (divide both sides by 3)",
+          "speak": "Divide both sides by three. x equals five."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 2x − 5 = 6x + 11.",
+        "speak": "Solve two x minus five equals six x plus eleven."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-4",
+          "b": "-5"
+        },
+        "op": "=",
+        "rhs": "11"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = −3/2",
+          "speak": "x equals negative three over two",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-3/2"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "-4"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing by a negative number."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "2"
+          },
+          "possible_interpretations": [
+            "Possible: added the x term to the other side instead of subtracting it. Other explanations are not excluded."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an equation with the variable on both sides independently, moving terms with the correct sign."
+      },
+      "hints": [
+        {
+          "display": "Gather the x terms on one side and the plain numbers on the other.",
+          "speak": "Gather the x terms on one side and the plain numbers on the other."
+        },
+        {
+          "display": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign.",
+          "speak": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign."
+        },
+        {
+          "display": "After gathering you have −4x = 16. Now divide both sides by −4.",
+          "speak": "After gathering you have negative four x equals sixteen. Now divide both sides by negative four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2x − 5 = 6x + 11  (start)",
+          "speak": "We start with two x minus five equals six x plus eleven."
+        },
+        {
+          "display": "−4x − 5 = 11  (subtract 6x on both sides)",
+          "speak": "Subtract six x on both sides. We get negative four x minus five equals eleven."
+        },
+        {
+          "display": "−4x = 16  (add 5 on both sides)",
+          "speak": "Add five on both sides. We get negative four x equals sixteen."
+        },
+        {
+          "display": "x = −4  (divide both sides by −4)",
+          "speak": "Divide both sides by negative four. x equals negative four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 9x − 2 = 4x + 13.",
+        "speak": "Solve nine x minus two equals four x plus thirteen."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "5",
+          "b": "-2"
+        },
+        "op": "=",
+        "rhs": "13"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "3"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "x = 11/5",
+          "speak": "x equals eleven over five",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "11/5"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "15"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = −3",
+          "speak": "x equals negative three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip in the last step. Guessing is not excluded."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an equation with the variable on both sides independently, moving terms with the correct sign."
+      },
+      "hints": [
+        {
+          "display": "Gather the x terms on one side and the plain numbers on the other.",
+          "speak": "Gather the x terms on one side and the plain numbers on the other."
+        },
+        {
+          "display": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign.",
+          "speak": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign."
+        },
+        {
+          "display": "After gathering you have 5x = 15. Now divide both sides by 5.",
+          "speak": "After gathering you have five x equals fifteen. Now divide both sides by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9x − 2 = 4x + 13  (start)",
+          "speak": "We start with nine x minus two equals four x plus thirteen."
+        },
+        {
+          "display": "5x − 2 = 13  (subtract 4x on both sides)",
+          "speak": "Subtract four x on both sides. We get five x minus two equals thirteen."
+        },
+        {
+          "display": "5x = 15  (add 2 on both sides)",
+          "speak": "Add two on both sides. We get five x equals fifteen."
+        },
+        {
+          "display": "x = 3  (divide both sides by 5)",
+          "speak": "Divide both sides by five. x equals three."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 3x + 10 = 7x − 6.",
+        "speak": "Solve three x plus ten equals seven x minus six."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-4",
+          "b": "10"
+        },
+        "op": "=",
+        "rhs": "-6"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = −8/5",
+          "speak": "x equals negative eight over five",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-8/5"
+          },
+          "possible_interpretations": [
+            "Possible: added the x term to the other side instead of subtracting it. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −1",
+          "speak": "x equals negative one",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-1"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "4"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing by a negative number."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an equation with the variable on both sides independently, moving terms with the correct sign."
+      },
+      "hints": [
+        {
+          "display": "Gather the x terms on one side and the plain numbers on the other.",
+          "speak": "Gather the x terms on one side and the plain numbers on the other."
+        },
+        {
+          "display": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign.",
+          "speak": "Take the x term off one side by doing the opposite operation to both sides. Remember: a term that moves across changes its sign."
+        },
+        {
+          "display": "After gathering you have −4x = −16. Now divide both sides by −4.",
+          "speak": "After gathering you have negative four x equals negative sixteen. Now divide both sides by negative four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3x + 10 = 7x − 6  (start)",
+          "speak": "We start with three x plus ten equals seven x minus six."
+        },
+        {
+          "display": "−4x + 10 = −6  (subtract 7x on both sides)",
+          "speak": "Subtract seven x on both sides. We get negative four x plus ten equals negative six."
+        },
+        {
+          "display": "−4x = −16  (subtract 10 on both sides)",
+          "speak": "Subtract ten on both sides. We get negative four x equals negative sixteen."
+        },
+        {
+          "display": "x = 4  (divide both sides by −4)",
+          "speak": "Divide both sides by negative four. x equals four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 6x − 7 = 29.",
+        "speak": "Solve six x minus seven equals twenty nine."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "6",
+          "b": "-7"
+        },
+        "op": "=",
+        "rhs": "29"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 11/3",
+          "speak": "x equals eleven over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "11/3"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant across without changing its sign. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 36",
+          "speak": "x equals thirty six",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "36"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 30",
+          "speak": "x equals thirty",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "30"
+          },
+          "possible_interpretations": [
+            "Possible: took the coefficient away instead of dividing by it."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 6",
+          "speak": "x equals six",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "6"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Solves a two-step equation after a delay, with new numbers."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have 6x = 36. Now divide both sides by 6.",
+          "speak": "After the first step you have six x equals thirty six. Now divide both sides by six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6x − 7 = 29  (start)",
+          "speak": "We start with six x minus seven equals twenty nine."
+        },
+        {
+          "display": "6x = 36  (add 7 on both sides)",
+          "speak": "Add seven on both sides. We get six x equals thirty six."
+        },
+        {
+          "display": "x = 6  (divide both sides by 6)",
+          "speak": "Now divide both sides by six. x equals six."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "fill_step",
+      "stem": {
+        "display": "Complete the solution.\n8x + 1 = 3x + 21\n5x = 20\nWhat is the last line?",
+        "speak": "Complete the solution. We start with eight x plus one equals three x plus twenty one. The next line is five x equals twenty. What is the last line?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "5",
+          "b": "1"
+        },
+        "op": "=",
+        "rhs": "21"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 1/4",
+          "speak": "x equals one over four",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "1/4"
+          },
+          "possible_interpretations": [
+            "Possible: divided the wrong way round, 5 ÷ 20."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "4"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "15"
+          },
+          "possible_interpretations": [
+            "Possible: took 5 away instead of dividing by 5."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 100",
+          "speak": "x equals one hundred",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "100"
+          },
+          "possible_interpretations": [
+            "Possible: multiplied by 5 instead of dividing."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "After a delay, finishes an equation with the variable on both sides in a fill-in-the-step format."
+      },
+      "hints": [
+        {
+          "display": "What is still attached to x? Undo it with the opposite operation.",
+          "speak": "What is still attached to x? Undo it with the opposite operation."
+        },
+        {
+          "display": "x is being multiplied. The opposite of multiplying is dividing.",
+          "speak": "x is being multiplied. The opposite of multiplying is dividing."
+        },
+        {
+          "display": "Divide both sides by 5.",
+          "speak": "Divide both sides by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "8x + 1 = 3x + 21  (start)",
+          "speak": "We start with eight x plus one equals three x plus twenty one."
+        },
+        {
+          "display": "5x = 20  (subtract 3x and subtract 1 on both sides)",
+          "speak": "Subtract three x and subtract one on both sides. We get five x equals twenty."
+        },
+        {
+          "display": "x = 4  (divide both sides by 5)",
+          "speak": "Divide both sides by five. x equals four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "How many kilometres long was Ada's delivery?",
+        "speak": "How many kilometres long was Ada's delivery?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "150",
+          "b": "200"
+        },
+        "op": "=",
+        "rhs": "1100"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 900",
+          "speak": "x equals nine hundred",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "900"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number in front of x."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 22/3",
+          "speak": "x equals twenty two over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "22/3"
+          },
+          "possible_interpretations": [
+            "Possible: left out the pick-up fee."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 6",
+          "speak": "x equals six",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "6"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = 26/3",
+          "speak": "x equals twenty six over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "26/3"
+          },
+          "possible_interpretations": [
+            "Possible: added the pick-up fee instead of taking it away."
+          ]
+        }
+      ],
+      "context": {
+        "display": "A dispatch rider charges ₦200 to pick up a parcel plus ₦150 for every kilometre. A delivery of x kilometres costs 200 + 150x naira. Ada paid ₦1,100.",
+        "speak": "A dispatch rider charges two hundred naira to pick up a parcel plus one hundred and fifty naira for every kilometre. A delivery of x kilometres costs two hundred plus one hundred and fifty x naira. Ada paid one thousand one hundred naira."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Solves a two-step equation given in an unfamiliar money context and interprets the answer."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have 150x = 900. Now divide both sides by 150.",
+          "speak": "After the first step you have one hundred and fifty x equals nine hundred. Now divide both sides by one hundred and fifty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "200 + 150x = 1100  (start)",
+          "speak": "We start with two hundred plus one hundred and fifty x equals one thousand one hundred."
+        },
+        {
+          "display": "150x = 900  (subtract 200 on both sides)",
+          "speak": "Subtract two hundred on both sides. We get one hundred and fifty x equals nine hundred."
+        },
+        {
+          "display": "x = 6  (divide both sides by 150)",
+          "speak": "Now divide both sides by one hundred and fifty. x equals six."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "How many rows have been set out?",
+        "speak": "How many rows have been set out?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-25",
+          "b": "450"
+        },
+        "op": "=",
+        "rhs": "75"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "r = 15",
+          "speak": "r equals fifteen",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "15"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "r = 21",
+          "speak": "r equals twenty one",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "21"
+          },
+          "possible_interpretations": [
+            "Possible: added 450 to 75 instead of taking it away, then divided by 25."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "r = −15",
+          "speak": "r equals negative fifteen",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-15"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing by a negative number."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "r = 375",
+          "speak": "r equals three hundred and seventy five",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "375"
+          },
+          "possible_interpretations": [
+            "Possible: stopped before dividing by the number of chairs in a row."
+          ]
+        }
+      ],
+      "variable": "r",
+      "context": {
+        "display": "A school hall has 450 chairs. Students set them out in rows of 25. After r rows, 450 − 25r chairs are still stacked. Now 75 chairs are still stacked.",
+        "speak": "A school hall has four hundred and fifty chairs. Students set them out in rows of twenty five. After r rows, four hundred and fifty minus twenty five r chairs are still stacked. Now seventy five chairs are still stacked."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Solves a two-step equation with a negative coefficient in an unfamiliar context."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the number added or taken away first. Then deal with the number multiplying the variable.",
+          "speak": "Deal with the number added or taken away first. Then deal with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have −25r = −375. Now divide both sides by −25.",
+          "speak": "After the first step you have negative twenty five r equals negative three hundred and seventy five. Now divide both sides by negative twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation. Do both sides match?",
+          "speak": "Not quite. Put your answer back into the equation. Do both sides match?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "450 − 25r = 75  (start)",
+          "speak": "We start with four hundred and fifty minus twenty five r equals seventy five."
+        },
+        {
+          "display": "−25r = −375  (subtract 450 on both sides)",
+          "speak": "Subtract four hundred and fifty on both sides. We get negative twenty five r equals negative three hundred and seventy five."
+        },
+        {
+          "display": "r = 15  (divide both sides by −25)",
+          "speak": "Now divide both sides by negative twenty five. r equals fifteen."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Put your answer into the original equation. Do the two sides give the same number?",
+          "speak": "Put your answer into the original equation. Do the two sides give the same number?"
+        },
+        "purpose": "Let the learner find the contradiction by substitution before any label is assigned."
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Two-step equation",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "x on both sides",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numbers_balance",
+      "representation": "numbers_first",
+      "targets_scene": "sc_balance",
+      "scene": {
+        "id": "sc_rp_numbers_balance",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Try it with plain numbers first.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with something true: ten equals ten."
+          },
+          {
+            "id": "s2",
+            "speak": "Add three to both sides: thirteen equals thirteen. Still true."
+          },
+          {
+            "id": "s3",
+            "speak": "Now add three to one side only: thirteen equals ten. That is false. Doing the same to both sides is what keeps an equation true."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n1",
+                "display": "10 = 10"
+              },
+              {
+                "id": "n2",
+                "display": "13 = 13",
+                "note": "+ 3 on both sides ✓"
+              },
+              {
+                "id": "n3",
+                "display": "13 = 10",
+                "note": "+ 3 on one side only ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "true"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "both"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "only"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "n3",
+            "on_word": "false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_undo",
+      "representation": "concrete_case",
+      "targets_scene": "sc_undo",
+      "scene": {
+        "id": "sc_rp_concrete_undo",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Socks first, then shoes. Shoes come off first.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "In the morning you put on your socks, then your shoes. To take them off, you remove the shoes first, then the socks."
+          },
+          {
+            "id": "s2",
+            "speak": "Undoing happens in reverse order. Chidi multiplied by four, then added seven. So we take away seven first, then divide by four."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Reverse order",
+            "lines": [
+              "On: socks, then shoes",
+              "Off: shoes, then socks",
+              "4x + 7 = 31: − 7 first, then ÷ 4"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "socks"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "line2",
+            "on_word": "remove"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "line3",
+            "on_word": "Chidi"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_both",
+      "representation": "substitution_test",
+      "targets_scene": "sc_both_sides",
+      "scene": {
+        "id": "sc_rp_sub_both",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Test numbers: only one value balances both sides.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try x equals three in five x plus three equals two x plus fifteen. The left side is eighteen. The right side is twenty one. Not equal."
+          },
+          {
+            "id": "s2",
+            "speak": "Try x equals four. The left side is twenty three. The right side is twenty three. Equal, so four is the answer."
+          },
+          {
+            "id": "s3",
+            "speak": "Subtracting two x from both sides keeps this true: three x plus three equals fifteen, and at x equals four both sides are fifteen."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "t3",
+                "display": "x = 3:  18 and 21  ✗"
+              },
+              {
+                "id": "t4",
+                "display": "x = 4:  23 and 23  ✓"
+              },
+              {
+                "id": "t5",
+                "display": "3x + 3 = 15:  15 and 15  ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t3",
+            "on_word": "three"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t4",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "t5",
+            "on_word": "Subtracting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_transpose",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_transpose",
+      "scene": {
+        "id": "sc_rp_walk_transpose",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O3"
+        ],
+        "caption": "Write the long way, then tidy it.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Write the balance step in full. Seven x plus four minus three x equals three x plus twenty four minus three x."
+          },
+          {
+            "id": "s2",
+            "speak": "On the right, three x minus three x is zero, so it is gone. On the left, the minus three x stays."
+          },
+          {
+            "id": "s3",
+            "speak": "Tidy up: seven x minus three x plus four equals twenty four. That is exactly the shortcut line."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "l1",
+                "display": "7x + 4 − 3x = 3x + 24 − 3x",
+                "note": "− 3x on both sides"
+              },
+              {
+                "id": "l2",
+                "display": "7x − 3x + 4 = 24",
+                "note": "3x − 3x = 0 on the right"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "l1",
+            "on_word": "full"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "l1",
+            "on_word": "zero"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "l2",
+            "on_word": "Tidy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_transpose",
+      "representation": "substitution_test",
+      "targets_scene": "sc_transpose",
+      "scene": {
+        "id": "sc_rp_sub_transpose",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O3"
+        ],
+        "caption": "Test x = 5 in both versions.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The answer to seven x plus four equals three x plus twenty four is five. Check: thirty nine equals thirty nine."
+          },
+          {
+            "id": "s2",
+            "speak": "Put five into the line with the sign changed: thirty five minus fifteen plus four is twenty four. It works."
+          },
+          {
+            "id": "s3",
+            "speak": "Put five into the line where the sign was kept: thirty five plus fifteen plus four is fifty four, not twenty four. That line is wrong."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "m1",
+                "display": "7x + 4 = 3x + 24:  39 = 39  ✓"
+              },
+              {
+                "id": "m2",
+                "display": "7x − 3x + 4 = 24:  24 = 24  ✓"
+              },
+              {
+                "id": "m3",
+                "display": "7x + 3x + 4 = 24:  54 ≠ 24  ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m1",
+            "on_word": "Check"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "m2",
+            "on_word": "works"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "m3",
+            "on_word": "kept"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "m3",
+            "on_word": "wrong"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_worked",
+      "representation": "substitution_test",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_sub_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3"
+        ],
+        "caption": "Test x = 3 in every line.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Every correct line of a solution is true for the same answer. Let us test x equals three in each line."
+          },
+          {
+            "id": "s2",
+            "speak": "Six x minus five equals two x plus seven: thirteen and thirteen. Four x minus five equals seven: seven and seven. Four x equals twelve: twelve and twelve."
+          },
+          {
+            "id": "s3",
+            "speak": "Every line balances at three. If one line did not balance, that would be the line to fix."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "k1",
+                "display": "6x − 5 = 2x + 7:  13 = 13  ✓"
+              },
+              {
+                "id": "k2",
+                "display": "4x − 5 = 7:  7 = 7  ✓"
+              },
+              {
+                "id": "k3",
+                "display": "4x = 12:  12 = 12  ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "pulse",
+            "target": "k1",
+            "on_word": "test"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "k1",
+            "on_word": "Six"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "k2",
+            "on_word": "seven"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "k3",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "k3",
+            "on_word": "balances"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.sign_error_transposition",
+      "description": "Forgetting to change the sign of a term when moving it across the equals sign.",
+      "status": "candidate",
+      "source": "GLM_Math_CDG_v0.6 misconception, target kc.linear_equations_one_var"
+    },
+    {
+      "id": "misc.inverse_operation_choice",
+      "description": "Taking the coefficient away instead of dividing by it.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6"
+    },
+    {
+      "id": "misc.gather_by_adding",
+      "description": "Adding an x term to the other side instead of subtracting it when gathering x terms.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6"
+    },
+    {
+      "id": "misc.divide_negative_sign_slip",
+      "description": "Sign slip when dividing by a negative coefficient.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-15"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words, display-versus-spec, independent substitution check of every answer, distractor and step",
+        "result": "pass",
+        "date": "2026-12-15"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-15"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-15"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources only).",
+      "Not taught in this lesson: equations with brackets, e.g. 3(x − 2) = 12. validate_lesson.py cannot parse a number written directly before a bracket (it raises TypeError instead of reporting an error). Needs a parser fix, then a lesson. Recorded under guideline section 24.",
+      "Not taught in this lesson: equations with fractional coefficients, e.g. x/3 + 2 = 5. Clearing denominators is a separate idea; proposed as a second lesson for this KC or a CDG split.",
+      "Probe gap: the contract has no format for plain signed-number arithmetic or for simplifying an expression, so the probes for kc.integer_arithmetic and kc.algebraic_expressions are the simplest equations (x + 9 = 4 and 3x + 2x = 20). Needs a numeric-answer or expression format.",
+      "Only one prereq_detour fits the schema. It points to kc.integer_arithmetic (q_p1). A wrong q_p2 should detour to kc.algebraic_expressions; the schema cannot express this.",
+      "Anchor uses comparison_pair for a two-pan scale. A balance_scale visual template would show it properly; it must be built and added to the registry before use.",
+      "No dependency_application retention item yet: it needs a linked downstream KC lesson (e.g. the gold kc.linear_inequalities_analytic lesson).",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+      "Diagram templates (symbolic_steps, comparison_pair, text_card) must be implemented and reviewed in the app.",
+      "TTS pronunciation of the variables x and r needs a lexicon entry.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored.",
+      "Scope check by a human: is the two-pan Basic Science scale a familiar anchor for the target learners?"
+    ]
+  }
+}

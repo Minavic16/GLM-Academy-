@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "quira.lesson.v1",
+  "title": "Quira lesson contract v1",
+  "description": "One lesson = one knowledge component (KC). Authored ahead of time, validated by code, reviewed by an independent checker, then rendered by the app. Nothing here is generated at the student's request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "lesson_id", "version", "status", "kc", "prerequisite_kcs", "exams", "alignment", "voice", "objectives", "flow", "scenes", "questions", "check_slots", "repair_library", "retention_items", "misconceptions", "qa"],
+  "properties": {
+    "contract": { "const": "quira.lesson.v1" },
+    "lesson_id": { "type": "string", "pattern": "^[a-z0-9_.]+$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["DRAFT", "UNDER_REVIEW", "APPROVED"] },
+    "kc": { "type": "string", "pattern": "^kc\\.[a-z0-9_]+$" },
+    "prerequisite_kcs": { "type": "array", "items": { "type": "string", "pattern": "^kc\\.[a-z0-9_]+$" } },
+    "exams": { "type": "array", "minItems": 1, "items": { "enum": ["JAMB", "WAEC"] } },
+    "alignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "sources", "note"],
+      "properties": {
+        "level": { "enum": ["provisional_third_party", "verified_primary"] },
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "locale"],
+      "properties": { "profile": { "type": "string" }, "locale": { "type": "string" } }
+    },
+    "objectives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text", "bloom"],
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "bloom": { "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"] }
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["loop_cap", "hook_policy", "batches", "session_pass", "status_labels", "retention_schedule"],
+      "properties": {
+        "loop_cap": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "hook_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["optional", "show_when", "skip_when"],
+          "properties": {
+            "optional": { "const": true },
+            "show_when": { "type": "string" },
+            "skip_when": { "type": "string" }
+          }
+        },
+        "batches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "scene_ids"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "scene_ids": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "type": "string" } }
+            }
+          }
+        },
+        "session_pass": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["questions_required", "hints_allowed", "require_non_routine_format", "capture_confidence"],
+          "properties": {
+            "questions_required": { "type": "integer", "minimum": 1 },
+            "hints_allowed": { "type": "boolean" },
+            "require_non_routine_format": { "type": "boolean" },
+            "capture_confidence": { "type": "boolean" }
+          }
+        },
+        "status_labels": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["on_session_pass", "mastered_requires"],
+          "properties": {
+            "on_session_pass": { "const": "checked_today" },
+            "mastered_requires": { "type": "array", "minItems": 1, "items": { "enum": ["retention_check", "transfer_check", "dependency_application"] } }
+          }
+        },
+        "retention_schedule": { "const": "config" },
+        "prereq_detour": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kc", "trigger", "return_to"],
+          "properties": {
+            "kc": { "type": "string", "pattern": "^kc\\.[a-z0-9_]+$" },
+            "trigger": { "type": "string" },
+            "return_to": { "type": "string" }
+          }
+        }
+      }
+    },
+    "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scene" } },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } },
+    "check_slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "stage", "format_family", "variants"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "stage": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "format_family": { "enum": ["routine", "non_routine"] },
+          "variants": { "type": "array", "minItems": 3, "items": { "type": "string" } }
+        }
+      }
+    },
+    "repair_library": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "representation", "targets_scene", "scene"],
+        "properties": {
+          "id": { "type": "string" },
+          "representation": { "enum": ["number_line", "numbers_first", "substitution_test", "concrete_case", "symbolic_walkthrough"] },
+          "targets_scene": { "type": "string" },
+          "scene": { "$ref": "#/$defs/scene" }
+        }
+      }
+    },
+    "retention_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "question_id", "role"],
+        "properties": {
+          "id": { "type": "string" },
+          "question_id": { "type": "string" },
+          "role": { "enum": ["retention_check", "transfer_check", "dependency_application"] }
+        }
+      }
+    },
+    "misconceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "status", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "status": { "const": "candidate" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authoring", "reviews", "outstanding_issues"],
+      "properties": {
+        "authoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model", "date"],
+          "properties": { "model": { "type": "string" }, "date": { "type": "string" } }
+        },
+        "reviews": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reviewer", "scope", "result", "date"],
+            "properties": {
+              "reviewer": { "type": "string" },
+              "scope": { "type": "string" },
+              "result": { "enum": ["pass", "fail", "pending"] },
+              "date": { "type": "string" }
+            }
+          }
+        },
+        "outstanding_issues": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "text2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["display", "speak"],
+      "properties": {
+        "display": { "type": "string", "minLength": 1 },
+        "speak": { "type": "string", "minLength": 1, "description": "TTS-ready text: symbols written as words, no markup." }
+      }
+    },
+    "rational": { "type": "string", "pattern": "^-?\\d+(/\\d+)?$" },
+    "linear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["a", "b"],
+      "properties": { "a": { "$ref": "#/$defs/rational" }, "b": { "$ref": "#/$defs/rational" } },
+      "description": "Means a*x + b"
+    },
+    "op": { "enum": ["=", "<", "<=", ">", ">="] },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lhs", "op", "rhs"],
+      "properties": {
+        "lhs": { "$ref": "#/$defs/linear" },
+        "op": { "$ref": "#/$defs/op" },
+        "rhs": { "$ref": "#/$defs/rational" }
+      }
+    },
+    "solution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["op", "value"],
+      "properties": { "op": { "$ref": "#/$defs/op" }, "value": { "$ref": "#/$defs/rational" } },
+      "description": "Means x <op> value"
+    },
+    "visual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template", "params"],
+      "properties": {
+        "template": { "enum": ["none", "number_line", "symbolic_steps", "thermometer", "comparison_pair", "text_card"] },
+        "params": { "type": "object" }
+      }
+    },
+    "cue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "segment", "action", "target"],
+      "properties": {
+        "id": { "type": "string" },
+        "segment": { "type": "string" },
+        "on_word": { "type": "string", "description": "A word that occurs in the segment's speak text; resolved to a timestamp after TTS." },
+        "action": { "enum": ["show", "hide", "highlight", "pulse", "rotate_sign", "draw_region", "move_point", "strike", "enable_input"] },
+        "target": { "type": "string" },
+        "args": { "type": "object" }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "objective_ids", "caption", "narration", "visual", "cues"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["probe", "hook", "anchor", "concept", "deanchor", "worked", "faded", "check", "summary", "repair"] },
+        "optional": { "type": "boolean" },
+        "objective_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "caption": { "type": "string", "description": "On-screen text. Also serves students who cannot play audio." },
+        "narration": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "speak"],
+            "properties": { "id": { "type": "string" }, "speak": { "type": "string" } }
+          }
+        },
+        "visual": { "$ref": "#/$defs/visual" },
+        "cues": { "type": "array", "items": { "$ref": "#/$defs/cue" } },
+        "question_ids": { "type": "array", "items": { "type": "string" } },
+        "predict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prompt", "reveal_cue"],
+          "properties": { "prompt": { "$ref": "#/$defs/text2" }, "reveal_cue": { "type": "string" } },
+          "description": "Student commits to a prediction before the reveal cue fires."
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "stage", "bloom", "format", "stem", "evidence", "hints", "feedback", "walkthrough"],
+      "properties": {
+        "id": { "type": "string" },
+        "stage": { "type": "integer", "minimum": 1, "maximum": 8, "description": "Progressive question design stage (guideline section 8)." },
+        "bloom": { "enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"] },
+        "format": { "enum": ["choose_solution", "error_spotting", "fill_step", "number_line_match"] },
+        "variable": { "type": "string", "pattern": "^[a-z]$", "description": "Defaults to x. Word problems may use t, h, etc." },
+        "stem": { "$ref": "#/$defs/text2" },
+        "context": { "$ref": "#/$defs/text2" },
+        "math_spec": { "$ref": "#/$defs/relation" },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["display", "speak", "relation"],
+            "properties": {
+              "display": { "type": "string" },
+              "speak": { "type": "string" },
+              "relation": { "$ref": "#/$defs/relation" }
+            }
+          }
+        },
+        "first_wrong_step": { "type": "integer", "minimum": 1 },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "display", "speak", "correct"],
+            "properties": {
+              "id": { "type": "string" },
+              "display": { "type": "string" },
+              "speak": { "type": "string" },
+              "correct": { "type": "boolean" },
+              "solution": { "$ref": "#/$defs/solution" },
+              "relation": { "$ref": "#/$defs/relation" },
+              "visual": { "$ref": "#/$defs/visual" },
+              "possible_interpretations": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Hypotheses only. Never a definitive diagnosis (guideline sections 13 and 22)."
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["objective_id", "purpose", "dimension", "expected_evidence"],
+          "properties": {
+            "objective_id": { "type": "string" },
+            "purpose": { "enum": ["prerequisite_check", "productive_challenge", "guided_practice", "session_check", "retention_check", "transfer_check", "dependency_application"] },
+            "dimension": { "enum": ["conceptual", "procedural", "application", "transfer", "retention", "reliability"] },
+            "expected_evidence": { "type": "string" }
+          }
+        },
+        "hints": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/text2" } },
+        "feedback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["correct", "incorrect"],
+          "properties": { "correct": { "$ref": "#/$defs/text2" }, "incorrect": { "$ref": "#/$defs/text2" } }
+        },
+        "followup_probe": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["prompt", "purpose"],
+          "properties": { "prompt": { "$ref": "#/$defs/text2" }, "purpose": { "type": "string" } }
+        },
+        "walkthrough": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text2" } }
+      }
+    }
+  }
+}

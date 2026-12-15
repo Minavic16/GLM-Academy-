@@ -1,0 +1,96 @@
+name: Content
+
+# Checks every lesson on every push and pull request that touches content/, builds the
+# content packs, and on main publishes them as GitHub Release assets that the app downloads.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - ".github/workflows/content.yml"
+  pull_request:
+    paths:
+      - "content/**"
+      - ".github/workflows/content.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  validate:
+    name: Validate lessons and build packs
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned tools (hash-checked)
+        run: python -m pip install --require-hashes "--only-binary=:all:" -r content/tools/requirements.txt
+      - name: Validator tests
+        run: python -I content/tools/test_validator.py
+      - name: Original v1 validator still passes every v1 lesson
+        run: python -I content/tools/check_v1_original.py
+      - name: Validate every lesson
+        run: python -I content/tools/validate_all.py --report validation-report.json
+      - name: Build packs
+        env:
+          BASE_URL: https://github.com/${{ github.repository }}/releases/download/content-build-${{ github.run_number }}/
+        run: |
+          python -I content/tools/build_packs.py --out dist --base-url "$BASE_URL" \
+            --sequence "${{ github.run_number }}" --commit "${{ github.sha }}"
+      - name: Summary
+        run: python -I content/tools/ci_summary.py validation-report.json dist >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-packs
+          path: |
+            dist/
+            validation-report.json
+          retention-days: 14
+
+  publish:
+    name: Publish packs to GitHub Releases
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: content-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: content-packs
+      - name: Publish immutable packs, then move the channel manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD_TAG: content-build-${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packs=(dist/pack-*.json)
+          # 1. Packs go into a new release that is never changed afterwards.
+          gh release create "$BUILD_TAG" "${packs[@]}" --target "${{ github.sha }}" \
+            --title "Quira content build ${{ github.run_number }}" \
+            --notes "Lesson packs built from ${{ github.sha }}. Do not edit; the app checks every file's sha256." \
+            --prerelease --latest=false
+          # 2. Each channel has one release whose manifest.json the app reads. It is replaced last,
+          #    so the app never sees a manifest that points at packs that are not uploaded yet.
+          for ch in stable beta; do
+            mkdir -p "m/$ch" && cp "dist/manifest-$ch.json" "m/$ch/manifest.json"
+            gh release view "content-$ch" >/dev/null 2>&1 || gh release create "content-$ch" \
+              --target "${{ github.sha }}" --title "Quira content: $ch channel" \
+              --notes "The app reads manifest.json from this release. Updated by the Content workflow." \
+              --prerelease --latest=false
+            gh release upload "content-$ch" "m/$ch/manifest.json" --clobber
+          done

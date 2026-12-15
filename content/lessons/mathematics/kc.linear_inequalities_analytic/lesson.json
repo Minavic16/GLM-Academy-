@@ -1,0 +1,3788 @@
+{
+  "contract": "quira.lesson.v1",
+  "lesson_id": "lesson.linear_inequalities_analytic",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.linear_inequalities_analytic",
+  "prerequisite_kcs": [
+    "kc.linear_equations_one_var"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/mathematics",
+      "waecsyllabus.com/mathematics",
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: linear inequalities (analytic), J and W, covered)"
+    ],
+    "note": "Third-party syllabus sources only. The official IBASS and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain why multiplying or dividing both sides of an inequality by a negative number reverses its direction, and when it does not.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Solve linear inequalities in one variable, including negative and fractional coefficients, and check the result by substitution.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Represent a solution set on a number line (open and closed circles) and test membership by substitution.",
+      "bloom": "understand"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Why the sign flips",
+        "scene_ids": [
+          "sc_why",
+          "sc_rule",
+          "sc_boundary",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "What an answer looks like",
+        "scene_ids": [
+          "sc_meaning",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 3,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.linear_equations_one_var",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Quick warm-up: two equations.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick equations. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick equations."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "equations"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: is it still true?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a true statement: five is less than eight."
+        },
+        {
+          "id": "s2",
+          "speak": "Now multiply both sides by negative one. Do you think the statement is still true?"
+        },
+        {
+          "id": "s3",
+          "speak": "Let us see what really happens."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "5 < 8",
+          "operation": "× (−1)",
+          "right": "−5 ? −8",
+          "reveal": "−5 > −8"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "five"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "see"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Is −5 < −8 still true?",
+          "speak": "Is negative five less than negative eight still true?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "−5°C or −8°C: which is colder?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think about temperature. Minus five degrees is cold. Minus eight degrees is colder."
+        },
+        {
+          "id": "s2",
+          "speak": "So negative eight is smaller than negative five, even though eight is bigger than five."
+        },
+        {
+          "id": "s3",
+          "speak": "Keep this picture: the further a number is below zero, the smaller it is."
+        }
+      ],
+      "visual": {
+        "template": "thermometer",
+        "params": {
+          "range": [
+            -10,
+            10
+          ],
+          "marks": [
+            {
+              "id": "m5",
+              "at": -5,
+              "label": "−5°C"
+            },
+            {
+              "id": "m8",
+              "at": -8,
+              "label": "−8°C"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "m5",
+          "on_word": "five"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "m8",
+          "on_word": "eight"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "m8",
+          "on_word": "smaller"
+        }
+      ]
+    },
+    {
+      "id": "sc_why",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Multiplying by a negative mirrors the number line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at five and eight on the number line. Five is to the left of eight, so five is less than eight."
+        },
+        {
+          "id": "s2",
+          "speak": "Now multiply both by negative one. Each number jumps to the other side of zero."
+        },
+        {
+          "id": "s3",
+          "speak": "Negative five is now to the right of negative eight. The order has reversed, so the sign must reverse too: negative five is greater than negative eight."
+        }
+      ],
+      "visual": {
+        "template": "number_line",
+        "params": {
+          "range": [
+            -10,
+            10
+          ],
+          "elements": [
+            {
+              "id": "p5",
+              "kind": "point",
+              "at": "5",
+              "label": "5"
+            },
+            {
+              "id": "p8",
+              "kind": "point",
+              "at": "8",
+              "label": "8"
+            },
+            {
+              "id": "pn5",
+              "kind": "point",
+              "at": "-5",
+              "label": "−5",
+              "hidden": true
+            },
+            {
+              "id": "pn8",
+              "kind": "point",
+              "at": "-8",
+              "label": "−8",
+              "hidden": true
+            },
+            {
+              "id": "relation",
+              "kind": "relation",
+              "display": "5 < 8"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "p5",
+          "on_word": "five"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "p8",
+          "on_word": "eight"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "pn5",
+          "on_word": "jumps"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "pn8",
+          "on_word": "side"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "rotate_sign",
+          "target": "relation",
+          "on_word": "reversed",
+          "args": {
+            "to": ">",
+            "display_after": "−5 > −8",
+            "from": "<"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sc_rule",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "× or ÷ by a negative → flip the sign.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "This gives us the rule. When you multiply or divide both sides of an inequality by a negative number, flip the inequality sign."
+        },
+        {
+          "id": "s2",
+          "speak": "Less than becomes greater than. Greater than becomes less than."
+        },
+        {
+          "id": "s3",
+          "speak": "The flip is not a trick. It is what keeps the statement true."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "r1",
+              "display": "−2x > 8"
+            },
+            {
+              "id": "r2",
+              "display": "x > −4",
+              "display_after_flip": "x < −4",
+              "note": "divide by −2"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r1",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "r2",
+          "on_word": "divide"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "rotate_sign",
+          "target": "r2",
+          "on_word": "becomes",
+          "args": {
+            "to": "<",
+            "display_after": "x < −4",
+            "from": ">"
+          }
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "r2",
+          "on_word": "trick"
+        }
+      ]
+    },
+    {
+      "id": "sc_boundary",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Adding or subtracting never flips the sign.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The flip only happens when you multiply or divide by a negative number. Adding or subtracting does not change the order."
+        },
+        {
+          "id": "s2",
+          "speak": "Take three is less than five. Subtract four from both sides: negative one is less than one. The sign stayed the same."
+        },
+        {
+          "id": "s3",
+          "speak": "So ask one question each time: am I multiplying or dividing by a negative number?"
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "b1",
+              "display": "3 < 5"
+            },
+            {
+              "id": "b2",
+              "display": "3 − 4 < 5 − 4"
+            },
+            {
+              "id": "b3",
+              "display": "−1 < 1",
+              "note": "no flip"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "b1",
+          "on_word": "order"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "b2",
+          "on_word": "subtract"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "b3",
+          "on_word": "stayed"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "b3",
+          "on_word": "multiplying"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the temperature picture stops helping.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The temperature picture helps us see that negative numbers reverse the order. But it does not tell you when to flip the sign."
+        },
+        {
+          "id": "s2",
+          "speak": "The rule is about the operation: multiply or divide by a negative number. Temperature is only a picture of why."
+        },
+        {
+          "id": "s3",
+          "speak": "And a thermometer cannot solve for x for you. Use the rule, then check your answer with a test number."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Picture versus rule",
+          "lines": [
+            "Picture: shows the order reverses.",
+            "Rule: flip only when you × or ÷ by a negative."
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "picture"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "rule"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "title",
+          "on_word": "check"
+        }
+      ]
+    },
+    {
+      "id": "sc_meaning",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "An answer is a whole region of numbers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The answer to an inequality is not one number. It is a whole region of numbers."
+        },
+        {
+          "id": "s2",
+          "speak": "Take x less than negative four. Negative five is inside the region. Negative ten is inside too. Zero is not."
+        },
+        {
+          "id": "s3",
+          "speak": "An open circle means the end number is not included. A closed circle means it is included."
+        },
+        {
+          "id": "s4",
+          "speak": "You can always check an answer: pick a number from your region and put it into the original inequality."
+        }
+      ],
+      "visual": {
+        "template": "number_line",
+        "params": {
+          "range": [
+            -12,
+            4
+          ],
+          "elements": [
+            {
+              "id": "reg",
+              "kind": "region",
+              "from": "-4",
+              "direction": "left",
+              "closed": false,
+              "hidden": true
+            },
+            {
+              "id": "pm5",
+              "kind": "point",
+              "at": "-5",
+              "label": "−5",
+              "hidden": true
+            },
+            {
+              "id": "pm10",
+              "kind": "point",
+              "at": "-10",
+              "label": "−10",
+              "hidden": true
+            },
+            {
+              "id": "pz",
+              "kind": "point",
+              "at": "0",
+              "label": "0",
+              "hidden": true
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "draw_region",
+          "target": "reg",
+          "on_word": "region"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "pm5",
+          "on_word": "five"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "pm10",
+          "on_word": "ten"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "pz",
+          "on_word": "zero"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "reg",
+          "on_word": "open"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "pulse",
+          "target": "reg",
+          "on_word": "check"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Same steps as an equation. Only the flip is new.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Remember the equation from the warm-up? Here are the same numbers, but now as an inequality. Solve negative two x plus three is greater than eleven."
+        },
+        {
+          "id": "s2",
+          "speak": "Step one: subtract three from both sides. We are subtracting, so there is no flip. We get negative two x is greater than eight."
+        },
+        {
+          "id": "s3",
+          "speak": "Step two: divide both sides by negative two. Now we are dividing by a negative number, so we flip the sign. x is less than negative four."
+        },
+        {
+          "id": "s4",
+          "speak": "Now check. Zero is outside our region, so it should fail: three is greater than eleven is false. Negative five is inside, so it should work: thirteen is greater than eleven, which is true."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "−2x + 3 > 11"
+            },
+            {
+              "id": "w1",
+              "display": "−2x > 8",
+              "note": "subtract 3 · no flip"
+            },
+            {
+              "id": "w2",
+              "display": "x > −4",
+              "display_after_flip": "x < −4",
+              "note": "divide by −2 · flip"
+            },
+            {
+              "id": "w3a",
+              "display": "x = 0:  3 > 11  ✗"
+            },
+            {
+              "id": "w3b",
+              "display": "x = −5:  13 > 11  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "Solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "subtract"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "divide"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "rotate_sign",
+          "target": "w2",
+          "on_word": "flip",
+          "args": {
+            "to": "<",
+            "display_after": "x < −4",
+            "from": ">"
+          }
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3a",
+          "on_word": "Zero"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3b",
+          "on_word": "thirteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I will do the first step. You choose the last one."
+        },
+        {
+          "id": "s2",
+          "speak": "If you are unsure, test a number from your answer in the original inequality."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "5 − 3x ≥ 14"
+            },
+            {
+              "id": "f1",
+              "display": "−3x ≥ 9",
+              "note": "subtract 5"
+            },
+            {
+              "id": "f2",
+              "display": "?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Three questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Three questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Three"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Remember: look at the operation.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is what to remember. One: the answer is a region of numbers, not a single number. Two: multiply or divide by a negative number, and you flip the sign. Three: adding or subtracting never flips it. Four: check with a test number."
+        },
+        {
+          "id": "s2",
+          "speak": "I will bring this back in a couple of weeks, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "A region, not one number",
+            "× or ÷ by a negative → flip",
+            "+ or − → never flip",
+            "Check with a test number"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s1",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 3x + 2 = 11.",
+        "speak": "Solve three x plus two equals eleven."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "3",
+          "b": "2"
+        },
+        "op": "=",
+        "rhs": "11"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "3"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "x = −3",
+          "speak": "x equals negative three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 11/3",
+          "speak": "x equals eleven over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "11/3"
+          },
+          "possible_interpretations": [
+            "Possible: ignored the constant term. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 13/3",
+          "speak": "x equals thirteen over three",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "13/3"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant term across with the wrong sign."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation without help."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have 3x = 9. Now divide to find the variable.",
+          "speak": "After the first step you have three x equals nine. Now divide to find the variable."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation to see whether it works.",
+          "speak": "Not quite. Put your answer back into the equation to see whether it works."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3x + 2 = 11  (start)",
+          "speak": "We start with three x plus two equals eleven."
+        },
+        {
+          "display": "3x = 9  (subtract 2 on both sides)",
+          "speak": "Subtract two on both sides. We get three x equals nine."
+        },
+        {
+          "display": "x = 3  (divide both sides by 3)",
+          "speak": "Now divide both sides by three. x equals three."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve −2x + 3 = 11.",
+        "speak": "Solve negative two x plus three equals eleven."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-2",
+          "b": "3"
+        },
+        "op": "=",
+        "rhs": "11"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip when dividing. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −11/2",
+          "speak": "x equals negative eleven over two",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-11/2"
+          },
+          "possible_interpretations": [
+            "Possible: ignored the constant term. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": true,
+          "solution": {
+            "op": "=",
+            "value": "-4"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = −7",
+          "speak": "x equals negative seven",
+          "correct": false,
+          "solution": {
+            "op": "=",
+            "value": "-7"
+          },
+          "possible_interpretations": [
+            "Possible: moved the constant term across with the wrong sign."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation with a negative coefficient."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable."
+        },
+        {
+          "display": "After the first step you have −2x = 8. Now divide to find the variable.",
+          "speak": "After the first step you have negative two x equals eight. Now divide to find the variable."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your answer back into the equation to see whether it works.",
+          "speak": "Not quite. Put your answer back into the equation to see whether it works."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "−2x + 3 = 11  (start)",
+          "speak": "We start with negative two x plus three equals eleven."
+        },
+        {
+          "display": "−2x = 8  (subtract 3 on both sides)",
+          "speak": "Subtract three on both sides. We get negative two x equals eight."
+        },
+        {
+          "display": "x = −4  (divide both sides by −2)",
+          "speak": "Now divide both sides by negative two. x equals negative four."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "fill_step",
+      "stem": {
+        "display": "Complete the solution.\n5 − 3x ≥ 14\n−3x ≥ 9\nWhat is the last line?",
+        "speak": "Complete the solution. We start with five minus three x is greater than or equal to fourteen. The next line is negative three x is greater than or equal to nine. What is the last line?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-3",
+          "b": "5"
+        },
+        "op": ">=",
+        "rhs": "14"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x ≤ −3",
+          "speak": "x is less than or equal to negative three",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "<=",
+            "rhs": "-3"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "x ≤ 3",
+          "speak": "x is less than or equal to three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "<=",
+            "rhs": "3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x ≥ −3",
+          "speak": "x is greater than or equal to negative three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">=",
+            "rhs": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Other slips are not excluded."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x ≥ 3",
+          "speak": "x is greater than or equal to three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">=",
+            "rhs": "3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Divides by a negative coefficient and flips the sign, with the first step modelled."
+      },
+      "hints": [
+        {
+          "display": "Look at the number multiplying the variable. Is it positive or negative?",
+          "speak": "Look at the number multiplying the variable. Is it positive or negative?"
+        },
+        {
+          "display": "You are dividing both sides by a negative number. What must happen to the sign?",
+          "speak": "You are dividing both sides by a negative number. What must happen to the sign?"
+        },
+        {
+          "display": "Divide both sides by the number in front of the variable, and flip the sign because that number is negative.",
+          "speak": "Divide both sides by the number in front of the variable, and flip the sign because that number is negative."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      },
+      "walkthrough": [
+        {
+          "display": "5 − 3x ≥ 14  (start)",
+          "speak": "We start with five minus three x is greater than or equal to fourteen."
+        },
+        {
+          "display": "−3x ≥ 9  (subtract 5 on both sides; no flip)",
+          "speak": "Subtract five on both sides. We are not multiplying or dividing, so there is no flip. We get negative three x is greater than or equal to nine."
+        },
+        {
+          "display": "x ≤ −3  (divide both sides by −3; flip the sign)",
+          "speak": "Now divide both sides by negative three. That is a negative number, so we flip the sign. x is less than or equal to negative three."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "fill_step",
+      "stem": {
+        "display": "Complete the solution.\n12 − 4x < 0\n−4x < −12\nWhat is the last line?",
+        "speak": "Complete the solution. We start with twelve minus four x is less than zero. The next line is negative four x is less than negative twelve. What is the last line?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-4",
+          "b": "12"
+        },
+        "op": "<",
+        "rhs": "0"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x < 3",
+          "speak": "x is less than three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "<",
+            "rhs": "3"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Other slips are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x < −3",
+          "speak": "x is less than negative three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "<",
+            "rhs": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x > −3",
+          "speak": "x is greater than negative three",
+          "correct": false,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">",
+            "rhs": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x > 3",
+          "speak": "x is greater than three",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">",
+            "rhs": "3"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Repeats the flip on a new inequality with the same support."
+      },
+      "hints": [
+        {
+          "display": "Look at the number multiplying the variable. Is it positive or negative?",
+          "speak": "Look at the number multiplying the variable. Is it positive or negative?"
+        },
+        {
+          "display": "You are dividing both sides by a negative number. What must happen to the sign?",
+          "speak": "You are dividing both sides by a negative number. What must happen to the sign?"
+        },
+        {
+          "display": "Divide both sides by the number in front of the variable, and flip the sign because that number is negative.",
+          "speak": "Divide both sides by the number in front of the variable, and flip the sign because that number is negative."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      },
+      "walkthrough": [
+        {
+          "display": "12 − 4x < 0  (start)",
+          "speak": "We start with twelve minus four x is less than zero."
+        },
+        {
+          "display": "−4x < −12  (subtract 12 on both sides; no flip)",
+          "speak": "Subtract twelve on both sides. We are not multiplying or dividing, so there is no flip. We get negative four x is less than negative twelve."
+        },
+        {
+          "display": "x > 3  (divide both sides by −4; flip the sign)",
+          "speak": "Now divide both sides by negative four. That is a negative number, so we flip the sign. x is greater than three."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 4 − 3x ≤ 10.",
+        "speak": "Solve four minus three x is less than or equal to ten."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-3",
+          "b": "4"
+        },
+        "op": "<=",
+        "rhs": "10"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x ≤ −2",
+          "speak": "x is less than or equal to negative two",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "-2"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x ≤ 2",
+          "speak": "x is less than or equal to two",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "2"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x ≥ 2",
+          "speak": "x is greater than or equal to two",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "2"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x ≥ −2",
+          "speak": "x is greater than or equal to negative two",
+          "correct": true,
+          "solution": {
+            "op": ">=",
+            "value": "-2"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a linear inequality with a negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −3x ≤ 6. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative three x is less than or equal to six. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4 − 3x ≤ 10  (start)",
+          "speak": "We start with four minus three x is less than or equal to ten."
+        },
+        {
+          "display": "−3x ≤ 6  (subtract 4 on both sides; no flip)",
+          "speak": "Subtract four on both sides. We are not multiplying or dividing, so there is no flip. We get negative three x is less than or equal to six."
+        },
+        {
+          "display": "x ≥ −2  (divide both sides by −3; flip the sign)",
+          "speak": "Now divide both sides by negative three. That is a negative number, so we flip the sign. x is greater than or equal to negative two."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 9 − 2x > 3.",
+        "speak": "Solve nine minus two x is greater than three."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-2",
+          "b": "9"
+        },
+        "op": ">",
+        "rhs": "3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x > 3",
+          "speak": "x is greater than three",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "3"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x > −3",
+          "speak": "x is greater than negative three",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x < 3",
+          "speak": "x is less than three",
+          "correct": true,
+          "solution": {
+            "op": "<",
+            "value": "3"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x < −3",
+          "speak": "x is less than negative three",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a linear inequality with a negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −2x > −6. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative two x is greater than negative six. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9 − 2x > 3  (start)",
+          "speak": "We start with nine minus two x is greater than three."
+        },
+        {
+          "display": "−2x > −6  (subtract 9 on both sides; no flip)",
+          "speak": "Subtract nine on both sides. We are not multiplying or dividing, so there is no flip. We get negative two x is greater than negative six."
+        },
+        {
+          "display": "x < 3  (divide both sides by −2; flip the sign)",
+          "speak": "Now divide both sides by negative two. That is a negative number, so we flip the sign. x is less than three."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 1 − 4x ≥ 13.",
+        "speak": "Solve one minus four x is greater than or equal to thirteen."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-4",
+          "b": "1"
+        },
+        "op": ">=",
+        "rhs": "13"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x ≤ 3",
+          "speak": "x is less than or equal to three",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x ≥ −3",
+          "speak": "x is greater than or equal to negative three",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x ≥ 3",
+          "speak": "x is greater than or equal to three",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x ≤ −3",
+          "speak": "x is less than or equal to negative three",
+          "correct": true,
+          "solution": {
+            "op": "<=",
+            "value": "-3"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a linear inequality with a negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −4x ≥ 12. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative four x is greater than or equal to twelve. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1 − 4x ≥ 13  (start)",
+          "speak": "We start with one minus four x is greater than or equal to thirteen."
+        },
+        {
+          "display": "−4x ≥ 12  (subtract 1 on both sides; no flip)",
+          "speak": "Subtract one on both sides. We are not multiplying or dividing, so there is no flip. We get negative four x is greater than or equal to twelve."
+        },
+        {
+          "display": "x ≤ −3  (divide both sides by −4; flip the sign)",
+          "speak": "Now divide both sides by negative four. That is a negative number, so we flip the sign. x is less than or equal to negative three."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 6 − 5x < 16.",
+        "speak": "Solve six minus five x is less than sixteen."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-5",
+          "b": "6"
+        },
+        "op": "<",
+        "rhs": "16"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x < −2",
+          "speak": "x is less than negative two",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "-2"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x > −2",
+          "speak": "x is greater than negative two",
+          "correct": true,
+          "solution": {
+            "op": ">",
+            "value": "-2"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x > 2",
+          "speak": "x is greater than two",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "2"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x < 2",
+          "speak": "x is less than two",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "2"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a linear inequality with a negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −5x < 10. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative five x is less than ten. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6 − 5x < 16  (start)",
+          "speak": "We start with six minus five x is less than sixteen."
+        },
+        {
+          "display": "−5x < 10  (subtract 6 on both sides; no flip)",
+          "speak": "Subtract six on both sides. We are not multiplying or dividing, so there is no flip. We get negative five x is less than ten."
+        },
+        {
+          "display": "x > −2  (divide both sides by −5; flip the sign)",
+          "speak": "Now divide both sides by negative five. That is a negative number, so we flip the sign. x is greater than negative two."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "7 − 2x < 1",
+          "speak": "seven minus two x is less than one",
+          "relation": {
+            "lhs": {
+              "a": "-2",
+              "b": "7"
+            },
+            "op": "<",
+            "rhs": "1"
+          }
+        },
+        {
+          "display": "−2x < −6",
+          "speak": "negative two x is less than negative six",
+          "relation": {
+            "lhs": {
+              "a": "-2",
+              "b": "0"
+            },
+            "op": "<",
+            "rhs": "-6"
+          }
+        },
+        {
+          "display": "x < 3",
+          "speak": "x is less than three",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": "<",
+            "rhs": "3"
+          }
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that the flip rule is applied only when multiplying or dividing by a negative number."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which operation was used?",
+          "speak": "Check each line against the line before it. Which operation was used?"
+        },
+        {
+          "display": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?",
+          "speak": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the one before it, using a test number.",
+          "speak": "Not quite. Compare each line with the one before it, using a test number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Rework from that line and see how the answer changes.",
+          "speak": "Rework from that line and see how the answer changes."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "10 − 5x ≥ 0",
+          "speak": "ten minus five x is greater than or equal to zero",
+          "relation": {
+            "lhs": {
+              "a": "-5",
+              "b": "10"
+            },
+            "op": ">=",
+            "rhs": "0"
+          }
+        },
+        {
+          "display": "−5x ≥ −10",
+          "speak": "negative five x is greater than or equal to negative ten",
+          "relation": {
+            "lhs": {
+              "a": "-5",
+              "b": "0"
+            },
+            "op": ">=",
+            "rhs": "-10"
+          }
+        },
+        {
+          "display": "x ≥ 2",
+          "speak": "x is greater than or equal to two",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">=",
+            "rhs": "2"
+          }
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that the flip rule is applied only when multiplying or dividing by a negative number."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which operation was used?",
+          "speak": "Check each line against the line before it. Which operation was used?"
+        },
+        {
+          "display": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?",
+          "speak": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the one before it, using a test number.",
+          "speak": "Not quite. Compare each line with the one before it, using a test number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Rework from that line and see how the answer changes.",
+          "speak": "Rework from that line and see how the answer changes."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "2 − 4x > 18",
+          "speak": "two minus four x is greater than eighteen",
+          "relation": {
+            "lhs": {
+              "a": "-4",
+              "b": "2"
+            },
+            "op": ">",
+            "rhs": "18"
+          }
+        },
+        {
+          "display": "−4x > 16",
+          "speak": "negative four x is greater than sixteen",
+          "relation": {
+            "lhs": {
+              "a": "-4",
+              "b": "0"
+            },
+            "op": ">",
+            "rhs": "16"
+          }
+        },
+        {
+          "display": "x > −4",
+          "speak": "x is greater than negative four",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">",
+            "rhs": "-4"
+          }
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that the flip rule is applied only when multiplying or dividing by a negative number."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which operation was used?",
+          "speak": "Check each line against the line before it. Which operation was used?"
+        },
+        {
+          "display": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?",
+          "speak": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the one before it, using a test number.",
+          "speak": "Not quite. Compare each line with the one before it, using a test number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Rework from that line and see how the answer changes.",
+          "speak": "Rework from that line and see how the answer changes."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "error_spotting",
+      "stem": {
+        "display": "One line of this solution is wrong. Which line is the first wrong one?",
+        "speak": "One line of this solution is wrong. Which line is the first wrong one?"
+      },
+      "steps": [
+        {
+          "display": "8 − 3x ≤ 2",
+          "speak": "eight minus three x is less than or equal to two",
+          "relation": {
+            "lhs": {
+              "a": "-3",
+              "b": "8"
+            },
+            "op": "<=",
+            "rhs": "2"
+          }
+        },
+        {
+          "display": "−3x ≤ 10",
+          "speak": "negative three x is less than or equal to ten",
+          "relation": {
+            "lhs": {
+              "a": "-3",
+              "b": "0"
+            },
+            "op": "<=",
+            "rhs": "10"
+          }
+        },
+        {
+          "display": "x ≥ −10/3",
+          "speak": "x is greater than or equal to negative ten over three",
+          "relation": {
+            "lhs": {
+              "a": "1",
+              "b": "0"
+            },
+            "op": ">=",
+            "rhs": "-10/3"
+          }
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "reliability",
+        "expected_evidence": "Locates the first invalid line and shows that the flip rule is applied only when multiplying or dividing by a negative number."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which operation was used?",
+          "speak": "Check each line against the line before it. Which operation was used?"
+        },
+        {
+          "display": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?",
+          "speak": "Ask: was the line before multiplied or divided by a negative number? If so, did the sign flip?"
+        },
+        {
+          "display": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one.",
+          "speak": "Put the same test number into the first line and into each later line. The first line where the answers disagree is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the one before it, using a test number.",
+          "speak": "Not quite. Compare each line with the one before it, using a test number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Find the first line that does not follow correctly from the line before it.",
+          "speak": "Find the first line that does not follow correctly from the line before it."
+        },
+        {
+          "display": "Rework from that line and see how the answer changes.",
+          "speak": "Rework from that line and see how the answer changes."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve −x/2 + 1 ≤ 4.",
+        "speak": "Solve negative x over two plus one is less than or equal to four."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-1/2",
+          "b": "1"
+        },
+        "op": "<=",
+        "rhs": "4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x ≥ −6",
+          "speak": "x is greater than or equal to negative six",
+          "correct": true,
+          "solution": {
+            "op": ">=",
+            "value": "-6"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "x ≤ −6",
+          "speak": "x is less than or equal to negative six",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "-6"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x ≤ 6",
+          "speak": "x is less than or equal to six",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "6"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x ≥ 6",
+          "speak": "x is greater than or equal to six",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "6"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an inequality with a fractional negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −x/2 ≤ 3. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative x over two is less than or equal to three. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "−x/2 + 1 ≤ 4  (start)",
+          "speak": "We start with negative x over two plus one is less than or equal to four."
+        },
+        {
+          "display": "−x/2 ≤ 3  (subtract 1 on both sides; no flip)",
+          "speak": "Subtract one on both sides. We are not multiplying or dividing, so there is no flip. We get negative x over two is less than or equal to three."
+        },
+        {
+          "display": "x ≥ −6  (multiply both sides by −2; flip the sign)",
+          "speak": "Now multiply both sides by negative two. That is a negative number, so we flip the sign. x is greater than or equal to negative six."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 3 − x/3 > 5.",
+        "speak": "Solve three minus x over three is greater than five."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-1/3",
+          "b": "3"
+        },
+        "op": ">",
+        "rhs": "5"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x < 6",
+          "speak": "x is less than six",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "6"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x < −6",
+          "speak": "x is less than negative six",
+          "correct": true,
+          "solution": {
+            "op": "<",
+            "value": "-6"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x > 6",
+          "speak": "x is greater than six",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "6"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x > −6",
+          "speak": "x is greater than negative six",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "-6"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an inequality with a fractional negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −x/3 > 2. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative x over three is greater than two. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 − x/3 > 5  (start)",
+          "speak": "We start with three minus x over three is greater than five."
+        },
+        {
+          "display": "−x/3 > 2  (subtract 3 on both sides; no flip)",
+          "speak": "Subtract three on both sides. We are not multiplying or dividing, so there is no flip. We get negative x over three is greater than two."
+        },
+        {
+          "display": "x < −6  (multiply both sides by −3; flip the sign)",
+          "speak": "Now multiply both sides by negative three. That is a negative number, so we flip the sign. x is less than negative six."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 2 − x/4 ≥ 3.",
+        "speak": "Solve two minus x over four is greater than or equal to three."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-1/4",
+          "b": "2"
+        },
+        "op": ">=",
+        "rhs": "3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x ≤ 4",
+          "speak": "x is less than or equal to four",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x ≥ −4",
+          "speak": "x is greater than or equal to negative four",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "-4"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x ≥ 4",
+          "speak": "x is greater than or equal to four",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "4"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x ≤ −4",
+          "speak": "x is less than or equal to negative four",
+          "correct": true,
+          "solution": {
+            "op": "<=",
+            "value": "-4"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an inequality with a fractional negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −x/4 ≥ 1. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative x over four is greater than or equal to one. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 − x/4 ≥ 3  (start)",
+          "speak": "We start with two minus x over four is greater than or equal to three."
+        },
+        {
+          "display": "−x/4 ≥ 1  (subtract 2 on both sides; no flip)",
+          "speak": "Subtract two on both sides. We are not multiplying or dividing, so there is no flip. We get negative x over four is greater than or equal to one."
+        },
+        {
+          "display": "x ≤ −4  (multiply both sides by −4; flip the sign)",
+          "speak": "Now multiply both sides by negative four. That is a negative number, so we flip the sign. x is less than or equal to negative four."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve −x/5 + 1 < 2.",
+        "speak": "Solve negative x over five plus one is less than two."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-1/5",
+          "b": "1"
+        },
+        "op": "<",
+        "rhs": "2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x > 5",
+          "speak": "x is greater than five",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "5"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x > −5",
+          "speak": "x is greater than negative five",
+          "correct": true,
+          "solution": {
+            "op": ">",
+            "value": "-5"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x < −5",
+          "speak": "x is less than negative five",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "-5"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x < 5",
+          "speak": "x is less than five",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "5"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves an inequality with a fractional negative coefficient, flipping the sign correctly and independently."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −x/5 < 1. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative x over five is less than one. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "−x/5 + 1 < 2  (start)",
+          "speak": "We start with negative x over five plus one is less than two."
+        },
+        {
+          "display": "−x/5 < 1  (subtract 1 on both sides; no flip)",
+          "speak": "Subtract one on both sides. We are not multiplying or dividing, so there is no flip. We get negative x over five is less than one."
+        },
+        {
+          "display": "x > −5  (multiply both sides by −5; flip the sign)",
+          "speak": "Now multiply both sides by negative five. That is a negative number, so we flip the sign. x is greater than negative five."
+        }
+      ],
+      "followup_probe": {
+        "prompt": {
+          "display": "Is the first number in your answer a solution of the original inequality? Try it.",
+          "speak": "Is the first number in your answer a solution of the original inequality? Try it."
+        },
+        "purpose": "Let the student find the contradiction by substitution before any label is assigned."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "For how many minutes is the volume at most 56 litres?",
+        "speak": "For how many minutes is the volume at most 56 litres?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-8",
+          "b": "200"
+        },
+        "op": "<=",
+        "rhs": "56"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "t ≤ 32",
+          "speak": "t is less than or equal to thirty two",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "32"
+          },
+          "possible_interpretations": [
+            "Possible: the constant was moved with the wrong sign and the flip was missed."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "t ≤ 18",
+          "speak": "t is less than or equal to eighteen",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "18"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "t ≥ 18",
+          "speak": "t is greater than or equal to eighteen",
+          "correct": true,
+          "solution": {
+            "op": ">=",
+            "value": "18"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "t ≥ 32",
+          "speak": "t is greater than or equal to thirty two",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "32"
+          },
+          "possible_interpretations": [
+            "Possible: the constant was moved across with the wrong sign."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Forms and solves an inequality in a new context and interprets the result."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −8t ≤ −144. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative eight t is less than or equal to negative one hundred and forty four. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "200 − 8t ≤ 56  (start)",
+          "speak": "We start with two hundred minus eight t is less than or equal to fifty six."
+        },
+        {
+          "display": "−8t ≤ −144  (subtract 200 on both sides; no flip)",
+          "speak": "Subtract two hundred on both sides. We are not multiplying or dividing, so there is no flip. We get negative eight t is less than or equal to negative one hundred and forty four."
+        },
+        {
+          "display": "t ≥ 18  (divide both sides by −8; flip the sign)",
+          "speak": "Now divide both sides by negative eight. That is a negative number, so we flip the sign. t is greater than or equal to eighteen."
+        }
+      ],
+      "variable": "t",
+      "context": {
+        "display": "A tank holds 200 litres and drains 8 litres every minute. After t minutes it holds 200 − 8t litres.",
+        "speak": "A tank holds two hundred litres and drains eight litres every minute. After t minutes it holds two hundred minus eight t litres."
+      }
+    },
+    {
+      "id": "q_r2",
+      "stage": 1,
+      "bloom": "understand",
+      "format": "number_line_match",
+      "stem": {
+        "display": "Which number line shows the solution of 6 − 3x ≤ 12?",
+        "speak": "Which number line shows the solution of six minus three x is less than or equal to twelve?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-3",
+          "b": "6"
+        },
+        "op": "<=",
+        "rhs": "12"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x ≤ −2",
+          "speak": "x is less than or equal to negative two",
+          "correct": false,
+          "solution": {
+            "op": "<=",
+            "value": "-2"
+          },
+          "visual": {
+            "template": "number_line",
+            "params": {
+              "range": [
+                -8,
+                8
+              ],
+              "elements": [
+                {
+                  "id": "r",
+                  "kind": "region",
+                  "from": "-2",
+                  "direction": "left",
+                  "closed": true
+                }
+              ]
+            }
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Other explanations are not excluded."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x ≥ −2",
+          "speak": "x is greater than or equal to negative two",
+          "correct": true,
+          "solution": {
+            "op": ">=",
+            "value": "-2"
+          },
+          "visual": {
+            "template": "number_line",
+            "params": {
+              "range": [
+                -8,
+                8
+              ],
+              "elements": [
+                {
+                  "id": "r",
+                  "kind": "region",
+                  "from": "-2",
+                  "direction": "right",
+                  "closed": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x > −2",
+          "speak": "x is greater than negative two",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "-2"
+          },
+          "visual": {
+            "template": "number_line",
+            "params": {
+              "range": [
+                -8,
+                8
+              ],
+              "elements": [
+                {
+                  "id": "r",
+                  "kind": "region",
+                  "from": "-2",
+                  "direction": "right",
+                  "closed": false
+                }
+              ]
+            }
+          },
+          "possible_interpretations": [
+            "Possible: confusion between open and closed circles (strict versus non-strict inequality)."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x ≥ 2",
+          "speak": "x is greater than or equal to two",
+          "correct": false,
+          "solution": {
+            "op": ">=",
+            "value": "2"
+          },
+          "visual": {
+            "template": "number_line",
+            "params": {
+              "range": [
+                -8,
+                8
+              ],
+              "elements": [
+                {
+                  "id": "r",
+                  "kind": "region",
+                  "from": "2",
+                  "direction": "right",
+                  "closed": true
+                }
+              ]
+            }
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Matches an algebraic solution to its number-line representation, including open versus closed circles."
+      },
+      "hints": [
+        {
+          "display": "First solve the inequality. Then decide which way the shading goes.",
+          "speak": "First solve the inequality. Then decide which way the shading goes."
+        },
+        {
+          "display": "A closed circle means the end number is included. An open circle means it is not.",
+          "speak": "A closed circle means the end number is included. An open circle means it is not."
+        },
+        {
+          "display": "Test one number from the shaded part in the original inequality.",
+          "speak": "Test one number from the shaded part in the original inequality."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6 − 3x ≤ 12  (start)",
+          "speak": "We start with six minus three x is less than or equal to twelve."
+        },
+        {
+          "display": "−3x ≤ 6  (subtract 6 on both sides; no flip)",
+          "speak": "Subtract six on both sides. We are not multiplying or dividing, so there is no flip. We get negative three x is less than or equal to six."
+        },
+        {
+          "display": "x ≥ −2  (divide both sides by −3; flip the sign)",
+          "speak": "Now divide both sides by negative three. That is a negative number, so we flip the sign. x is greater than or equal to negative two."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "Solve 11 − 2x > 5.",
+        "speak": "Solve eleven minus two x is greater than five."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-2",
+          "b": "11"
+        },
+        "op": ">",
+        "rhs": "5"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x > −3",
+          "speak": "x is greater than negative three",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value and a missed flip."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x < 3",
+          "speak": "x is less than three",
+          "correct": true,
+          "solution": {
+            "op": "<",
+            "value": "3"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "x < −3",
+          "speak": "x is less than negative three",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "-3"
+          },
+          "possible_interpretations": [
+            "Possible: sign slip on the value while the flip was applied."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x > 3",
+          "speak": "x is greater than three",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "3"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number. Guessing or another slip is not excluded."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Solves a linear inequality with a negative coefficient after a delay, without support."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −2x > −6. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative two x is greater than negative six. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "11 − 2x > 5  (start)",
+          "speak": "We start with eleven minus two x is greater than five."
+        },
+        {
+          "display": "−2x > −6  (subtract 11 on both sides; no flip)",
+          "speak": "Subtract eleven on both sides. We are not multiplying or dividing, so there is no flip. We get negative two x is greater than negative six."
+        },
+        {
+          "display": "x < 3  (divide both sides by −2; flip the sign)",
+          "speak": "Now divide both sides by negative two. That is a negative number, so we flip the sign. x is less than three."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_solution",
+      "stem": {
+        "display": "After how many hours is the temperature below 12 degrees?",
+        "speak": "After how many hours is the temperature below 12 degrees?"
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-2",
+          "b": "30"
+        },
+        "op": "<",
+        "rhs": "12"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "h < 21",
+          "speak": "h is less than twenty one",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "21"
+          },
+          "possible_interpretations": [
+            "Possible: the constant was moved with the wrong sign and the flip was missed."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "h > 21",
+          "speak": "h is greater than twenty one",
+          "correct": false,
+          "solution": {
+            "op": ">",
+            "value": "21"
+          },
+          "possible_interpretations": [
+            "Possible: the constant was moved across with the wrong sign."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "h > 9",
+          "speak": "h is greater than nine",
+          "correct": true,
+          "solution": {
+            "op": ">",
+            "value": "9"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "h < 9",
+          "speak": "h is less than nine",
+          "correct": false,
+          "solution": {
+            "op": "<",
+            "value": "9"
+          },
+          "possible_interpretations": [
+            "Possible: the sign was not flipped when dividing by a negative number."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Forms and solves an inequality in a new context and interprets the result."
+      },
+      "hints": [
+        {
+          "display": "What is attached to the variable? Remove it with the opposite operation, one step at a time.",
+          "speak": "What is attached to the variable? Remove it with the opposite operation, one step at a time."
+        },
+        {
+          "display": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number.",
+          "speak": "Deal with the constant term first, then with the number multiplying the variable. Watch what happens to the sign when you divide by a negative number."
+        },
+        {
+          "display": "After the first step you have −2h < −18. Dividing or multiplying by a negative number flips the sign.",
+          "speak": "After the first step you have negative two h is less than negative eighteen. Dividing or multiplying by a negative number flips the sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?",
+          "speak": "Not quite. Pick a number from your answer and put it into the original inequality. Does it work?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "30 − 2h < 12  (start)",
+          "speak": "We start with thirty minus two h is less than twelve."
+        },
+        {
+          "display": "−2h < −18  (subtract 30 on both sides; no flip)",
+          "speak": "Subtract thirty on both sides. We are not multiplying or dividing, so there is no flip. We get negative two h is less than negative eighteen."
+        },
+        {
+          "display": "h > 9  (divide both sides by −2; flip the sign)",
+          "speak": "Now divide both sides by negative two. That is a negative number, so we flip the sign. h is greater than nine."
+        }
+      ],
+      "variable": "h",
+      "context": {
+        "display": "The temperature in a cold room after h hours is 30 − 2h degrees.",
+        "speak": "The temperature in a cold room after h hours is thirty minus two h degrees."
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Direct solve",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Fractional coefficient",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numberline",
+      "representation": "number_line",
+      "targets_scene": "sc_why",
+      "scene": {
+        "id": "sc_rp_numberline",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "See the mirror.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Imagine a mirror standing at zero. Five and negative five are mirror images."
+          },
+          {
+            "id": "s2",
+            "speak": "Five is left of eight. In the mirror, negative five is right of negative eight. Left and right swap, so less than becomes greater than."
+          }
+        ],
+        "visual": {
+          "template": "number_line",
+          "params": {
+            "range": [
+              -10,
+              10
+            ],
+            "elements": [
+              {
+                "id": "mirror",
+                "kind": "mirror",
+                "at": "0"
+              },
+              {
+                "id": "a5",
+                "kind": "point",
+                "at": "5",
+                "label": "5"
+              },
+              {
+                "id": "a8",
+                "kind": "point",
+                "at": "8",
+                "label": "8"
+              },
+              {
+                "id": "an5",
+                "kind": "point",
+                "at": "-5",
+                "label": "−5",
+                "hidden": true
+              },
+              {
+                "id": "an8",
+                "kind": "point",
+                "at": "-8",
+                "label": "−8",
+                "hidden": true
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "mirror",
+            "on_word": "mirror"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "an5",
+            "on_word": "swap"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "an8",
+            "on_word": "swap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers",
+      "representation": "numbers_first",
+      "targets_scene": "sc_rule",
+      "scene": {
+        "id": "sc_rp_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Try it with small numbers.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Let us try small numbers. Two is less than six. That is true."
+          },
+          {
+            "id": "s2",
+            "speak": "Multiply both by negative one: negative two and negative six. Negative two is greater than negative six."
+          },
+          {
+            "id": "s3",
+            "speak": "Try negative three instead: two times negative three is negative six, and six times negative three is negative eighteen. Negative six is greater than negative eighteen. It flipped again."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n1",
+                "display": "2 < 6"
+              },
+              {
+                "id": "n2",
+                "display": "−2 > −6",
+                "note": "× (−1)"
+              },
+              {
+                "id": "n3",
+                "display": "−6 > −18",
+                "note": "× (−3)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "true"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "greater"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "flipped"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_money",
+      "representation": "concrete_case",
+      "targets_scene": "sc_why",
+      "scene": {
+        "id": "sc_rp_money",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Owing more means having less.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Ade owes five thousand naira. Bisi owes eight thousand naira."
+          },
+          {
+            "id": "s2",
+            "speak": "Who has more money? Ade, because he owes less. As money, Ade has negative five thousand and Bisi has negative eight thousand."
+          },
+          {
+            "id": "s3",
+            "speak": "Negative five thousand is greater than negative eight thousand, even though five thousand is less than eight thousand. Owing more makes you poorer. That is the reversal."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Debts",
+            "lines": [
+              "Ade owes ₦5,000 → −5,000",
+              "Bisi owes ₦8,000 → −8,000",
+              "−5,000 > −8,000"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "Ade"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "Bisi"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "line3",
+            "on_word": "reversal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_substitution",
+      "representation": "substitution_test",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_substitution",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3"
+        ],
+        "caption": "Catch a missing flip with a test number.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a way to catch a missing flip on your own. We will test the inequality four minus three x is less than or equal to ten."
+          },
+          {
+            "id": "s2",
+            "speak": "Suppose your answer was x is less than or equal to negative two. Pick a number inside it, like negative five."
+          },
+          {
+            "id": "s3",
+            "speak": "Four minus three times negative five is nineteen. Is nineteen less than or equal to ten? No. So negative five should not be in your answer."
+          },
+          {
+            "id": "s4",
+            "speak": "Now test zero, which is outside your answer. Four minus zero is four, and four is less than or equal to ten. Zero works, but it was left out. The direction is wrong, so check your flip."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "t0",
+                "display": "4 − 3x ≤ 10"
+              },
+              {
+                "id": "t1",
+                "display": "Claimed: x ≤ −2"
+              },
+              {
+                "id": "t2",
+                "display": "x = −5: 19 ≤ 10  ✗"
+              },
+              {
+                "id": "t3",
+                "display": "x = 0: 4 ≤ 10  ✓ (but left out)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t0",
+            "on_word": "test"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t1",
+            "on_word": "Suppose"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "t2",
+            "on_word": "nineteen"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "t3",
+            "on_word": "zero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_boundary",
+      "representation": "numbers_first",
+      "targets_scene": "sc_boundary",
+      "scene": {
+        "id": "sc_rp_boundary",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Compare adding with multiplying.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two actions on three is less than five."
+          },
+          {
+            "id": "s2",
+            "speak": "Add negative four to both sides: negative one and one. Still less than. Multiply both by negative four: negative twelve and negative twenty. Now negative twelve is greater than negative twenty. Only multiplying flipped it."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "k0",
+                "display": "3 < 5"
+              },
+              {
+                "id": "k1",
+                "display": "3 + (−4) < 5 + (−4)  →  −1 < 1",
+                "note": "no flip"
+              },
+              {
+                "id": "k2",
+                "display": "3 × (−4) ? 5 × (−4)  →  −12 > −20",
+                "note": "flip"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "k0",
+            "on_word": "Compare"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "k1",
+            "on_word": "Add"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "k2",
+            "on_word": "Multiply"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r1",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.inequality_negative_sign_error",
+      "description": "Not reversing the inequality sign when multiplying or dividing by a negative number.",
+      "status": "candidate",
+      "source": "GLM_Math_CDG_v0.6 misconception, target kc.linear_inequalities_analytic"
+    },
+    {
+      "id": "misc.inequality_constant_sign",
+      "description": "Moving the constant term across with the wrong sign.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6"
+    },
+    {
+      "id": "misc.strict_vs_nonstrict",
+      "description": "Confusing open and closed circles (strict versus non-strict inequality).",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "claude-sonnet-5-5",
+      "date": "2026-12-12"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words, display-versus-spec, independent substitution check of every answer, distractor and step",
+        "result": "pass",
+        "date": "2026-12-12"
+      },
+      {
+        "reviewer": "claude-opus-5-5",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-12"
+      },
+      {
+        "reviewer": "independent checker (model to be named)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-12"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources only).",
+      "No dependency_application retention item yet: it needs a downstream KC lesson (e.g. kc.inequalities_quadratic_graphical).",
+      "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+      "Diagram templates (number_line, symbolic_steps, thermometer, comparison_pair, text_card) must be implemented and reviewed in the app.",
+      "TTS pronunciation of the variable x needs a lexicon entry.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored."
+    ]
+  }
+}
