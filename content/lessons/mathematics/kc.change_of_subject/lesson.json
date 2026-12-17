@@ -1,0 +1,3663 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Change of subject of a formula",
+  "lesson_id": "lesson.change_of_subject",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.change_of_subject",
+  "prerequisite_kcs": [
+    "kc.linear_equations_one_var",
+    "kc.algebraic_expressions"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Change of subject, J,W, covered)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 4 primary items of 176; WAEC: 1 primary of 32 sub-part items)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain that making a letter the subject means undoing the operations on it in reverse order, doing the same to both sides, and dividing the whole side.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Make a letter the subject of a formula in which it appears once, with up to two operations (for example x from y = mx + c).",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Make a letter the subject when it sits inside a bracket or a fraction (for example F from C = 5(F − 32)/9), use the new formula to find a value, and check it by substitution.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in someone else's rearrangement of a formula.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a bus fare",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_same_steps"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Reverse order and the whole side",
+        "scene_ids": [
+          "sc_reverse_order",
+          "sc_whole_side",
+          "sc_deanchor",
+          "sc_bracket_first"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Check with numbers and an example",
+        "scene_ids": [
+          "sc_check_numbers",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 3,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.linear_equations_one_var",
+      "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.algebraic_expressions; see qa.outstanding_issues)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: P = 300 + 150d. Ada writes d = P − 300/150. For P = 1,200, is that the right distance?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A bus fare is P equals three hundred plus one hundred and fifty d naira, for a trip of d kilometres. Ada wants a formula for d. She writes d equals P minus three hundred over one hundred and fifty."
+        },
+        {
+          "id": "s2",
+          "speak": "For a fare of one thousand two hundred naira, do you think her formula gives the right distance?"
+        },
+        {
+          "id": "s3",
+          "speak": "Keep your guess. We will test it soon."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "P = 300 + 150d",
+          "operation": "Ada makes d the subject",
+          "right": "d = P − 300/150",
+          "reveal": "Test it with P = 1,200 soon"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "fare"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "right",
+          "on_word": "writes"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "formula"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "test"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Does d = P − 300/150 give the right distance for P = 1,200?",
+          "speak": "Does d equals P minus three hundred over one hundred and fifty give the right distance for a fare of one thousand two hundred naira?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Bus fare: ₦300 to board plus ₦150 per km, so P = 300 + 150d. With ₦1,200 you can go 6 km.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A bus company in Enugu charges three hundred naira to board, plus one hundred and fifty naira for each kilometre. So the fare is P equals three hundred plus one hundred and fifty d, where d is the distance in kilometres."
+        },
+        {
+          "id": "s2",
+          "speak": "A passenger has one thousand two hundred naira. How far can they go? You already know how: solve three hundred plus one hundred and fifty d equals one thousand two hundred."
+        },
+        {
+          "id": "s3",
+          "speak": "Take away three hundred: one hundred and fifty d is nine hundred. Divide by one hundred and fifty: d is six. Six kilometres."
+        },
+        {
+          "id": "s4",
+          "speak": "The ticket clerk gets this question all day, with different amounts. A formula for d would answer every amount at once."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "a0",
+              "display": "P = 300 + 150d"
+            },
+            {
+              "id": "a1",
+              "display": "300 + 150d = 1,200"
+            },
+            {
+              "id": "a2",
+              "display": "150d = 900",
+              "note": "− 300"
+            },
+            {
+              "id": "a3",
+              "display": "d = 6 km",
+              "note": "÷ 150"
+            },
+            {
+              "id": "a4",
+              "display": "Any fare: d = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "a0",
+          "on_word": "fare"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "a1",
+          "on_word": "solve"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "a2",
+          "on_word": "nine"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "a3",
+          "on_word": "six"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "a4",
+          "on_word": "formula"
+        }
+      ]
+    },
+    {
+      "id": "sc_same_steps",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Same steps with a letter: 150d = P − 300, so d = (P − 300)/150. d is now the subject.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now do the same steps, but keep the letter P in place of one thousand two hundred."
+        },
+        {
+          "id": "s2",
+          "speak": "Take away three hundred from both sides: one hundred and fifty d equals P minus three hundred. Divide both sides by one hundred and fifty: d equals P minus three hundred, all over one hundred and fifty."
+        },
+        {
+          "id": "s3",
+          "speak": "Now d is alone on one side. We say d is the subject of the formula. Changing the subject is solving for one letter."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "300 + 150d = 1,200 → 150d = 900 → d = 6",
+          "right": "300 + 150d = P → 150d = P − 300 → d = (P − 300)/150",
+          "operation": "same steps",
+          "reveal": "d is the subject"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "same"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "both"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "subject"
+        }
+      ]
+    },
+    {
+      "id": "sc_reverse_order",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "To build P: d × 150, then + 300. To get d back: − 300 first, then ÷ 150. Undo in reverse order.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Why take away three hundred first? Look at how the formula builds P from d. First d is multiplied by one hundred and fifty. Then three hundred is added."
+        },
+        {
+          "id": "s2",
+          "speak": "To get d back, undo these in reverse order. The last thing done was adding three hundred, so take it away first. Then undo the multiplying: divide by one hundred and fifty."
+        },
+        {
+          "id": "s3",
+          "speak": "Each step is done to both sides, so the formula stays true."
+        }
+      ],
+      "visual": {
+        "template": "process_flow",
+        "params": {
+          "nodes": [
+            {
+              "id": "n_d",
+              "label": "d"
+            },
+            {
+              "id": "n_mul",
+              "label": "× 150"
+            },
+            {
+              "id": "n_add",
+              "label": "+ 300"
+            },
+            {
+              "id": "n_p",
+              "label": "P"
+            },
+            {
+              "id": "r_p",
+              "label": "P"
+            },
+            {
+              "id": "r_sub",
+              "label": "− 300"
+            },
+            {
+              "id": "r_div",
+              "label": "÷ 150"
+            },
+            {
+              "id": "r_d",
+              "label": "d"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "from": "n_d",
+              "to": "n_mul"
+            },
+            {
+              "id": "e2",
+              "from": "n_mul",
+              "to": "n_add"
+            },
+            {
+              "id": "e3",
+              "from": "n_add",
+              "to": "n_p"
+            },
+            {
+              "id": "e4",
+              "from": "r_p",
+              "to": "r_sub"
+            },
+            {
+              "id": "e5",
+              "from": "r_sub",
+              "to": "r_div"
+            },
+            {
+              "id": "e6",
+              "from": "r_div",
+              "to": "r_d"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n_mul",
+          "on_word": "multiplied"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "n_add",
+          "on_word": "added"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_sub",
+          "on_word": "away"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_div",
+          "on_word": "divide"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r_d",
+          "on_word": "true"
+        }
+      ]
+    },
+    {
+      "id": "sc_whole_side",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Divide the whole side: d = (P − 300)/150. Writing P − 300/150 divides only the 300.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "When you divide by one hundred and fifty, divide the whole side, not just one term. The bracket shows this: P minus three hundred, all over one hundred and fifty."
+        },
+        {
+          "id": "s2",
+          "speak": "Now test the formula d equals P minus three hundred over one hundred and fifty, from the start. With one thousand two hundred naira, it gives one thousand two hundred minus two, which is one thousand one hundred and ninety eight kilometres."
+        },
+        {
+          "id": "s3",
+          "speak": "The right formula gives nine hundred over one hundred and fifty, which is six kilometres. That matches the fare."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "d = (P − 300)/150 → (1,200 − 300)/150 = 6 ✓",
+          "right": "d = P − 300/150 → 1,200 − 2 = 1,198 ✗",
+          "operation": "P = 1,200",
+          "reveal": "Divide the whole side"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "whole"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "test"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "strike",
+          "target": "right",
+          "on_word": "ninety"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "left",
+          "on_word": "right"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "In a fare every number is positive. In a formula a letter can be negative or a fraction, and you never divide by zero.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The bus fare helped us see the steps. But the picture has limits."
+        },
+        {
+          "id": "s2",
+          "speak": "In a fare, every number is a positive amount of money or distance. In a general formula, a letter can stand for a negative number or a fraction, and the same steps still work."
+        },
+        {
+          "id": "s3",
+          "speak": "When you divide by a letter, that letter must not be zero, because dividing by zero has no meaning. Keep the rules, not the bus."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Picture versus rule",
+          "lines": [
+            "Fare: positive numbers only",
+            "Formula: a letter can be negative or a fraction",
+            "Dividing by a letter: it must not be 0"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "limits"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "fare"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "general"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "zero"
+        }
+      ]
+    },
+    {
+      "id": "sc_bracket_first",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "C = 5(F − 32)/9. The bracket was done first, so undo it last: × 9, ÷ 5, then + 32. F = 9C/5 + 32.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "This formula changes a temperature in degrees Fahrenheit, F, into degrees Celsius, C. C equals five times F minus thirty two, all over nine."
+        },
+        {
+          "id": "s2",
+          "speak": "Build C from F: first take away thirty two, then multiply by five, then divide by nine. The bracket is done first, so it is undone last."
+        },
+        {
+          "id": "s3",
+          "speak": "Undo in reverse. Multiply both sides by nine. Divide both sides by five. Then add thirty two. F equals nine C over five, plus thirty two."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "C = 5(F − 32)/9"
+            },
+            {
+              "id": "t1",
+              "display": "9C = 5(F − 32)",
+              "note": "× 9"
+            },
+            {
+              "id": "t2",
+              "display": "9C/5 = F − 32",
+              "note": "÷ 5"
+            },
+            {
+              "id": "t3",
+              "display": "F = 9C/5 + 32",
+              "note": "+ 32"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t0",
+          "on_word": "formula"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "t0",
+          "on_word": "bracket"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t1",
+          "on_word": "nine"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "t2",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "add"
+        }
+      ]
+    },
+    {
+      "id": "sc_check_numbers",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Check with numbers: F = 50 gives C = 10. Put C = 10 into F = 9C/5 + 32: you get 50 again.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "You can check a new formula with numbers. Pick a value, say F equals fifty. The old formula gives five times eighteen, over nine, which is ten. So C is ten."
+        },
+        {
+          "id": "s2",
+          "speak": "Now put C equals ten into the new formula. Nine times ten over five is eighteen, and eighteen plus thirty two is fifty. You are back where you started, so the new formula passes the test."
+        },
+        {
+          "id": "s3",
+          "speak": "If you do not get your starting number back, look for a step that went wrong."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "F = 50"
+            },
+            {
+              "id": "k1",
+              "display": "C = 5(50 − 32)/9 = 5 × 18/9 = 10"
+            },
+            {
+              "id": "k2",
+              "display": "F = 9 × 10/5 + 32 = 18 + 32 = 50 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "fifty"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "k1",
+          "on_word": "ten"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "eighteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "k2",
+          "on_word": "passes"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Worked: make t the subject of v = u + at. v − u = at, so t = (v − u)/a. Check: u = 2, a = 3, t = 4.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Make t the subject of v equals u plus a t. Build v from t: t is multiplied by a, then u is added."
+        },
+        {
+          "id": "s2",
+          "speak": "Undo in reverse. Take u from both sides: v minus u equals a t. This is like the first step of the warm-up equation."
+        },
+        {
+          "id": "s3",
+          "speak": "Divide the whole side by a: t equals v minus u, all over a. As in the second warm-up question, the division covers every term."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: let u be two, a be three and t be four. Then v is fourteen. Fourteen minus two is twelve, and twelve over three is four."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "v = u + at"
+            },
+            {
+              "id": "w1",
+              "display": "v − u = at",
+              "note": "− u from both sides"
+            },
+            {
+              "id": "w2",
+              "display": "t = (v − u)/a",
+              "note": "÷ a, the whole side"
+            },
+            {
+              "id": "w3",
+              "display": "u = 2, a = 3, t = 4: v = 14; (14 − 2)/3 = 4 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "subject"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "Take"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "Ask what is still being done to the letter you want, and undo it. Then check with numbers if you are unsure."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "A = bh/2"
+            },
+            {
+              "id": "f1",
+              "display": "2A = bh",
+              "note": "× 2"
+            },
+            {
+              "id": "f2",
+              "display": "h = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Three questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Three questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Three"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Subject = solve for one letter. Undo in reverse order. Same to both sides; divide the whole side. Check with numbers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: changing the subject is solving for one letter. Two: undo the operations in reverse order."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: do the same to both sides, and divide the whole side. Four: check the new formula by putting numbers in."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Changing the subject is solving for one letter",
+            "Undo in reverse order",
+            "Same to both sides; divide the whole side",
+            "Check with numbers"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 5x − 7 = 18.",
+        "speak": "Solve five x minus seven equals eighteen."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "5x − 7 = 18",
+          "lhs": "5*x-7",
+          "rhs": "18"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "5"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 11/5",
+          "speak": "x equals eleven over five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 7 away instead of adding it, so 5x = 11."
+          ],
+          "solutions": [
+            {
+              "x": "11/5"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 25",
+          "speak": "x equals twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 7 correctly but did not divide by 5."
+          ],
+          "solutions": [
+            {
+              "x": "25"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 20",
+          "speak": "x equals twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 5 away instead of dividing by 5."
+          ],
+          "solutions": [
+            {
+              "x": "20"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation by undoing the operations on x."
+      },
+      "hints": [
+        {
+          "display": "Undo the − 7 first.",
+          "speak": "Undo the minus seven first."
+        },
+        {
+          "display": "Add 7 to both sides: 5x = 25.",
+          "speak": "Add seven to both sides. Five x equals twenty five."
+        },
+        {
+          "display": "Now divide both sides by 5.",
+          "speak": "Now divide both sides by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5x − 7 = 18",
+          "speak": "Five x minus seven equals eighteen."
+        },
+        {
+          "display": "Add 7 to both sides: 5x = 25.",
+          "speak": "Add seven to both sides: five x equals twenty five."
+        },
+        {
+          "display": "Divide both sides by 5: x = 5. Check: 5 × 5 − 7 = 18.",
+          "speak": "Divide both sides by five: x equals five. Check: five times five, minus seven, is eighteen."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Which expression is equal to (12 − 4y)/4?",
+        "speak": "Which expression is equal to twelve minus four y, all over four?"
+      },
+      "variables": [
+        "y"
+      ],
+      "target": {
+        "display": "(12 − 4y)/4",
+        "expression": "(12-4*y)/4"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "3 − y",
+          "speak": "three minus y",
+          "correct": true,
+          "expression": "3-y"
+        },
+        {
+          "id": "b",
+          "display": "3 − 4y",
+          "speak": "three minus four y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only the 12 by 4."
+          ],
+          "expression": "3-4*y"
+        },
+        {
+          "id": "c",
+          "display": "12 − y",
+          "speak": "twelve minus y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only the 4y by 4."
+          ],
+          "expression": "12-y"
+        },
+        {
+          "id": "d",
+          "display": "2y",
+          "speak": "two y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined 12 − 4y into 8y, combining unlike terms."
+          ],
+          "expression": "2*y"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Divides every term of a bracket by the number below it."
+      },
+      "hints": [
+        {
+          "display": "Dividing a whole bracket by 4 divides every term in it.",
+          "speak": "Dividing a whole bracket by four divides every term in it."
+        },
+        {
+          "display": "Work out 12 ÷ 4 and 4y ÷ 4.",
+          "speak": "Work out twelve divided by four, and four y divided by four."
+        },
+        {
+          "display": "12 ÷ 4 = 3 and 4y ÷ 4 = y.",
+          "speak": "Twelve divided by four is three, and four y divided by four is y."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(12 − 4y)/4 = 12/4 − 4y/4",
+          "speak": "Twelve minus four y, all over four, is twelve over four minus four y over four."
+        },
+        {
+          "display": "= 3 − y",
+          "speak": "That is three minus y."
+        },
+        {
+          "display": "Check with y = 1: (12 − 4)/4 = 2 and 3 − 1 = 2.",
+          "speak": "Check with y equals one. Twelve minus four is eight, and eight over four is two. Three minus one is also two."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make x the subject of y = mx + c.",
+        "speak": "Make x the subject of y equals m x plus c."
+      },
+      "rationale": {
+        "display": "Undo the + c first, then divide the whole side by m: x = (y − c)/m.",
+        "speak": "Undo the plus c first, then divide the whole side by m. x equals y minus c, all over m."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "x = (y − c)/m",
+          "speak": "x equals y minus c, all over m",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "x = (y + c)/m",
+          "speak": "x equals y plus c, all over m",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = y − c − m",
+          "speak": "x equals y minus c minus m",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took m away instead of dividing by m."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = y − c/m",
+          "speak": "x equals y, minus c over m",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only one term, not the whole side."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of a two-operation formula, undoing in reverse order and dividing the whole side."
+      },
+      "hints": [
+        {
+          "display": "What was done to x, and in what order?",
+          "speak": "What was done to x, and in what order?"
+        },
+        {
+          "display": "Take c from both sides: y − c = mx.",
+          "speak": "Take c from both sides. y minus c equals m x."
+        },
+        {
+          "display": "Then divide the whole of y − c by m.",
+          "speak": "Then divide the whole of y minus c by m."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y − c = mx, so divide the whole side by m.",
+          "speak": "y minus c equals m x, so divide the whole side by m."
+        },
+        {
+          "display": "x = (y − c)/m",
+          "speak": "x equals y minus c, all over m."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make r the subject of P = 2r + k.",
+        "speak": "Make r the subject of P equals two r plus k."
+      },
+      "rationale": {
+        "display": "Undo the + k first, then divide the whole side by 2: r = (P − k)/2.",
+        "speak": "Undo the plus k first, then divide the whole side by two. r equals P minus k, all over two."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "r = (P − k)/2",
+          "speak": "r equals P minus k, all over two",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "r = (P + k)/2",
+          "speak": "r equals P plus k, all over two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "r = P − k − 2",
+          "speak": "r equals P minus k minus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 2 away instead of dividing by 2."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "r = P − k/2",
+          "speak": "r equals P, minus k over two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only one term, not the whole side."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of a two-operation formula, undoing in reverse order and dividing the whole side."
+      },
+      "hints": [
+        {
+          "display": "What was done to r, and in what order?",
+          "speak": "What was done to r, and in what order?"
+        },
+        {
+          "display": "Take k from both sides: P − k = 2r.",
+          "speak": "Take k from both sides. P minus k equals two r."
+        },
+        {
+          "display": "Then divide the whole side by 2.",
+          "speak": "Then divide the whole side by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "P − k = 2r, so divide the whole side by 2.",
+          "speak": "P minus k equals two r, so divide the whole side by two."
+        },
+        {
+          "display": "r = (P − k)/2",
+          "speak": "r equals P minus k, all over two."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make b the subject of s = 4b − h.",
+        "speak": "Make b the subject of s equals four b minus h."
+      },
+      "rationale": {
+        "display": "Undo the − h first, then divide the whole side by 4: b = (s + h)/4.",
+        "speak": "Undo the minus h first, then divide the whole side by four. b equals s plus h, all over four."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "b = (s + h)/4",
+          "speak": "b equals s plus h, all over four",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "b = (s − h)/4",
+          "speak": "b equals s minus h, all over four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "b = s + h − 4",
+          "speak": "b equals s plus h minus four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 4 away instead of dividing by 4."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "b = s + h/4",
+          "speak": "b equals s, plus h over four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only one term, not the whole side."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of a two-operation formula, undoing in reverse order and dividing the whole side."
+      },
+      "hints": [
+        {
+          "display": "What was done to b, and in what order?",
+          "speak": "What was done to b, and in what order?"
+        },
+        {
+          "display": "Add h to both sides: s + h = 4b.",
+          "speak": "Add h to both sides. s plus h equals four b."
+        },
+        {
+          "display": "Then divide the whole side by 4.",
+          "speak": "Then divide the whole side by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "s + h = 4b, so divide the whole side by 4.",
+          "speak": "s plus h equals four b, so divide the whole side by four."
+        },
+        {
+          "display": "b = (s + h)/4",
+          "speak": "b equals s plus h, all over four."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make n the subject of L = k + 5n.",
+        "speak": "Make n the subject of L equals k plus five n."
+      },
+      "rationale": {
+        "display": "Undo the + k first, then divide the whole side by 5: n = (L − k)/5.",
+        "speak": "Undo the plus k first, then divide the whole side by five. n equals L minus k, all over five."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "n = (L − k)/5",
+          "speak": "n equals L minus k, all over five",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "n = (L + k)/5",
+          "speak": "n equals L plus k, all over five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "n = L − k − 5",
+          "speak": "n equals L minus k minus five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 5 away instead of dividing by 5."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "n = L − k/5",
+          "speak": "n equals L, minus k over five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only one term, not the whole side."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of a two-operation formula, undoing in reverse order and dividing the whole side."
+      },
+      "hints": [
+        {
+          "display": "What was done to n, and in what order?",
+          "speak": "What was done to n, and in what order?"
+        },
+        {
+          "display": "Take k from both sides: L − k = 5n.",
+          "speak": "Take k from both sides. L minus k equals five n."
+        },
+        {
+          "display": "Then divide the whole side by 5.",
+          "speak": "Then divide the whole side by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "L − k = 5n, so divide the whole side by 5.",
+          "speak": "L minus k equals five n, so divide the whole side by five."
+        },
+        {
+          "display": "n = (L − k)/5",
+          "speak": "n equals L minus k, all over five."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make h the subject of A = bh/2.\nA = bh/2\n2A = bh\nh = ?\nChoose the last line.",
+        "speak": "Make h the subject of A equals b h over two. Two lines are done: A equals b h over two, then two A equals b h. Choose the last line."
+      },
+      "rationale": {
+        "display": "2A = bh, and dividing both sides by b gives h = 2A/b.",
+        "speak": "Two A equals b h, and dividing both sides by b gives h equals two A over b."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "h = 2A/b",
+          "speak": "h equals two A over b",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "h = 2A − b",
+          "speak": "h equals two A minus b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took b away instead of dividing by b."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "h = b/(2A)",
+          "speak": "h equals b over two A",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the wrong way round."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "h = 2Ab",
+          "speak": "h equals two A b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by b instead of dividing."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes the last step of a rearrangement by undoing a multiplication with a division."
+      },
+      "hints": [
+        {
+          "display": "h is multiplied by b. Undo that.",
+          "speak": "h is multiplied by b. Undo that."
+        },
+        {
+          "display": "Divide both sides by b.",
+          "speak": "Divide both sides by b."
+        },
+        {
+          "display": "2A ÷ b is written 2A/b.",
+          "speak": "Two A divided by b is written two A over b."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Ask what is still done to h, then undo it.",
+          "speak": "Not quite. Ask what is still done to h, then undo it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2A = bh",
+          "speak": "Two A equals b h."
+        },
+        {
+          "display": "Divide both sides by b: h = 2A/b.",
+          "speak": "Divide both sides by b. h equals two A over b."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make u the subject of s = (u + v)t/2.\n2s = (u + v)t\n2s/t = u + v\nu = ?\nChoose the last line.",
+        "speak": "Make u the subject of s equals u plus v, times t, over two. Two lines are done: two s equals u plus v, times t. Then two s over t equals u plus v. Choose the last line."
+      },
+      "rationale": {
+        "display": "From 2s/t = u + v, taking v from both sides gives u = 2s/t − v.",
+        "speak": "From two s over t equals u plus v, taking v from both sides gives u equals two s over t, minus v."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "u = 2s/t − v",
+          "speak": "u equals two s over t, minus v",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "u = 2s/t + v",
+          "speak": "u equals two s over t, plus v",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "u = 2s/(t − v)",
+          "speak": "u equals two s over t minus v, where the bottom is t minus v",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved v into the bottom of the fraction instead of taking it away from the whole side."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "u = v − 2s/t",
+          "speak": "u equals v, minus two s over t",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the wrong way round."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes a bracket rearrangement by undoing an addition after the bracket has been opened up."
+      },
+      "hints": [
+        {
+          "display": "v is added to u. Undo that.",
+          "speak": "v is added to u. Undo that."
+        },
+        {
+          "display": "Take v away from both sides.",
+          "speak": "Take v away from both sides."
+        },
+        {
+          "display": "2s/t − v",
+          "speak": "Two s over t, minus v."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Ask what is still done to u, then undo it.",
+          "speak": "Not quite. Ask what is still done to u, then undo it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2s/t = u + v",
+          "speak": "Two s over t equals u plus v."
+        },
+        {
+          "display": "Take v from both sides: u = 2s/t − v.",
+          "speak": "Take v from both sides. u equals two s over t, minus v."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Make x the subject of y = (x + 4)/3. Then use your formula to find x when y = 9.",
+        "speak": "Make x the subject of y equals x plus four, all over three. Then use your formula to find x when y equals nine."
+      },
+      "calculation": {
+        "expression": "3*y-4",
+        "quantities": {
+          "y": {
+            "value": "9",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "23",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "23",
+          "speak": "twenty three",
+          "correct": true,
+          "value": "23"
+        },
+        {
+          "id": "o2",
+          "display": "−1",
+          "speak": "negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by 3 instead of multiplying, to undo ÷ 3."
+          ],
+          "value": "-1",
+          "error_expression": "y/3-4"
+        },
+        {
+          "id": "o3",
+          "display": "31",
+          "speak": "thirty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ],
+          "value": "31",
+          "error_expression": "3*y+4"
+        },
+        {
+          "id": "o4",
+          "display": "15",
+          "speak": "fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 4 away before undoing the ÷ 3, the wrong order."
+          ],
+          "value": "15",
+          "error_expression": "3*(y-4)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Undoes the operations on a letter inside a bracket or a fraction in reverse order, then uses the result."
+      },
+      "hints": [
+        {
+          "display": "The last thing done to x was ÷ 3.",
+          "speak": "The last thing done to x was divide by three."
+        },
+        {
+          "display": "Multiply both sides by 3 first: 3y = x + 4.",
+          "speak": "Multiply both sides by three first. Three y equals x plus four."
+        },
+        {
+          "display": "Then take 4 from both sides, and put y = 9 in.",
+          "speak": "Then take four from both sides, and put y equals nine in."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Undo the outside operation first, then the one inside.",
+          "speak": "Not quite. Undo the outside operation first, then the one inside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3y = x + 4, so x = 3y − 4.",
+          "speak": "Three y equals x plus four, so x equals three y minus four."
+        },
+        {
+          "display": "y = 9: x = 27 − 4 = 23.",
+          "speak": "When y is nine, x is twenty seven minus four, which is twenty three."
+        },
+        {
+          "display": "Check: (23 + 4)/3 = 9.",
+          "speak": "Check: twenty three plus four is twenty seven, and twenty seven over three is nine."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Make p the subject of q = 2(p − 5). Then use your formula to find p when q = 8.",
+        "speak": "Make p the subject of q equals two times p minus five. Then use your formula to find p when q equals eight."
+      },
+      "calculation": {
+        "expression": "q/2+5",
+        "quantities": {
+          "q": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "9",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "9",
+          "speak": "nine",
+          "correct": true,
+          "value": "9"
+        },
+        {
+          "id": "o2",
+          "display": "21",
+          "speak": "twenty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by 2 instead of dividing, to undo × 2."
+          ],
+          "value": "21",
+          "error_expression": "2*q+5"
+        },
+        {
+          "id": "o3",
+          "display": "−1",
+          "speak": "negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ],
+          "value": "-1",
+          "error_expression": "q/2-5"
+        },
+        {
+          "id": "o4",
+          "display": "6.5",
+          "speak": "six point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 5 before undoing the × 2, the wrong order."
+          ],
+          "value": "6.5",
+          "error_expression": "(q+5)/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Undoes the operations on a letter inside a bracket or a fraction in reverse order, then uses the result."
+      },
+      "hints": [
+        {
+          "display": "The last thing done to p was × 2.",
+          "speak": "The last thing done to p was multiply by two."
+        },
+        {
+          "display": "Divide both sides by 2 first: q/2 = p − 5.",
+          "speak": "Divide both sides by two first. q over two equals p minus five."
+        },
+        {
+          "display": "Then add 5 to both sides, and put q = 8 in.",
+          "speak": "Then add five to both sides, and put q equals eight in."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Undo the outside operation first, then the one inside.",
+          "speak": "Not quite. Undo the outside operation first, then the one inside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "q/2 = p − 5, so p = q/2 + 5.",
+          "speak": "q over two equals p minus five, so p equals q over two, plus five."
+        },
+        {
+          "display": "q = 8: p = 4 + 5 = 9.",
+          "speak": "When q is eight, p is four plus five, which is nine."
+        },
+        {
+          "display": "Check: 2(9 − 5) = 8.",
+          "speak": "Check: nine minus five is four, and two times four is eight."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Make m the subject of k = (5m − 1)/4. Then use your formula to find m when k = 6.",
+        "speak": "Make m the subject of k equals five m minus one, all over four. Then use your formula to find m when k equals six."
+      },
+      "calculation": {
+        "expression": "(4*k+1)/5",
+        "quantities": {
+          "k": {
+            "value": "6",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "5",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5",
+          "speak": "five",
+          "correct": true,
+          "value": "5"
+        },
+        {
+          "id": "o2",
+          "display": "4.6",
+          "speak": "four point six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ],
+          "value": "4.6",
+          "error_expression": "(4*k-1)/5"
+        },
+        {
+          "id": "o3",
+          "display": "0.5",
+          "speak": "zero point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by 4 instead of multiplying, to undo ÷ 4."
+          ],
+          "value": "0.5",
+          "error_expression": "(k/4+1)/5"
+        },
+        {
+          "id": "o4",
+          "display": "5.8",
+          "speak": "five point eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: undid the × 5 before the − 1, the wrong order."
+          ],
+          "value": "5.8",
+          "error_expression": "4*k/5+1"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Undoes the operations on a letter inside a bracket or a fraction in reverse order, then uses the result."
+      },
+      "hints": [
+        {
+          "display": "The last thing done to m was ÷ 4.",
+          "speak": "The last thing done to m was divide by four."
+        },
+        {
+          "display": "Multiply both sides by 4, then add 1: 4k + 1 = 5m.",
+          "speak": "Multiply both sides by four, then add one. Four k plus one equals five m."
+        },
+        {
+          "display": "Then divide the whole side by 5, and put k = 6 in.",
+          "speak": "Then divide the whole side by five, and put k equals six in."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Undo the outside operation first, then the one inside.",
+          "speak": "Not quite. Undo the outside operation first, then the one inside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4k = 5m − 1, so 4k + 1 = 5m and m = (4k + 1)/5.",
+          "speak": "Four k equals five m minus one. So four k plus one equals five m, and m equals four k plus one, all over five."
+        },
+        {
+          "display": "k = 6: m = (24 + 1)/5 = 5.",
+          "speak": "When k is six, m is twenty four plus one, over five, which is five."
+        },
+        {
+          "display": "Check: (25 − 1)/4 = 6.",
+          "speak": "Check: five times five is twenty five, minus one is twenty four, and twenty four over four is six."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Make w the subject of A = 2(w + 3)/5. Then use your formula to find w when A = 4.",
+        "speak": "Make w the subject of A equals two times w plus three, all over five. Then use your formula to find w when A equals four."
+      },
+      "calculation": {
+        "expression": "5*A/2-3",
+        "quantities": {
+          "A": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "7",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "7",
+          "speak": "seven",
+          "correct": true,
+          "value": "7"
+        },
+        {
+          "id": "o2",
+          "display": "−1.4",
+          "speak": "negative one point four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by 2 and divided by 5, the wrong way round."
+          ],
+          "value": "-1.4",
+          "error_expression": "2*A/5-3"
+        },
+        {
+          "id": "o3",
+          "display": "13",
+          "speak": "thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ],
+          "value": "13",
+          "error_expression": "5*A/2+3"
+        },
+        {
+          "id": "o4",
+          "display": "2.5",
+          "speak": "two point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 3 away first, the wrong order."
+          ],
+          "value": "2.5",
+          "error_expression": "5*(A-3)/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Undoes the operations on a letter inside a bracket or a fraction in reverse order, then uses the result."
+      },
+      "hints": [
+        {
+          "display": "The last thing done to w was ÷ 5, and before that × 2.",
+          "speak": "The last thing done to w was divide by five, and before that, multiply by two."
+        },
+        {
+          "display": "Multiply by 5, then divide by 2: 5A/2 = w + 3.",
+          "speak": "Multiply by five, then divide by two. Five A over two equals w plus three."
+        },
+        {
+          "display": "Then take 3 from both sides, and put A = 4 in.",
+          "speak": "Then take three from both sides, and put A equals four in."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Undo the outside operation first, then the one inside.",
+          "speak": "Not quite. Undo the outside operation first, then the one inside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5A = 2(w + 3), so 5A/2 = w + 3 and w = 5A/2 − 3.",
+          "speak": "Five A equals two times w plus three. So five A over two equals w plus three, and w equals five A over two, minus three."
+        },
+        {
+          "display": "A = 4: w = 20/2 − 3 = 7.",
+          "speak": "When A is four, w is twenty over two, minus three, which is seven."
+        },
+        {
+          "display": "Check: 2(7 + 3)/5 = 4.",
+          "speak": "Check: seven plus three is ten, two times ten is twenty, and twenty over five is four."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Emeka made x the subject of y = c + mx. Which line is the first wrong line?",
+        "speak": "Emeka made x the subject of y equals c plus m x. Which line is the first wrong line?"
+      },
+      "variables": [
+        "y",
+        "c",
+        "m",
+        "x"
+      ],
+      "step_kind": "equation",
+      "pivot": "x",
+      "steps": [
+        {
+          "display": "y = c + mx",
+          "speak": "Line one: y equals c plus m x",
+          "lhs": "y",
+          "rhs": "c+m*x"
+        },
+        {
+          "display": "y + c = mx",
+          "speak": "Line two: y plus c equals m x",
+          "lhs": "y+c",
+          "rhs": "m*x"
+        },
+        {
+          "display": "(y + c)/m = x",
+          "speak": "Line three: y plus c, all over m, equals x",
+          "lhs": "(y+c)/m",
+          "rhs": "x"
+        },
+        {
+          "display": "x = (y + c)/m",
+          "speak": "Line four: x equals y plus c, all over m",
+          "lhs": "x",
+          "rhs": "(y+c)/m"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a rearrangement stops being true, using same-to-both-sides and divide-the-whole-side."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A term that crosses the = sign changes its sign. A division must divide the whole side.",
+          "speak": "A term that crosses the equals sign changes its sign. A division must divide the whole side."
+        },
+        {
+          "display": "Look at what happened to c between line 1 and line 2.",
+          "speak": "Look at what happened to c between line one and line two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. Taking c from both sides gives y − c = mx, not y + c = mx.",
+          "speak": "Line two is the first wrong line. Taking c from both sides gives y minus c equals m x, not y plus c."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Ngozi made x the subject of y = (x − 2)/5. Which line is the first wrong line?",
+        "speak": "Ngozi made x the subject of y equals x minus two, all over five. Which line is the first wrong line?"
+      },
+      "variables": [
+        "y",
+        "x"
+      ],
+      "step_kind": "equation",
+      "pivot": "x",
+      "steps": [
+        {
+          "display": "y = (x − 2)/5",
+          "speak": "Line one: y equals x minus two, all over five",
+          "lhs": "y",
+          "rhs": "(x-2)/5"
+        },
+        {
+          "display": "5y = x − 2",
+          "speak": "Line two: five y equals x minus two",
+          "lhs": "5*y",
+          "rhs": "x-2"
+        },
+        {
+          "display": "5y − 2 = x",
+          "speak": "Line three: five y minus two equals x",
+          "lhs": "5*y-2",
+          "rhs": "x"
+        },
+        {
+          "display": "x = 5y − 2",
+          "speak": "Line four: x equals five y minus two",
+          "lhs": "x",
+          "rhs": "5*y-2"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a rearrangement stops being true, using same-to-both-sides and divide-the-whole-side."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A term that crosses the = sign changes its sign. A division must divide the whole side.",
+          "speak": "A term that crosses the equals sign changes its sign. A division must divide the whole side."
+        },
+        {
+          "display": "Look at what happened to the − 2 between line 2 and line 3.",
+          "speak": "Look at what happened to the minus two between line two and line three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line. From 5y = x − 2, adding 2 to both sides gives 5y + 2 = x.",
+          "speak": "Line three is the first wrong line. From five y equals x minus two, adding two to both sides gives five y plus two equals x."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Tunde made t the subject of s = p + qt. Which line is the first wrong line?",
+        "speak": "Tunde made t the subject of s equals p plus q t. Which line is the first wrong line?"
+      },
+      "variables": [
+        "s",
+        "p",
+        "q",
+        "t"
+      ],
+      "step_kind": "equation",
+      "pivot": "t",
+      "steps": [
+        {
+          "display": "s = p + qt",
+          "speak": "Line one: s equals p plus q t",
+          "lhs": "s",
+          "rhs": "p+q*t"
+        },
+        {
+          "display": "s − p = qt",
+          "speak": "Line two: s minus p equals q t",
+          "lhs": "s-p",
+          "rhs": "q*t"
+        },
+        {
+          "display": "s − p/q = t",
+          "speak": "Line three: s, minus p over q, equals t",
+          "lhs": "s-p/q",
+          "rhs": "t"
+        },
+        {
+          "display": "t = s − p/q",
+          "speak": "Line four: t equals s, minus p over q",
+          "lhs": "t",
+          "rhs": "s-p/q"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a rearrangement stops being true, using same-to-both-sides and divide-the-whole-side."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A term that crosses the = sign changes its sign. A division must divide the whole side.",
+          "speak": "A term that crosses the equals sign changes its sign. A division must divide the whole side."
+        },
+        {
+          "display": "Line 3 should divide the whole of s − p by q.",
+          "speak": "Line three should divide the whole of s minus p by q."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line. The whole of s − p must be divided by q: (s − p)/q = t.",
+          "speak": "Line three is the first wrong line. The whole of s minus p must be divided by q, so t equals s minus p, all over q."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Bisi made b the subject of p = 2(a + b). Which line is the first wrong line?",
+        "speak": "Bisi made b the subject of p equals two times a plus b. Which line is the first wrong line?"
+      },
+      "variables": [
+        "p",
+        "a",
+        "b"
+      ],
+      "step_kind": "equation",
+      "pivot": "b",
+      "steps": [
+        {
+          "display": "p = 2(a + b)",
+          "speak": "Line one: p equals two times a plus b",
+          "lhs": "p",
+          "rhs": "2*(a+b)"
+        },
+        {
+          "display": "p/2 = a + b",
+          "speak": "Line two: p over two equals a plus b",
+          "lhs": "p/2",
+          "rhs": "a+b"
+        },
+        {
+          "display": "p/2 − a = b",
+          "speak": "Line three: p over two, minus a, equals b",
+          "lhs": "p/2-a",
+          "rhs": "b"
+        },
+        {
+          "display": "b = (p − a)/2",
+          "speak": "Line four: b equals p minus a, all over two",
+          "lhs": "b",
+          "rhs": "(p-a)/2"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a rearrangement stops being true, using same-to-both-sides and divide-the-whole-side."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A term that crosses the = sign changes its sign. A division must divide the whole side.",
+          "speak": "A term that crosses the equals sign changes its sign. A division must divide the whole side."
+        },
+        {
+          "display": "Is (p − a)/2 the same as p/2 − a? Try p = 10 and a = 2.",
+          "speak": "Is p minus a, all over two, the same as p over two minus a? Try p equals ten and a equals two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 4 is the first wrong line. (p − a)/2 is p/2 − a/2, which is not the same as p/2 − a.",
+          "speak": "Line four is the first wrong line. p minus a, all over two, is p over two minus a over two, which is not the same as p over two minus a."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Make w the subject of P = 2l + 2w.",
+        "speak": "Make w the subject of P equals two l plus two w."
+      },
+      "rationale": {
+        "display": "Take 2l from both sides, then divide the whole side by 2: w = (P − 2l)/2.",
+        "speak": "Take two l from both sides, then divide the whole side by two. w equals P minus two l, all over two."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "w = (P − 2l)/2",
+          "speak": "w equals P minus two l, all over two",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "w = (P + 2l)/2",
+          "speak": "w equals P plus two l, all over two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved a term across the = sign without changing its sign."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "w = P − 2l − 2",
+          "speak": "w equals P minus two l minus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 2 away instead of dividing by 2."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "w = P − l",
+          "speak": "w equals P minus l",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only one term, not the whole side."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Still makes a letter the subject of a two-term formula after a delay, dividing the whole side."
+      },
+      "hints": [
+        {
+          "display": "Undo the + 2l first.",
+          "speak": "Undo the plus two l first."
+        },
+        {
+          "display": "Take 2l from both sides: P − 2l = 2w.",
+          "speak": "Take two l from both sides. P minus two l equals two w."
+        },
+        {
+          "display": "Divide the whole of P − 2l by 2.",
+          "speak": "Divide the whole of P minus two l by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "P − 2l = 2w",
+          "speak": "P minus two l equals two w."
+        },
+        {
+          "display": "w = (P − 2l)/2, which is also P/2 − l.",
+          "speak": "w equals P minus two l, all over two. This is also P over two, minus l."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "understand",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Tobi made x the subject of y = 3x − 6 and wrote x = (y + 6)/3. Which expression is equal to (y + 6)/3?",
+        "speak": "Tobi made x the subject of y equals three x minus six, and wrote x equals y plus six, all over three. Which expression is equal to y plus six, all over three?"
+      },
+      "variables": [
+        "y"
+      ],
+      "target": {
+        "display": "(y + 6)/3",
+        "expression": "(y+6)/3"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "y/3 + 2",
+          "speak": "y over three, plus two",
+          "correct": true,
+          "expression": "y/3+2"
+        },
+        {
+          "id": "b",
+          "display": "y/3 + 6",
+          "speak": "y over three, plus six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only one term, not the whole side."
+          ],
+          "expression": "y/3+6"
+        },
+        {
+          "id": "c",
+          "display": "y + 2",
+          "speak": "y plus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the 6 by 3 but not the y."
+          ],
+          "expression": "y+2"
+        },
+        {
+          "id": "d",
+          "display": "(y − 6)/3",
+          "speak": "y minus six, all over three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of the 6, as if undoing the rearrangement."
+          ],
+          "expression": "(y-6)/3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recognises a rearranged formula written in another form, dividing every term of the top by the bottom."
+      },
+      "hints": [
+        {
+          "display": "Divide each term on top by 3.",
+          "speak": "Divide each term on top by three."
+        },
+        {
+          "display": "(y + 6)/3 = y/3 + 6/3.",
+          "speak": "y plus six, all over three, is y over three plus six over three."
+        },
+        {
+          "display": "6/3 = 2.",
+          "speak": "Six over three is two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(y + 6)/3 = y/3 + 6/3 = y/3 + 2.",
+          "speak": "y plus six, all over three, is y over three plus six over three, which is y over three plus two."
+        },
+        {
+          "display": "Check with y = 6: (6 + 6)/3 = 4 and 6/3 + 2 = 4.",
+          "speak": "Check with y equals six. Six plus six is twelve, and twelve over three is four. Six over three plus two is also four."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The perimeter of a rectangular school garden is P = 2(L + w), where L is its length and w its width. Make w the subject. Then find w when P = 36 m and L = 11 m.",
+        "speak": "The perimeter of a rectangular school garden is P equals two times L plus w, where L is its length and w its width. Make w the subject. Then find w when P is thirty six metres and L is eleven metres."
+      },
+      "calculation": {
+        "expression": "P/2-L",
+        "quantities": {
+          "P": {
+            "value": "36",
+            "unit": "m"
+          },
+          "L": {
+            "value": "11",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "7",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Rearranges a familiar geometry formula with a bracket and uses it with units."
+      },
+      "hints": [
+        {
+          "display": "Undo the × 2 first.",
+          "speak": "Undo the times two first."
+        },
+        {
+          "display": "P/2 = L + w, so w = P/2 − L.",
+          "speak": "P over two equals L plus w, so w equals P over two, minus L."
+        },
+        {
+          "display": "36/2 = 18.",
+          "speak": "Thirty six over two is eighteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "P/2 = L + w, so w = P/2 − L.",
+          "speak": "P over two equals L plus w, so w equals P over two, minus L."
+        },
+        {
+          "display": "w = 36/2 − 11 = 18 − 11 = 7 m.",
+          "speak": "w is eighteen minus eleven, which is seven metres."
+        },
+        {
+          "display": "Check: 2(11 + 7) = 36.",
+          "speak": "Check: eleven plus seven is eighteen, and two times eighteen is thirty six."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A generator starts with 20 L of fuel and burns 1.5 L/h. The fuel left after h hours is F = 20 − 1.5h. Make h the subject. Then find h when 14 L is left.",
+        "speak": "A generator starts with twenty litres of fuel and burns one point five litres per hour. The fuel left after h hours is F equals twenty minus one point five h. Make h the subject. Then find h when fourteen litres is left."
+      },
+      "calculation": {
+        "expression": "(T-F)/r",
+        "quantities": {
+          "T": {
+            "value": "20",
+            "unit": "L"
+          },
+          "r": {
+            "value": "1.5",
+            "unit": "L/h"
+          },
+          "F": {
+            "value": "14",
+            "unit": "L"
+          }
+        }
+      },
+      "answer": {
+        "value": "4",
+        "unit": "h"
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Rearranges a formula with a subtracted term in a new everyday context and uses it."
+      },
+      "hints": [
+        {
+          "display": "Get the h term on its own first.",
+          "speak": "Get the h term on its own first."
+        },
+        {
+          "display": "Add 1.5h to both sides and take F away: 1.5h = 20 − F.",
+          "speak": "Add one point five h to both sides and take F away. One point five h equals twenty minus F."
+        },
+        {
+          "display": "Divide the whole of 20 − F by 1.5.",
+          "speak": "Divide the whole of twenty minus F by one point five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put numbers into the formula and test your answer.",
+          "speak": "Not quite. Put numbers into the formula and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1.5h = 20 − F, so h = (20 − F)/1.5.",
+          "speak": "One point five h equals twenty minus F, so h equals twenty minus F, all over one point five."
+        },
+        {
+          "display": "F = 14: h = 6/1.5 = 4 hours.",
+          "speak": "When F is fourteen, h is six over one point five, which is four hours."
+        },
+        {
+          "display": "Check: 20 − 1.5 × 4 = 14.",
+          "speak": "Check: one point five times four is six, and twenty minus six is fourteen."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Two operations",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Inside a bracket or fraction, then a value",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numbers_same",
+      "representation": "numbers_first",
+      "targets_scene": "sc_same_steps",
+      "scene": {
+        "id": "sc_rp_numbers_same",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Three fares, the same two steps each time: take away 300, then divide by 150. That pattern is d = (P − 300)/150.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try three fares. One thousand two hundred naira: take away three hundred to get nine hundred, divide by one hundred and fifty, six kilometres."
+          },
+          {
+            "id": "s2",
+            "speak": "One thousand five hundred naira gives one thousand two hundred, then eight kilometres. Two thousand one hundred naira gives one thousand eight hundred, then twelve kilometres."
+          },
+          {
+            "id": "s3",
+            "speak": "The two steps never change. Writing them with the letter P gives d equals P minus three hundred, all over one hundred and fifty."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "fare",
+                "label": "Fare P (₦)"
+              },
+              {
+                "id": "sub",
+                "label": "P − 300"
+              },
+              {
+                "id": "dist",
+                "label": "÷ 150 = d (km)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "1,200",
+                  "900",
+                  "6"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "1,500",
+                  "1,200",
+                  "8"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "2,100",
+                  "1,800",
+                  "12"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "six"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "eight"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r3",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "sub",
+            "on_word": "never"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_order",
+      "representation": "concrete_case",
+      "targets_scene": "sc_reverse_order",
+      "scene": {
+        "id": "sc_rp_concrete_order",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "A phone goes into a box, then the box into a nylon bag. To get the phone back: bag off first, then box.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of packing a phone. First you put the phone in its box. Then you put the box in a nylon bag."
+          },
+          {
+            "id": "s2",
+            "speak": "To get the phone back, you cannot open the box first. The bag comes off first, because it went on last. Then the box."
+          },
+          {
+            "id": "s3",
+            "speak": "A formula is the same. The last operation done to the letter is the first one you undo."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Last on, first off",
+            "lines": [
+              "Pack: phone → box → bag",
+              "Unpack: bag off → box off → phone",
+              "Formula: last operation done is the first undone"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "bag"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "first"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "line3",
+            "on_word": "formula"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_whole",
+      "representation": "numbers_first",
+      "targets_scene": "sc_whole_side",
+      "scene": {
+        "id": "sc_rp_numbers_whole",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "With numbers: (12 + 6)/3 = 18/3 = 6. But 12 + 6/3 = 12 + 2 = 14. A bracket on top means divide all of it.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at plain numbers first. Twelve plus six, all over three, means add first: eighteen over three is six."
+          },
+          {
+            "id": "s2",
+            "speak": "Twelve plus six over three means divide only the six: twelve plus two is fourteen. A different answer."
+          },
+          {
+            "id": "s3",
+            "speak": "So when the whole side is divided, keep the whole side together in a bracket, or write it over the line."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "m0",
+                "display": "(12 + 6)/3 = 18/3 = 6"
+              },
+              {
+                "id": "m1",
+                "display": "12 + 6/3 = 12 + 2 = 14",
+                "note": "only the 6 divided"
+              },
+              {
+                "id": "m2",
+                "display": "Divide the whole side: keep it in a bracket"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m0",
+            "on_word": "six"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "m1",
+            "on_word": "fourteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "strike",
+            "target": "m1",
+            "on_word": "different"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "m2",
+            "on_word": "bracket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_flow_bracket",
+      "representation": "process_flow",
+      "targets_scene": "sc_bracket_first",
+      "scene": {
+        "id": "sc_rp_flow_bracket",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Build C: F → − 32 → × 5 → ÷ 9 → C. Undo from the end: C → × 9 → ÷ 5 → + 32 → F.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Draw the formula as a chain of machines. F goes in. Take away thirty two, multiply by five, divide by nine, and C comes out."
+          },
+          {
+            "id": "s2",
+            "speak": "To go back, start at the end of the chain. C goes in. Multiply by nine, divide by five, add thirty two, and F comes out."
+          },
+          {
+            "id": "s3",
+            "speak": "Each machine is swapped for its opposite, and the order is reversed."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "b_f",
+                "label": "F"
+              },
+              {
+                "id": "b_sub",
+                "label": "− 32"
+              },
+              {
+                "id": "b_mul",
+                "label": "× 5"
+              },
+              {
+                "id": "b_div",
+                "label": "÷ 9"
+              },
+              {
+                "id": "b_c",
+                "label": "C"
+              },
+              {
+                "id": "u_c",
+                "label": "C"
+              },
+              {
+                "id": "u_mul",
+                "label": "× 9"
+              },
+              {
+                "id": "u_div",
+                "label": "÷ 5"
+              },
+              {
+                "id": "u_add",
+                "label": "+ 32"
+              },
+              {
+                "id": "u_f",
+                "label": "F"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "b_f",
+                "to": "b_sub"
+              },
+              {
+                "id": "e2",
+                "from": "b_sub",
+                "to": "b_mul"
+              },
+              {
+                "id": "e3",
+                "from": "b_mul",
+                "to": "b_div"
+              },
+              {
+                "id": "e4",
+                "from": "b_div",
+                "to": "b_c"
+              },
+              {
+                "id": "e5",
+                "from": "u_c",
+                "to": "u_mul"
+              },
+              {
+                "id": "e6",
+                "from": "u_mul",
+                "to": "u_div"
+              },
+              {
+                "id": "e7",
+                "from": "u_div",
+                "to": "u_add"
+              },
+              {
+                "id": "e8",
+                "from": "u_add",
+                "to": "u_f"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "b_sub",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "b_c",
+            "on_word": "comes"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "u_mul",
+            "on_word": "Multiply"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "u_f",
+            "on_word": "comes"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "u_add",
+            "on_word": "opposite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_check",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_check_numbers",
+      "scene": {
+        "id": "sc_rp_walk_check",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Put F = 9C/5 + 32 into 5(F − 32)/9. The + 32 and − 32 cancel, then 5 × 9C/5 ÷ 9 = C.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a check with letters, not numbers. Put the new formula for F into the old formula for C."
+          },
+          {
+            "id": "s2",
+            "speak": "Inside the bracket, plus thirty two and minus thirty two cancel. That leaves nine C over five."
+          },
+          {
+            "id": "s3",
+            "speak": "Five times nine C over five is nine C, and nine C over nine is C. The two formulas undo each other exactly."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "v0",
+                "display": "5(F − 32)/9"
+              },
+              {
+                "id": "v1",
+                "display": "= 5(9C/5 + 32 − 32)/9",
+                "note": "put F in"
+              },
+              {
+                "id": "v2",
+                "display": "= 5(9C/5)/9",
+                "note": "+ 32 − 32 = 0"
+              },
+              {
+                "id": "v3",
+                "display": "= 9C/9 = C ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v1",
+            "on_word": "Put"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "v2",
+            "on_word": "cancel"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "v3",
+            "on_word": "undo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_worked",
+      "representation": "substitution_test",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_sub_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test t = (v − u)/a. Choose u = 5, a = 2, t = 3, so v = 11. Then (11 − 5)/2 = 3, the t you chose.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the answer with numbers you choose. Let u be five, a be two and t be three."
+          },
+          {
+            "id": "s2",
+            "speak": "The first formula gives v equals five plus two times three, which is eleven."
+          },
+          {
+            "id": "s3",
+            "speak": "Now the new formula: eleven minus five is six, and six over two is three. That is the t you chose, so the formula works."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "lt",
+                "label": "Letter"
+              },
+              {
+                "id": "val",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "ru",
+                "cells": [
+                  "u",
+                  "5"
+                ]
+              },
+              {
+                "id": "ra",
+                "cells": [
+                  "a",
+                  "2"
+                ]
+              },
+              {
+                "id": "rt",
+                "cells": [
+                  "t",
+                  "3"
+                ]
+              },
+              {
+                "id": "rv",
+                "cells": [
+                  "v = 5 + 2 × 3",
+                  "11"
+                ]
+              },
+              {
+                "id": "rk",
+                "cells": [
+                  "(v − u)/a = (11 − 5)/2",
+                  "3 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "rt",
+            "on_word": "three"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "rv",
+            "on_word": "eleven"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "rk",
+            "on_word": "works"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_worked",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_contrast_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Right: t = (v − u)/a. Wrong: t = v − u/a and t = (v + u)/a. A number test shows which one works.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare three answers to the same question. Only one keeps the formula true."
+          },
+          {
+            "id": "s2",
+            "speak": "Take u equals two, a equals two and t equals three, so v is eight. The answer v minus u, all over a, gives six over two, which is three. It works."
+          },
+          {
+            "id": "s3",
+            "speak": "v minus u over a gives eight minus one, which is seven. v plus u, all over a, gives ten over two, which is five. Neither gives three."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "ans",
+                "label": "Answer"
+              },
+              {
+                "id": "test",
+                "label": "u = 2, a = 2, v = 8"
+              }
+            ],
+            "rows": [
+              {
+                "id": "ok",
+                "cells": [
+                  "t = (v − u)/a",
+                  "6/2 = 3 ✓"
+                ]
+              },
+              {
+                "id": "bad1",
+                "cells": [
+                  "t = v − u/a",
+                  "8 − 1 = 7 ✗"
+                ]
+              },
+              {
+                "id": "bad2",
+                "cells": [
+                  "t = (v + u)/a",
+                  "10/2 = 5 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "ans",
+            "on_word": "Compare"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "ok",
+            "on_word": "works"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "bad1",
+            "on_word": "seven"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "bad2",
+            "on_word": "five"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.cos_sign_moving_term",
+      "description": "Moves a term across the = sign without changing its sign, for example y = mx + c to y + c = mx.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC (related to misc.sign_error_transposition, which the CDG lists for kc.linear_equations_one_var); needs human review"
+    },
+    {
+      "id": "misc.cos_divide_one_term",
+      "description": "Divides only one term of a side, for example writes x = y − c/m instead of x = (y − c)/m.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.cos_forward_order",
+      "description": "Undoes the operations in the order they were done instead of in reverse, for example opens a bracket or takes away a term before undoing the multiplication outside it.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy check of the probe solution set and expression keys, first wrong line of every rearrangement (pivot solve), exact values and error_expressions of every choose_value item, units of the numeric_answer items",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every choose_option formula key and distractor",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG v0.6 coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Contract gap: no format checks 'choose the formula with a given subject'. Seven items (q_f1, q_f2, q_a1 to q_a4, q_r1) use choose_option with a rationale, so the validator lists them as REVIEW. build_lesson.py solves each formula with sympy and asserts every key and distractor; a checker must still confirm them. Proposed format: rearrange_formula {equation, subject, options with expression}.",
+      "Slot B (choose_value) asks the learner to make the letter the subject and then find a value. A learner can reach the value by substituting first and solving the number equation, so slot B is evidence of undoing a bracket or fraction in reverse order, not proof that the rearranged formula was written.",
+      "The contract allows one prereq_detour. q_p1 wrong goes to kc.linear_equations_one_var; q_p2 wrong should go to kc.algebraic_expressions, which the app cannot be told yet.",
+      "Not taught here (needs a second lesson or a CDG split): the new subject inside a power or a root, for example r from A = πr²; it needs squares and square roots, which are not prerequisites of this KC.",
+      "Not taught here: the new subject appearing twice, for example x from ax + b = cx + d or y = (x + 1)/(x − 1), which needs factorising out the subject.",
+      "Not taught here: the new subject in a denominator, for example x from T = k/x (a reciprocal step).",
+      "All three misconceptions are author candidates (the CDG lists none for this KC) and need human review.",
+      "step_error_spotting has no options, so hypotheses for picking the wrong line (kept in plan.md, slot C) cannot be logged per answer.",
+      "No dependency_application retention item yet: it needs a lesson for kc.equation_of_line, which lists this KC as a prerequisite.",
+      "The temperature formula C = 5(F − 32)/9 is used in two concept scenes without a science explanation; a human should decide whether it is familiar enough or a money formula should replace it.",
+      "Fractions are shown on one line, for example (y − c)/m. A stacked fraction would make 'divide the whole side' clearer; the app's display rule needs a decision.",
+      "Speech cannot tell a capital letter from a small one (A and a). No single item mixes them, but the TTS lexicon needs a rule for capital letters used as variables.",
+      "Diagram templates (symbolic_steps, comparison_pair, process_flow, table, text_card) must be implemented and reviewed in the app; symbolic_steps must render letters, fractions, the naira sign and the ✓ and ✗ marks.",
+      "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored."
+    ]
+  }
+}

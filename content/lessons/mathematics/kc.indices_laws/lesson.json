@@ -1,0 +1,4140 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Laws of indices",
+  "lesson_id": "lesson.indices_laws",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.indices_laws",
+  "prerequisite_kcs": [
+    "kc.integer_arithmetic"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Indices, standard form, index equations; J and W; covered)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 1 primary + 1 secondary of 176 items; WAEC: 0 of 32 sub-part items counted)"
+    ],
+    "note": "CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain index notation as repeated multiplication, and explain the product, quotient and power laws by counting factors.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Simplify products, quotients and powers of powers with the same base to a single power, and use a⁰ = 1 for a non-zero base.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Find where a law of indices has been misused in a written working (different operation, adding powers, a⁰ taken as 0).",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_notation"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "The laws",
+        "scene_ids": [
+          "sc_product",
+          "sc_quotient",
+          "sc_power",
+          "sc_zero"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Limits and an example",
+        "scene_ids": [
+          "sc_add",
+          "sc_deanchor",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 3,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.integer_arithmetic",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Quick warm-up: two multiplications.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick multiplications. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick multiplications."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "multiplications"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Predict first: 2³ × 2⁴ equals 2⁷, 2¹² or 4⁷?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a quick guess before we start. Two to the power three, times two to the power four. Is it two to the power seven, two to the power twelve, or four to the power seven?"
+        },
+        {
+          "id": "s2",
+          "speak": "Make your guess now. We will find the answer together in a few minutes, by counting twos."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Predict",
+          "lines": [
+            "2³ × 2⁴ = ?",
+            "2⁷    2¹²    4⁷"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "guess"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "seven"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "line2",
+          "on_word": "guess"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Is 2³ × 2⁴ equal to 2⁷, 2¹² or 4⁷?",
+          "speak": "Is two to the power three times two to the power four equal to two to the power seven, two to the power twelve, or four to the power seven?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Ada's message: round 1 reaches 2 people, round 2 reaches 2 × 2, round 3 reaches 2 × 2 × 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Ada sends a school notice on WhatsApp to two classmates. Each of them forwards it to two new people, and so on."
+        },
+        {
+          "id": "s2",
+          "speak": "Round one reaches two people. Round two reaches two times two, which is four. Round three reaches two times two times two, which is eight."
+        },
+        {
+          "id": "s3",
+          "speak": "Each new round multiplies by two once more. To know a round, we only need to count the twos."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "round",
+              "label": "Round"
+            },
+            {
+              "id": "product",
+              "label": "People reached"
+            },
+            {
+              "id": "value",
+              "label": "Number"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "1",
+                "2",
+                "2"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "2",
+                "2 × 2",
+                "4"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "3",
+                "2 × 2 × 2",
+                "8"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "round",
+          "on_word": "WhatsApp"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r1",
+          "on_word": "one"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r2",
+          "on_word": "four"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "eight"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "product",
+          "on_word": "count"
+        }
+      ]
+    },
+    {
+      "id": "sc_notation",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "2⁵ means 2 × 2 × 2 × 2 × 2 = 32. The 2 is the base. The 5 is the index.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A short way to write two times two times two times two times two is two to the power five."
+        },
+        {
+          "id": "s2",
+          "speak": "The big number, two, is the base. It is the number being multiplied. The small raised number, five, is the index. It counts how many twos are multiplied."
+        },
+        {
+          "id": "s3",
+          "speak": "So two to the power five is thirty two, not ten. In the warm-up, negative two to the power three was negative eight."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "n0",
+              "display": "2 × 2 × 2 × 2 × 2"
+            },
+            {
+              "id": "n1",
+              "display": "= 2⁵",
+              "note": "base 2, index 5"
+            },
+            {
+              "id": "n2",
+              "display": "= 32",
+              "note": "not 2 × 5 = 10"
+            },
+            {
+              "id": "n3",
+              "display": "(−2)³ = (−2) × (−2) × (−2) = −8"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n0",
+          "on_word": "short"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "n1",
+          "on_word": "power"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "n1",
+          "on_word": "base"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "n2",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "n3",
+          "on_word": "warm"
+        }
+      ]
+    },
+    {
+      "id": "sc_product",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Same base, multiplying: add the indices. 2³ × 2⁴ = 2⁷, because three 2s and four 2s make seven 2s.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now the guess from the start. Two to the power three is three twos multiplied. Two to the power four is four twos multiplied."
+        },
+        {
+          "id": "s2",
+          "speak": "Multiply them and you have three twos and four twos, which is seven twos. So the answer is two to the power seven."
+        },
+        {
+          "id": "s3",
+          "speak": "So when the base is the same and you multiply, add the indices. Two to the power three times three to the power two has different bases, so it cannot be written as one power."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "p0",
+              "display": "2³ × 2⁴"
+            },
+            {
+              "id": "p1",
+              "display": "= (2 × 2 × 2) × (2 × 2 × 2 × 2)",
+              "note": "three 2s and four 2s"
+            },
+            {
+              "id": "p2",
+              "display": "= 2⁷",
+              "note": "seven 2s: 3 + 4 = 7"
+            },
+            {
+              "id": "p3",
+              "display": "aᵐ × aⁿ = aᵐ⁺ⁿ",
+              "note": "same base only"
+            },
+            {
+              "id": "p4",
+              "display": "2³ × 3² = 8 × 9 = 72",
+              "note": "different bases: not one power"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "p0",
+          "on_word": "guess"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "p1",
+          "on_word": "four"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "p2",
+          "on_word": "seven"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "p3",
+          "on_word": "add"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "p4",
+          "on_word": "different"
+        }
+      ]
+    },
+    {
+      "id": "sc_quotient",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Same base, dividing: subtract the indices. 3⁶ ÷ 3² = 3⁴, because two 3s cancel.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now divide. Three to the power six divided by three to the power two. Write six threes on top and two threes underneath."
+        },
+        {
+          "id": "s2",
+          "speak": "Each three underneath cancels one three on top. Two threes cancel, and four threes are left. So the answer is three to the power four."
+        },
+        {
+          "id": "s3",
+          "speak": "When the base is the same and you divide, subtract the indices. In this lesson the first index is the larger one. Other cases come in a later lesson."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "q0",
+              "display": "3⁶ ÷ 3²"
+            },
+            {
+              "id": "q1",
+              "display": "= (3 × 3 × 3 × 3 × 3 × 3) ÷ (3 × 3)",
+              "note": "six 3s over two 3s"
+            },
+            {
+              "id": "q2",
+              "display": "= 3 × 3 × 3 × 3",
+              "note": "two 3s cancel"
+            },
+            {
+              "id": "q3",
+              "display": "= 3⁴",
+              "note": "6 − 2 = 4"
+            },
+            {
+              "id": "q4",
+              "display": "aᵐ ÷ aⁿ = aᵐ⁻ⁿ",
+              "note": "same base only"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "q0",
+          "on_word": "divide"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "q1",
+          "on_word": "underneath"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "q2",
+          "on_word": "cancel"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "q3",
+          "on_word": "left"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "q4",
+          "on_word": "subtract"
+        }
+      ]
+    },
+    {
+      "id": "sc_power",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "A power of a power: multiply the indices. (5²)³ = 5² × 5² × 5² = 5⁶.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Five to the power two, all to the power three, means three lots of five to the power two multiplied together."
+        },
+        {
+          "id": "s2",
+          "speak": "Each lot has two fives. Three lots of two fives is six fives. So the answer is five to the power six."
+        },
+        {
+          "id": "s3",
+          "speak": "So for a power of a power, multiply the indices. Two times three is six. This is not the same as adding them."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "(5²)³"
+            },
+            {
+              "id": "w1",
+              "display": "= 5² × 5² × 5²",
+              "note": "three lots of 5²"
+            },
+            {
+              "id": "w2",
+              "display": "= 5²⁺²⁺² = 5⁶",
+              "note": "six 5s"
+            },
+            {
+              "id": "w3",
+              "display": "(aᵐ)ⁿ = aᵐⁿ",
+              "note": "2 × 3 = 6, not 2 + 3"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "means"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "lots"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "multiply"
+        }
+      ]
+    },
+    {
+      "id": "sc_zero",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "7³ ÷ 7³ = 7⁰. It also equals 1. So any non-zero number to the power 0 is 1.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Divide seven to the power three by itself. The quotient law says subtract the indices: three minus three is zero. So the answer is seven to the power zero."
+        },
+        {
+          "id": "s2",
+          "speak": "But any number that is not zero, divided by itself, is one. Three hundred and forty three divided by three hundred and forty three is one."
+        },
+        {
+          "id": "s3",
+          "speak": "So seven to the power zero is one. The same holds for every base that is not zero. The answer is one, not zero."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "z0",
+              "display": "7³ ÷ 7³ = 7³⁻³ = 7⁰",
+              "note": "quotient law"
+            },
+            {
+              "id": "z1",
+              "display": "7³ ÷ 7³ = 343 ÷ 343 = 1",
+              "note": "a number divided by itself"
+            },
+            {
+              "id": "z2",
+              "display": "So 7⁰ = 1"
+            },
+            {
+              "id": "z3",
+              "display": "a⁰ = 1, for any a ≠ 0",
+              "note": "not 0"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "z0",
+          "on_word": "zero"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "z1",
+          "on_word": "itself"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "z2",
+          "on_word": "one"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "z3",
+          "on_word": "every"
+        }
+      ]
+    },
+    {
+      "id": "sc_add",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Adding is different: 2³ + 2⁴ = 8 + 16 = 24. But 2⁷ = 128. The laws are for × and ÷.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Be careful with adding. Two to the power three plus two to the power four is eight plus sixteen, which is twenty four."
+        },
+        {
+          "id": "s2",
+          "speak": "Two to the power seven is one hundred and twenty eight. That is a different number."
+        },
+        {
+          "id": "s3",
+          "speak": "So you cannot add powers by adding the indices. The laws of indices are for multiplying and dividing powers with the same base."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "2³ + 2⁴ = 8 + 16 = 24",
+          "operation": "compare",
+          "right": "2⁷ = 128",
+          "reveal": "24 ≠ 128, so 2³ + 2⁴ ≠ 2⁷"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "seven"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "cannot"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "The message picture uses base 2 and whole rounds. The laws work for any non-zero base, including negatives and letters.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The message picture helped us count twos. But it only has base two, and only whole rounds of forwarding."
+        },
+        {
+          "id": "s2",
+          "speak": "The laws work for any base that is not zero, such as five, negative three, or a letter like x. And the people from two rounds can be added, but powers are not added by adding indices."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the picture: count the factors that are multiplied."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the message picture stops",
+          "lines": [
+            "The picture: base 2 only",
+            "The laws: any base except 0, such as 5, −3 or x",
+            "Adding powers does not add indices",
+            "Keep the rule: count the factors"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "only"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "letter"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "added"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Power law first, then quotient law: (3²)³ ÷ 3⁴ = 3⁶ ÷ 3⁴ = 3² = 9.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us simplify three to the power two, all to the power three, divided by three to the power four."
+        },
+        {
+          "id": "s2",
+          "speak": "First the power of a power. Multiply the indices: two times three is six. We now have three to the power six divided by three to the power four."
+        },
+        {
+          "id": "s3",
+          "speak": "Next the quotient law. Subtract the indices: six minus four is two. Three to the power two is nine."
+        },
+        {
+          "id": "s4",
+          "speak": "Check with numbers, as in the warm-up. Three to the power six is seven hundred and twenty nine. Three to the power four is eighty one. Seven hundred and twenty nine divided by eighty one is nine."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "(3²)³ ÷ 3⁴"
+            },
+            {
+              "id": "k1",
+              "display": "= 3⁶ ÷ 3⁴",
+              "note": "power of a power: 2 × 3 = 6"
+            },
+            {
+              "id": "k2",
+              "display": "= 3²",
+              "note": "quotient law: 6 − 4 = 2"
+            },
+            {
+              "id": "k3",
+              "display": "= 9"
+            },
+            {
+              "id": "k4",
+              "display": "Check: 729 ÷ 81 = 9 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "simplify"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "six"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "Subtract"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "nine"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "k4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first step. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "Look at the sign in the last step. Times means add the indices. Divided by means subtract them."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "10⁵ × 10³ ÷ 10⁴"
+            },
+            {
+              "id": "f1",
+              "display": "= 10⁸ ÷ 10⁴",
+              "note": "× done first"
+            },
+            {
+              "id": "f2",
+              "display": "= ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Three questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Three questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Three"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Same base: × add, ÷ subtract, power of a power multiply. Power 0 gives 1.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: with the same base, multiplying adds the indices. Two: dividing subtracts them. Three: a power of a power multiplies them."
+        },
+        {
+          "id": "s2",
+          "speak": "Four: any number that is not zero, to the power zero, is one. And remember, adding powers is not adding indices."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "aᵐ × aⁿ = aᵐ⁺ⁿ",
+            "aᵐ ÷ aⁿ = aᵐ⁻ⁿ",
+            "(aᵐ)ⁿ = aᵐⁿ",
+            "a⁰ = 1 (a ≠ 0)"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out (−2) × (−2) × (−2).",
+        "speak": "Work out negative two times negative two times negative two."
+      },
+      "calculation": {
+        "expression": "a*a*a",
+        "quantities": {
+          "a": {
+            "value": "-2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-8",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−8",
+          "speak": "negative eight",
+          "correct": true,
+          "value": "-8"
+        },
+        {
+          "id": "o2",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took any product of negative numbers to be positive."
+          ],
+          "value": "8",
+          "error_expression": "-(a*a*a)"
+        },
+        {
+          "id": "o3",
+          "display": "−6",
+          "speak": "negative six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the three numbers instead of multiplying them."
+          ],
+          "value": "-6",
+          "error_expression": "a+a+a"
+        },
+        {
+          "id": "o4",
+          "display": "6",
+          "speak": "six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers and also lost the negative sign."
+          ],
+          "value": "6",
+          "error_expression": "-(a+a+a)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies three equal negative factors and gets the sign right."
+      },
+      "hints": [
+        {
+          "display": "Multiply two of them first.",
+          "speak": "Multiply two of them first."
+        },
+        {
+          "display": "(−2) × (−2) = 4, because two negatives give a positive.",
+          "speak": "Negative two times negative two equals four, because two negatives give a positive."
+        },
+        {
+          "display": "Now work out 4 × (−2).",
+          "speak": "Now work out four times negative two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply two factors at a time and watch the sign.",
+          "speak": "Not quite. Multiply two factors at a time and watch the sign."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(−2) × (−2) = 4",
+          "speak": "Negative two times negative two equals four"
+        },
+        {
+          "display": "4 × (−2) = −8",
+          "speak": "Four times negative two equals negative eight"
+        },
+        {
+          "display": "So (−2) × (−2) × (−2) = −8.",
+          "speak": "So negative two times negative two times negative two equals negative eight."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out 3 × 3 × 3 × 3.",
+        "speak": "Work out three times three times three times three."
+      },
+      "calculation": {
+        "expression": "a*a*a*a",
+        "quantities": {
+          "a": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "81",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "81",
+          "speak": "eighty one",
+          "correct": true,
+          "value": "81"
+        },
+        {
+          "id": "o2",
+          "display": "12",
+          "speak": "twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied 3 by the number of threes, 3 × 4, instead of multiplying the threes together."
+          ],
+          "value": "12",
+          "error_expression": "a*4"
+        },
+        {
+          "id": "o3",
+          "display": "27",
+          "speak": "twenty seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost count and multiplied only three threes."
+          ],
+          "value": "27",
+          "error_expression": "a*a*a"
+        },
+        {
+          "id": "o4",
+          "display": "243",
+          "speak": "two hundred and forty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost count and multiplied five threes."
+          ],
+          "value": "243",
+          "error_expression": "a*a*a*a*a"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a repeated product of a whole number correctly."
+      },
+      "hints": [
+        {
+          "display": "Multiply from the left, one 3 at a time.",
+          "speak": "Multiply from the left, one three at a time."
+        },
+        {
+          "display": "3 × 3 = 9, then 9 × 3 = 27.",
+          "speak": "Three times three equals nine, then nine times three equals twenty seven."
+        },
+        {
+          "display": "Now multiply 27 by the last 3.",
+          "speak": "Now multiply twenty seven by the last three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply one 3 at a time and count the threes.",
+          "speak": "Not quite. Multiply one three at a time and count the threes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 × 3 = 9",
+          "speak": "Three times three equals nine"
+        },
+        {
+          "display": "9 × 3 = 27",
+          "speak": "Nine times three equals twenty seven"
+        },
+        {
+          "display": "27 × 3 = 81",
+          "speak": "Twenty seven times three equals eighty one"
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n10⁵ × 10³ ÷ 10⁴\n= 10⁸ ÷ 10⁴\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with ten to the power five times ten to the power three, divided by ten to the power four. The next line is ten to the power eight divided by ten to the power four. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "10⁵ × 10³ ÷ 10⁴",
+        "expression": "10**5*10**3/10**4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "10⁴",
+          "speak": "ten to the power four",
+          "correct": true,
+          "expression": "10**4"
+        },
+        {
+          "id": "o2",
+          "display": "10¹²",
+          "speak": "ten to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices for ÷ (8 + 4) instead of subtracting."
+          ],
+          "expression": "10**12"
+        },
+        {
+          "id": "o3",
+          "display": "10²",
+          "speak": "ten to the power two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the indices (8 ÷ 4) instead of subtracting them."
+          ],
+          "expression": "10**2"
+        },
+        {
+          "id": "o4",
+          "display": "1⁴",
+          "speak": "one to the power four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the bases (10 ÷ 10 = 1) as well as subtracting the indices."
+          ],
+          "expression": "1**4"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a quotient of powers after the product step is modelled."
+      },
+      "hints": [
+        {
+          "display": "The last step is a division. Which law goes with ÷?",
+          "speak": "The last step is a division. Which law goes with divided by?"
+        },
+        {
+          "display": "For ÷ with the same base, subtract the indices. The base stays 10.",
+          "speak": "For divided by with the same base, subtract the indices. The base stays ten."
+        },
+        {
+          "display": "8 − 4 = 4",
+          "speak": "Eight minus four is four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check the law for each sign, then try again.",
+          "speak": "Not quite. Check the law for each sign, then try again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "10⁸ ÷ 10⁴ = 10⁸⁻⁴",
+          "speak": "Ten to the power eight divided by ten to the power four: subtract the indices."
+        },
+        {
+          "display": "= 10⁴",
+          "speak": "Eight minus four is four, so the answer is ten to the power four."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n(x²)² × x³\n= x⁴ × x³\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with x to the power two, all to the power two, times x to the power three. The next line is x to the power four times x to the power three. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x²)² × x³",
+        "expression": "(x**2)**2*x**3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x⁷",
+          "speak": "x to the power seven",
+          "correct": true,
+          "expression": "x**7"
+        },
+        {
+          "id": "o2",
+          "display": "x¹²",
+          "speak": "x to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices (4 × 3) because the powers are multiplied."
+          ],
+          "expression": "x**12"
+        },
+        {
+          "id": "o3",
+          "display": "x",
+          "speak": "x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the indices (4 − 3) instead of adding them."
+          ],
+          "expression": "x"
+        },
+        {
+          "id": "o4",
+          "display": "2x⁷",
+          "speak": "two x to the power seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices correctly but also counted two x terms and wrote 2 in front."
+          ],
+          "expression": "2*x**7"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a product of powers of a letter after the power-of-a-power step is modelled."
+      },
+      "hints": [
+        {
+          "display": "The last step is a multiplication. Which law goes with ×?",
+          "speak": "The last step is a multiplication. Which law goes with times?"
+        },
+        {
+          "display": "For × with the same base, add the indices. The base stays x.",
+          "speak": "For times with the same base, add the indices. The base stays x."
+        },
+        {
+          "display": "4 + 3 = 7",
+          "speak": "Four plus three is seven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check the law for each sign, then try again.",
+          "speak": "Not quite. Check the law for each sign, then try again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x⁴ × x³ = x⁴⁺³",
+          "speak": "X to the power four times x to the power three: add the indices."
+        },
+        {
+          "display": "= x⁷",
+          "speak": "Four plus three is seven, so the answer is x to the power seven."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write as a single power: 3² × 3⁶ ÷ 3³",
+        "speak": "Write as a single power. Three to the power two times three to the power six divided by three to the power three."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "3² × 3⁶ ÷ 3³",
+        "expression": "3**2*3**6/3**3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3⁵",
+          "speak": "three to the power five",
+          "correct": true,
+          "expression": "3**5"
+        },
+        {
+          "id": "o2",
+          "display": "3⁹",
+          "speak": "three to the power nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × (2 × 6 = 12) instead of adding them, then subtracted 3."
+          ],
+          "expression": "3**9"
+        },
+        {
+          "id": "o3",
+          "display": "3¹¹",
+          "speak": "three to the power eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added all three indices, including the one being divided."
+          ],
+          "expression": "3**11"
+        },
+        {
+          "id": "o4",
+          "display": "3⁴",
+          "speak": "three to the power four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × and divided them for ÷ (2 × 6 ÷ 3)."
+          ],
+          "expression": "3**4"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines a product and a quotient of powers with one base into a single power."
+      },
+      "hints": [
+        {
+          "display": "All three powers have the same base. Which law goes with × and which with ÷?",
+          "speak": "All three powers have the same base. Which law goes with times, and which goes with divided by?"
+        },
+        {
+          "display": "× adds the indices. ÷ subtracts the index.",
+          "speak": "Times adds the indices. Divided by subtracts the index."
+        },
+        {
+          "display": "3² × 3⁶ = 3⁸. Now divide by 3³.",
+          "speak": "Three to the power two times three to the power six is three to the power eight. Now divide by three to the power three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base: add the indices for ×, subtract for ÷.",
+          "speak": "Not quite. With the same base, add the indices for times and subtract for divided by."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3² × 3⁶ = 3²⁺⁶ = 3⁸",
+          "speak": "Three to the power two times three to the power six: add the indices, two plus six is eight."
+        },
+        {
+          "display": "3⁸ ÷ 3³ = 3⁸⁻³ = 3⁵",
+          "speak": "Then divide by three to the power three: subtract, eight minus three is five. The answer is three to the power five."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write as a single power: x³ × x⁴ ÷ x²",
+        "speak": "Write as a single power. X to the power three times x to the power four divided by x to the power two."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x³ × x⁴ ÷ x²",
+        "expression": "x**3*x**4/x**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x⁵",
+          "speak": "x to the power five",
+          "correct": true,
+          "expression": "x**5"
+        },
+        {
+          "id": "o2",
+          "display": "x¹⁰",
+          "speak": "x to the power ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × (3 × 4 = 12) instead of adding them, then subtracted 2."
+          ],
+          "expression": "x**10"
+        },
+        {
+          "id": "o3",
+          "display": "x⁹",
+          "speak": "x to the power nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added all three indices, including the one being divided."
+          ],
+          "expression": "x**9"
+        },
+        {
+          "id": "o4",
+          "display": "x⁶",
+          "speak": "x to the power six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × and divided them for ÷ (3 × 4 ÷ 2)."
+          ],
+          "expression": "x**6"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines a product and a quotient of powers with one base into a single power."
+      },
+      "hints": [
+        {
+          "display": "All three powers have the same base. Which law goes with × and which with ÷?",
+          "speak": "All three powers have the same base. Which law goes with times, and which goes with divided by?"
+        },
+        {
+          "display": "× adds the indices. ÷ subtracts the index.",
+          "speak": "Times adds the indices. Divided by subtracts the index."
+        },
+        {
+          "display": "x³ × x⁴ = x⁷. Now divide by x².",
+          "speak": "X to the power three times x to the power four is x to the power seven. Now divide by x to the power two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base: add the indices for ×, subtract for ÷.",
+          "speak": "Not quite. With the same base, add the indices for times and subtract for divided by."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x³ × x⁴ = x³⁺⁴ = x⁷",
+          "speak": "X to the power three times x to the power four: add the indices, three plus four is seven."
+        },
+        {
+          "display": "x⁷ ÷ x² = x⁷⁻² = x⁵",
+          "speak": "Then divide by x to the power two: subtract, seven minus two is five. The answer is x to the power five."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write as a single power: 5⁶ × 5² ÷ 5⁴",
+        "speak": "Write as a single power. Five to the power six times five to the power two divided by five to the power four."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "5⁶ × 5² ÷ 5⁴",
+        "expression": "5**6*5**2/5**4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5⁴",
+          "speak": "five to the power four",
+          "correct": true,
+          "expression": "5**4"
+        },
+        {
+          "id": "o2",
+          "display": "5⁸",
+          "speak": "five to the power eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × (6 × 2 = 12) instead of adding them, then subtracted 4."
+          ],
+          "expression": "5**8"
+        },
+        {
+          "id": "o3",
+          "display": "5¹²",
+          "speak": "five to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added all three indices, including the one being divided."
+          ],
+          "expression": "5**12"
+        },
+        {
+          "id": "o4",
+          "display": "5³",
+          "speak": "five to the power three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × and divided them for ÷ (6 × 2 ÷ 4)."
+          ],
+          "expression": "5**3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines a product and a quotient of powers with one base into a single power."
+      },
+      "hints": [
+        {
+          "display": "All three powers have the same base. Which law goes with × and which with ÷?",
+          "speak": "All three powers have the same base. Which law goes with times, and which goes with divided by?"
+        },
+        {
+          "display": "× adds the indices. ÷ subtracts the index.",
+          "speak": "Times adds the indices. Divided by subtracts the index."
+        },
+        {
+          "display": "5⁶ × 5² = 5⁸. Now divide by 5⁴.",
+          "speak": "Five to the power six times five to the power two is five to the power eight. Now divide by five to the power four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base: add the indices for ×, subtract for ÷.",
+          "speak": "Not quite. With the same base, add the indices for times and subtract for divided by."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5⁶ × 5² = 5⁶⁺² = 5⁸",
+          "speak": "Five to the power six times five to the power two: add the indices, six plus two is eight."
+        },
+        {
+          "display": "5⁸ ÷ 5⁴ = 5⁸⁻⁴ = 5⁴",
+          "speak": "Then divide by five to the power four: subtract, eight minus four is four. The answer is five to the power four."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write as a single power: 2⁵ × 2³ ÷ 2⁴",
+        "speak": "Write as a single power. Two to the power five times two to the power three divided by two to the power four."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2⁵ × 2³ ÷ 2⁴",
+        "expression": "2**5*2**3/2**4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2⁴",
+          "speak": "two to the power four",
+          "correct": true,
+          "expression": "2**4"
+        },
+        {
+          "id": "o2",
+          "display": "2¹¹",
+          "speak": "two to the power eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × (5 × 3 = 15) instead of adding them, then subtracted 4."
+          ],
+          "expression": "2**11"
+        },
+        {
+          "id": "o3",
+          "display": "2¹²",
+          "speak": "two to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added all three indices, including the one being divided."
+          ],
+          "expression": "2**12"
+        },
+        {
+          "id": "o4",
+          "display": "1⁴",
+          "speak": "one to the power four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the bases (2 ÷ 2 = 1) as well as working with the indices."
+          ],
+          "expression": "1**4"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines a product and a quotient of powers with one base into a single power."
+      },
+      "hints": [
+        {
+          "display": "All three powers have the same base. Which law goes with × and which with ÷?",
+          "speak": "All three powers have the same base. Which law goes with times, and which goes with divided by?"
+        },
+        {
+          "display": "× adds the indices. ÷ subtracts the index.",
+          "speak": "Times adds the indices. Divided by subtracts the index."
+        },
+        {
+          "display": "2⁵ × 2³ = 2⁸. Now divide by 2⁴.",
+          "speak": "Two to the power five times two to the power three is two to the power eight. Now divide by two to the power four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base: add the indices for ×, subtract for ÷.",
+          "speak": "Not quite. With the same base, add the indices for times and subtract for divided by."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2⁵ × 2³ = 2⁵⁺³ = 2⁸",
+          "speak": "Two to the power five times two to the power three: add the indices, five plus three is eight."
+        },
+        {
+          "display": "2⁸ ÷ 2⁴ = 2⁸⁻⁴ = 2⁴",
+          "speak": "Then divide by two to the power four: subtract, eight minus four is four. The answer is two to the power four."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out the value of (2³)² × 7⁰.",
+        "speak": "Work out the value of two to the power three, all to the power two, times seven to the power zero."
+      },
+      "calculation": {
+        "expression": "(2**3)**2*7**0",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "64",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "64",
+          "speak": "sixty four",
+          "correct": true,
+          "value": "64"
+        },
+        {
+          "id": "o2",
+          "display": "0",
+          "speak": "zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 7⁰ to be 0."
+          ],
+          "value": "0",
+          "error_expression": "(2**3)**2*0"
+        },
+        {
+          "id": "o3",
+          "display": "448",
+          "speak": "four hundred and forty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 7⁰ to be 7, as if the index 0 were not there."
+          ],
+          "value": "448",
+          "error_expression": "(2**3)**2*7"
+        },
+        {
+          "id": "o4",
+          "display": "32",
+          "speak": "thirty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices for the power of a power (3 + 2) instead of multiplying them."
+          ],
+          "value": "32",
+          "error_expression": "2**(3+2)*7**0"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the power of a power law and the zero index together, then evaluates."
+      },
+      "hints": [
+        {
+          "display": "There are two parts. Work out each part, then multiply.",
+          "speak": "There are two parts. Work out each part, then multiply."
+        },
+        {
+          "display": "A power of a power: multiply the indices. Any non-zero number to the power 0 is 1.",
+          "speak": "A power of a power: multiply the indices. Any number that is not zero, to the power zero, is one."
+        },
+        {
+          "display": "(2³)² = 2⁶, and 7⁰ = 1.",
+          "speak": "Two to the power three, all to the power two is two to the power six, and seven to the power zero is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Power of a power: multiply the indices. Power 0 gives 1.",
+          "speak": "Not quite. For a power of a power, multiply the indices. A power of zero gives one."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(2³)² = 2³ˣ² = 2⁶ = 64",
+          "speak": "Multiply the indices: three times two is six. Two to the power six is sixty four."
+        },
+        {
+          "display": "7⁰ = 1",
+          "speak": "Seven to the power zero is one."
+        },
+        {
+          "display": "64 × 1 = 64",
+          "speak": "Sixty four times one is sixty four."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out the value of (3²)³ × 5⁰.",
+        "speak": "Work out the value of three to the power two, all to the power three, times five to the power zero."
+      },
+      "calculation": {
+        "expression": "(3**2)**3*5**0",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "729",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "729",
+          "speak": "seven hundred and twenty nine",
+          "correct": true,
+          "value": "729"
+        },
+        {
+          "id": "o2",
+          "display": "0",
+          "speak": "zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 5⁰ to be 0."
+          ],
+          "value": "0",
+          "error_expression": "(3**2)**3*0"
+        },
+        {
+          "id": "o3",
+          "display": "3645",
+          "speak": "three thousand six hundred and forty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 5⁰ to be 5, as if the index 0 were not there."
+          ],
+          "value": "3645",
+          "error_expression": "(3**2)**3*5"
+        },
+        {
+          "id": "o4",
+          "display": "243",
+          "speak": "two hundred and forty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices for the power of a power (2 + 3) instead of multiplying them."
+          ],
+          "value": "243",
+          "error_expression": "3**(2+3)*5**0"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the power of a power law and the zero index together, then evaluates."
+      },
+      "hints": [
+        {
+          "display": "There are two parts. Work out each part, then multiply.",
+          "speak": "There are two parts. Work out each part, then multiply."
+        },
+        {
+          "display": "A power of a power: multiply the indices. Any non-zero number to the power 0 is 1.",
+          "speak": "A power of a power: multiply the indices. Any number that is not zero, to the power zero, is one."
+        },
+        {
+          "display": "(3²)³ = 3⁶, and 5⁰ = 1.",
+          "speak": "Three to the power two, all to the power three is three to the power six, and five to the power zero is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Power of a power: multiply the indices. Power 0 gives 1.",
+          "speak": "Not quite. For a power of a power, multiply the indices. A power of zero gives one."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(3²)³ = 3²ˣ³ = 3⁶ = 729",
+          "speak": "Multiply the indices: two times three is six. Three to the power six is seven hundred and twenty nine."
+        },
+        {
+          "display": "5⁰ = 1",
+          "speak": "Five to the power zero is one."
+        },
+        {
+          "display": "729 × 1 = 729",
+          "speak": "Seven hundred and twenty nine times one is seven hundred and twenty nine."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out the value of (10²)³ × 4⁰.",
+        "speak": "Work out the value of ten to the power two, all to the power three, times four to the power zero."
+      },
+      "calculation": {
+        "expression": "(10**2)**3*4**0",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "1000000",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "1000000",
+          "speak": "one million",
+          "correct": true,
+          "value": "1000000"
+        },
+        {
+          "id": "o2",
+          "display": "0",
+          "speak": "zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 4⁰ to be 0."
+          ],
+          "value": "0",
+          "error_expression": "(10**2)**3*0"
+        },
+        {
+          "id": "o3",
+          "display": "4000000",
+          "speak": "four million",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 4⁰ to be 4, as if the index 0 were not there."
+          ],
+          "value": "4000000",
+          "error_expression": "(10**2)**3*4"
+        },
+        {
+          "id": "o4",
+          "display": "100000",
+          "speak": "one hundred thousand",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices for the power of a power (2 + 3) instead of multiplying them."
+          ],
+          "value": "100000",
+          "error_expression": "10**(2+3)*4**0"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the power of a power law and the zero index together, then evaluates."
+      },
+      "hints": [
+        {
+          "display": "There are two parts. Work out each part, then multiply.",
+          "speak": "There are two parts. Work out each part, then multiply."
+        },
+        {
+          "display": "A power of a power: multiply the indices. Any non-zero number to the power 0 is 1.",
+          "speak": "A power of a power: multiply the indices. Any number that is not zero, to the power zero, is one."
+        },
+        {
+          "display": "(10²)³ = 10⁶, and 4⁰ = 1.",
+          "speak": "Ten to the power two, all to the power three is ten to the power six, and four to the power zero is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Power of a power: multiply the indices. Power 0 gives 1.",
+          "speak": "Not quite. For a power of a power, multiply the indices. A power of zero gives one."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(10²)³ = 10²ˣ³ = 10⁶ = 1000000",
+          "speak": "Multiply the indices: two times three is six. Ten to the power six is one million."
+        },
+        {
+          "display": "4⁰ = 1",
+          "speak": "Four to the power zero is one."
+        },
+        {
+          "display": "1000000 × 1 = 1000000",
+          "speak": "One million times one is one million."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out the value of (2⁴)² × 9⁰.",
+        "speak": "Work out the value of two to the power four, all to the power two, times nine to the power zero."
+      },
+      "calculation": {
+        "expression": "(2**4)**2*9**0",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "256",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "256",
+          "speak": "two hundred and fifty six",
+          "correct": true,
+          "value": "256"
+        },
+        {
+          "id": "o2",
+          "display": "0",
+          "speak": "zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 9⁰ to be 0."
+          ],
+          "value": "0",
+          "error_expression": "(2**4)**2*0"
+        },
+        {
+          "id": "o3",
+          "display": "2304",
+          "speak": "two thousand three hundred and four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 9⁰ to be 9, as if the index 0 were not there."
+          ],
+          "value": "2304",
+          "error_expression": "(2**4)**2*9"
+        },
+        {
+          "id": "o4",
+          "display": "64",
+          "speak": "sixty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices for the power of a power (4 + 2) instead of multiplying them."
+          ],
+          "value": "64",
+          "error_expression": "2**(4+2)*9**0"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the power of a power law and the zero index together, then evaluates."
+      },
+      "hints": [
+        {
+          "display": "There are two parts. Work out each part, then multiply.",
+          "speak": "There are two parts. Work out each part, then multiply."
+        },
+        {
+          "display": "A power of a power: multiply the indices. Any non-zero number to the power 0 is 1.",
+          "speak": "A power of a power: multiply the indices. Any number that is not zero, to the power zero, is one."
+        },
+        {
+          "display": "(2⁴)² = 2⁸, and 9⁰ = 1.",
+          "speak": "Two to the power four, all to the power two is two to the power eight, and nine to the power zero is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Power of a power: multiply the indices. Power 0 gives 1.",
+          "speak": "Not quite. For a power of a power, multiply the indices. A power of zero gives one."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(2⁴)² = 2⁴ˣ² = 2⁸ = 256",
+          "speak": "Multiply the indices: four times two is eight. Two to the power eight is two hundred and fifty six."
+        },
+        {
+          "display": "9⁰ = 1",
+          "speak": "Nine to the power zero is one."
+        },
+        {
+          "display": "256 × 1 = 256",
+          "speak": "Two hundred and fifty six times one is two hundred and fifty six."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "4³ × 4² ÷ 4⁴",
+          "speak": "Four to the power three times four to the power two divided by four to the power four",
+          "expr": "4**3*4**2/4**4"
+        },
+        {
+          "display": "= 4⁶ ÷ 4⁴",
+          "speak": "Equals four to the power six divided by four to the power four",
+          "expr": "4**6/4**4"
+        },
+        {
+          "display": "= 4²",
+          "speak": "Equals four to the power two",
+          "expr": "4**2"
+        },
+        {
+          "display": "= 16",
+          "speak": "Equals sixteen",
+          "expr": "16"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of indices has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which law should take you from one to the next?",
+          "speak": "Check each line against the line before it. Which law should take you from one to the next?"
+        },
+        {
+          "display": "Work out the value of every line. Equal lines give the same number.",
+          "speak": "Work out the value of every line. Equal lines give the same number."
+        },
+        {
+          "display": "Values: line 1: 4, line 2: 16, line 3: 16, line 4: 16.",
+          "speak": "The values are: line one gives four, line two gives sixteen, line three gives sixteen, line four gives sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out the value of each line and see where it first changes.",
+          "speak": "Not quite. Work out the value of each line and see where it first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Values: line 1: 4, line 2: 16, line 3: 16, line 4: 16.",
+          "speak": "The values are: line one gives four, line two gives sixteen, line three gives sixteen, line four gives sixteen."
+        },
+        {
+          "display": "Line 2 is the first that changes: 4³ × 4² should be 4⁵, not 4⁶ (the indices were multiplied, not added).",
+          "speak": "Line two is the first that changes. Four to the power three times four to the power two should be four to the power five. The indices were multiplied instead of added."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "(x²)³ × x² ÷ x⁴",
+          "speak": "X to the power two, all to the power three, times x to the power two divided by x to the power four",
+          "expr": "(x**2)**3*x**2/x**4"
+        },
+        {
+          "display": "= x⁶ × x² ÷ x⁴",
+          "speak": "Equals x to the power six times x to the power two divided by x to the power four",
+          "expr": "x**6*x**2/x**4"
+        },
+        {
+          "display": "= x¹² ÷ x⁴",
+          "speak": "Equals x to the power twelve divided by x to the power four",
+          "expr": "x**12/x**4"
+        },
+        {
+          "display": "= x⁸",
+          "speak": "Equals x to the power eight",
+          "expr": "x**8"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of indices has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which law should take you from one to the next?",
+          "speak": "Check each line against the line before it. Which law should take you from one to the next?"
+        },
+        {
+          "display": "Put x = 2 into every line. Equal lines give the same number.",
+          "speak": "Put x equals two into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 2: line 1: 16, line 2: 16, line 3: 256, line 4: 256.",
+          "speak": "With x equals two, line one gives sixteen, line two gives sixteen, line three gives two hundred and fifty six, line four gives two hundred and fifty six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out the value of each line and see where it first changes.",
+          "speak": "Not quite. Work out the value of each line and see where it first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "With x = 2: line 1: 16, line 2: 16, line 3: 256, line 4: 256.",
+          "speak": "With x equals two, line one gives sixteen, line two gives sixteen, line three gives two hundred and fifty six, line four gives two hundred and fifty six."
+        },
+        {
+          "display": "Line 3 is the first that changes: x⁶ × x² should be x⁸, not x¹² (the indices were multiplied, not added).",
+          "speak": "Line three is the first that changes. X to the power six times x to the power two should be x to the power eight. The indices were multiplied instead of added."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "7³ × 7² ÷ 7⁵",
+          "speak": "Seven to the power three times seven to the power two divided by seven to the power five",
+          "expr": "7**3*7**2/7**5"
+        },
+        {
+          "display": "= 7⁵ ÷ 7⁵",
+          "speak": "Equals seven to the power five divided by seven to the power five",
+          "expr": "7**5/7**5"
+        },
+        {
+          "display": "= 7⁰",
+          "speak": "Equals seven to the power zero",
+          "expr": "7**0"
+        },
+        {
+          "display": "= 0",
+          "speak": "Equals zero",
+          "expr": "0"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of indices has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which law should take you from one to the next?",
+          "speak": "Check each line against the line before it. Which law should take you from one to the next?"
+        },
+        {
+          "display": "Work out the value of every line. Equal lines give the same number.",
+          "speak": "Work out the value of every line. Equal lines give the same number."
+        },
+        {
+          "display": "Values: line 1: 1, line 2: 1, line 3: 1, line 4: 0.",
+          "speak": "The values are: line one gives one, line two gives one, line three gives one, line four gives zero."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out the value of each line and see where it first changes.",
+          "speak": "Not quite. Work out the value of each line and see where it first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Values: line 1: 1, line 2: 1, line 3: 1, line 4: 0.",
+          "speak": "The values are: line one gives one, line two gives one, line three gives one, line four gives zero."
+        },
+        {
+          "display": "Line 4 is the first that changes: 7⁰ is 1, not 0.",
+          "speak": "Line four is the first that changes. Seven to the power zero is one, not zero."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "2² × 2³ + 2⁴",
+          "speak": "Two to the power two times two to the power three plus two to the power four",
+          "expr": "2**2*2**3+2**4"
+        },
+        {
+          "display": "= 2⁵ + 2⁴",
+          "speak": "Equals two to the power five plus two to the power four",
+          "expr": "2**5+2**4"
+        },
+        {
+          "display": "= 2⁹",
+          "speak": "Equals two to the power nine",
+          "expr": "2**9"
+        },
+        {
+          "display": "= 512",
+          "speak": "Equals five hundred and twelve",
+          "expr": "512"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of indices has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which law should take you from one to the next?",
+          "speak": "Check each line against the line before it. Which law should take you from one to the next?"
+        },
+        {
+          "display": "Work out the value of every line. Equal lines give the same number.",
+          "speak": "Work out the value of every line. Equal lines give the same number."
+        },
+        {
+          "display": "Values: line 1: 48, line 2: 48, line 3: 512, line 4: 512.",
+          "speak": "The values are: line one gives forty eight, line two gives forty eight, line three gives five hundred and twelve, line four gives five hundred and twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out the value of each line and see where it first changes.",
+          "speak": "Not quite. Work out the value of each line and see where it first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Values: line 1: 48, line 2: 48, line 3: 512, line 4: 512.",
+          "speak": "The values are: line one gives forty eight, line two gives forty eight, line three gives five hundred and twelve, line four gives five hundred and twelve."
+        },
+        {
+          "display": "Line 3 is the first that changes: 2⁵ + 2⁴ is 32 + 16 = 48; powers that are added cannot be joined by adding the indices.",
+          "speak": "Line three is the first that changes. Two to the power five plus two to the power four is thirty two plus sixteen, which is forty eight. Powers that are added cannot be joined by adding the indices."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write as a single power: 6³ × 6⁵ ÷ 6⁴",
+        "speak": "Write as a single power. Six to the power three times six to the power five divided by six to the power four."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "6³ × 6⁵ ÷ 6⁴",
+        "expression": "6**3*6**5/6**4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6⁴",
+          "speak": "six to the power four",
+          "correct": true,
+          "expression": "6**4"
+        },
+        {
+          "id": "o2",
+          "display": "6¹¹",
+          "speak": "six to the power eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices for × (3 × 5 = 15) instead of adding them, then subtracted 4."
+          ],
+          "expression": "6**11"
+        },
+        {
+          "id": "o3",
+          "display": "6¹²",
+          "speak": "six to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added all three indices, including the one being divided."
+          ],
+          "expression": "6**12"
+        },
+        {
+          "id": "o4",
+          "display": "1⁴",
+          "speak": "one to the power four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the bases (6 ÷ 6 = 1) as well as working with the indices."
+          ],
+          "expression": "1**4"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Combines a product and a quotient of powers with one base into a single power."
+      },
+      "hints": [
+        {
+          "display": "All three powers have the same base. Which law goes with × and which with ÷?",
+          "speak": "All three powers have the same base. Which law goes with times, and which goes with divided by?"
+        },
+        {
+          "display": "× adds the indices. ÷ subtracts the index.",
+          "speak": "Times adds the indices. Divided by subtracts the index."
+        },
+        {
+          "display": "6³ × 6⁵ = 6⁸. Now divide by 6⁴.",
+          "speak": "Six to the power three times six to the power five is six to the power eight. Now divide by six to the power four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base: add the indices for ×, subtract for ÷.",
+          "speak": "Not quite. With the same base, add the indices for times and subtract for divided by."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6³ × 6⁵ = 6³⁺⁵ = 6⁸",
+          "speak": "Six to the power three times six to the power five: add the indices, three plus five is eight."
+        },
+        {
+          "display": "6⁸ ÷ 6⁴ = 6⁸⁻⁴ = 6⁴",
+          "speak": "Then divide by six to the power four: subtract, eight minus four is four. The answer is six to the power four."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Find the missing index: 2^□ × 2³ = 2¹².",
+        "speak": "Find the missing index. Two to the power of a missing number, times two to the power three, equals two to the power twelve. What is the missing number?"
+      },
+      "calculation": {
+        "expression": "12-3",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "9",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Reverses the product law to find an unknown index."
+      },
+      "hints": [
+        {
+          "display": "Multiplying powers with the same base adds the indices.",
+          "speak": "Multiplying powers with the same base adds the indices."
+        },
+        {
+          "display": "So the missing index + 3 = 12.",
+          "speak": "So the missing index plus three equals twelve."
+        },
+        {
+          "display": "What number added to 3 gives 12?",
+          "speak": "What number added to three gives twelve?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. For ×, the indices add. Which index adds to 3 to make 12?",
+          "speak": "Not quite. For times, the indices add. Which index adds to three to make twelve?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The product law adds the indices: □ + 3 = 12.",
+          "speak": "The product law adds the indices, so the missing index plus three is twelve."
+        },
+        {
+          "display": "□ = 12 − 3 = 9",
+          "speak": "The missing index is twelve minus three, which is nine."
+        },
+        {
+          "display": "Check: 2⁹ × 2³ = 2⁹⁺³ = 2¹² ✓",
+          "speak": "Check: two to the power nine times two to the power three is two to the power twelve."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A depot in Onitsha has 10³ cartons of sweets. Each carton holds 10² packets, and each packet holds 10² sweets. The total number of sweets is 10ⁿ. Find n.",
+        "speak": "A depot in Onitsha has ten to the power three cartons of sweets. Each carton holds ten to the power two packets, and each packet holds ten to the power two sweets. The total number of sweets is ten to the power n. Find n."
+      },
+      "calculation": {
+        "expression": "3+2+2",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "7",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "n = 7",
+          "speak": "n equals seven",
+          "correct": true,
+          "value": "7"
+        },
+        {
+          "id": "o2",
+          "display": "n = 12",
+          "speak": "n equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices because the numbers of things are multiplied."
+          ],
+          "value": "12",
+          "error_expression": "3*2*2"
+        },
+        {
+          "id": "o3",
+          "display": "n = 5",
+          "speak": "n equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the number of packets, 10³ × 10², and stopped there."
+          ],
+          "value": "5",
+          "error_expression": "3+2"
+        },
+        {
+          "id": "o4",
+          "display": "n = 4",
+          "speak": "n equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the number of sweets in one carton only."
+          ],
+          "value": "4",
+          "error_expression": "2+2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Models a counting story as a product of powers of ten and applies the product law."
+      },
+      "hints": [
+        {
+          "display": "Total sweets = cartons × packets in a carton × sweets in a packet.",
+          "speak": "Total sweets equals the number of cartons, times packets in a carton, times sweets in a packet."
+        },
+        {
+          "display": "That is 10³ × 10² × 10². All the bases are 10.",
+          "speak": "That is ten to the power three times ten to the power two times ten to the power two. All the bases are ten."
+        },
+        {
+          "display": "Multiplying with the same base adds the indices: 3 + 2 + 2.",
+          "speak": "Multiplying with the same base adds the indices: three plus two plus two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Decide whether the story multiplies or divides, then use that law.",
+          "speak": "Not quite. Decide whether the story multiplies or divides, then use that law."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Sweets = 10³ × 10² × 10²",
+          "speak": "The number of sweets is ten to the power three times ten to the power two times ten to the power two."
+        },
+        {
+          "display": "= 10³⁺²⁺² = 10⁷",
+          "speak": "Add the indices: three plus two plus two is seven. That is ten to the power seven."
+        },
+        {
+          "display": "So n = 7.",
+          "speak": "So n is seven."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A trader at Ariaria market has 3⁶ oranges. The trader packs them into bags of 3² oranges each. The number of bags is 3ᵏ. Find k.",
+        "speak": "A trader at Ariaria market has three to the power six oranges. The trader packs them into bags of three to the power two oranges each. The number of bags is three to the power k. Find k."
+      },
+      "calculation": {
+        "expression": "6-2",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "k = 4",
+          "speak": "k equals four",
+          "correct": true,
+          "value": "4"
+        },
+        {
+          "id": "o2",
+          "display": "k = 3",
+          "speak": "k equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the indices (6 ÷ 2) instead of subtracting them."
+          ],
+          "value": "3",
+          "error_expression": "6/2"
+        },
+        {
+          "id": "o3",
+          "display": "k = 8",
+          "speak": "k equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices, as for a product, although packing into bags is a division."
+          ],
+          "value": "8",
+          "error_expression": "6+2"
+        },
+        {
+          "id": "o4",
+          "display": "k = 81",
+          "speak": "k equals eighty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the number of bags, 81, and gave it instead of the index k."
+          ],
+          "value": "81",
+          "error_expression": "3**(6-2)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Models sharing into equal bags as a quotient of powers and applies the quotient law."
+      },
+      "hints": [
+        {
+          "display": "Number of bags = number of oranges ÷ oranges in one bag.",
+          "speak": "The number of bags equals the number of oranges divided by the oranges in one bag."
+        },
+        {
+          "display": "That is 3⁶ ÷ 3². The bases are the same.",
+          "speak": "That is three to the power six divided by three to the power two. The bases are the same."
+        },
+        {
+          "display": "Dividing with the same base subtracts the indices: 6 − 2.",
+          "speak": "Dividing with the same base subtracts the indices: six minus two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Decide whether the story multiplies or divides, then use that law.",
+          "speak": "Not quite. Decide whether the story multiplies or divides, then use that law."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Bags = 3⁶ ÷ 3²",
+          "speak": "The number of bags is three to the power six divided by three to the power two."
+        },
+        {
+          "display": "= 3⁶⁻² = 3⁴",
+          "speak": "Subtract the indices: six minus two is four. That is three to the power four, or eighty one bags."
+        },
+        {
+          "display": "So k = 4.",
+          "speak": "So k is four."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Multiply and divide powers with one base",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Power of a power and the zero index",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numbers_notation",
+      "representation": "numbers_first",
+      "targets_scene": "sc_notation",
+      "scene": {
+        "id": "sc_rp_numbers_notation",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "3⁴: start with 3 and multiply by 3 until there are four 3s. 3, 9, 27, 81. So 3⁴ = 81, not 12.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Build three to the power four one step at a time. One three is three. Two threes multiplied is nine."
+          },
+          {
+            "id": "s2",
+            "speak": "Three threes is twenty seven. Four threes is eighty one. So three to the power four is eighty one."
+          },
+          {
+            "id": "s3",
+            "speak": "It is not three times four, which is twelve. The index counts the threes; it does not multiply the base."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "pw",
+                "label": "Power"
+              },
+              {
+                "id": "prod",
+                "label": "Product"
+              },
+              {
+                "id": "val",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t1",
+                "cells": [
+                  "3¹",
+                  "3",
+                  "3"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "3²",
+                  "3 × 3",
+                  "9"
+                ]
+              },
+              {
+                "id": "t3",
+                "cells": [
+                  "3³",
+                  "3 × 3 × 3",
+                  "27"
+                ]
+              },
+              {
+                "id": "t4",
+                "cells": [
+                  "3⁴",
+                  "3 × 3 × 3 × 3",
+                  "81"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t1",
+            "on_word": "One"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "t2",
+            "on_word": "nine"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t3",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "t4",
+            "on_word": "eighty"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "pw",
+            "on_word": "counts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_product",
+      "representation": "numbers_first",
+      "targets_scene": "sc_product",
+      "scene": {
+        "id": "sc_rp_numbers_product",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test with numbers: 2³ × 2² = 8 × 4 = 32 = 2⁵. And 2⁶ = 64, so the indices are added, not multiplied.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work it out with plain numbers. Two to the power three is eight. Two to the power two is four. Eight times four is thirty two."
+          },
+          {
+            "id": "s2",
+            "speak": "Thirty two is two to the power five. Three plus two is five, so adding the indices gives the right answer."
+          },
+          {
+            "id": "s3",
+            "speak": "Multiplying the indices would give two to the power six, which is sixty four. That does not match."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "2³ × 2² = 8 × 4 = 32"
+              },
+              {
+                "id": "n1",
+                "display": "2⁵ = 32 ✓",
+                "note": "3 + 2 = 5"
+              },
+              {
+                "id": "n2",
+                "display": "2⁶ = 64 ✗",
+                "note": "3 × 2 = 6"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "adding"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "n2",
+            "on_word": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_product",
+      "representation": "concrete_case",
+      "targets_scene": "sc_product",
+      "scene": {
+        "id": "sc_rp_concrete_product",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Three rounds of forwarding, then two more rounds, is five rounds: 2³ × 2² = 2⁵ = 32 people in the last round.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Go back to Ada's message. In round three, eight new people receive it. That is two to the power three."
+          },
+          {
+            "id": "s2",
+            "speak": "Two more rounds follow. Each round doubles the count, so two rounds multiply it by two times two, which is two to the power two."
+          },
+          {
+            "id": "s3",
+            "speak": "That is five rounds of doubling in all: two to the power five, thirty two people. Three rounds plus two rounds is five rounds."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "rounds",
+                "label": "Rounds of doubling"
+              },
+              {
+                "id": "count",
+                "label": "People in the last round"
+              }
+            ],
+            "rows": [
+              {
+                "id": "a",
+                "cells": [
+                  "3",
+                  "2³ = 8"
+                ]
+              },
+              {
+                "id": "b",
+                "cells": [
+                  "2 more",
+                  "× 2² = × 4"
+                ]
+              },
+              {
+                "id": "c",
+                "cells": [
+                  "3 + 2 = 5",
+                  "2⁵ = 32"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "a",
+            "on_word": "eight"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "b",
+            "on_word": "doubles"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "c",
+            "on_word": "five"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "rounds",
+            "on_word": "plus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_quotient",
+      "representation": "numbers_first",
+      "targets_scene": "sc_quotient",
+      "scene": {
+        "id": "sc_rp_numbers_quotient",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test with numbers: 3⁵ ÷ 3² = 243 ÷ 9 = 27 = 3³. And 5 − 2 = 3.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work it out with plain numbers. Three to the power five is two hundred and forty three. Three to the power two is nine."
+          },
+          {
+            "id": "s2",
+            "speak": "Two hundred and forty three divided by nine is twenty seven, which is three to the power three."
+          },
+          {
+            "id": "s3",
+            "speak": "Five minus two is three. So subtracting the indices gives the right answer."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "3⁵ ÷ 3² = 243 ÷ 9"
+              },
+              {
+                "id": "n1",
+                "display": "= 27"
+              },
+              {
+                "id": "n2",
+                "display": "= 3³ ✓",
+                "note": "5 − 2 = 3"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "nine"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "subtracting"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_quotient",
+      "representation": "concrete_case",
+      "targets_scene": "sc_quotient",
+      "scene": {
+        "id": "sc_rp_concrete_quotient",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "64 oranges in bags of 4: 2⁶ ÷ 2² = 64 ÷ 4 = 16 bags = 2⁴.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A trader has sixty four oranges, which is two to the power six. The trader packs them in bags of four, which is two to the power two."
+          },
+          {
+            "id": "s2",
+            "speak": "Sixty four divided by four is sixteen bags. Sixteen is two to the power four."
+          },
+          {
+            "id": "s3",
+            "speak": "Six minus two is four. Sharing into equal bags is division, so the indices are subtracted."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "item",
+                "label": "Oranges"
+              },
+              {
+                "id": "power",
+                "label": "As a power of 2"
+              }
+            ],
+            "rows": [
+              {
+                "id": "all",
+                "cells": [
+                  "64 oranges",
+                  "2⁶"
+                ]
+              },
+              {
+                "id": "bag",
+                "cells": [
+                  "4 in a bag",
+                  "2²"
+                ]
+              },
+              {
+                "id": "bags",
+                "cells": [
+                  "64 ÷ 4 = 16 bags",
+                  "2⁶⁻² = 2⁴"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "all",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "bag",
+            "on_word": "bags"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "bags",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "power",
+            "on_word": "subtracted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_power",
+      "representation": "numbers_first",
+      "targets_scene": "sc_power",
+      "scene": {
+        "id": "sc_rp_numbers_power",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test with numbers: (2³)² = 8² = 64 = 2⁶. And 2⁵ = 32, so the indices are multiplied.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work it out with plain numbers. Two to the power three is eight. Eight to the power two is sixty four."
+          },
+          {
+            "id": "s2",
+            "speak": "Sixty four is two to the power six. Three times two is six, so multiplying the indices gives the right answer."
+          },
+          {
+            "id": "s3",
+            "speak": "Adding them would give two to the power five, which is only thirty two."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "(2³)² = 8² = 64"
+              },
+              {
+                "id": "n1",
+                "display": "2⁶ = 64 ✓",
+                "note": "3 × 2 = 6"
+              },
+              {
+                "id": "n2",
+                "display": "2⁵ = 32 ✗",
+                "note": "3 + 2 = 5"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "multiplying"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "Adding"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "n2",
+            "on_word": "only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_power",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_power",
+      "scene": {
+        "id": "sc_rp_contrast_power",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3"
+        ],
+        "caption": "(2³)² multiplies the indices: 2⁶. 2³ × 2² adds them: 2⁵. A bracket with a power outside means multiply.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Put two cases side by side. Two to the power three, all to the power two, means two to the power three, two times. That is two to the power six."
+          },
+          {
+            "id": "s2",
+            "speak": "Two to the power three times two to the power two joins two different powers. That is two to the power five."
+          },
+          {
+            "id": "s3",
+            "speak": "Look for the bracket. A power outside a bracket multiplies the indices. Two powers multiplied together add them."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "expr",
+                "label": "Expression"
+              },
+              {
+                "id": "law",
+                "label": "Law"
+              },
+              {
+                "id": "ans",
+                "label": "Answer"
+              }
+            ],
+            "rows": [
+              {
+                "id": "pp",
+                "cells": [
+                  "(2³)²",
+                  "multiply: 3 × 2",
+                  "2⁶"
+                ]
+              },
+              {
+                "id": "pr",
+                "cells": [
+                  "2³ × 2²",
+                  "add: 3 + 2",
+                  "2⁵"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "pp",
+            "on_word": "six"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "pr",
+            "on_word": "five"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "law",
+            "on_word": "bracket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_pattern_zero",
+      "representation": "numbers_first",
+      "targets_scene": "sc_zero",
+      "scene": {
+        "id": "sc_rp_pattern_zero",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Pattern: 2³ = 8, 2² = 4, 2¹ = 2. Each step down divides by 2. So 2⁰ = 1.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at a pattern. Two to the power three is eight. Two to the power two is four. Two to the power one is two."
+          },
+          {
+            "id": "s2",
+            "speak": "Each time the index goes down by one, the value is divided by two."
+          },
+          {
+            "id": "s3",
+            "speak": "So the next one, two to the power zero, is two divided by two, which is one. Not zero."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "pw",
+                "label": "Power"
+              },
+              {
+                "id": "val",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t3",
+                "cells": [
+                  "2³",
+                  "8"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "2²",
+                  "4"
+                ]
+              },
+              {
+                "id": "t1",
+                "cells": [
+                  "2¹",
+                  "2"
+                ]
+              },
+              {
+                "id": "t0",
+                "cells": [
+                  "2⁰",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t3",
+            "on_word": "eight"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "t2",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "t1",
+            "on_word": "one"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "val",
+            "on_word": "divided"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "t0",
+            "on_word": "zero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_zero",
+      "representation": "concrete_case",
+      "targets_scene": "sc_zero",
+      "scene": {
+        "id": "sc_rp_concrete_zero",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Before any forwarding, only Ada has the message: 1 person. Zero rounds of doubling: 2⁰ = 1.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Go back to Ada's message. Before anyone forwards it, there have been zero rounds of doubling."
+          },
+          {
+            "id": "s2",
+            "speak": "At that moment, one person has the message: Ada alone. Not zero people."
+          },
+          {
+            "id": "s3",
+            "speak": "So zero rounds of doubling gives one. That is why two to the power zero is one."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "rounds",
+                "label": "Rounds of doubling"
+              },
+              {
+                "id": "people",
+                "label": "People with the newest copy"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "0",
+                  "1 (only Ada)"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2",
+                  "4"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r0",
+            "on_word": "zero"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "people",
+            "on_word": "Ada"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r1",
+            "on_word": "doubling"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r2",
+            "on_word": "two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_add",
+      "representation": "concrete_case",
+      "targets_scene": "sc_add",
+      "scene": {
+        "id": "sc_rp_concrete_add",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "One basket has 2² = 4 oranges and another has 2³ = 8. Together 12 oranges, not 2⁵ = 32.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "One basket has four oranges, which is two to the power two. Another basket has eight, which is two to the power three."
+          },
+          {
+            "id": "s2",
+            "speak": "Put them together and you have twelve oranges."
+          },
+          {
+            "id": "s3",
+            "speak": "Two to the power five is thirty two. Twelve is not thirty two, so adding two powers is not adding the indices."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "basket",
+                "label": "Basket"
+              },
+              {
+                "id": "oranges",
+                "label": "Oranges"
+              }
+            ],
+            "rows": [
+              {
+                "id": "b1",
+                "cells": [
+                  "First",
+                  "2² = 4"
+                ]
+              },
+              {
+                "id": "b2",
+                "cells": [
+                  "Second",
+                  "2³ = 8"
+                ]
+              },
+              {
+                "id": "tot",
+                "cells": [
+                  "Together",
+                  "4 + 8 = 12"
+                ]
+              },
+              {
+                "id": "wrong",
+                "cells": [
+                  "2⁵?",
+                  "32 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "b1",
+            "on_word": "four"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "b2",
+            "on_word": "eight"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "tot",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "wrong",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "strike",
+            "target": "wrong",
+            "on_word": "adding"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_worked",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_walk_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Write every 3 out: (3²)³ is six 3s. Divide by four 3s. Two 3s are left: 3² = 9.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Write everything out. Three to the power two, all to the power three, is three lots of three times three. That is six threes."
+          },
+          {
+            "id": "s2",
+            "speak": "Three to the power four is four threes. Dividing cancels four threes from the six."
+          },
+          {
+            "id": "s3",
+            "speak": "Two threes are left. Three times three is nine."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "w0",
+                "display": "(3²)³ = (3 × 3)(3 × 3)(3 × 3)",
+                "note": "six 3s"
+              },
+              {
+                "id": "w1",
+                "display": "3⁴ = 3 × 3 × 3 × 3",
+                "note": "four 3s"
+              },
+              {
+                "id": "w2",
+                "display": "six 3s ÷ four 3s = 3 × 3",
+                "note": "four 3s cancel"
+              },
+              {
+                "id": "w3",
+                "display": "= 9"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "w0",
+            "on_word": "six"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "w1",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "w2",
+            "on_word": "cancels"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "w3",
+            "on_word": "nine"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.index_product_multiply",
+      "description": "Multiplying the indices when multiplying powers with the same base, for example 2³ × 2⁴ written as 2¹².",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review"
+    },
+    {
+      "id": "misc.zero_index_zero",
+      "description": "Taking a number to the power 0 as 0 (or as the base itself) instead of 1.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.add_powers_add_indices",
+      "description": "Adding two powers by adding their indices, for example 2³ + 2⁴ written as 2⁷.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.index_times_base",
+      "description": "Reading a power as base times index, for example 3⁴ taken as 3 × 4 = 12.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy equivalence of every expression key, distractor and step, exact values for every choose_value and numeric_answer key and error_expression",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Not taught here: negative and fractional indices, and the quotient law when the second index is larger (aᵐ ÷ aⁿ with m < n). These belong to kc.negative_fractional_indices, which depends on this KC.",
+      "Not taught here: power of a product and of a quotient, (ab)ⁿ = aⁿbⁿ and (a/b)ⁿ = aⁿ/bⁿ. Proposed: a second lesson for this KC or a CDG split.",
+      "Not taught here: terms with coefficients such as 3x² × 4x⁵ = 12x⁷. This needs kc.algebraic_expressions, which is not a CDG prerequisite of this KC. Possible missing CDG edge (the algebraic_expressions lesson records the same gap from its side).",
+      "Not taught here: standard form, equations in indices and logarithms (separate KCs: kc.standard_form, kc.equations_in_indices, kc.logarithms).",
+      "All four misconceptions are author candidates (the CDG lists none for this KC) and need human review.",
+      "Validator limit: indices larger than 12 cannot be parsed, so some distractors from the Dec 15 plan (for example 3¹⁴, 5³⁶, x²⁴) were replaced with smaller numbers. Keys and distractors were re-chosen so every index is at most 12.",
+      "choose_value and numeric_answer items here (slot B, q_r2, q_r3, q_r4) use calculations with inline numbers and no named quantities, because the validator's number-in-stem check cannot see digits written as superscripts. The arithmetic is still proved by the validator; a human should confirm each stem shows the same numbers as its calculation.",
+      "q_r3 and q_r4 ask for the index (n or k) as a number, so they are choose_value with no unit; the app must show plain numbers without a unit.",
+      "q_r2 is a typed numeric_answer, so its likely slips (15 from adding, 4 from dividing 12 by 3, 512 from giving 2⁹) have no possible_interpretations; they are named in plan.md only.",
+      "q_r2 writes the unknown index as 2^□ because there is no superscript box character; the app should render it as a raised box.",
+      "step_error_spotting has no options, so the hypotheses for picking the wrong line (kept in plan.md, slot C) cannot be logged per answer.",
+      "The plan asked for a factor_tiles visual (factors as tiles that group and cancel). It is not in the template registry, so symbolic_steps and table are used. A tiles template would show cancelling in sc_quotient more clearly.",
+      "The hook prediction on sc_hook has no evidence block; the app logs it as productive_challenge.",
+      "No dependency_application retention item yet: it needs a linked downstream lesson (for example kc.standard_form or kc.equations_in_indices).",
+      "TTS: 'to the power' phrasing, the letters x, a, n and k, and the phrase 'all to the power' for brackets need a listening check. Display uses aᵐ, aⁿ and ᵏ superscript letters; the app font must support them.",
+      "Diagram templates (table, symbolic_steps, text_card, comparison_pair) must be implemented and reviewed in the app; symbolic_steps must render superscripts and the ✓ and ✗ marks.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}

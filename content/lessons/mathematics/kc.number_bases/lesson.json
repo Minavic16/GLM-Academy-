@@ -1,0 +1,4540 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Number bases (2 to 10)",
+ "lesson_id": "lesson.number_bases",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.number_bases",
+ "prerequisite_kcs": [
+  "kc.integer_arithmetic"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Number bases (incl. fractional parts), J and W, extended v0.4/v0.5)",
+   "GLM exam-frequency count (JAMB rank 4 for this KC: 6 of 176 counted items; WAEC: 0 of 32 counted sub-part items)"
+  ],
+  "note": "Third-party syllabus sources only, through the CDG v0.6 coverage matrix. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain place value in a base from two to ten, and say which digits a base allows.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Change a numeral in a base from two to nine into base ten.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Change a base-ten whole number into another base by repeated division, and change between two bases through base ten.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Add and subtract whole numbers written in the same base, carrying and borrowing the base.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a picture",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Place value in a base",
+    "scene_ids": [
+     "sc_place",
+     "sc_digits",
+     "sc_to_ten",
+     "sc_deanchor"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "From base ten, adding and subtracting",
+    "scene_ids": [
+     "sc_from_ten",
+     "sc_read_up",
+     "sc_add",
+     "sc_subtract"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Example and check",
+    "scene_ids": [
+     "sc_worked",
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.integer_arithmetic",
+   "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Quick warm-up: two questions on whole-number arithmetic.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions on whole numbers. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Predict first: which is larger, 101 in base two or 11 in base ten?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is a puzzle. A row of digits does not always mean what it means in base ten."
+    },
+    {
+     "id": "s2",
+     "speak": "Which is larger: one zero one in base two, or eleven in base ten? Make a prediction."
+    },
+    {
+     "id": "s3",
+     "speak": "We will work it out in a few pages."
+    }
+   ],
+   "visual": {
+    "template": "comparison_pair",
+    "params": {
+     "left": "101₂",
+     "operation": "which is larger?",
+     "right": "11",
+     "reveal": "Worked out a few pages on"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "left",
+     "on_word": "digits"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "right",
+     "on_word": "eleven"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "reveal",
+     "on_word": "work"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "Is 101₂ larger than 11, smaller than 11, or equal to 11?",
+     "speak": "Is one zero one base two larger than eleven, smaller than eleven, or equal to eleven?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "4 biscuits fill a pack. 4 packs fill a carton of 16. 2 cartons, 3 packs and 1 loose biscuit make 45.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Picture a provision shop in Enugu that packs biscuits. Four biscuits fill one pack. Four packs fill one carton, so a carton holds sixteen biscuits."
+    },
+    {
+     "id": "s2",
+     "speak": "On one shelf there are two cartons, three packs and one loose biscuit."
+    },
+    {
+     "id": "s3",
+     "speak": "That is two times sixteen, plus three times four, plus one. Thirty two plus twelve plus one makes forty five biscuits."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_carton",
+       "label": "Cartons (16 each)"
+      },
+      {
+       "id": "c_pack",
+       "label": "Packs (4 each)"
+      },
+      {
+       "id": "c_loose",
+       "label": "Loose"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_count",
+       "cells": [
+        "2",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "id": "r_biscuits",
+       "cells": [
+        "2 × 16 = 32",
+        "3 × 4 = 12",
+        "1"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_carton",
+     "on_word": "carton"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_count",
+     "on_word": "shelf"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r_biscuits",
+     "on_word": "sixteen"
+    }
+   ]
+  },
+  {
+   "id": "sc_place",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "In base four, each column is worth 4 times the column to its right: 1, 4, 16, 64.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The shop is counting in base four. Each column is worth four times the column to its right."
+    },
+    {
+     "id": "s2",
+     "speak": "Start on the right with the units, worth one. The next column is worth four. The next is four times four, which is sixteen. The next is four times sixteen, which is sixty four."
+    },
+    {
+     "id": "s3",
+     "speak": "Base ten works in the same way with ten: units, tens, hundreds, thousands. Only the number we multiply by changes."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c64",
+       "label": "64s"
+      },
+      {
+       "id": "c16",
+       "label": "16s"
+      },
+      {
+       "id": "c4",
+       "label": "4s"
+      },
+      {
+       "id": "c1",
+       "label": "Units"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_make",
+       "cells": [
+        "4 × 16",
+        "4 × 4",
+        "4 × 1",
+        "1"
+       ]
+      },
+      {
+       "id": "r_value",
+       "cells": [
+        "64",
+        "16",
+        "4",
+        "1"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "c1",
+     "on_word": "units"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "c4",
+     "on_word": "next"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "c16",
+     "on_word": "sixteen"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "c64",
+     "on_word": "sixty"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "r_make",
+     "on_word": "multiply"
+    }
+   ]
+  },
+  {
+   "id": "sc_digits",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Base four uses only the digits 0, 1, 2 and 3. Four of anything makes one of the next column.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "In base four, a column can hold zero, one, two or three. It can never hold four."
+    },
+    {
+     "id": "s2",
+     "speak": "Four units make one four, so they move to the next column. Four fours make one sixteen."
+    },
+    {
+     "id": "s3",
+     "speak": "In the same way, base two uses only zero and one, and base seven uses zero up to six. The digits always stop one below the base."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Digits in a base",
+     "lines": [
+      "Base 4: digits 0, 1, 2, 3",
+      "4 units → 1 four",
+      "Base 2: digits 0, 1",
+      "Base 7: digits 0 to 6"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "never"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "move"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "two"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "seven"
+    }
+   ]
+  },
+  {
+   "id": "sc_to_ten",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Multiply each digit by its place value and add: 231₄ = 2 × 16 + 3 × 4 + 1 × 1 = 45.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "To change a base four numeral to base ten, write the place values over the digits."
+    },
+    {
+     "id": "s2",
+     "speak": "For two three one base four, the two sits under sixteen, the three under four, and the one under one."
+    },
+    {
+     "id": "s3",
+     "speak": "Multiply and add. Two times sixteen is thirty two, three times four is twelve, and one more makes forty five. That is the shop's forty five biscuits."
+    },
+    {
+     "id": "s4",
+     "speak": "The same steps settle the prediction from the start. One zero one base two is four plus zero plus one, which is five. So it is smaller than eleven."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "t0",
+       "display": "231₄",
+       "note": "place values 16, 4, 1"
+      },
+      {
+       "id": "t1",
+       "display": "= 2 × 16 + 3 × 4 + 1 × 1",
+       "note": "multiply by the place values"
+      },
+      {
+       "id": "t2",
+       "display": "= 32 + 12 + 1"
+      },
+      {
+       "id": "t3",
+       "display": "= 45"
+      },
+      {
+       "id": "t4",
+       "display": "101₂ = 1 × 4 + 0 × 2 + 1 × 1 = 5",
+       "note": "smaller than 11"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "t0",
+     "on_word": "place"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "t1",
+     "on_word": "sixteen"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "t2",
+     "on_word": "Multiply"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "t3",
+     "on_word": "makes"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "t4",
+     "on_word": "prediction"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "A shop may keep 6 loose biscuits. A base-four numeral may not: 6 is 12₄. Read 231₄ as 'two, three, one, base four'.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The shop picture has limits. A shopkeeper may leave six loose biscuits on the shelf. A base four numeral may not."
+    },
+    {
+     "id": "s2",
+     "speak": "Six is one four and two, so in base four it is written one two. Every column must stay below four."
+    },
+    {
+     "id": "s3",
+     "speak": "Real packs also come in many sizes. In a base, each column is always the same number of times the column to its right."
+    },
+    {
+     "id": "s4",
+     "speak": "And read two three one base four as two, three, one, base four. It is not two hundred and thirty one."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the shop picture stops",
+     "lines": [
+      "6 loose biscuits: fine in a shop",
+      "In base 4: 6 = 12₄",
+      "Every column: the same multiple",
+      "231₄: 'two, three, one, base four'"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "loose"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "written"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "always"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "line4",
+     "on_word": "read"
+    }
+   ]
+  },
+  {
+   "id": "sc_from_ten",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "To change 45 to base four, divide by 4 again and again. Write down each remainder. Stop when the answer is 0.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now go the other way. To change forty five to base four, divide by four and write down the remainder."
+    },
+    {
+     "id": "s2",
+     "speak": "Forty five divided by four is eleven, remainder one. Eleven divided by four is two, remainder three."
+    },
+    {
+     "id": "s3",
+     "speak": "Two divided by four is zero, remainder two. Stop when the answer is zero."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_div",
+       "label": "Divide"
+      },
+      {
+       "id": "c_ans",
+       "label": "Answer"
+      },
+      {
+       "id": "c_rem",
+       "label": "Remainder"
+      }
+     ],
+     "rows": [
+      {
+       "id": "d1",
+       "cells": [
+        "45 ÷ 4",
+        "11",
+        "1"
+       ]
+      },
+      {
+       "id": "d2",
+       "cells": [
+        "11 ÷ 4",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "id": "d3",
+       "cells": [
+        "2 ÷ 4",
+        "0",
+        "2"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_rem",
+     "on_word": "remainder"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "eleven"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "d2",
+     "on_word": "three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "d3",
+     "on_word": "Two"
+    }
+   ]
+  },
+  {
+   "id": "sc_read_up",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Read the remainders upward: 45 = 231₄. The last remainder has been multiplied by 4 the most times.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Read the remainders from the bottom up: two, three, one. So forty five is two three one in base four."
+    },
+    {
+     "id": "s2",
+     "speak": "Here is why. Forty five is four times eleven, plus one. And eleven is four times two, plus three."
+    },
+    {
+     "id": "s3",
+     "speak": "Put the second fact into the first. Forty five is four times, open bracket, four times two plus three, close bracket, plus one."
+    },
+    {
+     "id": "s4",
+     "speak": "That is two times sixteen, plus three times four, plus one. The last remainder, two, was multiplied by four the most times, so it goes on the left."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "u0",
+       "display": "45"
+      },
+      {
+       "id": "u1",
+       "display": "= 4 × 11 + 1",
+       "note": "45 ÷ 4 = 11 remainder 1"
+      },
+      {
+       "id": "u2",
+       "display": "= 4 × (4 × 2 + 3) + 1",
+       "note": "11 ÷ 4 = 2 remainder 3"
+      },
+      {
+       "id": "u3",
+       "display": "= 2 × 16 + 3 × 4 + 1"
+      },
+      {
+       "id": "u4",
+       "display": "= 231₄",
+       "note": "remainders read upward"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "u4",
+     "on_word": "bottom"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "u1",
+     "on_word": "eleven"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "u2",
+     "on_word": "bracket"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "u3",
+     "on_word": "sixteen"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "highlight",
+     "target": "u4",
+     "on_word": "left"
+    }
+   ]
+  },
+  {
+   "id": "sc_add",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Add column by column. When a total reaches the base, carry 1: 23₄ + 12₄ = 101₄.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "To add in base four, add column by column, starting with the units, as you do in base ten."
+    },
+    {
+     "id": "s2",
+     "speak": "Units: three plus two is five. Five is one four and one, so write one and carry one to the fours column."
+    },
+    {
+     "id": "s3",
+     "speak": "Fours: two plus one, plus the carried one, is four. Four fours make one sixteen and nothing over, so write zero and carry one."
+    },
+    {
+     "id": "s4",
+     "speak": "Sixteens: only the carried one. The answer is one zero one, base four."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c16",
+       "label": "16s"
+      },
+      {
+       "id": "c4",
+       "label": "4s"
+      },
+      {
+       "id": "c1",
+       "label": "Units"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_carry",
+       "cells": [
+        "1",
+        "1",
+        ""
+       ]
+      },
+      {
+       "id": "r_a",
+       "cells": [
+        "",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "id": "r_b",
+       "cells": [
+        "+",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "id": "r_ans",
+       "cells": [
+        "1",
+        "0",
+        "1"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_a",
+     "on_word": "add"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_b",
+     "on_word": "units"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "c1",
+     "on_word": "Units"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "c4",
+     "on_word": "Fours"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "r_carry",
+     "on_word": "carried"
+    },
+    {
+     "id": "c6",
+     "segment": "s4",
+     "action": "show",
+     "target": "r_ans",
+     "on_word": "answer"
+    }
+   ]
+  },
+  {
+   "id": "sc_subtract",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "To borrow in base four, take one four, not ten: 31₄ − 12₄ = 13₄.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Subtract column by column too. Work out three one base four, minus one two base four."
+    },
+    {
+     "id": "s2",
+     "speak": "Units: one take away two will not go. Borrow one from the fours column. In base four, that one is worth four units, not ten."
+    },
+    {
+     "id": "s3",
+     "speak": "Four plus one is five units, and five minus two is three. The fours column now has two, and two minus one is one."
+    },
+    {
+     "id": "s4",
+     "speak": "The answer is one three, base four. Check in base ten: thirteen minus six is seven, and one three base four is seven."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c4",
+       "label": "4s"
+      },
+      {
+       "id": "c1",
+       "label": "Units"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_borrow",
+       "cells": [
+        "2",
+        "1 + 4 = 5"
+       ]
+      },
+      {
+       "id": "r_a",
+       "cells": [
+        "3",
+        "1"
+       ]
+      },
+      {
+       "id": "r_b",
+       "cells": [
+        "− 1",
+        "2"
+       ]
+      },
+      {
+       "id": "r_ans",
+       "cells": [
+        "1",
+        "3"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_a",
+     "on_word": "Subtract"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_b",
+     "on_word": "minus"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_borrow",
+     "on_word": "Borrow"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "c1",
+     "on_word": "units"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "r_ans",
+     "on_word": "answer"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Between two other bases, go through base ten: 1012₃ = 32, then divide by 5: 32 = 112₅.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "To change between two bases that are not ten, go through base ten. Change one zero one two base three to base five."
+    },
+    {
+     "id": "s2",
+     "speak": "First, base ten. The place values in base three are twenty seven, nine, three and one. One times twenty seven, plus zero times nine, plus one times three, plus two, is thirty two. This is the same kind of sum as the warm-up."
+    },
+    {
+     "id": "s3",
+     "speak": "Next, divide by five. Thirty two divided by five is six, remainder two. Six divided by five is one, remainder one. One divided by five is zero, remainder one."
+    },
+    {
+     "id": "s4",
+     "speak": "Read the remainders upward: one one two, base five. Check: twenty five plus five plus two is thirty two."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "1012₃ = 1 × 27 + 0 × 9 + 1 × 3 + 2 × 1",
+       "note": "to base ten"
+      },
+      {
+       "id": "w1",
+       "display": "= 32"
+      },
+      {
+       "id": "w2",
+       "display": "32 ÷ 5 = 6 remainder 2",
+       "note": "then divide by 5"
+      },
+      {
+       "id": "w3",
+       "display": "6 ÷ 5 = 1 remainder 1"
+      },
+      {
+       "id": "w4",
+       "display": "1 ÷ 5 = 0 remainder 1"
+      },
+      {
+       "id": "w5",
+       "display": "Read upward: 112₅ (check: 25 + 5 + 2 = 32)"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "through"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "thirty"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "Thirty"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "Six"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "w4",
+     "on_word": "One"
+    },
+    {
+     "id": "c6",
+     "segment": "s4",
+     "action": "show",
+     "target": "w5",
+     "on_word": "upward"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Your turn: change 312₄ to base five. Choose the last line of each stage.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. Change three one two base four to base five. The lines are set out for you."
+    },
+    {
+     "id": "s2",
+     "speak": "In each stage, you give the last line. Use a hint if you need one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "312₄ → base ten → base five"
+      },
+      {
+       "id": "f1",
+       "display": "Stage 1: 312₄ = 3 × 16 + 1 × 4 + 2 × 1 = ?"
+      },
+      {
+       "id": "f2",
+       "display": "Stage 2: divide by 5, read the remainders upward"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f0",
+     "on_word": "Change"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "enable_input",
+     "target": "f1",
+     "on_word": "last"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Remember these five points.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is what to remember. One: each column is the base times the column to its right. Two: the digits stay below the base."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: to change to base ten, multiply each digit by its place value and add. Four: to change from base ten, divide by the base again and again, and read the remainders upward."
+    },
+    {
+     "id": "s3",
+     "speak": "Five: when you add or subtract in a base, you carry and borrow the base, not ten. I will bring this back in a couple of weeks."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Each column = base × the column to its right",
+      "Digits stay below the base",
+      "To base ten: multiply by place values, then add",
+      "From base ten: divide by the base, read remainders upward",
+      "Carry and borrow the base, not ten"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "line5",
+     "on_word": "Five"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out 3 × 25 + 2 × 5 + 4.",
+    "speak": "Work out three times twenty five plus two times five plus four."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the order of operations on a sum of products, the shape of every change to base ten."
+   },
+   "hints": [
+    {
+     "display": "Which comes first, × or +?",
+     "speak": "Which comes first, times or plus ?"
+    },
+    {
+     "display": "Work out 3 × 25 and 2 × 5 first.",
+     "speak": "Work out three times twenty five and two times five first."
+    },
+    {
+     "display": "75 + 10 + 4.",
+     "speak": "Seventy five plus ten plus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply first, then add.",
+     "speak": "Not quite. Multiply first, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3 × 25 = 75 and 2 × 5 = 10.",
+     "speak": "Three times twenty five equals seventy five and two times five equals ten."
+    },
+    {
+     "display": "75 + 10 + 4 = 89.",
+     "speak": "Seventy five plus ten plus four equals eighty nine."
+    }
+   ],
+   "calculation": {
+    "expression": "3*25+2*5+4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "89"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "389",
+     "speak": "three hundred and eighty nine",
+     "correct": false,
+     "value": "389",
+     "possible_interpretations": [
+      "Possible: worked from left to right, adding before multiplying."
+     ],
+     "error_expression": "(3*25+2)*5+4"
+    },
+    {
+     "id": "o2",
+     "display": "89",
+     "speak": "eighty nine",
+     "correct": true,
+     "value": "89"
+    },
+    {
+     "id": "o3",
+     "display": "86",
+     "speak": "eighty six",
+     "correct": false,
+     "value": "86",
+     "possible_interpretations": [
+      "Possible: did the first multiplication only, then added 2, 5 and 4."
+     ],
+     "error_expression": "3*25+2+5+4"
+    },
+    {
+     "id": "o4",
+     "display": "39",
+     "speak": "thirty nine",
+     "correct": false,
+     "value": "39",
+     "possible_interpretations": [
+      "Possible: added all the numbers."
+     ],
+     "error_expression": "3+25+2+5+4"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Divide 47 by 6. What is the remainder?",
+    "speak": "Divide forty seven by six. What is the remainder?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds a whole-number quotient and remainder, the step repeated in every change from base ten."
+   },
+   "hints": [
+    {
+     "display": "How many sixes fit into 47 without going over?",
+     "speak": "How many sixes fit into forty seven without going over?"
+    },
+    {
+     "display": "6 × 7 = 42 and 6 × 8 = 48.",
+     "speak": "Six times seven equals forty two and six times eight equals forty eight."
+    },
+    {
+     "display": "47 − 42.",
+     "speak": "Forty seven minus forty two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the most sixes that fit into 47, then see what is left.",
+     "speak": "Not quite. Find the most sixes that fit into forty seven, then see what is left."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 × 7 = 42 and 6 × 8 = 48, which is too big.",
+     "speak": "Six times seven equals forty two and six times eight equals forty eight, which is too big."
+    },
+    {
+     "display": "47 − 42 = 5, so 47 ÷ 6 = 7 remainder 5.",
+     "speak": "Forty seven minus forty two equals five, so forty seven divided by six equals seven remainder five."
+    }
+   ],
+   "calculation": {
+    "expression": "47-6*7",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5",
+     "speak": "five",
+     "correct": true,
+     "value": "5"
+    },
+    {
+     "id": "o2",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "possible_interpretations": [
+      "Possible: went one six too far (6 × 8 = 48) and took 47 from 48."
+     ],
+     "error_expression": "6*8-47"
+    },
+    {
+     "id": "o3",
+     "display": "11",
+     "speak": "eleven",
+     "correct": false,
+     "value": "11",
+     "possible_interpretations": [
+      "Possible: stopped too early (6 × 6 = 36); the remainder is bigger than 6."
+     ],
+     "error_expression": "47-6*6"
+    },
+    {
+     "id": "o4",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "value": "7",
+     "possible_interpretations": [
+      "Possible: gave the whole-number answer instead of the remainder."
+     ],
+     "error_expression": "(47-5)/6"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Stage 1 of changing 312₄ to base five. 312₄ = 3 × 16 + 1 × 4 + 2 × 1 = ? Type the base-ten value.",
+    "speak": "Stage one of changing three one two base four to base five. Three one two base four equals three times sixteen plus one times four plus two times one equals what? Type the base-ten value."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last line of a change to base ten with the place values shown."
+   },
+   "hints": [
+    {
+     "display": "Work out each product first.",
+     "speak": "Work out each product first."
+    },
+    {
+     "display": "3 × 16 = 48.",
+     "speak": "Three times sixteen equals forty eight."
+    },
+    {
+     "display": "48 + 4 + 2.",
+     "speak": "Forty eight plus four plus two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its place value, then add.",
+     "speak": "Not quite. Multiply each digit by its place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3 × 16 = 48, 1 × 4 = 4, 2 × 1 = 2.",
+     "speak": "Three times sixteen equals forty eight, one times four equals four, two times one equals two."
+    },
+    {
+     "display": "48 + 4 + 2 = 54, so 312₄ = 54.",
+     "speak": "Forty eight plus four plus two equals fifty four, so three one two base four equals fifty four."
+    }
+   ],
+   "calculation": {
+    "expression": "3*16+1*4+2*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "54"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Stage 2: change 54 to base five. 54 ÷ 5 = 10 remainder 4. 10 ÷ 5 = 2 remainder 0. 2 ÷ 5 = 0 remainder 2. Read the remainders upward: ?",
+    "speak": "Stage two: change fifty four to base five. Fifty four divided by five equals ten remainder four. Ten divided by five equals two remainder zero. Two divided by five equals zero remainder two. Read the remainders upward. What is the answer?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Reads repeated-division remainders in the right order, keeping a zero remainder."
+   },
+   "hints": [
+    {
+     "display": "Which remainder is the digit on the left?",
+     "speak": "Which remainder is the digit on the left?"
+    },
+    {
+     "display": "Read from the bottom line up.",
+     "speak": "Read from the bottom line up."
+    },
+    {
+     "display": "2, then 0, then 4.",
+     "speak": "Two, then zero, then four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Read the remainders from the last one up, and keep the zero.",
+     "speak": "Not quite. Read the remainders from the last one up, and keep the zero."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Read the remainders upward: 2, 0, 4.",
+     "speak": "Read the remainders upward: two, zero, four."
+    },
+    {
+     "display": "54 = 204₅. Check: 2 × 25 + 0 × 5 + 4 = 54.",
+     "speak": "Fifty four equals two zero four base five. Check: two times twenty five plus zero times five plus four equals fifty four."
+    }
+   ],
+   "rationale": {
+    "display": "Read upward the remainders are 2, 0, 4, so 54 = 204₅; check 2 × 25 + 0 × 5 + 4 = 54.",
+    "speak": "Read upward the remainders are two, zero, four, so fifty four equals two zero four base five; check two times twenty five plus zero times five plus four equals fifty four."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "402₅",
+     "speak": "four zero two base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "24₅",
+     "speak": "two four base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the zero remainder."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "204₅",
+     "speak": "two zero four base five",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "104₅",
+     "speak": "one zero four base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote the first answer 10 and its remainder 4 side by side."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Change 1011₂ to base ten.",
+    "speak": "Change one zero one one base two to base ten."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a numeral in another base to base ten without hints."
+   },
+   "hints": [
+    {
+     "display": "Write the place values over the digits: 8, 4, 2, 1.",
+     "speak": "Write the place values over the digits: eight, four, two, one."
+    },
+    {
+     "display": "Multiply each digit by the place value above it, then add.",
+     "speak": "Multiply each digit by the place value above it, then add."
+    },
+    {
+     "display": "1 × 8 + 0 × 4 + 1 × 2 + 1 × 1.",
+     "speak": "One times eight plus zero times four plus one times two plus one times one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its own place value, then add.",
+     "speak": "Not quite. Multiply each digit by its own place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Place values: 8, 4, 2, 1.",
+     "speak": "Place values: eight, four, two, one."
+    },
+    {
+     "display": "1011₂ = 1 × 8 + 0 × 4 + 1 × 2 + 1 × 1",
+     "speak": "One zero one one base two equals one times eight plus zero times four plus one times two plus one times one"
+    },
+    {
+     "display": "= 8 + 0 + 2 + 1 = 11",
+     "speak": "Equals eight plus zero plus two plus one equals eleven"
+    }
+   ],
+   "calculation": {
+    "expression": "1*8+0*4+1*2+1*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "11"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "11",
+     "speak": "eleven",
+     "correct": true,
+     "value": "11"
+    },
+    {
+     "id": "o2",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "possible_interpretations": [
+      "Possible: added the digits and did not use the place values."
+     ],
+     "error_expression": "1+0+1+1"
+    },
+    {
+     "id": "o3",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "possible_interpretations": [
+      "Possible: paired the digits with the place values in reverse order."
+     ],
+     "error_expression": "1*8+1*4+0*2+1*1"
+    },
+    {
+     "id": "o4",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "possible_interpretations": [
+      "Possible: multiplied every digit by 2 instead of by its own place value."
+     ],
+     "error_expression": "1*2+0*2+1*2+1*2"
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Change 214₅ to base ten.",
+    "speak": "Change two one four base five to base ten."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a numeral in another base to base ten without hints."
+   },
+   "hints": [
+    {
+     "display": "Write the place values over the digits: 25, 5, 1.",
+     "speak": "Write the place values over the digits: twenty five, five, one."
+    },
+    {
+     "display": "Multiply each digit by the place value above it, then add.",
+     "speak": "Multiply each digit by the place value above it, then add."
+    },
+    {
+     "display": "2 × 25 + 1 × 5 + 4 × 1.",
+     "speak": "Two times twenty five plus one times five plus four times one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its own place value, then add.",
+     "speak": "Not quite. Multiply each digit by its own place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Place values: 25, 5, 1.",
+     "speak": "Place values: twenty five, five, one."
+    },
+    {
+     "display": "214₅ = 2 × 25 + 1 × 5 + 4 × 1",
+     "speak": "Two one four base five equals two times twenty five plus one times five plus four times one"
+    },
+    {
+     "display": "= 50 + 5 + 4 = 59",
+     "speak": "Equals fifty plus five plus four equals fifty nine"
+    }
+   ],
+   "calculation": {
+    "expression": "2*25+1*5+4*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "59"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "value": "7",
+     "possible_interpretations": [
+      "Possible: added the digits and did not use the place values."
+     ],
+     "error_expression": "2+1+4"
+    },
+    {
+     "id": "o2",
+     "display": "107",
+     "speak": "one hundred and seven",
+     "correct": false,
+     "value": "107",
+     "possible_interpretations": [
+      "Possible: paired the digits with the place values in reverse order."
+     ],
+     "error_expression": "4*25+1*5+2*1"
+    },
+    {
+     "id": "o3",
+     "display": "35",
+     "speak": "thirty five",
+     "correct": false,
+     "value": "35",
+     "possible_interpretations": [
+      "Possible: multiplied every digit by 5 instead of by its own place value."
+     ],
+     "error_expression": "2*5+1*5+4*5"
+    },
+    {
+     "id": "o4",
+     "display": "59",
+     "speak": "fifty nine",
+     "correct": true,
+     "value": "59"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Change 352₆ to base ten.",
+    "speak": "Change three five two base six to base ten."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a numeral in another base to base ten without hints."
+   },
+   "hints": [
+    {
+     "display": "Write the place values over the digits: 36, 6, 1.",
+     "speak": "Write the place values over the digits: thirty six, six, one."
+    },
+    {
+     "display": "Multiply each digit by the place value above it, then add.",
+     "speak": "Multiply each digit by the place value above it, then add."
+    },
+    {
+     "display": "3 × 36 + 5 × 6 + 2 × 1.",
+     "speak": "Three times thirty six plus five times six plus two times one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its own place value, then add.",
+     "speak": "Not quite. Multiply each digit by its own place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Place values: 36, 6, 1.",
+     "speak": "Place values: thirty six, six, one."
+    },
+    {
+     "display": "352₆ = 3 × 36 + 5 × 6 + 2 × 1",
+     "speak": "Three five two base six equals three times thirty six plus five times six plus two times one"
+    },
+    {
+     "display": "= 108 + 30 + 2 = 140",
+     "speak": "Equals one hundred and eight plus thirty plus two equals one hundred and forty"
+    }
+   ],
+   "calculation": {
+    "expression": "3*36+5*6+2*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "140"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "105",
+     "speak": "one hundred and five",
+     "correct": false,
+     "value": "105",
+     "possible_interpretations": [
+      "Possible: paired the digits with the place values in reverse order."
+     ],
+     "error_expression": "2*36+5*6+3*1"
+    },
+    {
+     "id": "o2",
+     "display": "60",
+     "speak": "sixty",
+     "correct": false,
+     "value": "60",
+     "possible_interpretations": [
+      "Possible: multiplied every digit by 6 instead of by its own place value."
+     ],
+     "error_expression": "3*6+5*6+2*6"
+    },
+    {
+     "id": "o3",
+     "display": "140",
+     "speak": "one hundred and forty",
+     "correct": true,
+     "value": "140"
+    },
+    {
+     "id": "o4",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "value": "10",
+     "possible_interpretations": [
+      "Possible: added the digits and did not use the place values."
+     ],
+     "error_expression": "3+5+2"
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Change 1202₃ to base ten.",
+    "speak": "Change one two zero two base three to base ten."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a numeral in another base to base ten without hints."
+   },
+   "hints": [
+    {
+     "display": "Write the place values over the digits: 27, 9, 3, 1.",
+     "speak": "Write the place values over the digits: twenty seven, nine, three, one."
+    },
+    {
+     "display": "Multiply each digit by the place value above it, then add.",
+     "speak": "Multiply each digit by the place value above it, then add."
+    },
+    {
+     "display": "1 × 27 + 2 × 9 + 0 × 3 + 2 × 1.",
+     "speak": "One times twenty seven plus two times nine plus zero times three plus two times one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its own place value, then add.",
+     "speak": "Not quite. Multiply each digit by its own place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Place values: 27, 9, 3, 1.",
+     "speak": "Place values: twenty seven, nine, three, one."
+    },
+    {
+     "display": "1202₃ = 1 × 27 + 2 × 9 + 0 × 3 + 2 × 1",
+     "speak": "One two zero two base three equals one times twenty seven plus two times nine plus zero times three plus two times one"
+    },
+    {
+     "display": "= 27 + 18 + 0 + 2 = 47",
+     "speak": "Equals twenty seven plus eighteen plus zero plus two equals forty seven"
+    }
+   ],
+   "calculation": {
+    "expression": "1*27+2*9+0*3+2*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "47"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "possible_interpretations": [
+      "Possible: multiplied every digit by 3 instead of by its own place value."
+     ],
+     "error_expression": "1*3+2*3+0*3+2*3"
+    },
+    {
+     "id": "o2",
+     "display": "47",
+     "speak": "forty seven",
+     "correct": true,
+     "value": "47"
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: added the digits and did not use the place values."
+     ],
+     "error_expression": "1+2+0+2"
+    },
+    {
+     "id": "o4",
+     "display": "61",
+     "speak": "sixty one",
+     "correct": false,
+     "value": "61",
+     "possible_interpretations": [
+      "Possible: paired the digits with the place values in reverse order."
+     ],
+     "error_expression": "2*27+0*9+2*3+1*1"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Change 57 to base four.",
+    "speak": "Change fifty seven to base four."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a base-ten number to another base by repeated division without hints."
+   },
+   "hints": [
+    {
+     "display": "Divide 57 by 4 and write down the remainder.",
+     "speak": "Divide fifty seven by four and write down the remainder."
+    },
+    {
+     "display": "Keep dividing the answer by 4 until the answer is 0.",
+     "speak": "Keep dividing the answer by four until the answer is zero."
+    },
+    {
+     "display": "The remainders are 1, 2, 3. Read them from the last one up.",
+     "speak": "The remainders are one, two, three. Read them from the last one up."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by the base again and again, then read the remainders from the last one up.",
+     "speak": "Not quite. Divide by the base again and again, then read the remainders from the last one up."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "57 ÷ 4 = 14 remainder 1",
+     "speak": "Fifty seven divided by four equals fourteen remainder one"
+    },
+    {
+     "display": "14 ÷ 4 = 3 remainder 2",
+     "speak": "Fourteen divided by four equals three remainder two"
+    },
+    {
+     "display": "3 ÷ 4 = 0 remainder 3",
+     "speak": "Three divided by four equals zero remainder three"
+    },
+    {
+     "display": "Read the remainders upward: 321₄.",
+     "speak": "Read the remainders upward: three two one base four."
+    },
+    {
+     "display": "Check: 3 × 16 + 2 × 4 + 1 × 1 = 57.",
+     "speak": "Check: three times sixteen plus two times four plus one times one equals fifty seven."
+    }
+   ],
+   "rationale": {
+    "display": "Repeated division by 4 gives the remainders 1, 2, 3; read upward they give 321₄, and 321₄ = 57.",
+    "speak": "Repeated division by four gives the remainders one, two, three; read upward they give three two one base four, and three two one base four equals fifty seven."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "321₄",
+     "speak": "three two one base four",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "123₄",
+     "speak": "one two three base four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "32₄",
+     "speak": "three two base four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first remainder."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "1113₄",
+     "speak": "one one one three base four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed each digit of 57 to base 4 on its own."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Change 50 to base three.",
+    "speak": "Change fifty to base three."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a base-ten number to another base by repeated division without hints."
+   },
+   "hints": [
+    {
+     "display": "Divide 50 by 3 and write down the remainder.",
+     "speak": "Divide fifty by three and write down the remainder."
+    },
+    {
+     "display": "Keep dividing the answer by 3 until the answer is 0.",
+     "speak": "Keep dividing the answer by three until the answer is zero."
+    },
+    {
+     "display": "The remainders are 2, 1, 2, 1. Read them from the last one up.",
+     "speak": "The remainders are two, one, two, one. Read them from the last one up."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by the base again and again, then read the remainders from the last one up.",
+     "speak": "Not quite. Divide by the base again and again, then read the remainders from the last one up."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "50 ÷ 3 = 16 remainder 2",
+     "speak": "Fifty divided by three equals sixteen remainder two"
+    },
+    {
+     "display": "16 ÷ 3 = 5 remainder 1",
+     "speak": "Sixteen divided by three equals five remainder one"
+    },
+    {
+     "display": "5 ÷ 3 = 1 remainder 2",
+     "speak": "Five divided by three equals one remainder two"
+    },
+    {
+     "display": "1 ÷ 3 = 0 remainder 1",
+     "speak": "One divided by three equals zero remainder one"
+    },
+    {
+     "display": "Read the remainders upward: 1212₃.",
+     "speak": "Read the remainders upward: one two one two base three."
+    },
+    {
+     "display": "Check: 1 × 27 + 2 × 9 + 1 × 3 + 2 × 1 = 50.",
+     "speak": "Check: one times twenty seven plus two times nine plus one times three plus two times one equals fifty."
+    }
+   ],
+   "rationale": {
+    "display": "Repeated division by 3 gives the remainders 2, 1, 2, 1; read upward they give 1212₃, and 1212₃ = 50.",
+    "speak": "Repeated division by three gives the remainders two, one, two, one; read upward they give one two one two base three, and one two one two base three equals fifty."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2121₃",
+     "speak": "two one two one base three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "121₃",
+     "speak": "one two one base three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first remainder."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "120₃",
+     "speak": "one two zero base three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed each digit of 50 to base 3 on its own."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "1212₃",
+     "speak": "one two one two base three",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Change 94 to base five.",
+    "speak": "Change ninety four to base five."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a base-ten number to another base by repeated division without hints."
+   },
+   "hints": [
+    {
+     "display": "Divide 94 by 5 and write down the remainder.",
+     "speak": "Divide ninety four by five and write down the remainder."
+    },
+    {
+     "display": "Keep dividing the answer by 5 until the answer is 0.",
+     "speak": "Keep dividing the answer by five until the answer is zero."
+    },
+    {
+     "display": "The remainders are 4, 3, 3. Read them from the last one up.",
+     "speak": "The remainders are four, three, three. Read them from the last one up."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by the base again and again, then read the remainders from the last one up.",
+     "speak": "Not quite. Divide by the base again and again, then read the remainders from the last one up."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "94 ÷ 5 = 18 remainder 4",
+     "speak": "Ninety four divided by five equals eighteen remainder four"
+    },
+    {
+     "display": "18 ÷ 5 = 3 remainder 3",
+     "speak": "Eighteen divided by five equals three remainder three"
+    },
+    {
+     "display": "3 ÷ 5 = 0 remainder 3",
+     "speak": "Three divided by five equals zero remainder three"
+    },
+    {
+     "display": "Read the remainders upward: 334₅.",
+     "speak": "Read the remainders upward: three three four base five."
+    },
+    {
+     "display": "Check: 3 × 25 + 3 × 5 + 4 × 1 = 94.",
+     "speak": "Check: three times twenty five plus three times five plus four times one equals ninety four."
+    }
+   ],
+   "rationale": {
+    "display": "Repeated division by 5 gives the remainders 4, 3, 3; read upward they give 334₅, and 334₅ = 94.",
+    "speak": "Repeated division by five gives the remainders four, three, three; read upward they give three three four base five, and three three four base five equals ninety four."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "33₅",
+     "speak": "three three base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first remainder."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "144₅",
+     "speak": "one four four base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed each digit of 94 to base 5 on its own."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "334₅",
+     "speak": "three three four base five",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "433₅",
+     "speak": "four three three base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Change 100 to base eight.",
+    "speak": "Change one hundred to base eight."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Changes a base-ten number to another base by repeated division without hints."
+   },
+   "hints": [
+    {
+     "display": "Divide 100 by 8 and write down the remainder.",
+     "speak": "Divide one hundred by eight and write down the remainder."
+    },
+    {
+     "display": "Keep dividing the answer by 8 until the answer is 0.",
+     "speak": "Keep dividing the answer by eight until the answer is zero."
+    },
+    {
+     "display": "The remainders are 4, 4, 1. Read them from the last one up.",
+     "speak": "The remainders are four, four, one. Read them from the last one up."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by the base again and again, then read the remainders from the last one up.",
+     "speak": "Not quite. Divide by the base again and again, then read the remainders from the last one up."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "100 ÷ 8 = 12 remainder 4",
+     "speak": "One hundred divided by eight equals twelve remainder four"
+    },
+    {
+     "display": "12 ÷ 8 = 1 remainder 4",
+     "speak": "Twelve divided by eight equals one remainder four"
+    },
+    {
+     "display": "1 ÷ 8 = 0 remainder 1",
+     "speak": "One divided by eight equals zero remainder one"
+    },
+    {
+     "display": "Read the remainders upward: 144₈.",
+     "speak": "Read the remainders upward: one four four base eight."
+    },
+    {
+     "display": "Check: 1 × 64 + 4 × 8 + 4 × 1 = 100.",
+     "speak": "Check: one times sixty four plus four times eight plus four times one equals one hundred."
+    }
+   ],
+   "rationale": {
+    "display": "Repeated division by 8 gives the remainders 4, 4, 1; read upward they give 144₈, and 144₈ = 100.",
+    "speak": "Repeated division by eight gives the remainders four, four, one; read upward they give one four four base eight, and one four four base eight equals one hundred."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "100₈",
+     "speak": "one zero zero base eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: copied the digits of 100 as they are, without changing the base."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "144₈",
+     "speak": "one four four base eight",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "441₈",
+     "speak": "four four one base eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "14₈",
+     "speak": "one four base eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first remainder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Chinedu changes 39 to base four. Every line should equal line 1, and the last line gives the digits. Which line has the first error?",
+    "speak": "Chinedu changes thirty nine to base four. Every line should equal line one, and the last line gives the digits. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a change from base ten written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check each division by 4, then check which number each remainder is multiplied by.",
+     "speak": "Check each division by four, then check which number each remainder is multiplied by."
+    },
+    {
+     "display": "Line 4 puts the first remainder, 3, in the biggest column. In line 3 the 2 is multiplied by 4 twice, so it belongs with 16.",
+     "speak": "Line four puts the first remainder, three, in the biggest column. In line three the two is multiplied by four twice, so it belongs with sixteen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Lines 2 and 3 match the divisions 39 ÷ 4 = 9 remainder 3 and 9 ÷ 4 = 2 remainder 1.",
+     "speak": "Lines two and three match the divisions thirty nine divided by four equals nine remainder three and nine divided by four equals two remainder one."
+    },
+    {
+     "display": "Line 3 multiplies the 2 by 4 twice, so 2 goes with 16, and the 3 stays in the units.",
+     "speak": "Line three multiplies the two by four twice, so two goes with sixteen, and the three stays in the units."
+    },
+    {
+     "display": "Line 4 should be 2 × 16 + 1 × 4 + 3 = 39. It wrote 3 × 16 + 1 × 4 + 2 = 54, so line 4 is the first error.",
+     "speak": "Line four should be two times sixteen plus one times four plus three equals thirty nine. It wrote three times sixteen plus one times four plus two equals fifty four, so line four is the first error."
+    },
+    {
+     "display": "39 = 213₄.",
+     "speak": "Thirty nine equals two one three base four."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 4,
+   "steps": [
+    {
+     "display": "39",
+     "speak": "Thirty nine",
+     "expr": "39"
+    },
+    {
+     "display": "= 4 × 9 + 3",
+     "speak": "Equals four times nine plus three",
+     "expr": "4*9+3"
+    },
+    {
+     "display": "= 4 × (4 × 2 + 1) + 3",
+     "speak": "Equals four times open bracket four times two plus one close bracket plus three",
+     "expr": "4*(4*2+1)+3"
+    },
+    {
+     "display": "= 3 × 16 + 1 × 4 + 2",
+     "speak": "Equals three times sixteen plus one times four plus two",
+     "expr": "3*16+1*4+2"
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Bisi changes 63 to base five. Every line should equal line 1, and the last line gives the digits. Which line has the first error?",
+    "speak": "Bisi changes sixty three to base five. Every line should equal line one, and the last line gives the digits. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a change from base ten written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check each division by 5, then check which number each remainder is multiplied by.",
+     "speak": "Check each division by five, then check which number each remainder is multiplied by."
+    },
+    {
+     "display": "Line 4 uses 10 for the third place value. In base five it is 5 × 5 = 25, not 5 + 5.",
+     "speak": "Line four uses ten for the third place value. In base five it is five times five equals twenty five, not five plus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Lines 2 and 3 match the divisions 63 ÷ 5 = 12 remainder 3 and 12 ÷ 5 = 2 remainder 2.",
+     "speak": "Lines two and three match the divisions sixty three divided by five equals twelve remainder three and twelve divided by five equals two remainder two."
+    },
+    {
+     "display": "In line 3 the first 2 is multiplied by 5 twice: 5 × 5 = 25.",
+     "speak": "In line three the first two is multiplied by five twice: five times five equals twenty five."
+    },
+    {
+     "display": "Line 4 should be 2 × 25 + 2 × 5 + 3 = 63. Using 10 gives 33, so line 4 is the first error.",
+     "speak": "Line four should be two times twenty five plus two times five plus three equals sixty three. Using ten gives thirty three, so line four is the first error."
+    },
+    {
+     "display": "63 = 223₅.",
+     "speak": "Sixty three equals two two three base five."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 4,
+   "steps": [
+    {
+     "display": "63",
+     "speak": "Sixty three",
+     "expr": "63"
+    },
+    {
+     "display": "= 5 × 12 + 3",
+     "speak": "Equals five times twelve plus three",
+     "expr": "5*12+3"
+    },
+    {
+     "display": "= 5 × (5 × 2 + 2) + 3",
+     "speak": "Equals five times open bracket five times two plus two close bracket plus three",
+     "expr": "5*(5*2+2)+3"
+    },
+    {
+     "display": "= 2 × 10 + 2 × 5 + 3",
+     "speak": "Equals two times ten plus two times five plus three",
+     "expr": "2*10+2*5+3"
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Emeka changes 47 to base six. Every line should equal line 1, and the last line gives the digits. Which line has the first error?",
+    "speak": "Emeka changes forty seven to base six. Every line should equal line one, and the last line gives the digits. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a change from base ten written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check each division by 6, then check which number each remainder is multiplied by.",
+     "speak": "Check each division by six, then check which number each remainder is multiplied by."
+    },
+    {
+     "display": "Line 3 swaps the remainders. 7 ÷ 6 = 1 remainder 1, so the bracket is 6 × 1 + 1, and the 5 stays outside.",
+     "speak": "Line three swaps the remainders. Seven divided by six equals one remainder one, so the bracket is six times one plus one, and the five stays outside."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is right: 47 ÷ 6 = 7 remainder 5, so 47 = 6 × 7 + 5.",
+     "speak": "Line two is right: forty seven divided by six equals seven remainder five, so forty seven equals six times seven plus five."
+    },
+    {
+     "display": "Line 3 should replace 7 with 6 × 1 + 1, because 7 ÷ 6 = 1 remainder 1.",
+     "speak": "Line three should replace seven with six times one plus one, because seven divided by six equals one remainder one."
+    },
+    {
+     "display": "Line 3 put the 5 inside the bracket and the 1 outside. That gives 67, so line 3 is the first error.",
+     "speak": "Line three put the five inside the bracket and the one outside. That gives sixty seven, so line three is the first error."
+    },
+    {
+     "display": "The right last line is 1 × 36 + 1 × 6 + 5 = 47, so 47 = 115₆.",
+     "speak": "The right last line is one times thirty six plus one times six plus five equals forty seven, so forty seven equals one one five base six."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "47",
+     "speak": "Forty seven",
+     "expr": "47"
+    },
+    {
+     "display": "= 6 × 7 + 5",
+     "speak": "Equals six times seven plus five",
+     "expr": "6*7+5"
+    },
+    {
+     "display": "= 6 × (6 × 1 + 5) + 1",
+     "speak": "Equals six times open bracket six times one plus five close bracket plus one",
+     "expr": "6*(6*1+5)+1"
+    },
+    {
+     "display": "= 1 × 36 + 5 × 6 + 1",
+     "speak": "Equals one times thirty six plus five times six plus one",
+     "expr": "1*36+5*6+1"
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Halima changes 58 to base seven. Every line should equal line 1, and the last line gives the digits. Which line has the first error?",
+    "speak": "Halima changes fifty eight to base seven. Every line should equal line one, and the last line gives the digits. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a change from base ten written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check each division by 7, then check which number each remainder is multiplied by.",
+     "speak": "Check each division by seven, then check which number each remainder is multiplied by."
+    },
+    {
+     "display": "Line 2 stops at 7 sevens, but 7 × 8 = 56 also fits into 58. 58 ÷ 7 = 8 remainder 2.",
+     "speak": "Line two stops at seven sevens, but seven times eight equals fifty six also fits into fifty eight. Fifty eight divided by seven equals eight remainder two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "7 × 7 + 2 = 51, not 58, so line 2 is the first error.",
+     "speak": "Seven times seven plus two equals fifty one, not fifty eight, so line two is the first error."
+    },
+    {
+     "display": "58 ÷ 7 = 8 remainder 2, so line 2 should be 7 × 8 + 2.",
+     "speak": "Fifty eight divided by seven equals eight remainder two, so line two should be seven times eight plus two."
+    },
+    {
+     "display": "8 ÷ 7 = 1 remainder 1, so the next line is 7 × (7 × 1 + 1) + 2.",
+     "speak": "Eight divided by seven equals one remainder one, so the next line is seven times open bracket seven times one plus one close bracket plus two."
+    },
+    {
+     "display": "That is 1 × 49 + 1 × 7 + 2 = 58, so 58 = 112₇.",
+     "speak": "That is one times forty nine plus one times seven plus two equals fifty eight, so fifty eight equals one one two base seven."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "58",
+     "speak": "Fifty eight",
+     "expr": "58"
+    },
+    {
+     "display": "= 7 × 7 + 2",
+     "speak": "Equals seven times seven plus two",
+     "expr": "7*7+2"
+    },
+    {
+     "display": "= 7 × (7 × 1 + 0) + 2",
+     "speak": "Equals seven times open bracket seven times one plus zero close bracket plus two",
+     "expr": "7*(7*1+0)+2"
+    },
+    {
+     "display": "= 1 × 49 + 0 × 7 + 2",
+     "speak": "Equals one times forty nine plus zero times seven plus two",
+     "expr": "1*49+0*7+2"
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Work out 243₅ + 132₅. Give the answer in base five.",
+    "speak": "Work out two four three base five plus one three two base five. Give the answer in base five."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two numerals in the same base, carrying or borrowing the base, without hints."
+   },
+   "hints": [
+    {
+     "display": "Start with the units column.",
+     "speak": "Start with the units column."
+    },
+    {
+     "display": "Each time a column total reaches 5, write what is over 5 and carry 1.",
+     "speak": "Each time a column total reaches five, write what is over five and carry one."
+    },
+    {
+     "display": "Units: 3 + 2 = 5, which is one 5 and 0 over. Write 0, carry 1.",
+     "speak": "Units: three plus two equals five, which is one five and zero over. Write zero, carry one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add column by column and carry 1 each time a total reaches 5.",
+     "speak": "Not quite. Add column by column and carry one each time a total reaches five."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Units: 3 + 2 = 5, which is one 5 and 0 over. Write 0, carry 1.",
+     "speak": "Units: three plus two equals five, which is one five and zero over. Write zero, carry one."
+    },
+    {
+     "display": "Fives column: 4 + 3 + 1 = 8, which is one 5 and 3 over. Write 3, carry 1.",
+     "speak": "Fives column: four plus three plus one equals eight, which is one five and three over. Write three, carry one."
+    },
+    {
+     "display": "Twenty fives column: 2 + 1 + 1 = 4. Write 4.",
+     "speak": "Twenty fives column: two plus one plus one equals four. Write four."
+    },
+    {
+     "display": "Answer: 430₅. Check in base ten: 73 + 42 = 115, and 430₅ = 115.",
+     "speak": "Answer: four three zero base five. Check in base ten: seventy three plus forty two equals one hundred and fifteen, and four three zero base five equals one hundred and fifteen."
+    }
+   ],
+   "rationale": {
+    "display": "243₅ = 73 and 132₅ = 42; 73 + 42 = 115 = 430₅.",
+    "speak": "Two four three base five equals seventy three and one three two base five equals forty two; seventy three plus forty two equals one hundred and fifteen equals four three zero base five."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "430₅",
+     "speak": "four three zero base five",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "375₅",
+     "speak": "three seven five base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added as in base ten, carrying at ten."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "330₅",
+     "speak": "three three zero base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the last carry."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "420₅",
+     "speak": "four two zero base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first carry."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Work out 412₅ − 143₅. Give the answer in base five.",
+    "speak": "Work out four one two base five minus one four three base five. Give the answer in base five."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two numerals in the same base, carrying or borrowing the base, without hints."
+   },
+   "hints": [
+    {
+     "display": "Start with the units column.",
+     "speak": "Start with the units column."
+    },
+    {
+     "display": "When the top digit is too small, borrow one 5 from the next column.",
+     "speak": "When the top digit is too small, borrow one five from the next column."
+    },
+    {
+     "display": "Units: 2 is less than 3. Borrow one 5: 2 + 5 = 7, and 7 − 3 = 4. The next digit goes down by 1.",
+     "speak": "Units: two is less than three. Borrow one five: two plus five equals seven, and seven minus three equals four. The next digit goes down by one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. When you borrow, you borrow one 5, and the next digit goes down by 1.",
+     "speak": "Not quite. When you borrow, you borrow one five, and the next digit goes down by one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Units: 2 is less than 3. Borrow one 5: 2 + 5 = 7, and 7 − 3 = 4. The next digit goes down by 1.",
+     "speak": "Units: two is less than three. Borrow one five: two plus five equals seven, and seven minus three equals four. The next digit goes down by one."
+    },
+    {
+     "display": "Fives column: after lending, the 1 is now 0. 0 is less than 4. Borrow one 5: 0 + 5 = 5, and 5 − 4 = 1. The next digit goes down by 1.",
+     "speak": "Fives column: after lending, the one is now zero. Zero is less than four. Borrow one five: zero plus five equals five, and five minus four equals one. The next digit goes down by one."
+    },
+    {
+     "display": "Twenty fives column: after lending, the 4 is now 3. 3 − 1 = 2.",
+     "speak": "Twenty fives column: after lending, the four is now three. Three minus one equals two."
+    },
+    {
+     "display": "Answer: 214₅. Check in base ten: 107 − 48 = 59, and 214₅ = 59.",
+     "speak": "Answer: two one four base five. Check in base ten: one hundred and seven minus forty eight equals fifty nine, and two one four base five equals fifty nine."
+    }
+   ],
+   "rationale": {
+    "display": "412₅ = 107 and 143₅ = 48; 107 − 48 = 59 = 214₅.",
+    "speak": "Four one two base five equals one hundred and seven and one four three base five equals forty eight; one hundred and seven minus forty eight equals fifty nine equals two one four base five."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "269₅",
+     "speak": "two six nine base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted as in base ten, borrowing ten."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "331₅",
+     "speak": "three three one base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the smaller digit from the larger in each column."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "324₅",
+     "speak": "three two four base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not reduce the next digit after borrowing from it."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "214₅",
+     "speak": "two one four base five",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Work out 321₄ − 132₄. Give the answer in base four.",
+    "speak": "Work out three two one base four minus one three two base four. Give the answer in base four."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two numerals in the same base, carrying or borrowing the base, without hints."
+   },
+   "hints": [
+    {
+     "display": "Start with the units column.",
+     "speak": "Start with the units column."
+    },
+    {
+     "display": "When the top digit is too small, borrow one 4 from the next column.",
+     "speak": "When the top digit is too small, borrow one four from the next column."
+    },
+    {
+     "display": "Units: 1 is less than 2. Borrow one 4: 1 + 4 = 5, and 5 − 2 = 3. The next digit goes down by 1.",
+     "speak": "Units: one is less than two. Borrow one four: one plus four equals five, and five minus two equals three. The next digit goes down by one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. When you borrow, you borrow one 4, and the next digit goes down by 1.",
+     "speak": "Not quite. When you borrow, you borrow one four, and the next digit goes down by one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Units: 1 is less than 2. Borrow one 4: 1 + 4 = 5, and 5 − 2 = 3. The next digit goes down by 1.",
+     "speak": "Units: one is less than two. Borrow one four: one plus four equals five, and five minus two equals three. The next digit goes down by one."
+    },
+    {
+     "display": "Fours column: after lending, the 2 is now 1. 1 is less than 3. Borrow one 4: 1 + 4 = 5, and 5 − 3 = 2. The next digit goes down by 1.",
+     "speak": "Fours column: after lending, the two is now one. One is less than three. Borrow one four: one plus four equals five, and five minus three equals two. The next digit goes down by one."
+    },
+    {
+     "display": "Sixteens column: after lending, the 3 is now 2. 2 − 1 = 1.",
+     "speak": "Sixteens column: after lending, the three is now two. Two minus one equals one."
+    },
+    {
+     "display": "Answer: 123₄. Check in base ten: 57 − 30 = 27, and 123₄ = 27.",
+     "speak": "Answer: one two three base four. Check in base ten: fifty seven minus thirty equals twenty seven, and one two three base four equals twenty seven."
+    }
+   ],
+   "rationale": {
+    "display": "321₄ = 57 and 132₄ = 30; 57 − 30 = 27 = 123₄.",
+    "speak": "Three two one base four equals fifty seven and one three two base four equals thirty; fifty seven minus thirty equals twenty seven equals one two three base four."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "211₄",
+     "speak": "two one one base four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the smaller digit from the larger in each column."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "233₄",
+     "speak": "two three three base four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not reduce the next digit after borrowing from it."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "123₄",
+     "speak": "one two three base four",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "189₄",
+     "speak": "one eight nine base four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted as in base ten, borrowing ten."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Work out 254₆ + 133₆. Give the answer in base six.",
+    "speak": "Work out two five four base six plus one three three base six. Give the answer in base six."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two numerals in the same base, carrying or borrowing the base, without hints."
+   },
+   "hints": [
+    {
+     "display": "Start with the units column.",
+     "speak": "Start with the units column."
+    },
+    {
+     "display": "Each time a column total reaches 6, write what is over 6 and carry 1.",
+     "speak": "Each time a column total reaches six, write what is over six and carry one."
+    },
+    {
+     "display": "Units: 4 + 3 = 7, which is one 6 and 1 over. Write 1, carry 1.",
+     "speak": "Units: four plus three equals seven, which is one six and one over. Write one, carry one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add column by column and carry 1 each time a total reaches 6.",
+     "speak": "Not quite. Add column by column and carry one each time a total reaches six."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Units: 4 + 3 = 7, which is one 6 and 1 over. Write 1, carry 1.",
+     "speak": "Units: four plus three equals seven, which is one six and one over. Write one, carry one."
+    },
+    {
+     "display": "Sixes column: 5 + 3 + 1 = 9, which is one 6 and 3 over. Write 3, carry 1.",
+     "speak": "Sixes column: five plus three plus one equals nine, which is one six and three over. Write three, carry one."
+    },
+    {
+     "display": "Thirty sixes column: 2 + 1 + 1 = 4. Write 4.",
+     "speak": "Thirty sixes column: two plus one plus one equals four. Write four."
+    },
+    {
+     "display": "Answer: 431₆. Check in base ten: 106 + 57 = 163, and 431₆ = 163.",
+     "speak": "Answer: four three one base six. Check in base ten: one hundred and six plus fifty seven equals one hundred and sixty three, and four three one base six equals one hundred and sixty three."
+    }
+   ],
+   "rationale": {
+    "display": "254₆ = 106 and 133₆ = 57; 106 + 57 = 163 = 431₆.",
+    "speak": "Two five four base six equals one hundred and six and one three three base six equals fifty seven; one hundred and six plus fifty seven equals one hundred and sixty three equals four three one base six."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "421₆",
+     "speak": "four two one base six",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first carry."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "431₆",
+     "speak": "four three one base six",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "387₆",
+     "speak": "three eight seven base six",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added as in base ten, carrying at ten."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "331₆",
+     "speak": "three three one base six",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the last carry."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Change 2013₄ to base ten. Type your answer.",
+    "speak": "Change two zero one three base four to base ten. Type your answer."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Changes a base-four numeral to base ten some weeks after the lesson, typing the answer."
+   },
+   "hints": [
+    {
+     "display": "Place values: 64, 16, 4, 1.",
+     "speak": "Place values: sixty four, sixteen, four, one."
+    },
+    {
+     "display": "Pair each digit with its place value.",
+     "speak": "Pair each digit with its place value."
+    },
+    {
+     "display": "2 × 64 + 0 × 16 + 1 × 4 + 3 × 1.",
+     "speak": "Two times sixty four plus zero times sixteen plus one times four plus three times one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its own place value, then add.",
+     "speak": "Not quite. Multiply each digit by its own place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2013₄ = 2 × 64 + 0 × 16 + 1 × 4 + 3 × 1",
+     "speak": "Two zero one three base four equals two times sixty four plus zero times sixteen plus one times four plus three times one"
+    },
+    {
+     "display": "= 128 + 0 + 4 + 3 = 135",
+     "speak": "Equals one hundred and twenty eight plus zero plus four plus three equals one hundred and thirty five"
+    }
+   ],
+   "calculation": {
+    "expression": "2*64+0*16+1*4+3*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "135"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Change 1101₂ to base five.",
+    "speak": "Change one one zero one base two to base five."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Changes between two bases other than ten by going through base ten, some weeks after the lesson."
+   },
+   "hints": [
+    {
+     "display": "First change 1101₂ to base ten.",
+     "speak": "First change one one zero one base two to base ten."
+    },
+    {
+     "display": "1101₂ = 8 + 4 + 0 + 1 = 13.",
+     "speak": "One one zero one base two equals eight plus four plus zero plus one equals thirteen."
+    },
+    {
+     "display": "13 ÷ 5 = 2 remainder 3.",
+     "speak": "Thirteen divided by five equals two remainder three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Change to base ten first, then divide by 5.",
+     "speak": "Not quite. Change to base ten first, then divide by five."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "1101₂ = 1 × 8 + 1 × 4 + 0 × 2 + 1 × 1 = 13.",
+     "speak": "One one zero one base two equals one times eight plus one times four plus zero times two plus one times one equals thirteen."
+    },
+    {
+     "display": "13 ÷ 5 = 2 remainder 3; 2 ÷ 5 = 0 remainder 2.",
+     "speak": "Thirteen divided by five equals two remainder three; two divided by five equals zero remainder two."
+    },
+    {
+     "display": "Read upward: 23₅. Check: 2 × 5 + 3 = 13.",
+     "speak": "Read upward: two three base five. Check: two times five plus three equals thirteen."
+    }
+   ],
+   "rationale": {
+    "display": "1101₂ = 13, and 13 = 2 × 5 + 3 = 23₅.",
+    "speak": "One one zero one base two equals thirteen, and thirteen equals two times five plus three equals two three base five."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "32₅",
+     "speak": "three two base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "13₅",
+     "speak": "one three base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: stopped at the base-ten value 13 and wrote it as a base-five numeral."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "3₅",
+     "speak": "three base five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the last remainder."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "23₅",
+     "speak": "two three base five",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 1,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which of these digit strings cannot be a numeral in base six?",
+    "speak": "Which of these digit strings cannot be a numeral in base six?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Recognises that a base-six numeral uses only the digits 0 to 5."
+   },
+   "hints": [
+    {
+     "display": "Which digits can a base-six numeral use?",
+     "speak": "Which digits can a base-six numeral use?"
+    },
+    {
+     "display": "The digits stop one below the base.",
+     "speak": "The digits stop one below the base."
+    },
+    {
+     "display": "Look for a digit that is 6 or more.",
+     "speak": "Look for a digit that is six or more."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Base six uses only the digits 0, 1, 2, 3, 4 and 5.",
+     "speak": "Not quite. Base six uses only the digits zero, one, two, three, four and five."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Base six uses the digits 0 to 5. Six of anything makes one of the next column.",
+     "speak": "Base six uses the digits zero to five. Six of anything makes one of the next column."
+    },
+    {
+     "display": "3260 has the digit 6, so it cannot be a base-six numeral.",
+     "speak": "Three two six zero has the digit six, so it cannot be a base-six numeral."
+    },
+    {
+     "display": "5104, 4031 and 1011 use only digits from 0 to 5, so each of them can be.",
+     "speak": "Five one zero four, four zero three one and one zero one one use only digits from zero to five, so each of them can be."
+    }
+   ],
+   "rationale": {
+    "display": "A base-six numeral uses only 0 to 5; 3260 contains 6.",
+    "speak": "A base-six numeral uses only zero to five; three two six zero contains six."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5104",
+     "speak": "five one zero four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks the digit 5 is too big for base six."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "3260",
+     "speak": "three two six zero",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "4031",
+     "speak": "four zero three one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks the digit 0 cannot be used in a base other than ten."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "1011",
+     "speak": "one zero one one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks a numeral made only of 0s and 1s must be in base two."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In a school computer club, a row of lights shows a number in base two: on, on, off, off, on, off. That is 110010₂. What is the number in base ten?",
+    "speak": "In a school computer club, a row of lights shows a number in base two: on, on, off, off, on, off. That is one one zero zero one zero base two. What is the number in base ten?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Reads a base-two numeral shown as a row of lights and changes it to base ten."
+   },
+   "hints": [
+    {
+     "display": "Write the place values over the digits: 32, 16, 8, 4, 2, 1.",
+     "speak": "Write the place values over the digits: thirty two, sixteen, eight, four, two, one."
+    },
+    {
+     "display": "Multiply each digit by the place value above it, then add.",
+     "speak": "Multiply each digit by the place value above it, then add."
+    },
+    {
+     "display": "1 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1.",
+     "speak": "One times thirty two plus one times sixteen plus zero times eight plus zero times four plus one times two plus zero times one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each digit by its own place value, then add.",
+     "speak": "Not quite. Multiply each digit by its own place value, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Place values: 32, 16, 8, 4, 2, 1.",
+     "speak": "Place values: thirty two, sixteen, eight, four, two, one."
+    },
+    {
+     "display": "110010₂ = 1 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1",
+     "speak": "One one zero zero one zero base two equals one times thirty two plus one times sixteen plus zero times eight plus zero times four plus one times two plus zero times one"
+    },
+    {
+     "display": "= 32 + 16 + 0 + 0 + 2 + 0 = 50",
+     "speak": "Equals thirty two plus sixteen plus zero plus zero plus two plus zero equals fifty"
+    }
+   ],
+   "calculation": {
+    "expression": "1*32+1*16+0*8+0*4+1*2+0*1",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "50"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "possible_interpretations": [
+      "Possible: multiplied every digit by 2 instead of by its own place value."
+     ],
+     "error_expression": "1*2+1*2+0*2+0*2+1*2+0*2"
+    },
+    {
+     "id": "o2",
+     "display": "50",
+     "speak": "fifty",
+     "correct": true,
+     "value": "50"
+    },
+    {
+     "id": "o3",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "possible_interpretations": [
+      "Possible: added the digits and did not use the place values."
+     ],
+     "error_expression": "1+1+0+0+1+0"
+    },
+    {
+     "id": "o4",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": false,
+     "value": "19",
+     "possible_interpretations": [
+      "Possible: paired the digits with the place values in reverse order."
+     ],
+     "error_expression": "0*32+1*16+0*8+0*4+1*2+1*1"
+    }
+   ]
+  },
+  {
+   "id": "q_r5",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "There are 7 days in a week. A school term lasts 75 days. Write 75 in base seven.",
+    "speak": "There are seven days in a week. A school term lasts seventy five days. Write seventy five in base seven."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Uses repeated division in a new context (weeks and days) to write a number in base seven."
+   },
+   "hints": [
+    {
+     "display": "Divide 75 by 7 and write down the remainder.",
+     "speak": "Divide seventy five by seven and write down the remainder."
+    },
+    {
+     "display": "Keep dividing the answer by 7 until the answer is 0.",
+     "speak": "Keep dividing the answer by seven until the answer is zero."
+    },
+    {
+     "display": "The remainders are 5, 3, 1. Read them from the last one up.",
+     "speak": "The remainders are five, three, one. Read them from the last one up."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by the base again and again, then read the remainders from the last one up.",
+     "speak": "Not quite. Divide by the base again and again, then read the remainders from the last one up."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "75 ÷ 7 = 10 remainder 5",
+     "speak": "Seventy five divided by seven equals ten remainder five"
+    },
+    {
+     "display": "10 ÷ 7 = 1 remainder 3",
+     "speak": "Ten divided by seven equals one remainder three"
+    },
+    {
+     "display": "1 ÷ 7 = 0 remainder 1",
+     "speak": "One divided by seven equals zero remainder one"
+    },
+    {
+     "display": "Read the remainders upward: 135₇.",
+     "speak": "Read the remainders upward: one three five base seven."
+    },
+    {
+     "display": "Check: 1 × 49 + 3 × 7 + 5 × 1 = 75.",
+     "speak": "Check: one times forty nine plus three times seven plus five times one equals seventy five."
+    }
+   ],
+   "rationale": {
+    "display": "Repeated division by 7 gives the remainders 5, 3, 1; read upward they give 135₇, and 135₇ = 75.",
+    "speak": "Repeated division by seven gives the remainders five, three, one; read upward they give one three five base seven, and one three five base seven equals seventy five."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "135₇",
+     "speak": "one three five base seven",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "531₇",
+     "speak": "five three one base seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the remainders from the top down."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "105₇",
+     "speak": "one zero five base seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 10 weeks and 5 days side by side, but 10 is not one base-seven digit."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "13₇",
+     "speak": "one three base seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first remainder."
+     ]
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Change to base ten",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Change from base ten",
+   "stage": 4,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Add or subtract in a base",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_place_numbers",
+   "representation": "numbers_first",
+   "targets_scene": "sc_place",
+   "scene": {
+    "id": "sc_rp_place_numbers",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Base ten: 345 = 3 × 100 + 4 × 10 + 5. Base four multiplies by 4, not 10: 1, 4, 16, 64.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start with base ten, which you already use. Three hundred and forty five is three hundreds, four tens and five units."
+     },
+     {
+      "id": "s2",
+      "speak": "Each column is ten times the one to its right: one, ten, a hundred, a thousand."
+     },
+     {
+      "id": "s3",
+      "speak": "Base four does the same thing with four. One, then four, then four times four, which is sixteen, then four times sixteen, which is sixty four."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_ten",
+        "label": "Base ten columns"
+       },
+       {
+        "id": "c_four",
+        "label": "Base four columns"
+       }
+      ],
+      "rows": [
+       {
+        "id": "p1",
+        "cells": [
+         "1",
+         "1"
+        ]
+       },
+       {
+        "id": "p2",
+        "cells": [
+         "10",
+         "4"
+        ]
+       },
+       {
+        "id": "p3",
+        "cells": [
+         "100",
+         "16"
+        ]
+       },
+       {
+        "id": "p4",
+        "cells": [
+         "1000",
+         "64"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "c_ten",
+      "on_word": "hundreds"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "c_ten",
+      "on_word": "ten"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "c_four",
+      "on_word": "four"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "p3",
+      "on_word": "sixteen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_digits_line",
+   "representation": "number_line",
+   "targets_scene": "sc_digits",
+   "scene": {
+    "id": "sc_rp_digits_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Count in base four on a number line: 0, 1, 2, 3, then 10₄. After 3 comes one four and no units.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Count along a number line, writing each number in base four. Zero, one, two, three."
+     },
+     {
+      "id": "s2",
+      "speak": "The next number is four. Base four has no digit four, so write one zero: one four and no units."
+     },
+     {
+      "id": "s3",
+      "speak": "Then one one, one two, one three, and then two zero, which is eight. The digit four never appears."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       0,
+       8
+      ],
+      "elements": [
+       {
+        "id": "n0",
+        "kind": "point",
+        "at": "0",
+        "label": "0: 0₄"
+       },
+       {
+        "id": "n1",
+        "kind": "point",
+        "at": "1",
+        "label": "1: 1₄"
+       },
+       {
+        "id": "n2",
+        "kind": "point",
+        "at": "2",
+        "label": "2: 2₄"
+       },
+       {
+        "id": "n3",
+        "kind": "point",
+        "at": "3",
+        "label": "3: 3₄"
+       },
+       {
+        "id": "n4",
+        "kind": "point",
+        "at": "4",
+        "label": "4: 10₄"
+       },
+       {
+        "id": "n5",
+        "kind": "point",
+        "at": "5",
+        "label": "5: 11₄"
+       },
+       {
+        "id": "n6",
+        "kind": "point",
+        "at": "6",
+        "label": "6: 12₄"
+       },
+       {
+        "id": "n7",
+        "kind": "point",
+        "at": "7",
+        "label": "7: 13₄"
+       },
+       {
+        "id": "n8",
+        "kind": "point",
+        "at": "8",
+        "label": "8: 20₄"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "n0",
+      "on_word": "Zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "n3",
+      "on_word": "three"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "n4",
+      "on_word": "four"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "n8",
+      "on_word": "eight"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_to_ten_concrete",
+   "representation": "concrete_case",
+   "targets_scene": "sc_to_ten",
+   "scene": {
+    "id": "sc_rp_to_ten_concrete",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "132₄ biscuits: 1 carton (16), 3 packs (12) and 2 loose. 16 + 12 + 2 = 30.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Use the biscuit shop again. The numeral one three two, base four, means one carton, three packs and two loose biscuits."
+     },
+     {
+      "id": "s2",
+      "speak": "One carton holds sixteen biscuits. Three packs hold three times four, which is twelve. Two are loose."
+     },
+     {
+      "id": "s3",
+      "speak": "Count them all: sixteen plus twelve plus two is thirty. So one three two base four is thirty."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_carton",
+        "label": "Cartons (16 each)"
+       },
+       {
+        "id": "c_pack",
+        "label": "Packs (4 each)"
+       },
+       {
+        "id": "c_loose",
+        "label": "Loose"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_count",
+        "cells": [
+         "1",
+         "3",
+         "2"
+        ]
+       },
+       {
+        "id": "r_biscuits",
+        "cells": [
+         "16",
+         "12",
+         "2"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r_count",
+      "on_word": "carton"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_biscuits",
+      "on_word": "sixteen"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "r_biscuits",
+      "on_word": "thirty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_from_ten_concrete",
+   "representation": "concrete_case",
+   "targets_scene": "sc_from_ten",
+   "scene": {
+    "id": "sc_rp_from_ten_concrete",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Pack 45 biscuits in fours: 11 packs and 1 loose. Pack the 11 packs in fours: 2 cartons and 3 packs over.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Think of dividing as packing. Put forty five biscuits into packs of four. You fill eleven packs, and one biscuit is left over."
+     },
+     {
+      "id": "s2",
+      "speak": "Now put the eleven packs into cartons of four packs. You fill two cartons, and three packs are left over."
+     },
+     {
+      "id": "s3",
+      "speak": "So the shelf has two cartons, three packs and one loose biscuit. That is two three one, base four."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_step",
+        "label": "Packing"
+       },
+       {
+        "id": "c_full",
+        "label": "Filled"
+       },
+       {
+        "id": "c_left",
+        "label": "Left over"
+       }
+      ],
+      "rows": [
+       {
+        "id": "k1",
+        "cells": [
+         "45 biscuits into packs of 4",
+         "11 packs",
+         "1 biscuit"
+        ]
+       },
+       {
+        "id": "k2",
+        "cells": [
+         "11 packs into cartons of 4 packs",
+         "2 cartons",
+         "3 packs"
+        ]
+       },
+       {
+        "id": "k3",
+        "cells": [
+         "Shelf",
+         "2 cartons, 3 packs, 1 loose",
+         "231₄"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "k1",
+      "on_word": "eleven"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "k2",
+      "on_word": "cartons"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "k3",
+      "on_word": "shelf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_read_up_sub",
+   "representation": "substitution_test",
+   "targets_scene": "sc_read_up",
+   "scene": {
+    "id": "sc_rp_read_up_sub",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Test both readings of the remainders 1, 3, 2. 231₄ = 45, but 132₄ = 30. Only reading upward gives 45 back.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "When you divided forty five by four, the remainders came out as one, then three, then two."
+     },
+     {
+      "id": "s2",
+      "speak": "Test both orders. Read upward, two three one base four is thirty two plus twelve plus one, which is forty five."
+     },
+     {
+      "id": "s3",
+      "speak": "Read downward, one three two base four is sixteen plus twelve plus two, which is thirty. Only reading upward gives forty five back."
+     }
+    ],
+    "visual": {
+     "template": "comparison_pair",
+     "params": {
+      "left": "231₄ = 32 + 12 + 1 = 45",
+      "operation": "which gives 45?",
+      "right": "132₄ = 16 + 12 + 2 = 30",
+      "reveal": "Read upward: 231₄"
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "operation",
+      "on_word": "remainders"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "left",
+      "on_word": "upward"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "right",
+      "on_word": "downward"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "reveal",
+      "on_word": "Only"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_add_sub",
+   "representation": "substitution_test",
+   "targets_scene": "sc_add",
+   "scene": {
+    "id": "sc_rp_add_sub",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Check in base ten: 23₄ = 11 and 12₄ = 6. 11 + 6 = 17, and 101₄ = 17 too.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You can test a base four sum by changing everything to base ten."
+     },
+     {
+      "id": "s2",
+      "speak": "Two three base four is eight plus three, which is eleven. One two base four is four plus two, which is six. Eleven plus six is seventeen."
+     },
+     {
+      "id": "s3",
+      "speak": "One zero one base four is sixteen plus zero plus one, which is seventeen. It matches. If you had carried at ten instead, you would get three five, and five is not a base four digit."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "a0",
+        "display": "23₄ = 8 + 3 = 11"
+       },
+       {
+        "id": "a1",
+        "display": "12₄ = 4 + 2 = 6"
+       },
+       {
+        "id": "a2",
+        "display": "11 + 6 = 17"
+       },
+       {
+        "id": "a3",
+        "display": "101₄ = 16 + 0 + 1 = 17",
+        "note": "matches"
+       },
+       {
+        "id": "a4",
+        "display": "35₄ is not a numeral: 5 is not a base-four digit"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "a0",
+      "on_word": "eleven"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "a1",
+      "on_word": "six"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "a2",
+      "on_word": "seventeen"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "a3",
+      "on_word": "matches"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "a4",
+      "on_word": "carried"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_subtract_concrete",
+   "representation": "concrete_case",
+   "targets_scene": "sc_subtract",
+   "scene": {
+    "id": "sc_rp_subtract_concrete",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "31₄ biscuits is 3 packs and 1 loose. Open one pack to give away 12₄: 1 pack and 3 loose are left, 13₄.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Use biscuits again. Three one, base four, is three packs and one loose biscuit. You must give away one two, base four: one pack and two loose."
+     },
+     {
+      "id": "s2",
+      "speak": "You have only one loose biscuit, so open one pack. Now you have two packs and five loose biscuits."
+     },
+     {
+      "id": "s3",
+      "speak": "Give away two loose biscuits and one pack. One pack and three loose are left. That is one three, base four."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_pack",
+        "label": "Packs (4 each)"
+       },
+       {
+        "id": "c_loose",
+        "label": "Loose"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_start",
+        "cells": [
+         "3",
+         "1"
+        ]
+       },
+       {
+        "id": "r_open",
+        "cells": [
+         "2",
+         "1 + 4 = 5"
+        ]
+       },
+       {
+        "id": "r_give",
+        "cells": [
+         "− 1",
+         "− 2"
+        ]
+       },
+       {
+        "id": "r_left",
+        "cells": [
+         "1",
+         "3"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r_start",
+      "on_word": "packs"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "r_give",
+      "on_word": "away"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_open",
+      "on_word": "open"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "r_left",
+      "on_word": "left"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_contrast",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_contrast",
+    "kind": "repair",
+    "objective_ids": [
+     "O2",
+     "O3"
+    ],
+    "caption": "Copying the digits changes the value: 1012₅ = 132, but 1012₃ = 32. Going through base ten keeps it: 32 = 112₅.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Compare two ways to change one zero one two base three to base five."
+     },
+     {
+      "id": "s2",
+      "speak": "Copying the digits gives one zero one two base five. That is a hundred and twenty five plus zero plus five plus two, a hundred and thirty two. The number has changed."
+     },
+     {
+      "id": "s3",
+      "speak": "Going through base ten keeps the number the same. One zero one two base three is thirty two, and thirty two is one one two, base five."
+     }
+    ],
+    "visual": {
+     "template": "comparison_pair",
+     "params": {
+      "left": "Copy the digits: 1012₅ = 125 + 0 + 5 + 2 = 132",
+      "operation": "1012₃ is 32",
+      "right": "Through base ten: 32 = 112₅",
+      "reveal": "Go through base ten"
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "operation",
+      "on_word": "Compare"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "left",
+      "on_word": "Copying"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "right",
+      "on_word": "Going"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "reveal",
+      "on_word": "same"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_5",
+   "question_id": "q_r5",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.cand.remainders_read_down",
+   "description": "Reads the remainders from the top down when changing from base ten, for example 45 = 132₄ instead of 231₄.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot B, q_c1, q_c3, q_f2, q_r2, q_r5."
+  },
+  {
+   "id": "misc.cand.carry_borrow_ten",
+   "description": "Carries or borrows ten instead of the base when adding or subtracting in a base, for example 23₄ + 12₄ written as 35₄.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot D."
+  },
+  {
+   "id": "misc.cand.place_value_pairing",
+   "description": "Multiplies every digit by the base, adds the digits, or pairs digits with place values in reverse order when changing to base ten.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot A, q_c2, q_f1, q_r1, q_r4."
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-17"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words, speak lint, quantity check of every choose_value and numeric_answer item, sympy check of every step_error_spotting line",
+    "result": "pass",
+    "date": "2026-12-17"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, every base-numeral key and distractor (choose_option items are not computed by the validator)",
+    "result": "pending",
+    "date": "2026-12-17"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-17"
+   }
+  ],
+  "outstanding_issues": [
+   "Contract gap: v1.1 has no format for an answer written as a base numeral (for example 321₄). Slot B, slot D, q_f2, q_r2 and q_r5 therefore use choose_option with a rationale; the validator lists them as REVIEW items. Their keys and distractors are computed and asserted in build_lesson.py and re-checked independently by checks.py. Requested: a base_numeral format (digits plus base) whose validator rejects invalid digits and recomputes the value.",
+   "q_r3 (which digit string cannot be a base-six numeral) is a concept question in choose_option; its key is a REVIEW item (checked in build_lesson.py).",
+   "Slot C writes the change from base ten as a chain of equal expressions (45 = 4 × 11 + 1 = 4 × (4 × 2 + 3) + 1 = 2 × 16 + 3 × 4 + 1), taught in sc_read_up, so step_error_spotting can check it. The validator proves which line is first unequal to line 1; it cannot see that the last line names the digits. A human should confirm this representation reads clearly for secondary-school learners.",
+   "step_error_spotting items are plain numeric expressions; the schema needs a non-empty variables list, so each declares x although no expression uses it.",
+   "Not taught here: fractional parts in a base (for example 10.11₂). They belong to the downstream KC kc.number_bases_fractions.",
+   "Not taught here: multiplication in a base (for example 23₄ × 3₄). It appears in exam papers; proposed as a follow-up lesson for this KC or a CDG split. A human should decide.",
+   "Not taught here: equations with an unknown base (for example find b if 23_b = 11). They need kc.linear_equations_one_var, which is not a CDG prerequisite of this KC. Proposed for a follow-up lesson.",
+   "Bases above ten (digits A, B, ...) are outside this KC (bases 2 to 10).",
+   "Place values are built by repeated multiplication (1, 4, 16, 64), not index notation (4²), because kc.indices_laws is not a CDG prerequisite of this KC.",
+   "Misconceptions: the CDG v0.6 lists none for this KC. All three in this lesson are author candidates (status candidate) and need human review.",
+   "Exam tags JAMB and WAEC come from the CDG coverage matrix (J,W). The exam-frequency count found 6 JAMB items and 0 WAEC items in its sample; a human should confirm the WAEC tag.",
+   "Distractors 375₅, 269₅, 189₄ and 387₆ (slot D) are deliberately not valid numerals in their base: they are the base-ten results a learner gets by carrying or borrowing ten. A human should confirm that showing an invalid numeral as an option is acceptable.",
+   "The hook is resolved in sc_to_ten, four scenes after the prediction (same batch as the place-value scenes), not on the very next page.",
+   "15 main scenes (14 when the optional hook is skipped); the brief suggests about 10 to 14.",
+   "Base-numeral speak text reads digit by digit ('two three one base four'). The TTS lexicon must not read digit runs as one number; a human should listen to sample audio.",
+   "No dependency_application retention item: it needs the downstream lesson kc.number_bases_fractions, which does not exist yet.",
+   "Visual templates (table, symbolic_steps, comparison_pair, text_card, number_line) must render subscript bases such as 231₄. Column sums in sc_add and sc_subtract are drawn as tables; a dedicated column_sum template with carry and borrow marks would be clearer (requested).",
+   "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+   "The hook prediction is logged as productive_challenge against O2; it has no evidence block in the contract."
+  ]
+ }
+}

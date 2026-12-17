@@ -1,0 +1,5254 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Pythagoras' theorem",
+  "lesson_id": "lesson.pythagoras_theorem",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.pythagoras_theorem",
+  "prerequisite_kcs": [
+    "kc.algebraic_expressions",
+    "kc.triangle_angle_properties"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Pythagoras' theorem, W, added in v0.3)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 0 primary + 7 secondary of 176 items; WAEC: 0 of 32 sub-part items counted)",
+      "GLM Academy topic note 'Euclidean Geometry', section 2.5 (marked JW)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. The coverage matrix tags this topic W; JAMB is listed because seven JAMB items use it and the topic note marks it JW. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Identify the hypotenuse of a right-angled triangle as the side opposite the right angle, and state Pythagoras' theorem, c² = a² + b², with c the hypotenuse.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Find the hypotenuse when the two shorter sides are given (whole-number answers), using the square root.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Find a shorter side when the hypotenuse and the other side are given (whole-number answers).",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Decide whether three lengths make a right-angled triangle (the converse), and find the first wrong line in a Pythagoras working.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_hypotenuse"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "The rule",
+        "scene_ids": [
+          "sc_squares",
+          "sc_rule",
+          "sc_root",
+          "sc_find_hyp"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "More uses and an example",
+        "scene_ids": [
+          "sc_deanchor",
+          "sc_shorter",
+          "sc_converse",
+          "sc_worked"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Practise and check",
+        "scene_ids": [
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.algebraic_expressions",
+      "trigger": "warm-up probe q_p1 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Quick warm-up: one question on squares, one on the angles of a triangle.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. One uses squares of numbers. The other uses the angles of a triangle. They show me where to begin."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "lines": [
+            "Squares of numbers",
+            "Angles of a triangle"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "squares"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "angles"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Predict first: the shorter sides are 3 cm and 4 cm. Is the longest side 5 cm, 7 cm or 12 cm?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A right-angled triangle has two shorter sides, three centimetres and four centimetres."
+        },
+        {
+          "id": "s2",
+          "speak": "How long is the longest side? Five centimetres, seven centimetres, or twelve centimetres? Make a guess before we work it out."
+        },
+        {
+          "id": "s3",
+          "speak": "The answer is five centimetres, not seven. The next scenes show why."
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              4,
+              0
+            ],
+            "A": [
+              0,
+              3
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "4 cm",
+              "value": "4"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "3 cm",
+              "value": "3"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "CA",
+          "on_word": "three"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "CB",
+          "on_word": "four"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "AB",
+          "on_word": "longest"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "label",
+          "target": "lAB",
+          "on_word": "five",
+          "args": {
+            "text": "5 cm"
+          }
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "How long is the longest side: 5 cm, 7 cm or 12 cm?",
+          "speak": "How long is the longest side: five centimetres, seven centimetres, or twelve centimetres?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "30 m along one edge, then 40 m along the next: 70 m. The path across the corner is shorter. How much shorter?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture the corner of your school football field. Walking along the edges, you go thirty metres one way, then forty metres the other way. That is seventy metres in all."
+        },
+        {
+          "id": "s2",
+          "speak": "Most students cut across the corner instead, and a path gets worn into the grass. Everyone knows the path across is shorter. But how long is it, exactly?"
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "G": [
+              40,
+              0
+            ],
+            "F": [
+              0,
+              30
+            ]
+          },
+          "segments": [
+            {
+              "id": "CG",
+              "from": "C",
+              "to": "G"
+            },
+            {
+              "id": "CF",
+              "from": "C",
+              "to": "F"
+            },
+            {
+              "id": "FG",
+              "from": "F",
+              "to": "G"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "G",
+              "to": "F",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCG",
+              "segment": "CG",
+              "label": "40 m",
+              "value": "40"
+            },
+            {
+              "id": "lCF",
+              "segment": "CF",
+              "label": "30 m",
+              "value": "30"
+            },
+            {
+              "id": "lFG",
+              "segment": "FG",
+              "label": "path ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "CF",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "trace",
+          "target": "CG",
+          "on_word": "forty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "trace",
+          "target": "FG",
+          "on_word": "across"
+        }
+      ]
+    },
+    {
+      "id": "sc_hypotenuse",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The side opposite the right angle is the hypotenuse. It is always the longest side.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at the square corner. That is the right angle, ninety degrees."
+        },
+        {
+          "id": "s2",
+          "speak": "The side across from the right angle, the one it does not touch, is called the hypotenuse. It is always the longest side of the triangle."
+        },
+        {
+          "id": "s3",
+          "speak": "The two sides that meet at the right angle are the shorter sides."
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              8,
+              0
+            ],
+            "A": [
+              0,
+              6
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "shorter side"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "shorter side"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "hypotenuse"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "angC",
+          "on_word": "right"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "AB",
+          "on_word": "hypotenuse"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "label",
+          "target": "lAB",
+          "on_word": "longest"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "CB",
+          "on_word": "meet"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "CA",
+          "on_word": "shorter"
+        }
+      ]
+    },
+    {
+      "id": "sc_squares",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Draw a square on each side. 9 + 16 = 25. The two smaller squares together match the big square.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Go back to the triangle with sides three, four and five centimetres. Draw a square on each side."
+        },
+        {
+          "id": "s2",
+          "speak": "The square on the three centimetre side has an area of nine. The square on the four centimetre side has an area of sixteen. Nine plus sixteen is twenty five."
+        },
+        {
+          "id": "s3",
+          "speak": "The square on the five centimetre side has an area of twenty five. The two smaller squares together match the big square. That is why the answer was five, not seven."
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              4,
+              0
+            ],
+            "A": [
+              0,
+              3
+            ],
+            "D": [
+              4,
+              -4
+            ],
+            "E": [
+              0,
+              -4
+            ],
+            "G": [
+              -3,
+              3
+            ],
+            "H": [
+              -3,
+              0
+            ],
+            "J": [
+              7,
+              4
+            ],
+            "K": [
+              3,
+              7
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            },
+            {
+              "id": "BD",
+              "from": "B",
+              "to": "D"
+            },
+            {
+              "id": "DE",
+              "from": "D",
+              "to": "E"
+            },
+            {
+              "id": "EC",
+              "from": "E",
+              "to": "C"
+            },
+            {
+              "id": "AG",
+              "from": "A",
+              "to": "G"
+            },
+            {
+              "id": "GH",
+              "from": "G",
+              "to": "H"
+            },
+            {
+              "id": "HC",
+              "from": "H",
+              "to": "C"
+            },
+            {
+              "id": "BJ",
+              "from": "B",
+              "to": "J"
+            },
+            {
+              "id": "JK",
+              "from": "J",
+              "to": "K"
+            },
+            {
+              "id": "KA",
+              "from": "K",
+              "to": "A"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "value": "4",
+              "label": "4 cm"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "value": "3",
+              "label": "3 cm"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "value": "5",
+              "label": "5 cm"
+            },
+            {
+              "id": "lDE",
+              "segment": "DE",
+              "label": "area 16 cm²"
+            },
+            {
+              "id": "lGH",
+              "segment": "GH",
+              "label": "area 9 cm²"
+            },
+            {
+              "id": "lJK",
+              "segment": "JK",
+              "label": "area 25 cm²"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "BD",
+          "on_word": "square"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "label",
+          "target": "lGH",
+          "on_word": "nine"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "label",
+          "target": "lDE",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "label",
+          "target": "lJK",
+          "on_word": "five"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "JK",
+          "on_word": "match"
+        }
+      ]
+    },
+    {
+      "id": "sc_rule",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "For every right-angled triangle: c² = a² + b². The letter c always stands for the hypotenuse.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Call the two shorter sides a and b. Call the hypotenuse c."
+        },
+        {
+          "id": "s2",
+          "speak": "Then, for every right-angled triangle, c squared equals a squared plus b squared. This is Pythagoras' theorem."
+        },
+        {
+          "id": "s3",
+          "speak": "The letter c must always be the hypotenuse, the side opposite the right angle. And the rule adds the squares, not the sides themselves."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "r1",
+              "display": "a, b: the two shorter sides"
+            },
+            {
+              "id": "r2",
+              "display": "c: the hypotenuse"
+            },
+            {
+              "id": "r3",
+              "display": "c² = a² + b²"
+            },
+            {
+              "id": "r4",
+              "display": "add the squares, not the sides"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r1",
+          "on_word": "shorter"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "r2",
+          "on_word": "hypotenuse"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "equals"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r2",
+          "on_word": "always"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "r4",
+          "on_word": "adds"
+        }
+      ]
+    },
+    {
+      "id": "sc_root",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "If c² = 25, then c = 5, because 5 × 5 = 25. This is the square root: √25 = 5.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Squaring takes us from a side to its square. To go back from the square to the side, ask: which number times itself gives this square?"
+        },
+        {
+          "id": "s2",
+          "speak": "If c squared is twenty five, then c is five, because five times five is twenty five. We say the square root of twenty five is five."
+        },
+        {
+          "id": "s3",
+          "speak": "The square root is not half. Half of twenty five is twelve and a half, and twelve and a half times itself is much more than twenty five."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "q1",
+              "display": "c² = 25"
+            },
+            {
+              "id": "q2",
+              "display": "5 × 5 = 25"
+            },
+            {
+              "id": "q3",
+              "display": "c = √25 = 5"
+            },
+            {
+              "id": "q4",
+              "display": "√25 is not 25 ÷ 2"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "q1",
+          "on_word": "square"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "q2",
+          "on_word": "times"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "q3",
+          "on_word": "root"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "q4",
+          "on_word": "half"
+        }
+      ]
+    },
+    {
+      "id": "sc_find_hyp",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Path² = 30² + 40² = 900 + 1600 = 2500. √2500 = 50. The path is 50 m, not 70 m.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now back to the field. The path is the hypotenuse, because it is opposite the square corner."
+        },
+        {
+          "id": "s2",
+          "speak": "Square the two edges. Thirty squared is nine hundred. Forty squared is one thousand six hundred. Add them: two thousand five hundred."
+        },
+        {
+          "id": "s3",
+          "speak": "Take the square root. Fifty times fifty is two thousand five hundred, so the path is fifty metres. Cutting across saves twenty metres."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "path² = 30² + 40²"
+            },
+            {
+              "id": "f2",
+              "display": "= 900 + 1600"
+            },
+            {
+              "id": "f3",
+              "display": "= 2500"
+            },
+            {
+              "id": "f4",
+              "display": "path = √2500 = 50 m"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "hypotenuse"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f2",
+          "on_word": "Square"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "f3",
+          "on_word": "Add"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "f4",
+          "on_word": "fifty"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The field shows the path is shorter. The rule gives its length, and only when the corner is exactly 90°.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The field picture told us the path is shorter, but not how long it is. The rule gave the length."
+        },
+        {
+          "id": "s2",
+          "speak": "The rule works only when the corner is exactly a right angle. If a field corner is not square, the rule does not apply."
+        },
+        {
+          "id": "s3",
+          "speak": "And the rule is not about walking. It holds for any right-angled triangle: a ladder, a roof, a wire, or a drawing."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the field picture stops",
+          "lines": [
+            "Field: the path is shorter",
+            "Rule: how long it is",
+            "Only for a 90° corner",
+            "Any right-angled triangle"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "shorter"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "length"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "exactly"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "any"
+        }
+      ]
+    },
+    {
+      "id": "sc_shorter",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "For a shorter side, take away: a² = c² − b². Hypotenuse 13, side 5: 169 − 25 = 144, so the side is 12.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes the hypotenuse is known and a shorter side is missing. The big square is the two small squares together, so one small square is the big square minus the other."
+        },
+        {
+          "id": "s2",
+          "speak": "Hypotenuse thirteen, one side five. Thirteen squared is one hundred and sixty nine. Five squared is twenty five. One hundred and sixty nine minus twenty five is one hundred and forty four."
+        },
+        {
+          "id": "s3",
+          "speak": "Twelve times twelve is one hundred and forty four, so the missing side is twelve. Check: twenty five plus one hundred and forty four is one hundred and sixty nine."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h1",
+              "display": "a² = c² − b²"
+            },
+            {
+              "id": "h2",
+              "display": "a² = 13² − 5² = 169 − 25"
+            },
+            {
+              "id": "h3",
+              "display": "a² = 144"
+            },
+            {
+              "id": "h4",
+              "display": "a = √144 = 12"
+            },
+            {
+              "id": "h5",
+              "display": "check: 25 + 144 = 169 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "h1",
+          "on_word": "minus"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "h2",
+          "on_word": "Thirteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "h3",
+          "on_word": "forty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "h4",
+          "on_word": "Twelve"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "h5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_converse",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "20, 21, 29: 400 + 441 = 841 = 29², so right-angled. 20, 21, 30: 841 is not 900, so not right-angled.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The rule also works backwards. Take the longest side as c. If the two smaller squares add up to c squared, the triangle has a right angle. If not, it does not."
+        },
+        {
+          "id": "s2",
+          "speak": "Twenty, twenty one, twenty nine. Four hundred plus four hundred and forty one is eight hundred and forty one, and twenty nine squared is eight hundred and forty one. Right-angled."
+        },
+        {
+          "id": "s3",
+          "speak": "Twenty, twenty one, thirty. The small squares still add to eight hundred and forty one, but thirty squared is nine hundred. Not right-angled."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "20, 21, 29: 400 + 441 = 841 = 29² ✓",
+          "right": "20, 21, 30: 400 + 441 = 841, but 30² = 900 ✗",
+          "operation": "test c² = a² + b² with c the longest side",
+          "reveal": "only the first is right-angled"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "operation",
+          "on_word": "backwards"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "left",
+          "on_word": "Right"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "right",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "Not"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Ladder 10 m, foot 6 m from the wall. Height² = 100 − 36 = 64, so the height is 8 m.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A painter in Enugu leans a ladder ten metres long against a wall. The foot of the ladder is six metres from the wall. How high up the wall does it reach?"
+        },
+        {
+          "id": "s2",
+          "speak": "The wall and the ground meet at a right angle, so the ladder is the hypotenuse. The height is a shorter side, so we subtract the squares."
+        },
+        {
+          "id": "s3",
+          "speak": "Ten squared is one hundred. Six squared is thirty six. One hundred minus thirty six is sixty four. Eight times eight is sixty four, so the ladder reaches eight metres up the wall."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: thirty six plus sixty four is one hundred. These are the numbers from the warm-up question."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w1",
+              "display": "ladder = hypotenuse = 10 m"
+            },
+            {
+              "id": "w2",
+              "display": "h² = 10² − 6²"
+            },
+            {
+              "id": "w3",
+              "display": "h² = 100 − 36 = 64"
+            },
+            {
+              "id": "w4",
+              "display": "h = √64 = 8 m"
+            },
+            {
+              "id": "w5",
+              "display": "check: 36 + 64 = 100 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "hypotenuse"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "subtract"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "Eight"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn. Most of the working is done. Choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now you finish two workings. The squares are already done for you. Choose the last line: the side itself, not its square."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t1",
+              "display": "c² = 225, so c = ?"
+            },
+            {
+              "id": "t2",
+              "display": "a² = 49, so a = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t1",
+          "on_word": "finish"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "t2",
+          "on_word": "last"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. They count if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here are four questions to check what you can do on your own today. Try them without hints, and say how sure you are after each one."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "lines": [
+            "Find the hypotenuse",
+            "Find a shorter side",
+            "Find the first wrong line",
+            "Which sides make a right angle?"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "four"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line4",
+          "on_word": "hints"
+        }
+      ],
+      "question_ids": [
+        "q_a1",
+        "q_b1",
+        "q_c1",
+        "q_d1"
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Hypotenuse: opposite the right angle. c² = a² + b². Add squares for c, subtract for a shorter side. Then square root.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: the hypotenuse is opposite the right angle, and it is the longest side. Two: c squared equals a squared plus b squared."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: add the squares to find the hypotenuse, and subtract them to find a shorter side. Four: then take the square root, which is not half."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Hypotenuse: opposite the right angle",
+            "c² = a² + b²",
+            "Add for c, subtract for a shorter side",
+            "Then take the square root"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of a² + b² when a = 6 and b = 8.",
+        "speak": "Find the value of a squared plus b squared when a is six and b is eight."
+      },
+      "calculation": {
+        "expression": "a**2+b**2",
+        "quantities": {
+          "a": {
+            "value": "6",
+            "unit": ""
+          },
+          "b": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "100",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "100",
+          "speak": "one hundred",
+          "correct": true,
+          "value": "100",
+          "unit": ""
+        },
+        {
+          "id": "o2",
+          "display": "28",
+          "speak": "twenty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took a² as 2 × a, so worked out 12 + 16."
+          ],
+          "value": "28",
+          "unit": "",
+          "error_expression": "2*a+2*b"
+        },
+        {
+          "id": "o3",
+          "display": "196",
+          "speak": "one hundred and ninety six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added first and then squared, (6 + 8)²."
+          ],
+          "value": "196",
+          "unit": "",
+          "error_expression": "(a+b)**2"
+        },
+        {
+          "id": "o4",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added a and b and did not square them."
+          ],
+          "value": "14",
+          "unit": "",
+          "error_expression": "a+b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes into a sum of squares and evaluates it correctly (kc.algebraic_expressions)."
+      },
+      "hints": [
+        {
+          "display": "a² means a × a.",
+          "speak": "a squared means a times a."
+        },
+        {
+          "display": "6² = 6 × 6 = 36. What is 8²?",
+          "speak": "Six squared is six times six, which is thirty six. What is eight squared?"
+        },
+        {
+          "display": "8² = 64. Now add 36 and 64.",
+          "speak": "Eight squared is sixty four. Now add thirty six and sixty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square each number first, then add.",
+          "speak": "Not quite. Square each number first, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a² = 6² = 36",
+          "speak": "a squared is six squared, which is thirty six."
+        },
+        {
+          "display": "b² = 8² = 64",
+          "speak": "b squared is eight squared, which is sixty four."
+        },
+        {
+          "display": "a² + b² = 36 + 64 = 100",
+          "speak": "Thirty six plus sixty four is one hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A triangle has angles of 90° and 37°. Find the third angle.",
+        "speak": "A triangle has angles of ninety degrees and thirty seven degrees. Find the third angle."
+      },
+      "calculation": {
+        "expression": "180-r-s",
+        "quantities": {
+          "r": {
+            "value": "90",
+            "unit": "°"
+          },
+          "s": {
+            "value": "37",
+            "unit": "°"
+          }
+        }
+      },
+      "answer": {
+        "value": "53",
+        "unit": "°"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "53°",
+          "speak": "fifty three degrees",
+          "correct": true,
+          "value": "53",
+          "unit": "°"
+        },
+        {
+          "id": "o2",
+          "display": "127°",
+          "speak": "one hundred and twenty seven degrees",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two given angles and stopped."
+          ],
+          "value": "127",
+          "unit": "°",
+          "error_expression": "r+s"
+        },
+        {
+          "id": "o3",
+          "display": "143°",
+          "speak": "one hundred and forty three degrees",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took away only one of the given angles, 180 − 37."
+          ],
+          "value": "143",
+          "unit": "°",
+          "error_expression": "180-s"
+        },
+        {
+          "id": "o4",
+          "display": "233°",
+          "speak": "two hundred and thirty three degrees",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 360° as the angle sum of a triangle."
+          ],
+          "value": "233",
+          "unit": "°",
+          "error_expression": "360-r-s"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the angle sum of a triangle with a right angle of 90° (kc.triangle_angle_properties)."
+      },
+      "hints": [
+        {
+          "display": "The three angles of a triangle add up to 180°.",
+          "speak": "The three angles of a triangle add up to one hundred and eighty degrees."
+        },
+        {
+          "display": "Add the two angles you know: 90 + 37.",
+          "speak": "Add the two angles you know: ninety plus thirty seven."
+        },
+        {
+          "display": "90 + 37 = 127. Take 127 away from 180.",
+          "speak": "Ninety plus thirty seven is one hundred and twenty seven. Take that away from one hundred and eighty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The angles of a triangle add up to 180°.",
+          "speak": "Not quite. The angles of a triangle add up to one hundred and eighty degrees."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "90° + 37° = 127°",
+          "speak": "Ninety degrees plus thirty seven degrees is one hundred and twenty seven degrees."
+        },
+        {
+          "display": "180° − 127° = 53°",
+          "speak": "One hundred and eighty minus one hundred and twenty seven is fifty three degrees."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A right-angled triangle has shorter sides 9 m and 12 m. Complete the working.\nc² = 9² + 12²\nc² = 81 + 144\nc² = 225\nc = ?\nChoose the last line.",
+        "speak": "A right-angled triangle has shorter sides nine metres and twelve metres. Complete the working. c squared equals nine squared plus twelve squared. c squared equals eighty one plus one hundred and forty four. c squared equals two hundred and twenty five. Choose the value of c."
+      },
+      "calculation": {
+        "expression": "sqrt(a**2+b**2)",
+        "quantities": {
+          "a": {
+            "value": "9",
+            "unit": "m"
+          },
+          "b": {
+            "value": "12",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "15 m",
+          "speak": "fifteen metres",
+          "correct": true,
+          "value": "15",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "112.5 m",
+          "speak": "one hundred and twelve point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved 225, taking the square root as dividing by 2."
+          ],
+          "value": "112.5",
+          "unit": "m",
+          "error_expression": "(a**2+b**2)/2"
+        },
+        {
+          "id": "o3",
+          "display": "225 m",
+          "speak": "two hundred and twenty five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at c² and did not take the square root."
+          ],
+          "value": "225",
+          "unit": "m",
+          "error_expression": "a**2+b**2"
+        },
+        {
+          "id": "o4",
+          "display": "21 m",
+          "speak": "twenty one metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, 9 + 12, instead of using the last line."
+          ],
+          "value": "21",
+          "unit": "m",
+          "error_expression": "a+b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Takes the square root of c² to finish a hypotenuse working that is modelled up to c²."
+      },
+      "hints": [
+        {
+          "display": "c² = 225, so c is a number that times itself gives 225.",
+          "speak": "c squared is two hundred and twenty five, so c is a number that times itself gives two hundred and twenty five."
+        },
+        {
+          "display": "Try numbers that end in 5: 15 × 15?",
+          "speak": "Try numbers that end in five. What is fifteen times fifteen?"
+        },
+        {
+          "display": "15 × 15 = 225.",
+          "speak": "Fifteen times fifteen is two hundred and twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "c² = 225",
+          "speak": "c squared is two hundred and twenty five."
+        },
+        {
+          "display": "c = √225 = 15, because 15 × 15 = 225",
+          "speak": "c is the square root of two hundred and twenty five, which is fifteen, because fifteen times fifteen is two hundred and twenty five."
+        },
+        {
+          "display": "The hypotenuse is 15 m.",
+          "speak": "The hypotenuse is fifteen metres."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A right-angled triangle has hypotenuse 25 m and one shorter side 24 m. Complete the working.\na² + 24² = 25²\na² = 625 − 576\na² = 49\na = ?\nChoose the last line.",
+        "speak": "A right-angled triangle has hypotenuse twenty five metres and one shorter side twenty four metres. Complete the working. a squared plus twenty four squared equals twenty five squared. a squared equals six hundred and twenty five minus five hundred and seventy six. a squared equals forty nine. Choose the value of a."
+      },
+      "calculation": {
+        "expression": "sqrt(h**2-p**2)",
+        "quantities": {
+          "h": {
+            "value": "25",
+            "unit": "m"
+          },
+          "p": {
+            "value": "24",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "7",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "7 m",
+          "speak": "seven metres",
+          "correct": true,
+          "value": "7",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "24.5 m",
+          "speak": "twenty four point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved 49, taking the square root as dividing by 2."
+          ],
+          "value": "24.5",
+          "unit": "m",
+          "error_expression": "(h**2-p**2)/2"
+        },
+        {
+          "id": "o3",
+          "display": "49 m",
+          "speak": "forty nine metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at a² and did not take the square root."
+          ],
+          "value": "49",
+          "unit": "m",
+          "error_expression": "h**2-p**2"
+        },
+        {
+          "id": "o4",
+          "display": "1 m",
+          "speak": "one metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took away the sides, 25 − 24, instead of using the last line."
+          ],
+          "value": "1",
+          "unit": "m",
+          "error_expression": "h-p"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Takes the square root of a² to finish a shorter-side working that is modelled up to a²."
+      },
+      "hints": [
+        {
+          "display": "a² = 49. Which number times itself gives 49?",
+          "speak": "a squared is forty nine. Which number times itself gives forty nine?"
+        },
+        {
+          "display": "It is a number less than 10.",
+          "speak": "It is a number less than ten."
+        },
+        {
+          "display": "7 × 7 = 49.",
+          "speak": "Seven times seven is forty nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a² = 49",
+          "speak": "a squared is forty nine."
+        },
+        {
+          "display": "a = √49 = 7",
+          "speak": "a is the square root of forty nine, which is seven."
+        },
+        {
+          "display": "Check: 7² + 24² = 49 + 576 = 625 = 25²",
+          "speak": "Check: forty nine plus five hundred and seventy six is six hundred and twenty five, which is twenty five squared."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A right-angled triangle has shorter sides 9 m and 40 m. Find the hypotenuse.",
+        "speak": "A right-angled triangle has shorter sides nine metres and forty metres. Find the hypotenuse."
+      },
+      "calculation": {
+        "expression": "sqrt(a**2+b**2)",
+        "quantities": {
+          "a": {
+            "value": "9",
+            "unit": "m"
+          },
+          "b": {
+            "value": "40",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "41",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "41 m",
+          "speak": "forty one metres",
+          "correct": true,
+          "value": "41",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "49 m",
+          "speak": "forty nine metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, not their squares."
+          ],
+          "value": "49",
+          "unit": "m",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o3",
+          "display": "1681 m",
+          "speak": "one thousand six hundred and eighty one metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found c² and did not take the square root."
+          ],
+          "value": "1681",
+          "unit": "m",
+          "error_expression": "a**2+b**2"
+        },
+        {
+          "id": "o4",
+          "display": "840.5 m",
+          "speak": "eight hundred and forty point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved c², taking the square root as dividing by 2."
+          ],
+          "value": "840.5",
+          "unit": "m",
+          "error_expression": "(a**2+b**2)/2"
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              9,
+              0
+            ],
+            "A": [
+              0,
+              40
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "9 m",
+              "value": "9"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "40 m",
+              "value": "40"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "?"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the hypotenuse from two shorter sides without hints: squares, adds, takes the square root."
+      },
+      "hints": [
+        {
+          "display": "Square each shorter side.",
+          "speak": "Square each shorter side."
+        },
+        {
+          "display": "9² = 81 and 40² = 1600. Add them.",
+          "speak": "nine squared is eighty one, and forty squared is one thousand six hundred. Add them."
+        },
+        {
+          "display": "c² = 1681. Which number times itself gives 1681?",
+          "speak": "c squared is one thousand six hundred and eighty one. Which number times itself gives one thousand six hundred and eighty one?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "c² = 9² + 40² = 81 + 1600 = 1681",
+          "speak": "c squared is eighty one plus one thousand six hundred, which is one thousand six hundred and eighty one."
+        },
+        {
+          "display": "c = √1681 = 41, because 41 × 41 = 1681",
+          "speak": "c is the square root of one thousand six hundred and eighty one, which is forty one, because forty one times forty one is one thousand six hundred and eighty one."
+        },
+        {
+          "display": "The hypotenuse is 41 m.",
+          "speak": "The hypotenuse is forty one metres."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A right-angled triangle has shorter sides 7 m and 24 m. Find the hypotenuse.",
+        "speak": "A right-angled triangle has shorter sides seven metres and twenty four metres. Find the hypotenuse."
+      },
+      "calculation": {
+        "expression": "sqrt(a**2+b**2)",
+        "quantities": {
+          "a": {
+            "value": "7",
+            "unit": "m"
+          },
+          "b": {
+            "value": "24",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "25",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "25 m",
+          "speak": "twenty five metres",
+          "correct": true,
+          "value": "25",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "31 m",
+          "speak": "thirty one metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, not their squares."
+          ],
+          "value": "31",
+          "unit": "m",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o3",
+          "display": "625 m",
+          "speak": "six hundred and twenty five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found c² and did not take the square root."
+          ],
+          "value": "625",
+          "unit": "m",
+          "error_expression": "a**2+b**2"
+        },
+        {
+          "id": "o4",
+          "display": "312.5 m",
+          "speak": "three hundred and twelve point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved c², taking the square root as dividing by 2."
+          ],
+          "value": "312.5",
+          "unit": "m",
+          "error_expression": "(a**2+b**2)/2"
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              7,
+              0
+            ],
+            "A": [
+              0,
+              24
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "7 m",
+              "value": "7"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "24 m",
+              "value": "24"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "?"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the hypotenuse from two shorter sides without hints: squares, adds, takes the square root."
+      },
+      "hints": [
+        {
+          "display": "Square each shorter side.",
+          "speak": "Square each shorter side."
+        },
+        {
+          "display": "7² = 49 and 24² = 576. Add them.",
+          "speak": "seven squared is forty nine, and twenty four squared is five hundred and seventy six. Add them."
+        },
+        {
+          "display": "c² = 625. Which number times itself gives 625?",
+          "speak": "c squared is six hundred and twenty five. Which number times itself gives six hundred and twenty five?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "c² = 7² + 24² = 49 + 576 = 625",
+          "speak": "c squared is forty nine plus five hundred and seventy six, which is six hundred and twenty five."
+        },
+        {
+          "display": "c = √625 = 25, because 25 × 25 = 625",
+          "speak": "c is the square root of six hundred and twenty five, which is twenty five, because twenty five times twenty five is six hundred and twenty five."
+        },
+        {
+          "display": "The hypotenuse is 25 m.",
+          "speak": "The hypotenuse is twenty five metres."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A right-angled triangle has shorter sides 12 m and 16 m. Find the hypotenuse.",
+        "speak": "A right-angled triangle has shorter sides twelve metres and sixteen metres. Find the hypotenuse."
+      },
+      "calculation": {
+        "expression": "sqrt(a**2+b**2)",
+        "quantities": {
+          "a": {
+            "value": "12",
+            "unit": "m"
+          },
+          "b": {
+            "value": "16",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "20 m",
+          "speak": "twenty metres",
+          "correct": true,
+          "value": "20",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "28 m",
+          "speak": "twenty eight metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, not their squares."
+          ],
+          "value": "28",
+          "unit": "m",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o3",
+          "display": "400 m",
+          "speak": "four hundred metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found c² and did not take the square root."
+          ],
+          "value": "400",
+          "unit": "m",
+          "error_expression": "a**2+b**2"
+        },
+        {
+          "id": "o4",
+          "display": "200 m",
+          "speak": "two hundred metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved c², taking the square root as dividing by 2."
+          ],
+          "value": "200",
+          "unit": "m",
+          "error_expression": "(a**2+b**2)/2"
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              12,
+              0
+            ],
+            "A": [
+              0,
+              16
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "12 m",
+              "value": "12"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "16 m",
+              "value": "16"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "?"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the hypotenuse from two shorter sides without hints: squares, adds, takes the square root."
+      },
+      "hints": [
+        {
+          "display": "Square each shorter side.",
+          "speak": "Square each shorter side."
+        },
+        {
+          "display": "12² = 144 and 16² = 256. Add them.",
+          "speak": "twelve squared is one hundred and forty four, and sixteen squared is two hundred and fifty six. Add them."
+        },
+        {
+          "display": "c² = 400. Which number times itself gives 400?",
+          "speak": "c squared is four hundred. Which number times itself gives four hundred?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "c² = 12² + 16² = 144 + 256 = 400",
+          "speak": "c squared is one hundred and forty four plus two hundred and fifty six, which is four hundred."
+        },
+        {
+          "display": "c = √400 = 20, because 20 × 20 = 400",
+          "speak": "c is the square root of four hundred, which is twenty, because twenty times twenty is four hundred."
+        },
+        {
+          "display": "The hypotenuse is 20 m.",
+          "speak": "The hypotenuse is twenty metres."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A right-angled triangle has shorter sides 20 m and 21 m. Find the hypotenuse.",
+        "speak": "A right-angled triangle has shorter sides twenty metres and twenty one metres. Find the hypotenuse."
+      },
+      "calculation": {
+        "expression": "sqrt(a**2+b**2)",
+        "quantities": {
+          "a": {
+            "value": "20",
+            "unit": "m"
+          },
+          "b": {
+            "value": "21",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "29",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "29 m",
+          "speak": "twenty nine metres",
+          "correct": true,
+          "value": "29",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "41 m",
+          "speak": "forty one metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, not their squares."
+          ],
+          "value": "41",
+          "unit": "m",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o3",
+          "display": "841 m",
+          "speak": "eight hundred and forty one metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found c² and did not take the square root."
+          ],
+          "value": "841",
+          "unit": "m",
+          "error_expression": "a**2+b**2"
+        },
+        {
+          "id": "o4",
+          "display": "420.5 m",
+          "speak": "four hundred and twenty point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved c², taking the square root as dividing by 2."
+          ],
+          "value": "420.5",
+          "unit": "m",
+          "error_expression": "(a**2+b**2)/2"
+        }
+      ],
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              20,
+              0
+            ],
+            "A": [
+              0,
+              21
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "20 m",
+              "value": "20"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "21 m",
+              "value": "21"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "?"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the hypotenuse from two shorter sides without hints: squares, adds, takes the square root."
+      },
+      "hints": [
+        {
+          "display": "Square each shorter side.",
+          "speak": "Square each shorter side."
+        },
+        {
+          "display": "20² = 400 and 21² = 441. Add them.",
+          "speak": "twenty squared is four hundred, and twenty one squared is four hundred and forty one. Add them."
+        },
+        {
+          "display": "c² = 841. Which number times itself gives 841?",
+          "speak": "c squared is eight hundred and forty one. Which number times itself gives eight hundred and forty one?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "c² = 20² + 21² = 400 + 441 = 841",
+          "speak": "c squared is four hundred plus four hundred and forty one, which is eight hundred and forty one."
+        },
+        {
+          "display": "c = √841 = 29, because 29 × 29 = 841",
+          "speak": "c is the square root of eight hundred and forty one, which is twenty nine, because twenty nine times twenty nine is eight hundred and forty one."
+        },
+        {
+          "display": "The hypotenuse is 29 m.",
+          "speak": "The hypotenuse is twenty nine metres."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A right-angled triangle has hypotenuse 17 m and one shorter side 15 m. Find the other shorter side, in metres.",
+        "speak": "A right-angled triangle has hypotenuse seventeen metres and one shorter side fifteen metres. Find the other shorter side, in metres."
+      },
+      "calculation": {
+        "expression": "sqrt(h**2-p**2)",
+        "quantities": {
+          "h": {
+            "value": "17",
+            "unit": "m"
+          },
+          "p": {
+            "value": "15",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              15,
+              0
+            ],
+            "A": [
+              0,
+              8
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "15 m",
+              "value": "15"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "?"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "17 m",
+              "value": "17"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a shorter side without hints: subtracts the squares, then takes the square root."
+      },
+      "hints": [
+        {
+          "display": "The hypotenuse square is the biggest square. Take the other square away from it.",
+          "speak": "The hypotenuse square is the biggest square. Take the other square away from it."
+        },
+        {
+          "display": "17² − 15² = 289 − 225.",
+          "speak": "seventeen squared minus fifteen squared is two hundred and eighty nine minus two hundred and twenty five."
+        },
+        {
+          "display": "That is 64. Which number times itself gives 64?",
+          "speak": "That is sixty four. Which number times itself gives sixty four?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Subtract the squares, then take the square root. Common slips give 2, 64 or 32.",
+          "speak": "Not quite. Subtract the squares, then take the square root."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a² = 17² − 15² = 289 − 225 = 64",
+          "speak": "a squared is two hundred and eighty nine minus two hundred and twenty five, which is sixty four."
+        },
+        {
+          "display": "a = √64 = 8",
+          "speak": "a is the square root of sixty four, which is eight."
+        },
+        {
+          "display": "Check: 225 + 64 = 289 ✓. The side is 8 m.",
+          "speak": "Check: two hundred and twenty five plus sixty four is two hundred and eighty nine. The side is eight metres."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A right-angled triangle has hypotenuse 26 m and one shorter side 10 m. Find the other shorter side, in metres.",
+        "speak": "A right-angled triangle has hypotenuse twenty six metres and one shorter side ten metres. Find the other shorter side, in metres."
+      },
+      "calculation": {
+        "expression": "sqrt(h**2-p**2)",
+        "quantities": {
+          "h": {
+            "value": "26",
+            "unit": "m"
+          },
+          "p": {
+            "value": "10",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "24",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              10,
+              0
+            ],
+            "A": [
+              0,
+              24
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "10 m",
+              "value": "10"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "?"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "26 m",
+              "value": "26"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a shorter side without hints: subtracts the squares, then takes the square root."
+      },
+      "hints": [
+        {
+          "display": "The hypotenuse square is the biggest square. Take the other square away from it.",
+          "speak": "The hypotenuse square is the biggest square. Take the other square away from it."
+        },
+        {
+          "display": "26² − 10² = 676 − 100.",
+          "speak": "twenty six squared minus ten squared is six hundred and seventy six minus one hundred."
+        },
+        {
+          "display": "That is 576. Which number times itself gives 576?",
+          "speak": "That is five hundred and seventy six. Which number times itself gives five hundred and seventy six?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Subtract the squares, then take the square root. Common slips give 16, 576 or 288.",
+          "speak": "Not quite. Subtract the squares, then take the square root."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a² = 26² − 10² = 676 − 100 = 576",
+          "speak": "a squared is six hundred and seventy six minus one hundred, which is five hundred and seventy six."
+        },
+        {
+          "display": "a = √576 = 24",
+          "speak": "a is the square root of five hundred and seventy six, which is twenty four."
+        },
+        {
+          "display": "Check: 100 + 576 = 676 ✓. The side is 24 m.",
+          "speak": "Check: one hundred plus five hundred and seventy six is six hundred and seventy six. The side is twenty four metres."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A right-angled triangle has hypotenuse 25 m and one shorter side 15 m. Find the other shorter side, in metres.",
+        "speak": "A right-angled triangle has hypotenuse twenty five metres and one shorter side fifteen metres. Find the other shorter side, in metres."
+      },
+      "calculation": {
+        "expression": "sqrt(h**2-p**2)",
+        "quantities": {
+          "h": {
+            "value": "25",
+            "unit": "m"
+          },
+          "p": {
+            "value": "15",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              15,
+              0
+            ],
+            "A": [
+              0,
+              20
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "15 m",
+              "value": "15"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "?"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "25 m",
+              "value": "25"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a shorter side without hints: subtracts the squares, then takes the square root."
+      },
+      "hints": [
+        {
+          "display": "The hypotenuse square is the biggest square. Take the other square away from it.",
+          "speak": "The hypotenuse square is the biggest square. Take the other square away from it."
+        },
+        {
+          "display": "25² − 15² = 625 − 225.",
+          "speak": "twenty five squared minus fifteen squared is six hundred and twenty five minus two hundred and twenty five."
+        },
+        {
+          "display": "That is 400. Which number times itself gives 400?",
+          "speak": "That is four hundred. Which number times itself gives four hundred?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Subtract the squares, then take the square root. Common slips give 10, 400 or 200.",
+          "speak": "Not quite. Subtract the squares, then take the square root."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a² = 25² − 15² = 625 − 225 = 400",
+          "speak": "a squared is six hundred and twenty five minus two hundred and twenty five, which is four hundred."
+        },
+        {
+          "display": "a = √400 = 20",
+          "speak": "a is the square root of four hundred, which is twenty."
+        },
+        {
+          "display": "Check: 225 + 400 = 625 ✓. The side is 20 m.",
+          "speak": "Check: two hundred and twenty five plus four hundred is six hundred and twenty five. The side is twenty metres."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A right-angled triangle has hypotenuse 37 m and one shorter side 12 m. Find the other shorter side, in metres.",
+        "speak": "A right-angled triangle has hypotenuse thirty seven metres and one shorter side twelve metres. Find the other shorter side, in metres."
+      },
+      "calculation": {
+        "expression": "sqrt(h**2-p**2)",
+        "quantities": {
+          "h": {
+            "value": "37",
+            "unit": "m"
+          },
+          "p": {
+            "value": "12",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "35",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              12,
+              0
+            ],
+            "A": [
+              0,
+              35
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "12 m",
+              "value": "12"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "?"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "37 m",
+              "value": "37"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a shorter side without hints: subtracts the squares, then takes the square root."
+      },
+      "hints": [
+        {
+          "display": "The hypotenuse square is the biggest square. Take the other square away from it.",
+          "speak": "The hypotenuse square is the biggest square. Take the other square away from it."
+        },
+        {
+          "display": "37² − 12² = 1369 − 144.",
+          "speak": "thirty seven squared minus twelve squared is one thousand three hundred and sixty nine minus one hundred and forty four."
+        },
+        {
+          "display": "That is 1225. Which number times itself gives 1225?",
+          "speak": "That is one thousand two hundred and twenty five. Which number times itself gives one thousand two hundred and twenty five?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Subtract the squares, then take the square root. Common slips give 25, 1225 or 612.5.",
+          "speak": "Not quite. Subtract the squares, then take the square root."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a² = 37² − 12² = 1369 − 144 = 1225",
+          "speak": "a squared is one thousand three hundred and sixty nine minus one hundred and forty four, which is one thousand two hundred and twenty five."
+        },
+        {
+          "display": "a = √1225 = 35",
+          "speak": "a is the square root of one thousand two hundred and twenty five, which is thirty five."
+        },
+        {
+          "display": "Check: 144 + 1225 = 1369 ✓. The side is 35 m.",
+          "speak": "Check: one hundred and forty four plus one thousand two hundred and twenty five is one thousand three hundred and sixty nine. The side is thirty five metres."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Bisi finds the hypotenuse of a right-angled triangle with shorter sides 15 m and 20 m. Which line has the first error?",
+        "speak": "Bisi finds the hypotenuse of a right-angled triangle with shorter sides fifteen metres and twenty metres. Which line has the first error?"
+      },
+      "variables": [
+        "c"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "c² = 15² + 20²",
+          "speak": "c squared equals fifteen squared plus twenty squared",
+          "lhs": "c**2",
+          "rhs": "15**2+20**2"
+        },
+        {
+          "display": "c² = 225 + 400",
+          "speak": "c squared equals two hundred and twenty five plus four hundred",
+          "lhs": "c**2",
+          "rhs": "225+400"
+        },
+        {
+          "display": "c² = 625",
+          "speak": "c squared equals six hundred and twenty five",
+          "lhs": "c**2",
+          "rhs": "625"
+        },
+        {
+          "display": "c = 312.5",
+          "speak": "c equals three hundred and twelve point five",
+          "lhs": "c",
+          "rhs": "625/2"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line that does not follow (square root taken as halving), without hints."
+      },
+      "hints": [
+        {
+          "display": "Work out the correct answer yourself first.",
+          "speak": "Work out the correct answer yourself first."
+        },
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Ask: which side is the hypotenuse? Add or subtract? Was the square root taken?",
+          "speak": "Ask: which side is the hypotenuse? Should the squares be added or subtracted? Was the square root taken?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the correct working, one line at a time.",
+          "speak": "Not quite. Compare each line with the correct working, one line at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Lines 1 to 3 are correct: c² = 625.",
+          "speak": "Lines one to three are correct. c squared is six hundred and twenty five."
+        },
+        {
+          "display": "Line 4 halves 625. The square root is the number that times itself gives 625.",
+          "speak": "Line four halves six hundred and twenty five. The square root is the number that times itself gives six hundred and twenty five."
+        },
+        {
+          "display": "25 × 25 = 625, so c = 25 m. The first error is line 4.",
+          "speak": "Twenty five times twenty five is six hundred and twenty five, so c is twenty five metres. The first error is line four."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Emeka finds a shorter side a of a right-angled triangle with hypotenuse 25 m and other side 7 m. Which line has the first error?",
+        "speak": "Emeka finds a shorter side a of a right-angled triangle with hypotenuse twenty five metres and other side seven metres. Which line has the first error?"
+      },
+      "variables": [
+        "a"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "a² + 7² = 25²",
+          "speak": "a squared plus seven squared equals twenty five squared",
+          "lhs": "a**2+7**2",
+          "rhs": "25**2"
+        },
+        {
+          "display": "a² = 625 + 49",
+          "speak": "a squared equals six hundred and twenty five plus forty nine",
+          "lhs": "a**2",
+          "rhs": "625+49"
+        },
+        {
+          "display": "a² = 674",
+          "speak": "a squared equals six hundred and seventy four",
+          "lhs": "a**2",
+          "rhs": "674"
+        },
+        {
+          "display": "a = 337",
+          "speak": "a equals three hundred and thirty seven",
+          "lhs": "a",
+          "rhs": "674/2"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line that does not follow (added the squares instead of subtracting), without hints."
+      },
+      "hints": [
+        {
+          "display": "Work out the correct answer yourself first.",
+          "speak": "Work out the correct answer yourself first."
+        },
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Ask: which side is the hypotenuse? Add or subtract? Was the square root taken?",
+          "speak": "Ask: which side is the hypotenuse? Should the squares be added or subtracted? Was the square root taken?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the correct working, one line at a time.",
+          "speak": "Not quite. Compare each line with the correct working, one line at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is correct: a² + 49 = 625.",
+          "speak": "Line one is correct. a squared plus forty nine equals six hundred and twenty five."
+        },
+        {
+          "display": "To get a² alone, take 49 away: a² = 625 − 49. Line 2 adds instead.",
+          "speak": "To get a squared alone, take forty nine away. Line two adds instead."
+        },
+        {
+          "display": "a² = 576, so a = 24 m. The first error is line 2.",
+          "speak": "a squared is five hundred and seventy six, so a is twenty four metres. The first error is line two."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Tunde finds the third side c of a right-angled triangle. The sides 6 m and 8 m meet at the right angle. Which line has the first error?",
+        "speak": "Tunde finds the third side c of a right-angled triangle. The sides six metres and eight metres meet at the right angle. Which line has the first error?"
+      },
+      "variables": [
+        "c"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "c² = 6² + 8²",
+          "speak": "c squared equals six squared plus eight squared",
+          "lhs": "c**2",
+          "rhs": "6**2+8**2"
+        },
+        {
+          "display": "c² = 64 − 36",
+          "speak": "c squared equals sixty four minus thirty six",
+          "lhs": "c**2",
+          "rhs": "64-36"
+        },
+        {
+          "display": "c² = 28",
+          "speak": "c squared equals twenty eight",
+          "lhs": "c**2",
+          "rhs": "28"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line that does not follow (subtracted, as if 8 m were the hypotenuse), without hints."
+      },
+      "hints": [
+        {
+          "display": "Work out the correct answer yourself first.",
+          "speak": "Work out the correct answer yourself first."
+        },
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Ask: which side is the hypotenuse? Add or subtract? Was the square root taken?",
+          "speak": "Ask: which side is the hypotenuse? Should the squares be added or subtracted? Was the square root taken?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the correct working, one line at a time.",
+          "speak": "Not quite. Compare each line with the correct working, one line at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is correct: c is opposite the right angle, so c is the hypotenuse.",
+          "speak": "Line one is correct. c is opposite the right angle, so c is the hypotenuse."
+        },
+        {
+          "display": "Line 2 subtracts, as if 8 m were the hypotenuse. The squares must be added.",
+          "speak": "Line two subtracts, as if eight metres were the hypotenuse. The squares must be added."
+        },
+        {
+          "display": "c² = 36 + 64 = 100, so c = 10 m. The first error is line 2.",
+          "speak": "c squared is thirty six plus sixty four, which is one hundred, so c is ten metres. The first error is line two."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Ngozi finds the hypotenuse of a right-angled triangle with shorter sides 16 m and 30 m. Which line has the first error?",
+        "speak": "Ngozi finds the hypotenuse of a right-angled triangle with shorter sides sixteen metres and thirty metres. Which line has the first error?"
+      },
+      "variables": [
+        "c"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "c² = 16² + 30²",
+          "speak": "c squared equals sixteen squared plus thirty squared",
+          "lhs": "c**2",
+          "rhs": "16**2+30**2"
+        },
+        {
+          "display": "c² = 32 + 60",
+          "speak": "c squared equals thirty two plus sixty",
+          "lhs": "c**2",
+          "rhs": "32+60"
+        },
+        {
+          "display": "c² = 92",
+          "speak": "c squared equals ninety two",
+          "lhs": "c**2",
+          "rhs": "92"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line that does not follow (squared a number by doubling it), without hints."
+      },
+      "hints": [
+        {
+          "display": "Work out the correct answer yourself first.",
+          "speak": "Work out the correct answer yourself first."
+        },
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Ask: which side is the hypotenuse? Add or subtract? Was the square root taken?",
+          "speak": "Ask: which side is the hypotenuse? Should the squares be added or subtracted? Was the square root taken?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare each line with the correct working, one line at a time.",
+          "speak": "Not quite. Compare each line with the correct working, one line at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is correct.",
+          "speak": "Line one is correct."
+        },
+        {
+          "display": "Line 2 doubles the numbers. 16² means 16 × 16 = 256, not 32.",
+          "speak": "Line two doubles the numbers. Sixteen squared means sixteen times sixteen, which is two hundred and fifty six, not thirty two."
+        },
+        {
+          "display": "c² = 256 + 900 = 1156, so c = 34 m. The first error is line 2.",
+          "speak": "c squared is two hundred and fifty six plus nine hundred, which is one thousand one hundred and fifty six, so c is thirty four metres. The first error is line two."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which set of side lengths, in cm, makes a right-angled triangle?",
+        "speak": "Which set of side lengths, in centimetres, makes a right-angled triangle?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5, 12, 13",
+          "speak": "five, twelve, thirteen",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "4, 5, 6",
+          "speak": "four, five, six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took any three numbers in a row to work, as 3, 4, 5 does."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "5, 7, 12",
+          "speak": "five, seven, twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, 5 + 7 = 12, instead of their squares."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "2, 3, 13",
+          "speak": "two, three, thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compared a² + b² with c instead of c², 4 + 9 = 13."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "5² + 12² = 169 = 13², so 5, 12, 13 is right-angled; the other sets fail c² = a² + b².",
+        "speak": "five squared plus twelve squared is one hundred and sixty nine, which is thirteen squared, so this set is right-angled. The other sets fail the test."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses the converse: tests c² = a² + b² with c the longest side, without hints."
+      },
+      "hints": [
+        {
+          "display": "Take the longest length in each set as c.",
+          "speak": "Take the longest length in each set as c."
+        },
+        {
+          "display": "Test whether the two smaller squares add up to c².",
+          "speak": "Test whether the two smaller squares add up to c squared."
+        },
+        {
+          "display": "Try 5, 12, 13: 25 + 144 = ?",
+          "speak": "Try five, twelve, thirteen. What is twenty five plus one hundred and forty four?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest.",
+          "speak": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5² + 12² = 25 + 144 = 169 = 13² ✓",
+          "speak": "five squared plus twelve squared is twenty five plus one hundred and forty four, which is one hundred and sixty nine, and that is thirteen squared."
+        },
+        {
+          "display": "No other set passes this test, so only this set is right-angled.",
+          "speak": "No other set passes this test, so only this set is right-angled."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which set of side lengths, in cm, makes a right-angled triangle?",
+        "speak": "Which set of side lengths, in centimetres, makes a right-angled triangle?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "8, 15, 17",
+          "speak": "eight, fifteen, seventeen",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "5, 6, 7",
+          "speak": "five, six, seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took any three numbers in a row to work, as 3, 4, 5 does."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "8, 9, 17",
+          "speak": "eight, nine, seventeen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, 8 + 9 = 17, instead of their squares."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "1, 4, 17",
+          "speak": "one, four, seventeen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compared a² + b² with c instead of c², 1 + 16 = 17."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "8² + 15² = 289 = 17², so 8, 15, 17 is right-angled; the other sets fail c² = a² + b².",
+        "speak": "eight squared plus fifteen squared is two hundred and eighty nine, which is seventeen squared, so this set is right-angled. The other sets fail the test."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses the converse: tests c² = a² + b² with c the longest side, without hints."
+      },
+      "hints": [
+        {
+          "display": "Take the longest length in each set as c.",
+          "speak": "Take the longest length in each set as c."
+        },
+        {
+          "display": "Test whether the two smaller squares add up to c².",
+          "speak": "Test whether the two smaller squares add up to c squared."
+        },
+        {
+          "display": "Try 8, 15, 17: 64 + 225 = ?",
+          "speak": "Try eight, fifteen, seventeen. What is sixty four plus two hundred and twenty five?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest.",
+          "speak": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "8² + 15² = 64 + 225 = 289 = 17² ✓",
+          "speak": "eight squared plus fifteen squared is sixty four plus two hundred and twenty five, which is two hundred and eighty nine, and that is seventeen squared."
+        },
+        {
+          "display": "No other set passes this test, so only this set is right-angled.",
+          "speak": "No other set passes this test, so only this set is right-angled."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which set of side lengths, in cm, makes a right-angled triangle?",
+        "speak": "Which set of side lengths, in centimetres, makes a right-angled triangle?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "7, 24, 25",
+          "speak": "seven, twenty four, twenty five",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "6, 7, 8",
+          "speak": "six, seven, eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took any three numbers in a row to work, as 3, 4, 5 does."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "9, 16, 25",
+          "speak": "nine, sixteen, twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, 9 + 16 = 25, instead of their squares."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "3, 4, 25",
+          "speak": "three, four, twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compared a² + b² with c instead of c², 9 + 16 = 25."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "7² + 24² = 625 = 25², so 7, 24, 25 is right-angled; the other sets fail c² = a² + b².",
+        "speak": "seven squared plus twenty four squared is six hundred and twenty five, which is twenty five squared, so this set is right-angled. The other sets fail the test."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses the converse: tests c² = a² + b² with c the longest side, without hints."
+      },
+      "hints": [
+        {
+          "display": "Take the longest length in each set as c.",
+          "speak": "Take the longest length in each set as c."
+        },
+        {
+          "display": "Test whether the two smaller squares add up to c².",
+          "speak": "Test whether the two smaller squares add up to c squared."
+        },
+        {
+          "display": "Try 7, 24, 25: 49 + 576 = ?",
+          "speak": "Try seven, twenty four, twenty five. What is forty nine plus five hundred and seventy six?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest.",
+          "speak": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "7² + 24² = 49 + 576 = 625 = 25² ✓",
+          "speak": "seven squared plus twenty four squared is forty nine plus five hundred and seventy six, which is six hundred and twenty five, and that is twenty five squared."
+        },
+        {
+          "display": "No other set passes this test, so only this set is right-angled.",
+          "speak": "No other set passes this test, so only this set is right-angled."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which set of side lengths, in cm, makes a right-angled triangle?",
+        "speak": "Which set of side lengths, in centimetres, makes a right-angled triangle?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "9, 40, 41",
+          "speak": "nine, forty, forty one",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "8, 9, 10",
+          "speak": "eight, nine, ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took any three numbers in a row to work, as 3, 4, 5 does."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "11, 30, 41",
+          "speak": "eleven, thirty, forty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sides, 11 + 30 = 41, instead of their squares."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "4, 5, 41",
+          "speak": "four, five, forty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compared a² + b² with c instead of c², 16 + 25 = 41."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "9² + 40² = 1681 = 41², so 9, 40, 41 is right-angled; the other sets fail c² = a² + b².",
+        "speak": "nine squared plus forty squared is one thousand six hundred and eighty one, which is forty one squared, so this set is right-angled. The other sets fail the test."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses the converse: tests c² = a² + b² with c the longest side, without hints."
+      },
+      "hints": [
+        {
+          "display": "Take the longest length in each set as c.",
+          "speak": "Take the longest length in each set as c."
+        },
+        {
+          "display": "Test whether the two smaller squares add up to c².",
+          "speak": "Test whether the two smaller squares add up to c squared."
+        },
+        {
+          "display": "Try 9, 40, 41: 81 + 1600 = ?",
+          "speak": "Try nine, forty, forty one. What is eighty one plus one thousand six hundred?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest.",
+          "speak": "Not quite. Square the two smaller numbers, add, and compare with the square of the largest."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9² + 40² = 81 + 1600 = 1681 = 41² ✓",
+          "speak": "nine squared plus forty squared is eighty one plus one thousand six hundred, which is one thousand six hundred and eighty one, and that is forty one squared."
+        },
+        {
+          "display": "No other set passes this test, so only this set is right-angled.",
+          "speak": "No other set passes this test, so only this set is right-angled."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A right-angled triangle has shorter sides 10 m and 24 m. Find the hypotenuse, in metres.",
+        "speak": "A right-angled triangle has shorter sides ten metres and twenty four metres. Find the hypotenuse, in metres."
+      },
+      "calculation": {
+        "expression": "sqrt(a**2+b**2)",
+        "quantities": {
+          "a": {
+            "value": "10",
+            "unit": "m"
+          },
+          "b": {
+            "value": "24",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "26",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "visual": {
+        "template": "geometric_figure",
+        "params": {
+          "points": {
+            "C": [
+              0,
+              0
+            ],
+            "B": [
+              10,
+              0
+            ],
+            "A": [
+              0,
+              24
+            ]
+          },
+          "segments": [
+            {
+              "id": "CB",
+              "from": "C",
+              "to": "B"
+            },
+            {
+              "id": "CA",
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "id": "AB",
+              "from": "A",
+              "to": "B"
+            }
+          ],
+          "angles": [
+            {
+              "id": "angC",
+              "vertex": "C",
+              "from": "B",
+              "to": "A",
+              "value_deg": 90
+            }
+          ],
+          "lengths": [
+            {
+              "id": "lCB",
+              "segment": "CB",
+              "label": "10 m",
+              "value": "10"
+            },
+            {
+              "id": "lCA",
+              "segment": "CA",
+              "label": "24 m",
+              "value": "24"
+            },
+            {
+              "id": "lAB",
+              "segment": "AB",
+              "label": "?"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Finds the hypotenuse with new numbers after a delay, typed, without options."
+      },
+      "hints": [
+        {
+          "display": "Square each shorter side.",
+          "speak": "Square each shorter side."
+        },
+        {
+          "display": "100 + 576 = ?",
+          "speak": "What is one hundred plus five hundred and seventy six?"
+        },
+        {
+          "display": "c² = 676. Which number times itself gives 676?",
+          "speak": "c squared is six hundred and seventy six. Which number times itself gives six hundred and seventy six?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "c² = 10² + 24² = 100 + 576 = 676",
+          "speak": "c squared is one hundred plus five hundred and seventy six, which is six hundred and seventy six."
+        },
+        {
+          "display": "c = √676 = 26, because 26 × 26 = 676",
+          "speak": "c is the square root of six hundred and seventy six, which is twenty six."
+        },
+        {
+          "display": "The hypotenuse is 26 m.",
+          "speak": "The hypotenuse is twenty six metres."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 3,
+      "bloom": "understand",
+      "format": "choose_value",
+      "stem": {
+        "display": "Squares are drawn on the two shorter sides of a right-angled triangle. Their areas are 49 cm² and 576 cm². Find the area of the square on the hypotenuse.",
+        "speak": "Squares are drawn on the two shorter sides of a right-angled triangle. Their areas are forty nine square centimetres and five hundred and seventy six square centimetres. Find the area of the square on the hypotenuse."
+      },
+      "calculation": {
+        "expression": "P+Q",
+        "quantities": {
+          "P": {
+            "value": "49",
+            "unit": "cm²"
+          },
+          "Q": {
+            "value": "576",
+            "unit": "cm²"
+          }
+        }
+      },
+      "answer": {
+        "value": "625",
+        "unit": "cm²"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "625 cm²",
+          "speak": "six hundred and twenty five square centimetres",
+          "correct": true,
+          "value": "625",
+          "unit": "cm²"
+        },
+        {
+          "id": "o2",
+          "display": "527 cm²",
+          "speak": "five hundred and twenty seven square centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the areas away instead of adding them."
+          ],
+          "value": "527",
+          "unit": "cm²",
+          "error_expression": "Q-P"
+        },
+        {
+          "id": "o3",
+          "display": "31 cm",
+          "speak": "thirty one centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the sides 7 and 24 and added them."
+          ],
+          "value": "31",
+          "unit": "cm",
+          "error_expression": "sqrt(P)+sqrt(Q)"
+        },
+        {
+          "id": "o4",
+          "display": "25 cm",
+          "speak": "twenty five centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the length of the hypotenuse, not the area of its square."
+          ],
+          "value": "25",
+          "unit": "cm",
+          "error_expression": "sqrt(P+Q)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses the squares picture of the theorem (areas add) in a new representation, after a delay."
+      },
+      "hints": [
+        {
+          "display": "The theorem is about the squares on the sides.",
+          "speak": "The theorem is about the squares on the sides."
+        },
+        {
+          "display": "The two smaller squares together match the square on the hypotenuse.",
+          "speak": "The two smaller squares together match the square on the hypotenuse."
+        },
+        {
+          "display": "Add the two areas.",
+          "speak": "Add the two areas."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Area on the hypotenuse = 49 + 576",
+          "speak": "The area on the hypotenuse is forty nine plus five hundred and seventy six."
+        },
+        {
+          "display": "= 625 cm²",
+          "speak": "That is six hundred and twenty five square centimetres."
+        },
+        {
+          "display": "No square root is needed: the question asks for an area.",
+          "speak": "No square root is needed, because the question asks for an area."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A rectangular cassava farm in Ogun State is 80 m long and 60 m wide. A straight path runs from one corner to the opposite corner. How long is the path?",
+        "speak": "A rectangular cassava farm in Ogun State is eighty metres long and sixty metres wide. A straight path runs from one corner to the opposite corner. How long is the path?"
+      },
+      "calculation": {
+        "expression": "sqrt(l**2+w**2)",
+        "quantities": {
+          "l": {
+            "value": "80",
+            "unit": "m"
+          },
+          "w": {
+            "value": "60",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "100",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "100 m",
+          "speak": "one hundred metres",
+          "correct": true,
+          "value": "100",
+          "unit": "m"
+        },
+        {
+          "id": "o2",
+          "display": "140 m",
+          "speak": "one hundred and forty metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the length and the width."
+          ],
+          "value": "140",
+          "unit": "m",
+          "error_expression": "l+w"
+        },
+        {
+          "id": "o3",
+          "display": "10000 m",
+          "speak": "ten thousand metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the square of the path and did not take the square root."
+          ],
+          "value": "10000",
+          "unit": "m",
+          "error_expression": "l**2+w**2"
+        },
+        {
+          "id": "o4",
+          "display": "5000 m",
+          "speak": "five thousand metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved the square, taking the square root as dividing by 2."
+          ],
+          "value": "5000",
+          "unit": "m",
+          "error_expression": "(l**2+w**2)/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Sees the right angle at a rectangle's corner and the diagonal as the hypotenuse in a new context."
+      },
+      "hints": [
+        {
+          "display": "The corner of a rectangle is a right angle.",
+          "speak": "The corner of a rectangle is a right angle."
+        },
+        {
+          "display": "The path is opposite that right angle, so it is the hypotenuse.",
+          "speak": "The path is opposite that right angle, so it is the hypotenuse."
+        },
+        {
+          "display": "80² + 60² = 6400 + 3600.",
+          "speak": "Eighty squared plus sixty squared is six thousand four hundred plus three thousand six hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the hypotenuse first, then check which squares are added.",
+          "speak": "Not quite. Find the hypotenuse first, then check which squares are added."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "path² = 80² + 60² = 6400 + 3600 = 10000",
+          "speak": "The path squared is six thousand four hundred plus three thousand six hundred, which is ten thousand."
+        },
+        {
+          "display": "path = √10000 = 100, because 100 × 100 = 10000",
+          "speak": "The path is the square root of ten thousand, which is one hundred."
+        },
+        {
+          "display": "The path is 100 m.",
+          "speak": "The path is one hundred metres."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A straight wire 17 m long runs from the top of an upright pole to a peg on level ground 8 m from the foot of the pole. How tall is the pole, in metres?",
+        "speak": "A straight wire seventeen metres long runs from the top of an upright pole to a peg on level ground eight metres from the foot of the pole. How tall is the pole, in metres?"
+      },
+      "calculation": {
+        "expression": "sqrt(h**2-p**2)",
+        "quantities": {
+          "h": {
+            "value": "17",
+            "unit": "m"
+          },
+          "p": {
+            "value": "8",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Finds the right angle (upright pole, level ground) and treats the wire as the hypotenuse in a new context."
+      },
+      "hints": [
+        {
+          "display": "An upright pole on level ground makes a right angle with the ground.",
+          "speak": "An upright pole on level ground makes a right angle with the ground."
+        },
+        {
+          "display": "The wire is opposite the right angle, so it is the hypotenuse. The pole is a shorter side.",
+          "speak": "The wire is opposite the right angle, so it is the hypotenuse. The pole is a shorter side."
+        },
+        {
+          "display": "17² − 8² = 289 − 64.",
+          "speak": "Seventeen squared minus eight squared is two hundred and eighty nine minus sixty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The wire is the hypotenuse, so subtract the squares, then take the square root.",
+          "speak": "Not quite. The wire is the hypotenuse, so subtract the squares, then take the square root."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "height² = 17² − 8² = 289 − 64 = 225",
+          "speak": "The height squared is two hundred and eighty nine minus sixty four, which is two hundred and twenty five."
+        },
+        {
+          "display": "height = √225 = 15",
+          "speak": "The height is the square root of two hundred and twenty five, which is fifteen."
+        },
+        {
+          "display": "The pole is 15 m tall. Check: 64 + 225 = 289.",
+          "speak": "The pole is fifteen metres tall. Check: sixty four plus two hundred and twenty five is two hundred and eighty nine."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Find the hypotenuse",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find a shorter side (typed)",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Which sides make a right angle?",
+      "stage": 6,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_concrete_hyp",
+      "representation": "concrete_case",
+      "targets_scene": "sc_hypotenuse",
+      "scene": {
+        "id": "sc_rp_concrete_hyp",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "A ladder against a wall: wall and ground make the right angle. The ladder is opposite it, so it is the hypotenuse.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of a ladder leaning on a wall. The wall and the ground meet in a square corner. That corner is the right angle."
+          },
+          {
+            "id": "s2",
+            "speak": "The ladder does not touch that corner. It goes across from it, so the ladder is the hypotenuse. It is always longer than the height it reaches, and longer than the gap at the foot."
+          }
+        ],
+        "visual": {
+          "template": "geometric_figure",
+          "params": {
+            "points": {
+              "W": [
+                0,
+                0
+              ],
+              "F": [
+                6,
+                0
+              ],
+              "T": [
+                0,
+                8
+              ]
+            },
+            "segments": [
+              {
+                "id": "WF",
+                "from": "W",
+                "to": "F"
+              },
+              {
+                "id": "WT",
+                "from": "W",
+                "to": "T"
+              },
+              {
+                "id": "TF",
+                "from": "T",
+                "to": "F"
+              }
+            ],
+            "angles": [
+              {
+                "id": "angW",
+                "vertex": "W",
+                "from": "F",
+                "to": "T",
+                "value_deg": 90
+              }
+            ],
+            "lengths": [
+              {
+                "id": "lWF",
+                "segment": "WF",
+                "label": "ground"
+              },
+              {
+                "id": "lWT",
+                "segment": "WT",
+                "label": "wall"
+              },
+              {
+                "id": "lTF",
+                "segment": "TF",
+                "label": "ladder"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "angW",
+            "on_word": "corner"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "TF",
+            "on_word": "ladder"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "label",
+            "target": "lTF",
+            "on_word": "hypotenuse",
+            "args": {
+              "text": "hypotenuse"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_squares",
+      "representation": "numbers_first",
+      "targets_scene": "sc_squares",
+      "scene": {
+        "id": "sc_rp_numbers_squares",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Three right-angled triangles. Each time, the two smaller squares add up to the largest square.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here are three right-angled triangles. Three, four, five: nine plus sixteen is twenty five. Six, eight, ten: thirty six plus sixty four is one hundred."
+          },
+          {
+            "id": "s2",
+            "speak": "Five, twelve, thirteen: twenty five plus one hundred and forty four is one hundred and sixty nine. Each time, the two smaller squares add up to the square of the longest side."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "sides",
+                "label": "Sides"
+              },
+              {
+                "id": "small",
+                "label": "Two smaller squares"
+              },
+              {
+                "id": "big",
+                "label": "Largest square"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t1",
+                "cells": [
+                  "3, 4, 5",
+                  "9 + 16 = 25",
+                  "25"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "6, 8, 10",
+                  "36 + 64 = 100",
+                  "100"
+                ]
+              },
+              {
+                "id": "t3",
+                "cells": [
+                  "5, 12, 13",
+                  "25 + 144 = 169",
+                  "169"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t1",
+            "on_word": "Three"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "t2",
+            "on_word": "Six"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t3",
+            "on_word": "Five"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "big",
+            "on_word": "longest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_rule",
+      "representation": "substitution_test",
+      "targets_scene": "sc_rule",
+      "scene": {
+        "id": "sc_rp_sub_rule",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test the rule with 3, 4, 5. With c = 5: 9 + 16 = 25, true. With c = 4: 9 + 25 = 34, not 16.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the rule with the sides three, four and five. Put c as five, the hypotenuse. Three squared plus four squared is nine plus sixteen, which is twenty five. That matches five squared."
+          },
+          {
+            "id": "s2",
+            "speak": "Now put c as four, a shorter side. Three squared plus five squared is thirty four, but four squared is sixteen. The rule fails. Only the hypotenuse works as c."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "u1",
+                "display": "c = 5: 3² + 4² = 9 + 16 = 25 = 5² ✓"
+              },
+              {
+                "id": "u2",
+                "display": "c = 4: 3² + 5² = 9 + 25 = 34, but 4² = 16 ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "u1",
+            "on_word": "matches"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "u2",
+            "on_word": "fails"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "strike",
+            "target": "u2",
+            "on_word": "Only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_root",
+      "representation": "numbers_first",
+      "targets_scene": "sc_root",
+      "scene": {
+        "id": "sc_rp_numbers_root",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "A list of squares. Find 144 in the list: √144 = 12. Halving 144 gives 72, and 72 × 72 is far too big.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a list of squares: ten squared is one hundred, eleven squared is one hundred and twenty one, twelve squared is one hundred and forty four, and so on."
+          },
+          {
+            "id": "s2",
+            "speak": "To find the square root of one hundred and forty four, find it in the list. It is twelve squared, so the square root is twelve."
+          },
+          {
+            "id": "s3",
+            "speak": "Halving one hundred and forty four gives seventy two. But seventy two times seventy two is five thousand one hundred and eighty four, not one hundred and forty four."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "n",
+                "label": "Number"
+              },
+              {
+                "id": "sq",
+                "label": "Square"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r10",
+                "cells": [
+                  "10",
+                  "100"
+                ]
+              },
+              {
+                "id": "r11",
+                "cells": [
+                  "11",
+                  "121"
+                ]
+              },
+              {
+                "id": "r12",
+                "cells": [
+                  "12",
+                  "144"
+                ]
+              },
+              {
+                "id": "r13",
+                "cells": [
+                  "13",
+                  "169"
+                ]
+              },
+              {
+                "id": "r14",
+                "cells": [
+                  "14",
+                  "196"
+                ]
+              },
+              {
+                "id": "r15",
+                "cells": [
+                  "15",
+                  "225"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r10",
+            "on_word": "ten"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "r11",
+            "on_word": "eleven"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r12",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "sq",
+            "on_word": "Halving"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_find",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_find_hyp",
+      "scene": {
+        "id": "sc_rp_walk_find",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Three named steps for sides 6 and 8: square each, add, then take the square root.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Three steps, named before each one. Step one: square each shorter side. Six squared is thirty six. Eight squared is sixty four."
+          },
+          {
+            "id": "s2",
+            "speak": "Step two: add the squares. Thirty six plus sixty four is one hundred."
+          },
+          {
+            "id": "s3",
+            "speak": "Step three: take the square root. Ten times ten is one hundred, so the hypotenuse is ten."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "k1",
+                "display": "Step 1, square: 6² = 36, 8² = 64"
+              },
+              {
+                "id": "k2",
+                "display": "Step 2, add: 36 + 64 = 100"
+              },
+              {
+                "id": "k3",
+                "display": "Step 3, square root: √100 = 10"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "k1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "k2",
+            "on_word": "two"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "k3",
+            "on_word": "three"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_shorter",
+      "representation": "numbers_first",
+      "targets_scene": "sc_shorter",
+      "scene": {
+        "id": "sc_rp_numbers_shorter",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "From 3, 4, 5: 9 + 16 = 25. Cover the 16: it is 25 − 9. A shorter side's square is the big square minus the other.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with a sum you know. Nine plus sixteen is twenty five, from the three, four, five triangle."
+          },
+          {
+            "id": "s2",
+            "speak": "Cover the sixteen. What is left to find? Twenty five minus nine, which is sixteen. So when the hypotenuse is known, a shorter side's square is the big square minus the other square. Then take the square root: four."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "m1",
+                "display": "9 + 16 = 25"
+              },
+              {
+                "id": "m2",
+                "display": "9 + ? = 25"
+              },
+              {
+                "id": "m3",
+                "display": "? = 25 − 9 = 16"
+              },
+              {
+                "id": "m4",
+                "display": "side = √16 = 4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m1",
+            "on_word": "Nine"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "m2",
+            "on_word": "Cover"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "m3",
+            "on_word": "minus"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "m4",
+            "on_word": "four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_converse",
+      "representation": "concrete_case",
+      "targets_scene": "sc_converse",
+      "scene": {
+        "id": "sc_rp_concrete_converse",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "A bricklayer checks a corner: 3 m along one wall, 4 m along the other. A 5 m gap means the corner is square.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A bricklayer wants a square corner, and marks three metres along one wall and four metres along the other."
+          },
+          {
+            "id": "s2",
+            "speak": "If the gap between the two marks is exactly five metres, the corner is a right angle, because nine plus sixteen is twenty five. If the gap is six metres, the corner is not square."
+          }
+        ],
+        "visual": {
+          "template": "geometric_figure",
+          "params": {
+            "points": {
+              "K": [
+                0,
+                0
+              ],
+              "M": [
+                4,
+                0
+              ],
+              "N": [
+                0,
+                3
+              ]
+            },
+            "segments": [
+              {
+                "id": "KM",
+                "from": "K",
+                "to": "M"
+              },
+              {
+                "id": "KN",
+                "from": "K",
+                "to": "N"
+              },
+              {
+                "id": "NM",
+                "from": "N",
+                "to": "M"
+              }
+            ],
+            "angles": [
+              {
+                "id": "angK",
+                "vertex": "K",
+                "from": "M",
+                "to": "N",
+                "value_deg": 90
+              }
+            ],
+            "lengths": [
+              {
+                "id": "lKM",
+                "segment": "KM",
+                "label": "4 m",
+                "value": "4"
+              },
+              {
+                "id": "lKN",
+                "segment": "KN",
+                "label": "3 m",
+                "value": "3"
+              },
+              {
+                "id": "lNM",
+                "segment": "NM",
+                "label": "5 m",
+                "value": "5"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "KN",
+            "on_word": "three"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "KM",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "trace",
+            "target": "NM",
+            "on_word": "gap"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "angK",
+            "on_word": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_worked",
+      "representation": "substitution_test",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_sub_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Test the answer in the rule: 6² + 8² = 36 + 64 = 100 = 10². The height 8 m fits.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A good habit: put your answer back into the rule. The ladder is ten metres, the foot is six metres from the wall, and the height we found is eight metres."
+          },
+          {
+            "id": "s2",
+            "speak": "Six squared plus eight squared is thirty six plus sixty four, which is one hundred. Ten squared is one hundred. The answer fits. If you had got thirty two or sixty four, the test would fail."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "v1",
+                "display": "6² + 8² = 36 + 64 = 100"
+              },
+              {
+                "id": "v2",
+                "display": "10² = 100 ✓"
+              },
+              {
+                "id": "v3",
+                "display": "32 or 64 would fail the test"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v1",
+            "on_word": "rule"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "v2",
+            "on_word": "Ten"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "v3",
+            "on_word": "fail"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_diagram_field",
+      "representation": "diagram",
+      "targets_scene": "sc_find_hyp",
+      "scene": {
+        "id": "sc_rp_diagram_field",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Squares on the field edges: 900 and 1600. Together they make 2500, the square on the path. √2500 = 50.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Draw the field triangle again. Thirty metres one way and forty metres the other. The square on the thirty metre edge has area nine hundred. The square on the forty metre edge has area one thousand six hundred."
+          },
+          {
+            "id": "s2",
+            "speak": "Together they make two thousand five hundred, which is the square on the path. Fifty times fifty is two thousand five hundred, so the path is fifty metres."
+          }
+        ],
+        "visual": {
+          "template": "geometric_figure",
+          "params": {
+            "points": {
+              "C": [
+                0,
+                0
+              ],
+              "G": [
+                40,
+                0
+              ],
+              "F": [
+                0,
+                30
+              ]
+            },
+            "segments": [
+              {
+                "id": "CG",
+                "from": "C",
+                "to": "G"
+              },
+              {
+                "id": "CF",
+                "from": "C",
+                "to": "F"
+              },
+              {
+                "id": "FG",
+                "from": "F",
+                "to": "G"
+              }
+            ],
+            "angles": [
+              {
+                "id": "angC",
+                "vertex": "C",
+                "from": "G",
+                "to": "F",
+                "value_deg": 90
+              }
+            ],
+            "lengths": [
+              {
+                "id": "lCG",
+                "segment": "CG",
+                "label": "40 m, square 1600",
+                "value": "40"
+              },
+              {
+                "id": "lCF",
+                "segment": "CF",
+                "label": "30 m, square 900",
+                "value": "30"
+              },
+              {
+                "id": "lFG",
+                "segment": "FG",
+                "label": "path 50 m, square 2500",
+                "value": "50"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "CF",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "CG",
+            "on_word": "forty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "trace",
+            "target": "FG",
+            "on_word": "path"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.pythag_add_sides",
+      "description": "Adds the sides instead of their squares, so takes c = a + b (for example 3 and 4 give 7).",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in GLM_Math_CDG_v0.6 (the CDG lists no misconception for this KC); needs human review"
+    },
+    {
+      "id": "misc.square_root_as_halving",
+      "description": "Takes the square root as dividing by 2 (for example √144 taken as 72).",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in GLM_Math_CDG_v0.6; needs human review"
+    },
+    {
+      "id": "misc.hypotenuse_misidentified",
+      "description": "Uses a shorter side as c, or adds the squares when the hypotenuse is given and a shorter side is wanted.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in GLM_Math_CDG_v0.6; matches the 'exam trap' in the GLM topic note 'Euclidean Geometry' 2.5; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, figure angles and scale, exact values with units for every choose_value and numeric_answer key and error_expression, real solution sets for every step_error_spotting line",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG coverage matrix, exam-frequency data and the GLM topic note only; no JAMB or WAEC primary document was read.",
+      "Not taught here (follow-up lesson): answers that are not whole numbers, such as √50 or 7.07 m. These need kc.surds or kc.approximation_errors, which the CDG does not list as prerequisites of this KC. Every item uses whole-number triples. Possible missing CDG edge.",
+      "Finding a square root is taught inside this lesson (sc_root), because no CDG prerequisite teaches it. Possible missing CDG edge to a square-roots KC.",
+      "Not taught here: sides written with letters, such as x cm, (x + 7) cm and 13 cm. These need kc.quadratic_by_factorisation, not a prerequisite. Proposed as a follow-up lesson after that KC.",
+      "Not taught here: a proof of the theorem (rearranging squares or similar triangles). The lesson shows the squares picture for one triangle and checks more triangles by numbers; a human should decide whether a proof belongs in this KC.",
+      "Separate KCs, not dropped: distance between two points (kc.distance_formula), three-dimensional diagonals (kc.mensuration) and trigonometry (kc.trig_ratios_acute). No dependency_application item yet: it needs a linked downstream lesson.",
+      "Only one prereq_detour fits the schema. It is set to kc.algebraic_expressions (probe q_p1). Probe q_p2 tests kc.triangle_angle_properties, and its detour cannot be expressed; the app should route q_p2 errors to that KC. Contract need: a detour per probe.",
+      "All three misconceptions are author candidates (the CDG lists none for this KC) and need human review.",
+      "sc_squares draws the squares on the sides as segments in geometric_figure and puts the areas in length labels on the outer sides. The template has no filled region or area label, so the app cannot shade a square. Template request: polygon regions with ids.",
+      "Slot D (which set makes a right-angled triangle) uses choose_option, so the validator prints REVIEW lines. The keys and distractors are asserted in build_lesson.py. Contract need: a format that checks a property of a set of numbers. Note for the reviewer: the 'added the sides' distractors (for example 5, 7, 12) and the 'compared with c, not c²' distractors (for example 2, 3, 13) cannot form a triangle at all. They are still not right-angled, so the key stays unique, but a reviewer may prefer distractors that are real triangles.",
+      "Slot B, q_r1 and q_r4 are typed numeric_answer items, so their likely slips (for example 2, 64 or 32 for q_b1) have no possible_interpretations; they are named only in the incorrect feedback display. Contract need: error patterns for typed answers.",
+      "step_error_spotting compares real solution sets, so a correct last line such as c = 25 is not equivalent to c² = 625 (which also has c = −25). Every slot C item therefore has its first error on or before the last line; a working whose only fault would come after a correct c = 25 line cannot be written. Lengths are positive, which the validator does not model.",
+      "q_r2 has two distractors in cm (31 cm and 25 cm) while the key is in cm². The validator accepts this (different dimensions), but a reviewer should confirm the units are clear to the learner.",
+      "The hook prediction (sc_hook) has no evidence block; the app logs it as productive_challenge.",
+      "Figures are drawn to scale and checked by the validator (angles within 1°, lengths within 3%). The app must implement geometric_figure, including the cue args text for the label action. Diagram accuracy needs the section 26 human review.",
+      "TTS: 'Pythagoras' theorem', 'hypotenuse', single letters a, b, c and 'c squared' need lexicon entries and a listening check.",
+      "kc.triangle_angle_properties has no lesson in the repo yet (being written separately); the probe q_p2 depends on it for a detour.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}
