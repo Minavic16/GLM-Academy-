@@ -1,0 +1,4583 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Completing the square",
+  "lesson_id": "lesson.completing_the_square",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.completing_the_square",
+  "prerequisite_kcs": [
+    "kc.algebraic_expressions",
+    "kc.factorisation_patterns"
+  ],
+  "exams": [
+    "WAEC",
+    "JAMB"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 (kc.completing_the_square, tm.complete_square, method.half_b_squared_vertex_form)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 1 secondary item of 176; WAEC: 0 of 32 sub-part items counted)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Find the number, half of b squared, that makes x² + bx a perfect square, for positive and negative b.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Write x² + bx + c in the completed square form (x + p)² + q.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Solve a quadratic equation by completing the square, giving both roots exactly, and divide by the x² coefficient first when it is not 1.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in a completing-the-square working.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene. The prediction on sc_half is part of that concept scene and is shown to every learner.",
+      "skip_when": "Not applicable: there is no hook scene to skip."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, tiles and the perfect square pattern",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_perfect",
+          "sc_half"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Signs, the completed square form and solving",
+        "scene_ids": [
+          "sc_negative",
+          "sc_form",
+          "sc_deanchor",
+          "sc_solve"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Surd roots, dividing first and an example",
+        "scene_ids": [
+          "sc_surd",
+          "sc_leading",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.algebraic_expressions",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect (q_p2 also points to kc.factorisation_patterns)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Quick warm-up: two questions on squaring a bracket.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions on squaring a bracket. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "An x by x tile and six strips almost make a square of side x + 3. A 3 by 3 corner is missing.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture a tiler in Onitsha. There is one big square tile, x metres on each side, and six long strips, each x metres long and one metre wide."
+        },
+        {
+          "id": "s2",
+          "speak": "Three strips go along the right side and three along the bottom. Now the floor is almost a square, x plus three on each side."
+        },
+        {
+          "id": "s3",
+          "speak": "One corner is still empty. It is three by three, so nine small tiles fill it. Then the floor is a full square."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "by",
+              "label": "×"
+            },
+            {
+              "id": "cx",
+              "label": "x"
+            },
+            {
+              "id": "c3",
+              "label": "+3"
+            }
+          ],
+          "rows": [
+            {
+              "id": "rx",
+              "cells": [
+                "x",
+                "x² (big tile)",
+                "3x (three strips)"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "+3",
+                "3x (three strips)",
+                "9 (missing corner)"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "rx",
+          "on_word": "square"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "c3",
+          "on_word": "right"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "bottom"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r3",
+          "on_word": "corner"
+        }
+      ]
+    },
+    {
+      "id": "sc_perfect",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "(x + p)² = x² + 2px + p². The middle coefficient is twice p. The last term is p squared.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at the full square from the tiles. Its side is x plus three, so its area is x plus three, all squared."
+        },
+        {
+          "id": "s2",
+          "speak": "The area is x squared, plus three x and three x, plus nine. That is x squared plus six x plus nine."
+        },
+        {
+          "id": "s3",
+          "speak": "The same happens for any number p. The middle coefficient is two times p, and the last term is p squared. So six is twice three, and nine is three squared."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "p0",
+              "display": "(x + 3)² = x² + 3x + 3x + 9"
+            },
+            {
+              "id": "p1",
+              "display": "= x² + 6x + 9"
+            },
+            {
+              "id": "p2",
+              "display": "(x + p)² = x² + 2px + p²"
+            },
+            {
+              "id": "p3",
+              "display": "6 = 2 × 3   and   9 = 3²"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "p0",
+          "on_word": "area"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "p1",
+          "on_word": "six"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "p2",
+          "on_word": "any"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "p3",
+          "on_word": "twice"
+        }
+      ]
+    },
+    {
+      "id": "sc_half",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "To make x² + bx a perfect square, add (half of b)². For x² + 8x, add 4² = 16.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Predict first. What must be added to x squared plus eight x to make a perfect square: eight, sixteen, or sixty four?"
+        },
+        {
+          "id": "s2",
+          "speak": "Work backwards from the pattern. The middle coefficient eight is twice p, so p is half of eight, which is four."
+        },
+        {
+          "id": "s3",
+          "speak": "The last term is p squared. Four squared is sixteen. So x squared plus eight x plus sixteen equals x plus four, all squared."
+        },
+        {
+          "id": "s4",
+          "speak": "The rule: halve the coefficient of x, then square it. That number completes the square."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h0",
+              "display": "x² + 8x + ?"
+            },
+            {
+              "id": "h1",
+              "display": "half of 8 = 4"
+            },
+            {
+              "id": "h2",
+              "display": "4² = 16"
+            },
+            {
+              "id": "h3",
+              "display": "x² + 8x + 16 = (x + 4)²"
+            },
+            {
+              "id": "h4",
+              "display": "add (half of b)²"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "h0",
+          "on_word": "Predict"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "h1",
+          "on_word": "half"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "h2",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "h3",
+          "on_word": "equals"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "h4",
+          "on_word": "halve"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "What completes x² + 8x: 8, 16 or 64?",
+          "speak": "What completes x squared plus eight x: eight, sixteen, or sixty four?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_negative",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "For x² − 10x, half of −10 is −5. Add (−5)² = 25. So x² − 10x + 25 = (x − 5)².",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now a minus sign: x squared minus ten x. The coefficient of x is negative ten. Half of negative ten is negative five."
+        },
+        {
+          "id": "s2",
+          "speak": "Negative five, squared, is positive twenty five. So x squared minus ten x plus twenty five equals x minus five, all squared."
+        },
+        {
+          "id": "s3",
+          "speak": "The sign of the x term goes inside the bracket. The number you add is a square, so it is always positive."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "n0",
+              "display": "x² − 10x"
+            },
+            {
+              "id": "n1",
+              "display": "half of −10 = −5"
+            },
+            {
+              "id": "n2",
+              "display": "(−5)² = 25"
+            },
+            {
+              "id": "n3",
+              "display": "x² − 10x + 25 = (x − 5)²"
+            },
+            {
+              "id": "n4",
+              "display": "sign of b goes in the bracket; the added number is always positive"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n0",
+          "on_word": "minus"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "n1",
+          "on_word": "Half"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "n2",
+          "on_word": "positive"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "n3",
+          "on_word": "equals"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "n4",
+          "on_word": "inside"
+        }
+      ]
+    },
+    {
+      "id": "sc_form",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Add the number, then take it away again: x² + 6x + 5 = (x + 3)² − 9 + 5 = (x + 3)² − 4.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Most expressions have their own last number, like x squared plus six x plus five. Five is not nine, so this is not a perfect square."
+        },
+        {
+          "id": "s2",
+          "speak": "Add nine to complete the square, then take nine away again, so the value does not change."
+        },
+        {
+          "id": "s3",
+          "speak": "x squared plus six x plus nine is x plus three, all squared. Then negative nine plus five is negative four."
+        },
+        {
+          "id": "s4",
+          "speak": "So x squared plus six x plus five equals x plus three, all squared, minus four. This is the completed square form."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "x² + 6x + 5"
+            },
+            {
+              "id": "f1",
+              "display": "= x² + 6x + 9 − 9 + 5",
+              "note": "add 9, take 9 away"
+            },
+            {
+              "id": "f2",
+              "display": "= (x + 3)² − 9 + 5"
+            },
+            {
+              "id": "f3",
+              "display": "= (x + 3)² − 4"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f0",
+          "on_word": "five"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f1",
+          "on_word": "away"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "f2",
+          "on_word": "squared"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "f3",
+          "on_word": "form"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Tiles cannot have negative sides, but b and x can be negative. Keep the rule: add (half of b)², then take it away.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The tiles helped us see the missing corner. But a tile cannot have a negative side, so the tiles cannot show x squared minus ten x."
+        },
+        {
+          "id": "s2",
+          "speak": "Half of an odd number, such as five, is two and a half. And in an equation, x is an unknown number that may be negative, not a length."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the picture: halve b, square it, add it, and take it away again."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the tile picture stops",
+          "lines": [
+            "A tile's side is never negative",
+            "But b and x can be negative",
+            "Half of an odd b is a fraction: 5 ÷ 2 = 2.5",
+            "Keep the rule: add (half of b)², take it away"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "tile"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "minus"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "odd"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_solve",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Solve x² + 6x + 5 = 0: (x + 3)² = 4, so x + 3 = 2 or x + 3 = −2. So x = −1 or x = −5.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now solve x squared plus six x plus five equals zero. Move the five across: x squared plus six x equals negative five."
+        },
+        {
+          "id": "s2",
+          "speak": "Add nine to both sides to complete the square. The left side is x plus three, all squared. The right side is negative five plus nine, which is four."
+        },
+        {
+          "id": "s3",
+          "speak": "Which numbers give four when squared? Two and negative two. So x plus three is two, or x plus three is negative two."
+        },
+        {
+          "id": "s4",
+          "speak": "So x is negative one, or x is negative five. A quadratic equation can have two roots, so keep both."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "x² + 6x + 5 = 0"
+            },
+            {
+              "id": "t1",
+              "display": "x² + 6x = −5"
+            },
+            {
+              "id": "t2",
+              "display": "x² + 6x + 9 = −5 + 9",
+              "note": "add 9 to both sides"
+            },
+            {
+              "id": "t3",
+              "display": "(x + 3)² = 4"
+            },
+            {
+              "id": "t4",
+              "display": "x + 3 = 2   or   x + 3 = −2"
+            },
+            {
+              "id": "t5",
+              "display": "x = −1   or   x = −5"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t0",
+          "on_word": "solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "t1",
+          "on_word": "across"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "both"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "t3",
+          "on_word": "four"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "t4",
+          "on_word": "negative"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "t5",
+          "on_word": "roots"
+        }
+      ]
+    },
+    {
+      "id": "sc_surd",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "x² + 4x − 1 = 0 gives (x + 2)² = 5, so x = −2 + √5 or x = −2 − √5. Leave the root exact.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Often the right side is not a perfect square. Take x squared plus four x minus one equals zero. Move the one across, then add four to both sides."
+        },
+        {
+          "id": "s2",
+          "speak": "This gives x plus two, all squared, equals five. So x plus two is root five, or negative root five."
+        },
+        {
+          "id": "s3",
+          "speak": "So x is negative two plus root five, or negative two minus root five. Leave the root as it is. This is the exact answer."
+        },
+        {
+          "id": "s4",
+          "speak": "If the right side is negative, there is no real solution, because no real number squared is negative."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "u0",
+              "display": "x² + 4x − 1 = 0"
+            },
+            {
+              "id": "u1",
+              "display": "x² + 4x = 1"
+            },
+            {
+              "id": "u2",
+              "display": "x² + 4x + 4 = 5"
+            },
+            {
+              "id": "u3",
+              "display": "(x + 2)² = 5"
+            },
+            {
+              "id": "u4",
+              "display": "x + 2 = √5   or   x + 2 = −√5"
+            },
+            {
+              "id": "u5",
+              "display": "x = −2 + √5   or   x = −2 − √5"
+            },
+            {
+              "id": "u6",
+              "display": "(x + 2)² = −3",
+              "note": "no real solution"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "u0",
+          "on_word": "Take"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "u1",
+          "on_word": "Move"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "u2",
+          "on_word": "add"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "u3",
+          "on_word": "five"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "u4",
+          "on_word": "root"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "show",
+          "target": "u5",
+          "on_word": "exact"
+        },
+        {
+          "id": "c7",
+          "segment": "s4",
+          "action": "show",
+          "target": "u6",
+          "on_word": "negative"
+        }
+      ]
+    },
+    {
+      "id": "sc_leading",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "If x² has a coefficient, divide every term by it first: 2x² + 12x − 4 = 0 becomes x² + 6x − 2 = 0.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The rule needs x squared on its own, with coefficient one. Take two x squared plus twelve x minus four equals zero."
+        },
+        {
+          "id": "s2",
+          "speak": "Divide every term by two, including the number and the zero. This gives x squared plus six x minus two equals zero. The roots do not change."
+        },
+        {
+          "id": "s3",
+          "speak": "Now complete the square as before. x plus three, all squared, equals eleven, so x is negative three plus root eleven, or negative three minus root eleven."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "l0",
+              "display": "2x² + 12x − 4 = 0"
+            },
+            {
+              "id": "l1",
+              "display": "x² + 6x − 2 = 0",
+              "note": "divide every term by 2"
+            },
+            {
+              "id": "l2",
+              "display": "(x + 3)² = 11"
+            },
+            {
+              "id": "l3",
+              "display": "x = −3 + √11   or   x = −3 − √11"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "l0",
+          "on_word": "Take"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "l1",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "l2",
+          "on_word": "eleven"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "l3",
+          "on_word": "minus"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "x² − 8x + 3 = 0: add 16 to both sides, (x − 4)² = 13, so x = 4 + √13 or x = 4 − √13.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us solve x squared minus eight x plus three equals zero. First move the three across: x squared minus eight x equals negative three."
+        },
+        {
+          "id": "s2",
+          "speak": "Half of negative eight is negative four, and negative four squared is sixteen. Add sixteen to both sides: the right side becomes thirteen."
+        },
+        {
+          "id": "s3",
+          "speak": "From the warm up, x squared minus eight x plus sixteen is x minus four, all squared. So x minus four, all squared, equals thirteen."
+        },
+        {
+          "id": "s4",
+          "speak": "Take both square roots. x minus four is root thirteen or negative root thirteen. So x is four plus root thirteen, or four minus root thirteen."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "x² − 8x + 3 = 0"
+            },
+            {
+              "id": "w1",
+              "display": "x² − 8x = −3"
+            },
+            {
+              "id": "w2",
+              "display": "x² − 8x + 16 = 13",
+              "note": "half of −8 is −4; (−4)² = 16"
+            },
+            {
+              "id": "w3",
+              "display": "(x − 4)² = 13"
+            },
+            {
+              "id": "w4",
+              "display": "x − 4 = √13   or   x − 4 = −√13"
+            },
+            {
+              "id": "w5",
+              "display": "x = 4 + √13   or   x = 4 − √13"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "across"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "warm"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "both"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "w5",
+          "on_word": "four"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: the first steps are done. Choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "If you are unsure, put x equals zero into the first line and into your answer. They should give the same number."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "x² + 8x + 7"
+            },
+            {
+              "id": "f1",
+              "display": "= (x + 4)² − 16 + 7",
+              "note": "square completed"
+            },
+            {
+              "id": "f2",
+              "display": "= ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Add (half of b)². Take it away again. Keep both square roots. Divide by the x² coefficient first.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: to complete x squared plus b x, add half of b, squared. Two: take the same number away again, so the value does not change."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: when you take a square root, keep both the positive and the negative root. Four: if x squared has a coefficient, divide every term by it first."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "x² + bx: add (half of b)²",
+            "Take it away again: (x + p)² + q",
+            "Square root: keep + and −",
+            "Divide by the x² coefficient first"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand (x + 5)².",
+        "speak": "Expand x plus five, all squared."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 5)²",
+        "expression": "(x+5)**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² + 10x + 25",
+          "speak": "x squared plus ten x plus twenty five",
+          "correct": true,
+          "expression": "x**2+10*x+25"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 25",
+          "speak": "x squared plus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared each term and left out the middle terms, as if (a + b)² were a² + b²."
+          ],
+          "expression": "x**2+25"
+        },
+        {
+          "id": "o3",
+          "display": "x² + 5x + 25",
+          "speak": "x squared plus five x plus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted only one of the two middle terms 5x and 5x."
+          ],
+          "expression": "x**2+5*x+25"
+        },
+        {
+          "id": "o4",
+          "display": "x² + 10x + 10",
+          "speak": "x squared plus ten x plus ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled five for the last term instead of squaring it."
+          ],
+          "expression": "x**2+10*x+10"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands the square of a bracket with its middle term."
+      },
+      "hints": [
+        {
+          "display": "Squared means times itself.",
+          "speak": "Squared means times itself."
+        },
+        {
+          "display": "(x + 5)² = (x + 5)(x + 5). There are four products.",
+          "speak": "x plus five, all squared, is x plus five times x plus five. There are four products."
+        },
+        {
+          "display": "The four products are x², 5x, 5x and 25.",
+          "speak": "The four products are x squared, five x, five x and twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write the square as two brackets and find all four products.",
+          "speak": "Not quite. Write the square as two brackets and find all four products."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 5)(x + 5) = x² + 5x + 5x + 25",
+          "speak": "x plus five times x plus five gives x squared plus five x plus five x plus twenty five."
+        },
+        {
+          "display": "= x² + 10x + 25",
+          "speak": "Collect the middle terms. The answer is x squared plus ten x plus twenty five."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise x² − 8x + 16.",
+        "speak": "Factorise x squared minus eight x plus sixteen."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² − 8x + 16",
+        "expression": "x**2-8*x+16"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x − 4)²",
+          "speak": "x minus four, all squared",
+          "correct": true,
+          "expression": "(x-4)**2"
+        },
+        {
+          "id": "o2",
+          "display": "(x + 4)²",
+          "speak": "x plus four, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the right number but lost the minus sign of the middle term."
+          ],
+          "expression": "(x+4)**2"
+        },
+        {
+          "id": "o3",
+          "display": "(x − 8)²",
+          "speak": "x minus eight, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put the coefficient of x in the bracket without halving it."
+          ],
+          "expression": "(x-8)**2"
+        },
+        {
+          "id": "o4",
+          "display": "(x − 4)(x + 4)",
+          "speak": "x minus four, times x plus four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the difference of two squares pattern, which gives x² − 16."
+          ],
+          "expression": "(x-4)*(x+4)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Recognises a perfect square trinomial and writes it as the square of a bracket."
+      },
+      "hints": [
+        {
+          "display": "Look for a pattern (x + p)².",
+          "speak": "Look for a pattern, x plus p, all squared."
+        },
+        {
+          "display": "The last term 16 is 4². Which sign makes the middle term −8x?",
+          "speak": "The last term sixteen is four squared. Which sign makes the middle term negative eight x?"
+        },
+        {
+          "display": "(x − 4)(x − 4) gives −4x − 4x = −8x.",
+          "speak": "x minus four times x minus four gives negative four x minus four x, which is negative eight x."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with x² − 8x + 16.",
+          "speak": "Not quite. Expand your answer and compare it with x squared minus eight x plus sixteen."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "16 = 4², and −8x = 2 × (−4) × x",
+          "speak": "Sixteen is four squared, and negative eight x is two times negative four times x."
+        },
+        {
+          "display": "So x² − 8x + 16 = (x − 4)²",
+          "speak": "So x squared minus eight x plus sixteen is x minus four, all squared."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\nx² + 8x + 7\n= (x + 4)² − 16 + 7\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with x squared plus eight x plus seven. The next line is x plus four, all squared, minus sixteen plus seven. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² + 8x + 7",
+        "expression": "x**2+8*x+7"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x + 4)² − 9",
+          "speak": "x plus four, all squared, minus nine",
+          "correct": true,
+          "expression": "(x+(4))**2+(-9)"
+        },
+        {
+          "id": "o2",
+          "display": "(x + 4)² + 23",
+          "speak": "x plus four, all squared, plus twenty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read −16 + 7 as 16 + 7, so the 16 was added instead of taken away."
+          ],
+          "expression": "(x+(4))**2+(23)"
+        },
+        {
+          "id": "o3",
+          "display": "(x + 4)² − 23",
+          "speak": "x plus four, all squared, minus twenty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 7 away as well as 16, giving −16 − 7."
+          ],
+          "expression": "(x+(4))**2+(-23)"
+        },
+        {
+          "id": "o4",
+          "display": "(x + 4)² + 9",
+          "speak": "x plus four, all squared, plus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out 16 − 7 instead of −16 + 7, so the sign of the answer flipped."
+          ],
+          "expression": "(x+(4))**2+(9)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes the completed square form by combining the two numbers, with the square already made."
+      },
+      "hints": [
+        {
+          "display": "Only the numbers outside the bracket change.",
+          "speak": "Only the numbers outside the bracket change."
+        },
+        {
+          "display": "Work out −16 + 7.",
+          "speak": "Work out negative sixteen plus seven."
+        },
+        {
+          "display": "−16 + 7 = −9.",
+          "speak": "Negative sixteen plus seven is negative nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 0 into the first line and into your answer. Both should give 7.",
+          "speak": "Not quite. Put x equals zero into the first line and into your answer. Both should give seven."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 4)² − 16 + 7",
+          "speak": "We have x plus four, all squared, minus sixteen plus seven."
+        },
+        {
+          "display": "= (x + 4)² − 9",
+          "speak": "Negative sixteen plus seven is negative nine. The answer is x plus four, all squared, minus nine."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Complete the working.\nx² − 6x + 4 = 0\nx² − 6x = −4\nx² − 6x + 9 = 5\n(x − 3)² = 5\nChoose the solution.",
+        "speak": "Complete the working. We start with x squared minus six x plus four equals zero. Then x squared minus six x equals negative four. Then x squared minus six x plus nine equals five. Then x minus three, all squared, equals five. Choose the solution."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "x² − 6x + 4 = 0",
+          "lhs": "(1)*x**2+(-6)*x+(4)",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3 + √(5) or x = 3 − √(5)",
+          "speak": "x equals three plus the square root of five, or x equals three minus the square root of five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "(3)+sqrt(5)"
+            },
+            {
+              "x": "(3)-sqrt(5)"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 3 + √(5)",
+          "speak": "x equals three plus the square root of five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took only the positive square root of 5 and lost the second root."
+          ],
+          "solutions": [
+            {
+              "x": "(3)+sqrt(5)"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −3 + √(5) or x = −3 − √(5)",
+          "speak": "x equals negative three plus the square root of five, or x equals negative three minus the square root of five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of 3 when it came out of the bracket (x − 3)."
+          ],
+          "solutions": [
+            {
+              "x": "(-3)+sqrt(5)"
+            },
+            {
+              "x": "(-3)-sqrt(5)"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 8 or x = −2",
+          "speak": "x equals eight, or x equals negative two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took x − 3 = ±5, using 5 instead of the square root of 5."
+          ],
+          "solutions": [
+            {
+              "x": "8"
+            },
+            {
+              "x": "-2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Takes both square roots of a completed square and finds x, with the square already made."
+      },
+      "hints": [
+        {
+          "display": "Take the square root of both sides.",
+          "speak": "Take the square root of both sides."
+        },
+        {
+          "display": "A positive number has two square roots: x − 3 = √5 or x − 3 = −√5.",
+          "speak": "A positive number has two square roots. x minus three is root five, or x minus three is negative root five."
+        },
+        {
+          "display": "Add 3 to both roots.",
+          "speak": "Add three to both roots."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Take both square roots of 5, then add 3.",
+          "speak": "Not quite. Take both square roots of five, then add three."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x − 3)² = 5",
+          "speak": "x minus three, all squared, equals five."
+        },
+        {
+          "display": "x − 3 = √5 or x − 3 = −√5",
+          "speak": "So x minus three is root five, or negative root five."
+        },
+        {
+          "display": "x = 3 + √5 or x = 3 − √5",
+          "speak": "So x is three plus root five, or three minus root five."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "What number must be added to x² + 10x to make it a perfect square?",
+        "speak": "What number must be added to x squared plus ten x to make it a perfect square?"
+      },
+      "calculation": {
+        "expression": "(b/2)**2",
+        "quantities": {
+          "b": {
+            "value": "10",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "25",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "25",
+          "speak": "twenty five",
+          "correct": true,
+          "value": "25"
+        },
+        {
+          "id": "o2",
+          "display": "100",
+          "speak": "one hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 10 without halving it first."
+          ],
+          "value": "100",
+          "error_expression": "b**2"
+        },
+        {
+          "id": "o3",
+          "display": "5",
+          "speak": "five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved 10 but did not square the result."
+          ],
+          "value": "5",
+          "error_expression": "b/2"
+        },
+        {
+          "id": "o4",
+          "display": "20",
+          "speak": "twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled 10 instead of halving it and squaring."
+          ],
+          "value": "20",
+          "error_expression": "2*b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the number that completes the square for x² + bx without help."
+      },
+      "hints": [
+        {
+          "display": "Use the coefficient of x.",
+          "speak": "Use the coefficient of x."
+        },
+        {
+          "display": "Halve 10.",
+          "speak": "Halve ten."
+        },
+        {
+          "display": "Half of 10 is 5. Now square it.",
+          "speak": "Half of ten is five. Now square it."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Half of 10 is 5.",
+          "speak": "Half of ten is five."
+        },
+        {
+          "display": "5² = 25",
+          "speak": "Five, squared, is twenty five."
+        },
+        {
+          "display": "x² + 10x + 25 = (x + 5)²",
+          "speak": "x squared plus ten x plus twenty five is x plus five, all squared."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "What number must be added to x² − 12x to make it a perfect square?",
+        "speak": "What number must be added to x squared minus twelve x to make it a perfect square?"
+      },
+      "calculation": {
+        "expression": "(b/2)**2",
+        "quantities": {
+          "b": {
+            "value": "12",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "36",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "36",
+          "speak": "thirty six",
+          "correct": true,
+          "value": "36"
+        },
+        {
+          "id": "o2",
+          "display": "−36",
+          "speak": "negative thirty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the added number the minus sign of −12x; a square is never negative."
+          ],
+          "value": "-36",
+          "error_expression": "-(b/2)**2"
+        },
+        {
+          "id": "o3",
+          "display": "144",
+          "speak": "one hundred and forty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 12 without halving it first."
+          ],
+          "value": "144",
+          "error_expression": "b**2"
+        },
+        {
+          "id": "o4",
+          "display": "−6",
+          "speak": "negative six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved −12 to get −6 but did not square it."
+          ],
+          "value": "-6",
+          "error_expression": "-b/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the number that completes the square for x² + bx without help."
+      },
+      "hints": [
+        {
+          "display": "Use the coefficient of x.",
+          "speak": "Use the coefficient of x."
+        },
+        {
+          "display": "Halve −12.",
+          "speak": "Halve negative twelve."
+        },
+        {
+          "display": "Half of −12 is −6. Now square it.",
+          "speak": "Half of negative twelve is negative six. Now square it."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Half of −12 is −6.",
+          "speak": "Half of negative twelve is negative six."
+        },
+        {
+          "display": "(−6)² = 36",
+          "speak": "Negative six, squared, is thirty six."
+        },
+        {
+          "display": "x² − 12x + 36 = (x − 6)²",
+          "speak": "x squared minus twelve x plus thirty six is x minus six, all squared."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "What number must be added to x² + 14x to make it a perfect square?",
+        "speak": "What number must be added to x squared plus fourteen x to make it a perfect square?"
+      },
+      "calculation": {
+        "expression": "(b/2)**2",
+        "quantities": {
+          "b": {
+            "value": "14",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "49",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "49",
+          "speak": "forty nine",
+          "correct": true,
+          "value": "49"
+        },
+        {
+          "id": "o2",
+          "display": "196",
+          "speak": "one hundred and ninety six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 14 without halving it first."
+          ],
+          "value": "196",
+          "error_expression": "b**2"
+        },
+        {
+          "id": "o3",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved 14 but did not square the result."
+          ],
+          "value": "7",
+          "error_expression": "b/2"
+        },
+        {
+          "id": "o4",
+          "display": "28",
+          "speak": "twenty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled 14 instead of halving it and squaring."
+          ],
+          "value": "28",
+          "error_expression": "2*b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the number that completes the square for x² + bx without help."
+      },
+      "hints": [
+        {
+          "display": "Use the coefficient of x.",
+          "speak": "Use the coefficient of x."
+        },
+        {
+          "display": "Halve 14.",
+          "speak": "Halve fourteen."
+        },
+        {
+          "display": "Half of 14 is 7. Now square it.",
+          "speak": "Half of fourteen is seven. Now square it."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Half of 14 is 7.",
+          "speak": "Half of fourteen is seven."
+        },
+        {
+          "display": "7² = 49",
+          "speak": "Seven, squared, is forty nine."
+        },
+        {
+          "display": "x² + 14x + 49 = (x + 7)²",
+          "speak": "x squared plus fourteen x plus forty nine is x plus seven, all squared."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "What number must be added to x² − 16x to make it a perfect square?",
+        "speak": "What number must be added to x squared minus sixteen x to make it a perfect square?"
+      },
+      "calculation": {
+        "expression": "(b/2)**2",
+        "quantities": {
+          "b": {
+            "value": "16",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "64",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "64",
+          "speak": "sixty four",
+          "correct": true,
+          "value": "64"
+        },
+        {
+          "id": "o2",
+          "display": "−64",
+          "speak": "negative sixty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the added number the minus sign of −16x; a square is never negative."
+          ],
+          "value": "-64",
+          "error_expression": "-(b/2)**2"
+        },
+        {
+          "id": "o3",
+          "display": "256",
+          "speak": "two hundred and fifty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 16 without halving it first."
+          ],
+          "value": "256",
+          "error_expression": "b**2"
+        },
+        {
+          "id": "o4",
+          "display": "−8",
+          "speak": "negative eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved −16 to get −8 but did not square it."
+          ],
+          "value": "-8",
+          "error_expression": "-b/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the number that completes the square for x² + bx without help."
+      },
+      "hints": [
+        {
+          "display": "Use the coefficient of x.",
+          "speak": "Use the coefficient of x."
+        },
+        {
+          "display": "Halve −16.",
+          "speak": "Halve negative sixteen."
+        },
+        {
+          "display": "Half of −16 is −8. Now square it.",
+          "speak": "Half of negative sixteen is negative eight. Now square it."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Half of −16 is −8.",
+          "speak": "Half of negative sixteen is negative eight."
+        },
+        {
+          "display": "(−8)² = 64",
+          "speak": "Negative eight, squared, is sixty four."
+        },
+        {
+          "display": "x² − 16x + 64 = (x − 8)²",
+          "speak": "x squared minus sixteen x plus sixty four is x minus eight, all squared."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write x² + 6x + 2 in the form (x + p)² + q.",
+        "speak": "Write x squared plus six x plus two in the form x plus p, all squared, plus q."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² + 6x + 2",
+        "expression": "(1)*x**2+(6)*x+(2)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x + 3)² − 7",
+          "speak": "x plus three, all squared, minus seven",
+          "correct": true,
+          "expression": "(x+(3))**2+(-7)"
+        },
+        {
+          "id": "o2",
+          "display": "(x + 3)² + 2",
+          "speak": "x plus three, all squared, plus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: completed the square but did not take 9 away again."
+          ],
+          "expression": "(x+(3))**2+(2)"
+        },
+        {
+          "id": "o3",
+          "display": "(x + 3)² + 11",
+          "speak": "x plus three, all squared, plus eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 9 a second time instead of taking it away."
+          ],
+          "expression": "(x+(3))**2+(11)"
+        },
+        {
+          "id": "o4",
+          "display": "(x − 3)² − 7",
+          "speak": "x minus three, all squared, minus seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of 3 in the bracket; the bracket keeps the sign of the x term."
+          ],
+          "expression": "(x+(-3))**2+(-7)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a quadratic expression in completed square form without help."
+      },
+      "hints": [
+        {
+          "display": "Halve the coefficient of x to find p.",
+          "speak": "Halve the coefficient of x to find p."
+        },
+        {
+          "display": "p = 3. So the square is (x + 3)², which gives x² + 6x + 9.",
+          "speak": "p is three. So the square is x plus three, all squared, which gives x squared plus six x plus nine."
+        },
+        {
+          "display": "You added 9, so take 9 away: q = 2 − 9.",
+          "speak": "You added nine, so take nine away. q is two minus nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 6x + 2 = x² + 6x + 9 − 9 + 2",
+          "speak": "Add and take away nine: x squared plus six x plus nine, minus nine, plus two."
+        },
+        {
+          "display": "= (x + 3)² − 9 + 2",
+          "speak": "This is x plus three, all squared, minus nine, plus two."
+        },
+        {
+          "display": "= (x + 3)² − 7",
+          "speak": "So the answer is x plus three, all squared, minus seven."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write x² − 8x + 5 in the form (x + p)² + q.",
+        "speak": "Write x squared minus eight x plus five in the form x plus p, all squared, plus q."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² − 8x + 5",
+        "expression": "(1)*x**2+(-8)*x+(5)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x − 4)² − 11",
+          "speak": "x minus four, all squared, minus eleven",
+          "correct": true,
+          "expression": "(x+(-4))**2+(-11)"
+        },
+        {
+          "id": "o2",
+          "display": "(x − 4)² + 5",
+          "speak": "x minus four, all squared, plus five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: completed the square but did not take 16 away again."
+          ],
+          "expression": "(x+(-4))**2+(5)"
+        },
+        {
+          "id": "o3",
+          "display": "(x − 4)² + 21",
+          "speak": "x minus four, all squared, plus twenty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 16 a second time instead of taking it away."
+          ],
+          "expression": "(x+(-4))**2+(21)"
+        },
+        {
+          "id": "o4",
+          "display": "(x + 4)² − 11",
+          "speak": "x plus four, all squared, minus eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of 4 in the bracket; the bracket keeps the sign of the x term."
+          ],
+          "expression": "(x+(4))**2+(-11)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a quadratic expression in completed square form without help."
+      },
+      "hints": [
+        {
+          "display": "Halve the coefficient of x to find p.",
+          "speak": "Halve the coefficient of x to find p."
+        },
+        {
+          "display": "p = −4. So the square is (x − 4)², which gives x² − 8x + 16.",
+          "speak": "p is negative four. So the square is x minus four, all squared, which gives x squared minus eight x plus sixteen."
+        },
+        {
+          "display": "You added 16, so take 16 away: q = 5 − 16.",
+          "speak": "You added sixteen, so take sixteen away. q is five minus sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 8x + 5 = x² − 8x + 16 − 16 + 5",
+          "speak": "Add and take away sixteen: x squared minus eight x plus sixteen, minus sixteen, plus five."
+        },
+        {
+          "display": "= (x − 4)² − 16 + 5",
+          "speak": "This is x minus four, all squared, minus sixteen, plus five."
+        },
+        {
+          "display": "= (x − 4)² − 11",
+          "speak": "So the answer is x minus four, all squared, minus eleven."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write x² + 10x + 30 in the form (x + p)² + q.",
+        "speak": "Write x squared plus ten x plus thirty in the form x plus p, all squared, plus q."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² + 10x + 30",
+        "expression": "(1)*x**2+(10)*x+(30)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x + 5)² + 5",
+          "speak": "x plus five, all squared, plus five",
+          "correct": true,
+          "expression": "(x+(5))**2+(5)"
+        },
+        {
+          "id": "o2",
+          "display": "(x + 5)² + 30",
+          "speak": "x plus five, all squared, plus thirty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: completed the square but did not take 25 away again."
+          ],
+          "expression": "(x+(5))**2+(30)"
+        },
+        {
+          "id": "o3",
+          "display": "(x + 5)² + 55",
+          "speak": "x plus five, all squared, plus fifty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 25 a second time instead of taking it away."
+          ],
+          "expression": "(x+(5))**2+(55)"
+        },
+        {
+          "id": "o4",
+          "display": "(x + 10)² − 70",
+          "speak": "x plus ten, all squared, minus seventy",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 10 in the bracket without halving it."
+          ],
+          "expression": "(x+(10))**2+(-70)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a quadratic expression in completed square form without help."
+      },
+      "hints": [
+        {
+          "display": "Halve the coefficient of x to find p.",
+          "speak": "Halve the coefficient of x to find p."
+        },
+        {
+          "display": "p = 5. So the square is (x + 5)², which gives x² + 10x + 25.",
+          "speak": "p is five. So the square is x plus five, all squared, which gives x squared plus ten x plus twenty five."
+        },
+        {
+          "display": "You added 25, so take 25 away: q = 30 − 25.",
+          "speak": "You added twenty five, so take twenty five away. q is thirty minus twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 10x + 30 = x² + 10x + 25 − 25 + 30",
+          "speak": "Add and take away twenty five: x squared plus ten x plus twenty five, minus twenty five, plus thirty."
+        },
+        {
+          "display": "= (x + 5)² − 25 + 30",
+          "speak": "This is x plus five, all squared, minus twenty five, plus thirty."
+        },
+        {
+          "display": "= (x + 5)² + 5",
+          "speak": "So the answer is x plus five, all squared, plus five."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write x² − 4x − 3 in the form (x + p)² + q.",
+        "speak": "Write x squared minus four x minus three in the form x plus p, all squared, plus q."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² − 4x − 3",
+        "expression": "(1)*x**2+(-4)*x+(-3)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x − 2)² − 7",
+          "speak": "x minus two, all squared, minus seven",
+          "correct": true,
+          "expression": "(x+(-2))**2+(-7)"
+        },
+        {
+          "id": "o2",
+          "display": "(x − 2)² − 3",
+          "speak": "x minus two, all squared, minus three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: completed the square but did not take 4 away again."
+          ],
+          "expression": "(x+(-2))**2+(-3)"
+        },
+        {
+          "id": "o3",
+          "display": "(x − 2)² + 1",
+          "speak": "x minus two, all squared, plus one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 4 a second time instead of taking it away."
+          ],
+          "expression": "(x+(-2))**2+(1)"
+        },
+        {
+          "id": "o4",
+          "display": "(x + 2)² − 7",
+          "speak": "x plus two, all squared, minus seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of 2 in the bracket; the bracket keeps the sign of the x term."
+          ],
+          "expression": "(x+(2))**2+(-7)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a quadratic expression in completed square form without help."
+      },
+      "hints": [
+        {
+          "display": "Halve the coefficient of x to find p.",
+          "speak": "Halve the coefficient of x to find p."
+        },
+        {
+          "display": "p = −2. So the square is (x − 2)², which gives x² − 4x + 4.",
+          "speak": "p is negative two. So the square is x minus two, all squared, which gives x squared minus four x plus four."
+        },
+        {
+          "display": "You added 4, so take 4 away: q = −3 − 4.",
+          "speak": "You added four, so take four away. q is negative three minus four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 4x − 3 = x² − 4x + 4 − 4 − 3",
+          "speak": "Add and take away four: x squared minus four x plus four, minus four, minus three."
+        },
+        {
+          "display": "= (x − 2)² − 4 − 3",
+          "speak": "This is x minus two, all squared, minus four, minus three."
+        },
+        {
+          "display": "= (x − 2)² − 7",
+          "speak": "So the answer is x minus two, all squared, minus seven."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve x² + 4x − 1 = 0 by completing the square.",
+        "speak": "Solve x squared plus four x minus one equals zero, by completing the square."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "x² + 4x − 1 = 0",
+          "lhs": "(1)*x**2+(4)*x+(-1)",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = −2 + √(5) or x = −2 − √(5)",
+          "speak": "x equals negative two plus the square root of five, or x equals negative two minus the square root of five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "(-2)+sqrt(5)"
+            },
+            {
+              "x": "(-2)-sqrt(5)"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 2 + √(5) or x = 2 − √(5)",
+          "speak": "x equals two plus the square root of five, or x equals two minus the square root of five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote x = 2 ± √5, keeping the sign that was inside the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "(2)+sqrt(5)"
+            },
+            {
+              "x": "(2)-sqrt(5)"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −2 + √(5)",
+          "speak": "x equals negative two plus the square root of five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took only the positive square root and lost the second root."
+          ],
+          "solutions": [
+            {
+              "x": "(-2)+sqrt(5)"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = −2 + √(3) or x = −2 − √(3)",
+          "speak": "x equals negative two plus the square root of three, or x equals negative two minus the square root of three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved −1 across without changing its sign, so the right side became 3."
+          ],
+          "solutions": [
+            {
+              "x": "(-2)+sqrt(3)"
+            },
+            {
+              "x": "(-2)-sqrt(3)"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a quadratic with surd roots by completing the square and keeps both roots."
+      },
+      "hints": [
+        {
+          "display": "Move −1 to the right side, then complete the square.",
+          "speak": "Move negative one to the right side, then complete the square."
+        },
+        {
+          "display": "Add 4 to both sides: (x + 2)² = 5.",
+          "speak": "Add four to both sides. This gives x plus two, all squared, equals five."
+        },
+        {
+          "display": "x + 2 = √5 or −√5.",
+          "speak": "x plus two is root five, or negative root five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the square, then take both square roots.",
+          "speak": "Not quite. Make the square, then take both square roots."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 4x = 1",
+          "speak": "Move the number across: x squared plus four x equals one."
+        },
+        {
+          "display": "x² + 4x + 4 = 1 + 4 = 5",
+          "speak": "Add four to both sides: the right side is one plus four, which is five."
+        },
+        {
+          "display": "(x + 2)² = 5",
+          "speak": "So x plus two, all squared, equals five."
+        },
+        {
+          "display": "x = −2 + √5 or x = −2 − √5",
+          "speak": "x equals negative two plus the square root of five, or x equals negative two minus the square root of five."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve x² − 6x + 2 = 0 by completing the square.",
+        "speak": "Solve x squared minus six x plus two equals zero, by completing the square."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "x² − 6x + 2 = 0",
+          "lhs": "(1)*x**2+(-6)*x+(2)",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3 + √(7) or x = 3 − √(7)",
+          "speak": "x equals three plus the square root of seven, or x equals three minus the square root of seven",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "(3)+sqrt(7)"
+            },
+            {
+              "x": "(3)-sqrt(7)"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −3 + √(7) or x = −3 − √(7)",
+          "speak": "x equals negative three plus the square root of seven, or x equals negative three minus the square root of seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote x = −3 ± √7, keeping the sign that was inside the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "(-3)+sqrt(7)"
+            },
+            {
+              "x": "(-3)-sqrt(7)"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 3 + √(7)",
+          "speak": "x equals three plus the square root of seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took only the positive square root and lost the second root."
+          ],
+          "solutions": [
+            {
+              "x": "(3)+sqrt(7)"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 3 + √(11) or x = 3 − √(11)",
+          "speak": "x equals three plus the square root of eleven, or x equals three minus the square root of eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved 2 across without changing its sign, so the right side became 11."
+          ],
+          "solutions": [
+            {
+              "x": "(3)+sqrt(11)"
+            },
+            {
+              "x": "(3)-sqrt(11)"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a quadratic with surd roots by completing the square and keeps both roots."
+      },
+      "hints": [
+        {
+          "display": "Move 2 to the right side, then complete the square.",
+          "speak": "Move two to the right side, then complete the square."
+        },
+        {
+          "display": "Add 9 to both sides: (x − 3)² = 7.",
+          "speak": "Add nine to both sides. This gives x minus three, all squared, equals seven."
+        },
+        {
+          "display": "x − 3 = √7 or −√7.",
+          "speak": "x minus three is root seven, or negative root seven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the square, then take both square roots.",
+          "speak": "Not quite. Make the square, then take both square roots."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 6x = −2",
+          "speak": "Move the number across: x squared minus six x equals negative two."
+        },
+        {
+          "display": "x² − 6x + 9 = −2 + 9 = 7",
+          "speak": "Add nine to both sides: the right side is negative two plus nine, which is seven."
+        },
+        {
+          "display": "(x − 3)² = 7",
+          "speak": "So x minus three, all squared, equals seven."
+        },
+        {
+          "display": "x = 3 + √7 or x = 3 − √7",
+          "speak": "x equals three plus the square root of seven, or x equals three minus the square root of seven."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve x² + 8x + 13 = 0 by completing the square.",
+        "speak": "Solve x squared plus eight x plus thirteen equals zero, by completing the square."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "x² + 8x + 13 = 0",
+          "lhs": "(1)*x**2+(8)*x+(13)",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = −4 + √(3) or x = −4 − √(3)",
+          "speak": "x equals negative four plus the square root of three, or x equals negative four minus the square root of three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "(-4)+sqrt(3)"
+            },
+            {
+              "x": "(-4)-sqrt(3)"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 4 + √(3) or x = 4 − √(3)",
+          "speak": "x equals four plus the square root of three, or x equals four minus the square root of three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote x = 4 ± √3, keeping the sign that was inside the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "(4)+sqrt(3)"
+            },
+            {
+              "x": "(4)-sqrt(3)"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −4 + √(3)",
+          "speak": "x equals negative four plus the square root of three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took only the positive square root and lost the second root."
+          ],
+          "solutions": [
+            {
+              "x": "(-4)+sqrt(3)"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = −4 + √(29) or x = −4 − √(29)",
+          "speak": "x equals negative four plus the square root of twenty nine, or x equals negative four minus the square root of twenty nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved 13 across without changing its sign, so the right side became 29."
+          ],
+          "solutions": [
+            {
+              "x": "(-4)+sqrt(29)"
+            },
+            {
+              "x": "(-4)-sqrt(29)"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a quadratic with surd roots by completing the square and keeps both roots."
+      },
+      "hints": [
+        {
+          "display": "Move 13 to the right side, then complete the square.",
+          "speak": "Move thirteen to the right side, then complete the square."
+        },
+        {
+          "display": "Add 16 to both sides: (x + 4)² = 3.",
+          "speak": "Add sixteen to both sides. This gives x plus four, all squared, equals three."
+        },
+        {
+          "display": "x + 4 = √3 or −√3.",
+          "speak": "x plus four is root three, or negative root three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the square, then take both square roots.",
+          "speak": "Not quite. Make the square, then take both square roots."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 8x = −13",
+          "speak": "Move the number across: x squared plus eight x equals negative thirteen."
+        },
+        {
+          "display": "x² + 8x + 16 = −13 + 16 = 3",
+          "speak": "Add sixteen to both sides: the right side is negative thirteen plus sixteen, which is three."
+        },
+        {
+          "display": "(x + 4)² = 3",
+          "speak": "So x plus four, all squared, equals three."
+        },
+        {
+          "display": "x = −4 + √3 or x = −4 − √3",
+          "speak": "x equals negative four plus the square root of three, or x equals negative four minus the square root of three."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve x² − 10x + 14 = 0 by completing the square.",
+        "speak": "Solve x squared minus ten x plus fourteen equals zero, by completing the square."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "x² − 10x + 14 = 0",
+          "lhs": "(1)*x**2+(-10)*x+(14)",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 5 + √(11) or x = 5 − √(11)",
+          "speak": "x equals five plus the square root of eleven, or x equals five minus the square root of eleven",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "(5)+sqrt(11)"
+            },
+            {
+              "x": "(5)-sqrt(11)"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −5 + √(11) or x = −5 − √(11)",
+          "speak": "x equals negative five plus the square root of eleven, or x equals negative five minus the square root of eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote x = −5 ± √11, keeping the sign that was inside the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "(-5)+sqrt(11)"
+            },
+            {
+              "x": "(-5)-sqrt(11)"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 5 + √(11)",
+          "speak": "x equals five plus the square root of eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took only the positive square root and lost the second root."
+          ],
+          "solutions": [
+            {
+              "x": "(5)+sqrt(11)"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 5 + √(39) or x = 5 − √(39)",
+          "speak": "x equals five plus the square root of thirty nine, or x equals five minus the square root of thirty nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved 14 across without changing its sign, so the right side became 39."
+          ],
+          "solutions": [
+            {
+              "x": "(5)+sqrt(39)"
+            },
+            {
+              "x": "(5)-sqrt(39)"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a quadratic with surd roots by completing the square and keeps both roots."
+      },
+      "hints": [
+        {
+          "display": "Move 14 to the right side, then complete the square.",
+          "speak": "Move fourteen to the right side, then complete the square."
+        },
+        {
+          "display": "Add 25 to both sides: (x − 5)² = 11.",
+          "speak": "Add twenty five to both sides. This gives x minus five, all squared, equals eleven."
+        },
+        {
+          "display": "x − 5 = √11 or −√11.",
+          "speak": "x minus five is root eleven, or negative root eleven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the square, then take both square roots.",
+          "speak": "Not quite. Make the square, then take both square roots."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 10x = −14",
+          "speak": "Move the number across: x squared minus ten x equals negative fourteen."
+        },
+        {
+          "display": "x² − 10x + 25 = −14 + 25 = 11",
+          "speak": "Add twenty five to both sides: the right side is negative fourteen plus twenty five, which is eleven."
+        },
+        {
+          "display": "(x − 5)² = 11",
+          "speak": "So x minus five, all squared, equals eleven."
+        },
+        {
+          "display": "x = 5 + √11 or x = 5 − √11",
+          "speak": "x equals five plus the square root of eleven, or x equals five minus the square root of eleven."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should have the same solutions as the line before it. Which line is the first wrong one?",
+        "speak": "Each line should have the same solutions as the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x² + 6x − 3 = 0",
+          "speak": "x squared plus six x minus three equals zero",
+          "lhs": "x**2+6*x-3",
+          "rhs": "0"
+        },
+        {
+          "display": "x² + 6x = 3",
+          "speak": "x squared plus six x equals three",
+          "lhs": "x**2+6*x",
+          "rhs": "3"
+        },
+        {
+          "display": "x² + 6x + 9 = 3",
+          "speak": "x squared plus six x plus nine equals three",
+          "lhs": "x**2+6*x+9",
+          "rhs": "3"
+        },
+        {
+          "display": "(x + 3)² = 3",
+          "speak": "x plus three, all squared, equals three",
+          "lhs": "(x+3)**2",
+          "rhs": "3"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a completing-the-square working that changes the equation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Whatever is added to one side must be added to the other. A square must expand back to the line before.",
+          "speak": "Whatever is added to one side must be added to the other. A square must expand back to the line before."
+        },
+        {
+          "display": "Expand any bracket and compare it with the line above.",
+          "speak": "Expand any bracket and compare it with the line above."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check what was done to both sides in each line, and expand each bracket.",
+          "speak": "Not quite. Check what was done to both sides in each line, and expand each bracket."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Compare each line with the one before it.",
+          "speak": "Compare each line with the one before it."
+        },
+        {
+          "display": "Line 3 is the first that changes the equation: 9 was added to the left side only; the right side should be 3 + 9 = 12.",
+          "speak": "Line three is the first that changes the equation. Nine was added to the left side only. The right side should be three plus nine, which is twelve."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should have the same solutions as the line before it. Which line is the first wrong one?",
+        "speak": "Each line should have the same solutions as the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x² − 8x + 10 = 0",
+          "speak": "x squared minus eight x plus ten equals zero",
+          "lhs": "x**2-8*x+10",
+          "rhs": "0"
+        },
+        {
+          "display": "x² − 8x = −10",
+          "speak": "x squared minus eight x equals negative ten",
+          "lhs": "x**2-8*x",
+          "rhs": "-10"
+        },
+        {
+          "display": "x² − 8x + 16 = 6",
+          "speak": "x squared minus eight x plus sixteen equals six",
+          "lhs": "x**2-8*x+16",
+          "rhs": "6"
+        },
+        {
+          "display": "(x + 4)² = 6",
+          "speak": "x plus four, all squared, equals six",
+          "lhs": "(x+4)**2",
+          "rhs": "6"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a completing-the-square working that changes the equation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Whatever is added to one side must be added to the other. A square must expand back to the line before.",
+          "speak": "Whatever is added to one side must be added to the other. A square must expand back to the line before."
+        },
+        {
+          "display": "Expand any bracket and compare it with the line above.",
+          "speak": "Expand any bracket and compare it with the line above."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check what was done to both sides in each line, and expand each bracket.",
+          "speak": "Not quite. Check what was done to both sides in each line, and expand each bracket."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Compare each line with the one before it.",
+          "speak": "Compare each line with the one before it."
+        },
+        {
+          "display": "Line 4 is the first that changes the equation: x² − 8x + 16 is (x − 4)², not (x + 4)²; the bracket keeps the sign of −8x.",
+          "speak": "Line four is the first that changes the equation. x squared minus eight x plus sixteen is x minus four, all squared, not x plus four. The bracket keeps the minus sign."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should have the same solutions as the line before it. Which line is the first wrong one?",
+        "speak": "Each line should have the same solutions as the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x² + 10x + 4 = 0",
+          "speak": "x squared plus ten x plus four equals zero",
+          "lhs": "x**2+10*x+4",
+          "rhs": "0"
+        },
+        {
+          "display": "x² + 10x = 4",
+          "speak": "x squared plus ten x equals four",
+          "lhs": "x**2+10*x",
+          "rhs": "4"
+        },
+        {
+          "display": "x² + 10x + 25 = 29",
+          "speak": "x squared plus ten x plus twenty five equals twenty nine",
+          "lhs": "x**2+10*x+25",
+          "rhs": "29"
+        },
+        {
+          "display": "(x + 5)² = 29",
+          "speak": "x plus five, all squared, equals twenty nine",
+          "lhs": "(x+5)**2",
+          "rhs": "29"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a completing-the-square working that changes the equation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Whatever is added to one side must be added to the other. A square must expand back to the line before.",
+          "speak": "Whatever is added to one side must be added to the other. A square must expand back to the line before."
+        },
+        {
+          "display": "Expand any bracket and compare it with the line above.",
+          "speak": "Expand any bracket and compare it with the line above."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check what was done to both sides in each line, and expand each bracket.",
+          "speak": "Not quite. Check what was done to both sides in each line, and expand each bracket."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Compare each line with the one before it.",
+          "speak": "Compare each line with the one before it."
+        },
+        {
+          "display": "Line 2 is the first that changes the equation: moving + 4 across makes it −4, so the line should be x² + 10x = −4.",
+          "speak": "Line two is the first that changes the equation. Moving plus four across makes it negative four. The line should be x squared plus ten x equals negative four."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should have the same solutions as the line before it. Which line is the first wrong one?",
+        "speak": "Each line should have the same solutions as the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x² − 4x − 7 = 0",
+          "speak": "x squared minus four x minus seven equals zero",
+          "lhs": "x**2-4*x-7",
+          "rhs": "0"
+        },
+        {
+          "display": "x² − 4x = 7",
+          "speak": "x squared minus four x equals seven",
+          "lhs": "x**2-4*x",
+          "rhs": "7"
+        },
+        {
+          "display": "x² − 4x + 16 = 23",
+          "speak": "x squared minus four x plus sixteen equals twenty three",
+          "lhs": "x**2-4*x+16",
+          "rhs": "23"
+        },
+        {
+          "display": "(x − 4)² = 23",
+          "speak": "x minus four, all squared, equals twenty three",
+          "lhs": "(x-4)**2",
+          "rhs": "23"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a completing-the-square working that changes the equation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Whatever is added to one side must be added to the other. A square must expand back to the line before.",
+          "speak": "Whatever is added to one side must be added to the other. A square must expand back to the line before."
+        },
+        {
+          "display": "Expand any bracket and compare it with the line above.",
+          "speak": "Expand any bracket and compare it with the line above."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check what was done to both sides in each line, and expand each bracket.",
+          "speak": "Not quite. Check what was done to both sides in each line, and expand each bracket."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Compare each line with the one before it.",
+          "speak": "Compare each line with the one before it."
+        },
+        {
+          "display": "Line 4 is the first that changes the equation: line 3 is still true because 16 was added to both sides, but (x − 4)² is x² − 8x + 16, not x² − 4x + 16. Half of −4 is −2, so 4 should have been added.",
+          "speak": "Line four is the first that changes the equation. Line three is still true, because sixteen was added to both sides. But x minus four, all squared, is x squared minus eight x plus sixteen. Half of negative four is negative two, so four should have been added."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write x² − 12x + 40 in the form (x + p)² + q.",
+        "speak": "Write x squared minus twelve x plus forty in the form x plus p, all squared, plus q."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "x² − 12x + 40",
+        "expression": "x**2-12*x+40"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(x − 6)² + 4",
+          "speak": "x minus six, all squared, plus four",
+          "correct": true,
+          "expression": "(x+(-6))**2+(4)"
+        },
+        {
+          "id": "o2",
+          "display": "(x − 6)² + 40",
+          "speak": "x minus six, all squared, plus forty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: completed the square but did not take 36 away again."
+          ],
+          "expression": "(x+(-6))**2+(40)"
+        },
+        {
+          "id": "o3",
+          "display": "(x − 6)² + 76",
+          "speak": "x minus six, all squared, plus seventy six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 36 a second time instead of taking it away."
+          ],
+          "expression": "(x+(-6))**2+(76)"
+        },
+        {
+          "id": "o4",
+          "display": "(x + 6)² + 4",
+          "speak": "x plus six, all squared, plus four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of 6 in the bracket; the bracket keeps the sign of the x term."
+          ],
+          "expression": "(x+(6))**2+(4)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Still writes a quadratic in completed square form after a delay."
+      },
+      "hints": [
+        {
+          "display": "Halve −12.",
+          "speak": "Halve negative twelve."
+        },
+        {
+          "display": "p = −6, and (−6)² = 36.",
+          "speak": "p is negative six, and negative six squared is thirty six."
+        },
+        {
+          "display": "Take 36 away from 40.",
+          "speak": "Take thirty six away from forty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Halve the coefficient of x, square it, and check each line.",
+          "speak": "Not quite. Halve the coefficient of x, square it, and check each line."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 12x + 36 − 36 + 40",
+          "speak": "Add and take away thirty six: x squared minus twelve x plus thirty six, minus thirty six, plus forty."
+        },
+        {
+          "display": "= (x − 6)² + 4",
+          "speak": "This is x minus six, all squared, plus four."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 2x² + 8x − 10 = 0 by completing the square.",
+        "speak": "Solve two x squared plus eight x minus ten equals zero, by completing the square."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "2x² + 8x − 10 = 0",
+          "lhs": "(2)*x**2+(8)*x+(-10)",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 1 or x = −5",
+          "speak": "x equals one, or x equals negative five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "1"
+            },
+            {
+              "x": "-5"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = −1 or x = 5",
+          "speak": "x equals negative one, or x equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the signs when taking the number out of the bracket (x + 2)."
+          ],
+          "solutions": [
+            {
+              "x": "-1"
+            },
+            {
+              "x": "5"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 1",
+          "speak": "x equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took only the positive square root of 9 and lost the second root."
+          ],
+          "solutions": [
+            {
+              "x": "1"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = −2 + √(14) or x = −2 − √(14)",
+          "speak": "x equals negative two plus the square root of fourteen, or x equals negative two minus the square root of fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 2x² and 8x by 2 but not −10, so the equation became x² + 4x − 10 = 0."
+          ],
+          "solutions": [
+            {
+              "x": "(-2)+sqrt(14)"
+            },
+            {
+              "x": "(-2)-sqrt(14)"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Solves a quadratic with x² coefficient 2 by dividing first and completing the square, after a delay."
+      },
+      "hints": [
+        {
+          "display": "Make the coefficient of x² equal to 1 first.",
+          "speak": "Make the coefficient of x squared equal to one first."
+        },
+        {
+          "display": "Divide every term by 2: x² + 4x − 5 = 0.",
+          "speak": "Divide every term by two. This gives x squared plus four x minus five equals zero."
+        },
+        {
+          "display": "(x + 2)² = 9, and 9 has two square roots.",
+          "speak": "x plus two, all squared, equals nine, and nine has two square roots."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Divide every term by 2 first, then complete the square.",
+          "speak": "Not quite. Divide every term by two first, then complete the square."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 4x − 5 = 0",
+          "speak": "Divide every term by two: x squared plus four x minus five equals zero."
+        },
+        {
+          "display": "x² + 4x + 4 = 5 + 4, so (x + 2)² = 9",
+          "speak": "Move the five and add four to both sides. x plus two, all squared, equals nine."
+        },
+        {
+          "display": "x + 2 = 3 or x + 2 = −3",
+          "speak": "x plus two is three, or negative three."
+        },
+        {
+          "display": "x = 1 or x = −5",
+          "speak": "So x is one, or negative five."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A rectangular plot of land in Enugu is x m wide. Its length is 6 m more than its width, and its area is 40 m². So x² + 6x = 40. Find the width x, in metres, by completing the square.",
+        "speak": "A rectangular plot of land in Enugu is x metres wide. Its length is six metres more than its width, and its area is forty square metres. So x squared plus six x equals forty. Find the width x, in metres, by completing the square."
+      },
+      "calculation": {
+        "expression": "sqrt((b/2)**2 + A) - b/2",
+        "quantities": {
+          "b": {
+            "value": "6",
+            "unit": "m"
+          },
+          "A": {
+            "value": "40",
+            "unit": "m²"
+          }
+        }
+      },
+      "answer": {
+        "value": "4",
+        "unit": "m"
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses completing the square to solve a quadratic met as an area problem, and rejects the negative root."
+      },
+      "hints": [
+        {
+          "display": "Add (half of 6)² to both sides.",
+          "speak": "Add half of six, squared, to both sides."
+        },
+        {
+          "display": "x² + 6x + 9 = 49, so (x + 3)² = 49.",
+          "speak": "x squared plus six x plus nine equals forty nine, so x plus three, all squared, equals forty nine."
+        },
+        {
+          "display": "x + 3 = 7 or x + 3 = −7. A width cannot be negative.",
+          "speak": "x plus three is seven or negative seven. A width cannot be negative."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add 9 to both sides, take the square root, and keep the positive width.",
+          "speak": "Not quite. Add nine to both sides, take the square root, and keep the positive width."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 6x + 9 = 40 + 9 = 49",
+          "speak": "Add nine to both sides. The right side is forty nine."
+        },
+        {
+          "display": "(x + 3)² = 49, so x + 3 = 7 or x + 3 = −7",
+          "speak": "x plus three, all squared, equals forty nine, so x plus three is seven or negative seven."
+        },
+        {
+          "display": "x = 4 or x = −10. A width cannot be negative, so x = 4 m.",
+          "speak": "So x is four or negative ten. A width cannot be negative, so the width is four metres."
+        },
+        {
+          "display": "Check: 4 × 10 = 40 m².",
+          "speak": "Check: four times ten is forty square metres."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Emeka thinks of a positive number. He squares it and adds 10 times the number. The result is 39. Find the number by completing the square.",
+        "speak": "Emeka thinks of a positive number. He squares it and adds ten times the number. The result is thirty nine. Find the number by completing the square."
+      },
+      "calculation": {
+        "expression": "sqrt((b/2)**2 + N) - b/2",
+        "quantities": {
+          "b": {
+            "value": "10",
+            "unit": ""
+          },
+          "N": {
+            "value": "39",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Forms and solves a quadratic from a number puzzle by completing the square, keeping the positive root."
+      },
+      "hints": [
+        {
+          "display": "Call the number x. Write the equation.",
+          "speak": "Call the number x. Write the equation."
+        },
+        {
+          "display": "x² + 10x = 39. Add (half of 10)² to both sides.",
+          "speak": "x squared plus ten x equals thirty nine. Add half of ten, squared, to both sides."
+        },
+        {
+          "display": "(x + 5)² = 64.",
+          "speak": "x plus five, all squared, equals sixty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write x² + 10x = 39 and add 25 to both sides.",
+          "speak": "Not quite. Write x squared plus ten x equals thirty nine, and add twenty five to both sides."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 10x = 39",
+          "speak": "Call the number x. x squared plus ten x equals thirty nine."
+        },
+        {
+          "display": "x² + 10x + 25 = 64, so (x + 5)² = 64",
+          "speak": "Add twenty five to both sides: x plus five, all squared, equals sixty four."
+        },
+        {
+          "display": "x + 5 = 8 or x + 5 = −8, so x = 3 or x = −13",
+          "speak": "x plus five is eight or negative eight, so x is three or negative thirteen."
+        },
+        {
+          "display": "The number is positive, so it is 3. Check: 9 + 30 = 39.",
+          "speak": "The number is positive, so it is three. Check: nine plus thirty is thirty nine."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Find the number that completes the square",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Write in the form (x + p)² + q",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Solve by completing the square",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numbers_perfect",
+      "representation": "numbers_first",
+      "targets_scene": "sc_perfect",
+      "scene": {
+        "id": "sc_rp_numbers_perfect",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "13² = (10 + 3)² = 100 + 60 + 9 = 169. The middle part 60 is 2 × 10 × 3.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Thirteen squared is one hundred and sixty nine. Write thirteen as ten plus three."
+          },
+          {
+            "id": "s2",
+            "speak": "Ten squared is one hundred. Three squared is nine. The two middle parts, ten times three and three times ten, make sixty."
+          },
+          {
+            "id": "s3",
+            "speak": "One hundred plus sixty plus nine is one hundred and sixty nine. The middle part is two times ten times three, just as the middle term of x plus p, all squared, is two p x."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "13² = 169"
+              },
+              {
+                "id": "n1",
+                "display": "(10 + 3)² = 100 + 30 + 30 + 9"
+              },
+              {
+                "id": "n2",
+                "display": "= 100 + 60 + 9 = 169 ✓"
+              },
+              {
+                "id": "n3",
+                "display": "middle part: 60 = 2 × 10 × 3"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "Thirteen"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "middle"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "One"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_half",
+      "representation": "substitution_test",
+      "targets_scene": "sc_half",
+      "scene": {
+        "id": "sc_rp_sub_half",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test with x = 1: x² + 8x + 16 = 25 = (1 + 4)². But x² + 8x + 64 = 73, not a square.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the rule with a number. Put x equals one. x squared plus eight x plus sixteen is one plus eight plus sixteen, which is twenty five. One plus four, all squared, is also twenty five."
+          },
+          {
+            "id": "s2",
+            "speak": "Now try adding sixty four, eight squared. One plus eight plus sixty four is seventy three. One plus eight, all squared, is eighty one. They do not match."
+          },
+          {
+            "id": "s3",
+            "speak": "So add half of eight, squared, not eight squared."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "expr",
+                "label": "Expression"
+              },
+              {
+                "id": "val",
+                "label": "Value at x = 1"
+              }
+            ],
+            "rows": [
+              {
+                "id": "e1",
+                "cells": [
+                  "x² + 8x + 16",
+                  "1 + 8 + 16 = 25"
+                ]
+              },
+              {
+                "id": "e2",
+                "cells": [
+                  "(x + 4)²",
+                  "5² = 25 ✓"
+                ]
+              },
+              {
+                "id": "e3",
+                "cells": [
+                  "x² + 8x + 64",
+                  "1 + 8 + 64 = 73"
+                ]
+              },
+              {
+                "id": "e4",
+                "cells": [
+                  "(x + 8)²",
+                  "9² = 81 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "e1",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "e2",
+            "on_word": "also"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "e3",
+            "on_word": "seventy"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "e4",
+            "on_word": "eighty"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "e2",
+            "on_word": "half"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_negative",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_negative",
+      "scene": {
+        "id": "sc_rp_contrast_negative",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "(x + 5)² = x² + 10x + 25 and (x − 5)² = x² − 10x + 25. Only the middle sign changes.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Put two squares side by side. x plus five, all squared, is x squared plus ten x plus twenty five."
+          },
+          {
+            "id": "s2",
+            "speak": "x minus five, all squared, is x squared minus ten x plus twenty five. The middle term changes sign."
+          },
+          {
+            "id": "s3",
+            "speak": "The last term is positive twenty five both times, because negative five times negative five is positive twenty five."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "sq",
+                "label": "Square"
+              },
+              {
+                "id": "mid",
+                "label": "Middle term"
+              },
+              {
+                "id": "last",
+                "label": "Last term"
+              }
+            ],
+            "rows": [
+              {
+                "id": "plus",
+                "cells": [
+                  "(x + 5)²",
+                  "+10x",
+                  "+25"
+                ]
+              },
+              {
+                "id": "minus",
+                "cells": [
+                  "(x − 5)²",
+                  "−10x",
+                  "+25"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "plus",
+            "on_word": "side"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "minus",
+            "on_word": "minus"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "mid",
+            "on_word": "middle"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "last",
+            "on_word": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_form",
+      "representation": "substitution_test",
+      "targets_scene": "sc_form",
+      "scene": {
+        "id": "sc_rp_sub_form",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "x² + 6x + 5 and (x + 3)² − 4 give 5, 12 and 21 at x = 0, 1 and 2. They are equal.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Check the completed square form with numbers. When x is zero, x squared plus six x plus five is five. Three squared minus four is also five."
+          },
+          {
+            "id": "s2",
+            "speak": "When x is one, both give twelve. When x is two, both give twenty one."
+          },
+          {
+            "id": "s3",
+            "speak": "They match every time, because nine was added and then taken away. The value never changed."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "orig",
+                "label": "x² + 6x + 5"
+              },
+              {
+                "id": "form",
+                "label": "(x + 3)² − 4"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t0",
+                "cells": [
+                  "0",
+                  "5",
+                  "9 − 4 = 5"
+                ]
+              },
+              {
+                "id": "t1",
+                "cells": [
+                  "1",
+                  "12",
+                  "16 − 4 = 12"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "2",
+                  "21",
+                  "25 − 4 = 21"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t0",
+            "on_word": "zero"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t1",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t2",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "form",
+            "on_word": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_roots",
+      "representation": "numbers_first",
+      "targets_scene": "sc_solve",
+      "scene": {
+        "id": "sc_rp_numbers_roots",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "7 × 7 = 49 and (−7) × (−7) = 49. So if a square is 49, the bracket is 7 or −7.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Seven times seven is forty nine. Negative seven times negative seven is also forty nine."
+          },
+          {
+            "id": "s2",
+            "speak": "So if something squared is forty nine, that something is seven or negative seven. Both are possible."
+          },
+          {
+            "id": "s3",
+            "speak": "In the same way, if x plus three, all squared, is four, then x plus three is two or negative two. Keep both."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "7 × 7 = 49"
+              },
+              {
+                "id": "n1",
+                "display": "(−7) × (−7) = 49"
+              },
+              {
+                "id": "n2",
+                "display": "□² = 49  →  □ = 7 or □ = −7"
+              },
+              {
+                "id": "n3",
+                "display": "(x + 3)² = 4  →  x + 3 = 2 or x + 3 = −2"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "Seven"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "Negative"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "something"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_surd",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_surd",
+      "scene": {
+        "id": "sc_rp_walk_surd",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Step by step: x² + 2x − 2 = 0, (x + 1)² = 3, x = −1 + √3 or x = −1 − √3.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take x squared plus two x minus two equals zero. Step one: move the two across. x squared plus two x equals two."
+          },
+          {
+            "id": "s2",
+            "speak": "Step two: half of two is one, and one squared is one. Add one to both sides. x plus one, all squared, equals three."
+          },
+          {
+            "id": "s3",
+            "speak": "Step three: take both square roots. x plus one is root three or negative root three."
+          },
+          {
+            "id": "s4",
+            "speak": "Step four: take one away. x is negative one plus root three, or negative one minus root three."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "w0",
+                "display": "x² + 2x − 2 = 0"
+              },
+              {
+                "id": "w1",
+                "display": "x² + 2x = 2",
+                "note": "step 1: move the number"
+              },
+              {
+                "id": "w2",
+                "display": "(x + 1)² = 3",
+                "note": "step 2: add 1² to both sides"
+              },
+              {
+                "id": "w3",
+                "display": "x + 1 = √3   or   x + 1 = −√3",
+                "note": "step 3: both roots"
+              },
+              {
+                "id": "w4",
+                "display": "x = −1 + √3   or   x = −1 − √3",
+                "note": "step 4: take 1 away"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "w0",
+            "on_word": "Take"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "w1",
+            "on_word": "across"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "w2",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "w3",
+            "on_word": "both"
+          },
+          {
+            "id": "c5",
+            "segment": "s4",
+            "action": "show",
+            "target": "w4",
+            "on_word": "away"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_leading",
+      "representation": "substitution_test",
+      "targets_scene": "sc_leading",
+      "scene": {
+        "id": "sc_rp_sub_leading",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "2x² + 4x − 6 = 0 and x² + 2x − 3 = 0 are both true at x = 1 and x = −3. Dividing by 2 keeps the roots.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two x squared plus four x minus six equals zero with x squared plus two x minus three equals zero. The second is the first divided by two."
+          },
+          {
+            "id": "s2",
+            "speak": "Put x equals one into both. Two plus four minus six is zero. One plus two minus three is zero."
+          },
+          {
+            "id": "s3",
+            "speak": "Put x equals negative three into both. Both give zero again. Dividing every term by two does not change the roots."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "big",
+                "label": "2x² + 4x − 6"
+              },
+              {
+                "id": "small",
+                "label": "x² + 2x − 3"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t1",
+                "cells": [
+                  "1",
+                  "2 + 4 − 6 = 0",
+                  "1 + 2 − 3 = 0"
+                ]
+              },
+              {
+                "id": "t3",
+                "cells": [
+                  "−3",
+                  "18 − 12 − 6 = 0",
+                  "9 − 6 − 3 = 0"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "big",
+            "on_word": "Compare"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "small",
+            "on_word": "second"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t1",
+            "on_word": "one"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "t3",
+            "on_word": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_worked",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_contrast_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "x² − 8x + 3 = 0 gives 4 ± √13. x² + 8x + 3 = 0 gives −4 ± √13. The sign of b moves the roots.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Put two equations side by side. x squared minus eight x plus three equals zero becomes x minus four, all squared, equals thirteen."
+          },
+          {
+            "id": "s2",
+            "speak": "x squared plus eight x plus three equals zero becomes x plus four, all squared, equals thirteen."
+          },
+          {
+            "id": "s3",
+            "speak": "The first has roots four plus or minus root thirteen. The second has roots negative four plus or minus root thirteen. Only the sign of b changed, and the bracket followed it."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "eq",
+                "label": "Equation"
+              },
+              {
+                "id": "sq",
+                "label": "Completed square"
+              },
+              {
+                "id": "roots",
+                "label": "Roots"
+              }
+            ],
+            "rows": [
+              {
+                "id": "m",
+                "cells": [
+                  "x² − 8x + 3 = 0",
+                  "(x − 4)² = 13",
+                  "4 + √13, 4 − √13"
+                ]
+              },
+              {
+                "id": "p",
+                "cells": [
+                  "x² + 8x + 3 = 0",
+                  "(x + 4)² = 13",
+                  "−4 + √13, −4 − √13"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m",
+            "on_word": "side"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "p",
+            "on_word": "plus"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "roots",
+            "on_word": "roots"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "sq",
+            "on_word": "bracket"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.binomial_expansion_freshman",
+      "description": "Expanding (a + b)² as a² + b² instead of a² + 2ab + b².",
+      "status": "accepted",
+      "source": "GLM_Math_CDG_v0.6 misconception, targets kc.algebraic_expressions and kc.completing_the_square"
+    },
+    {
+      "id": "misc.cts_no_halving",
+      "description": "Adding b² instead of (b/2)² to complete x² + bx, or putting b instead of b/2 in the bracket.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.cts_not_rebalanced",
+      "description": "Adding the completing number without taking it away again, or adding it to one side of an equation only.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.square_root_one_sign",
+      "description": "Taking only the positive square root when solving (x + p)² = k, so one root is lost.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy equivalence of every expression key and distractor, exact solution sets for every solve_equation option, first wrong line by solveset, exact values for every choose_value and numeric_answer key and error_expression",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read.",
+      "Surd answers in solve_equation options are displayed as √(5) because the validator's maths reader cannot read √5 or ±. The app should render √(5) as √5. Scene visuals use √5 directly.",
+      "Not taught here (follow-up lesson for this KC): minimum or maximum value and turning point from (x + p)² + q; odd b, where half of b is a fraction (for example x² + 5x + 25/4); the form a(x + p)² + q when a is not 1; deriving the quadratic formula (kc.quadratic_formula).",
+      "No-real-root case is stated once in sc_surd but not checked by any question; the discriminant belongs to kc.quadratic_roots.",
+      "slot_a (choose_value): the quantity b is the size of the x coefficient (stem shows x² − 12x, quantity 12), because the validator looks for the printed number and the minus sign is separated by a space. The formula (b/2)² gives the same value for ±b, so the key is correct.",
+      "Three misconceptions are author candidates (misc.cts_no_halving, misc.cts_not_rebalanced, misc.square_root_one_sign) and need human review. Only misc.binomial_expansion_freshman comes from the CDG.",
+      "Only one prereq_detour fits the schema. It points to kc.algebraic_expressions; a wrong q_p2 (factorising a perfect square) really points to kc.factorisation_patterns.",
+      "step_error_spotting has no options, so the hypotheses for picking a wrong line cannot be logged per answer.",
+      "q_r3 and q_r4 are typed numeric_answer items, so likely slips (keeping the negative root, 7 instead of 4, 8 instead of 3) have no possible_interpretations; they are named only in the walkthrough.",
+      "sc_anchor uses the table template as an area grid. A grid template with cell ids would let the missing 3 by 3 corner be highlighted on its own.",
+      "The prediction on sc_half has no evidence block; the app logs it as productive_challenge.",
+      "No dependency_application retention item yet: it needs a linked downstream lesson (kc.quadratic_formula or kc.quadratic_roots).",
+      "slot_a and q_r4 use choose_value or numeric_answer with no unit. The app must show plain numbers without a unit.",
+      "TTS: 'root five' and 'the square root of five', 'all squared', and single letters x, b, p, q need a listening check and lexicon entries.",
+      "Diagram templates (table, symbolic_steps, text_card) must be implemented and reviewed in the app; symbolic_steps must render x², √, the box symbol in sc_rp_numbers_roots, and the ✓ and ✗ marks.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}

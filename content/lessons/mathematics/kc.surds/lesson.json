@@ -1,0 +1,4479 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Surds and rationalising",
+  "lesson_id": "lesson.surds",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.surds",
+  "prerequisite_kcs": [
+    "kc.algebraic_expressions",
+    "kc.indices_laws",
+    "kc.integer_arithmetic"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Surds; J and W; covered)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 3 primary + 1 secondary of 176 items; WAEC: 1 primary + 0 secondary of 32 sub-part items; priority high, rank 16)"
+    ],
+    "note": "CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain what a surd is, and simplify a surd by taking out its largest square factor.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Multiply surds, add and subtract like surds, and find the first wrong line in a surd calculation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Rationalise denominators of the forms a/√b and a/(b ± √c), using the conjugate.",
+      "bloom": "apply"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_surd"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Rules for surds",
+        "scene_ids": [
+          "sc_multiply",
+          "sc_not_sum",
+          "sc_simplify",
+          "sc_like"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Clearing roots from the bottom",
+        "scene_ids": [
+          "sc_deanchor",
+          "sc_rationalise_mono",
+          "sc_conjugate",
+          "sc_rationalise_bi"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Example, practice and check",
+        "scene_ids": [
+          "sc_worked",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.indices_laws",
+      "trigger": "warm-up probe q_p2 incorrect (q_p1 incorrect should detour to kc.algebraic_expressions; the contract holds one detour kc)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Quick warm-up: two questions on brackets and powers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions on brackets and powers. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: is √(9) + √(16) equal to √(25)?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a quick guess before we start. Nine plus sixteen is twenty five. So is root nine plus root sixteen equal to root twenty five? Yes or no?"
+        },
+        {
+          "id": "s2",
+          "speak": "Make your guess now. We will check it together in a few minutes."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Predict",
+          "lines": [
+            "√(9) + √(16) = √(25) ?",
+            "Yes or no?"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Yes"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "line2",
+          "on_word": "guess"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Is √(9) + √(16) equal to √(25)?",
+          "speak": "Is root nine plus root sixteen equal to root twenty five?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A square plot of 49 m² has sides of 7 m. A square plot of 50 m² has sides of √(50) m.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Land is often sold in square plots. A square plot with an area of forty nine square metres has sides of seven metres, because seven times seven is forty nine."
+        },
+        {
+          "id": "s2",
+          "speak": "Now take a square plot of fifty square metres. Its side is the number that, times itself, gives fifty. We write it as root fifty metres."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "49 m² plot: side 7 m",
+          "operation": "compare",
+          "right": "50 m² plot: side √(50) m",
+          "reveal": "side = √(area)"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "forty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "fifty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "root"
+        }
+      ]
+    },
+    {
+      "id": "sc_surd",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "√(50) is not a whole number, and its decimal never ends or repeats. A root that stays like this is a surd.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Seven squared is forty nine and eight squared is sixty four. So root fifty lies between seven and eight. No whole number gives it."
+        },
+        {
+          "id": "s2",
+          "speak": "Its decimal starts seven point zero seven, and it never ends or repeats. Any decimal we write is only close."
+        },
+        {
+          "id": "s3",
+          "speak": "When a whole number is not a perfect square, its square root is called a surd. We keep it exact by writing root fifty."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "n",
+              "label": "Number"
+            },
+            {
+              "id": "root",
+              "label": "Square root"
+            },
+            {
+              "id": "kind",
+              "label": "Surd?"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r49",
+              "cells": [
+                "49",
+                "√(49) = 7",
+                "No: whole number"
+              ]
+            },
+            {
+              "id": "r50",
+              "cells": [
+                "50",
+                "√(50) = 7.0710…",
+                "Yes: never ends"
+              ]
+            },
+            {
+              "id": "r64",
+              "cells": [
+                "64",
+                "√(64) = 8",
+                "No: whole number"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r49",
+          "on_word": "forty"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "r64",
+          "on_word": "sixty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r50",
+          "on_word": "decimal"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "kind",
+          "on_word": "surd"
+        }
+      ]
+    },
+    {
+      "id": "sc_multiply",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Multiply under one root: √(2) × √(8) = √(16) = 4. So √(5) × √(5) = 5. Numbers in front multiply too.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To multiply two roots, multiply the numbers under them and keep one root. Root two times root eight is root sixteen, which is four."
+        },
+        {
+          "id": "s2",
+          "speak": "So a root times itself gives the number under it. Root five times root five is root twenty five, which is five."
+        },
+        {
+          "id": "s3",
+          "speak": "Numbers in front multiply with numbers in front. Two root three times five root two is ten root six."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "m0",
+              "display": "√a × √b = √(ab)",
+              "note": "a and b not negative"
+            },
+            {
+              "id": "m1",
+              "display": "√(2) × √(8) = √(16) = 4"
+            },
+            {
+              "id": "m2",
+              "display": "√(5) × √(5) = √(25) = 5",
+              "note": "a root times itself"
+            },
+            {
+              "id": "m3",
+              "display": "2√(3) × 5√(2) = 10√(6)",
+              "note": "2 × 5 = 10, √(3) × √(2) = √(6)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "m0",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "m1",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "m2",
+          "on_word": "itself"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "m3",
+          "on_word": "front"
+        }
+      ]
+    },
+    {
+      "id": "sc_not_sum",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "√(9) + √(16) = 3 + 4 = 7, but √(25) = 5. A root does not split over a plus sign.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now the guess from the start. Root nine is three and root sixteen is four. Together they make seven."
+        },
+        {
+          "id": "s2",
+          "speak": "But root twenty five is five, not seven. So root nine plus root sixteen is not root twenty five."
+        },
+        {
+          "id": "s3",
+          "speak": "A root splits over times, as we saw. It does not split over plus or minus. Work out the sum under the root first."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "√(9) + √(16) = 3 + 4 = 7",
+          "operation": "compare",
+          "right": "√(9 + 16) = √(25) = 5",
+          "reveal": "7 ≠ 5, so √(9) + √(16) ≠ √(25)"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "seven"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "split"
+        }
+      ]
+    },
+    {
+      "id": "sc_simplify",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Simplify a surd: take out the largest square factor. √(50) = √(25 × 2) = √(25) × √(2) = 5√(2).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To simplify root fifty, look for the largest square number that divides fifty. Twenty five works, because fifty is twenty five times two."
+        },
+        {
+          "id": "s2",
+          "speak": "Split the root over the times sign, as in the warm-up with powers. That gives root twenty five times root two."
+        },
+        {
+          "id": "s3",
+          "speak": "Root twenty five is five, so root fifty is five root two. Two has no square factor bigger than one, so this is the simplest form."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "p0",
+              "display": "√(50)"
+            },
+            {
+              "id": "p1",
+              "display": "= √(25 × 2)",
+              "note": "25 is the largest square factor"
+            },
+            {
+              "id": "p2",
+              "display": "= √(25) × √(2)"
+            },
+            {
+              "id": "p3",
+              "display": "= 5√(2)",
+              "note": "simplest form"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "p0",
+          "on_word": "simplify"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "p1",
+          "on_word": "Twenty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "p2",
+          "on_word": "Split"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "p3",
+          "on_word": "simplest"
+        }
+      ]
+    },
+    {
+      "id": "sc_like",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Add like surds as you add like terms: 3√(2) + 5√(2) = 8√(2). Unlike surds such as √(2) + √(3) stay as they are.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three root two plus five root two is like three x plus five x. The root stays the same, and you add the numbers in front. The answer is eight root two."
+        },
+        {
+          "id": "s2",
+          "speak": "Root two plus root three cannot be joined, in the same way that x plus y cannot. Leave it as it is."
+        },
+        {
+          "id": "s3",
+          "speak": "Sometimes simplifying first makes like surds. Root eight is two root two, so root eight plus root two is three root two."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "l0",
+              "display": "3√(2) + 5√(2) = 8√(2)",
+              "note": "like 3x + 5x = 8x"
+            },
+            {
+              "id": "l1",
+              "display": "√(2) + √(3)",
+              "note": "unlike: leave as it is"
+            },
+            {
+              "id": "l2",
+              "display": "√(8) + √(2) = 2√(2) + √(2) = 3√(2)",
+              "note": "simplify first"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "l0",
+          "on_word": "eight"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "l1",
+          "on_word": "joined"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "l2",
+          "on_word": "first"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A plot side is one picture of a surd. A surd is a number: it can be negative, and exact answers keep the root.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The square plot helped us see root fifty as a length. But a surd is a number, not only a length."
+        },
+        {
+          "id": "s2",
+          "speak": "A surd can be negative, like negative root two, and it can be added or taken away, like three minus root five. A side of a plot is never negative."
+        },
+        {
+          "id": "s3",
+          "speak": "And seven point zero seven metres is only a rounded measurement. When a question asks for an exact answer, keep the surd."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the plot picture stops",
+          "lines": [
+            "Picture: √(50) m is the side of a plot",
+            "A surd can be negative (−√(2)) or part of a sum (3 − √(5))",
+            "7.07 m is rounded; the exact side is √(50) = 5√(2) m"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "length"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "negative"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "rounded"
+        }
+      ]
+    },
+    {
+      "id": "sc_rationalise_mono",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Clear the root from the bottom: multiply top and bottom by √(3). 6/√(3) = 6√(3)/3 = 2√(3).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "An answer is usually written with no root in the denominator. Clearing the root from the bottom is called rationalising the denominator."
+        },
+        {
+          "id": "s2",
+          "speak": "Take six over root three. Multiply the top and the bottom by root three. This does not change the value, because root three over root three is one."
+        },
+        {
+          "id": "s3",
+          "speak": "The bottom becomes root three times root three, which is three. Six root three over three is two root three."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "r0",
+              "display": "6/√(3)"
+            },
+            {
+              "id": "r1",
+              "display": "= (6 × √(3))/(√(3) × √(3))",
+              "note": "× √(3)/√(3), which is 1"
+            },
+            {
+              "id": "r2",
+              "display": "= 6√(3)/3"
+            },
+            {
+              "id": "r3",
+              "display": "= 2√(3)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r0",
+          "on_word": "denominator"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r1",
+          "on_word": "Multiply"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "r2",
+          "on_word": "three"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "r3",
+          "on_word": "two"
+        }
+      ]
+    },
+    {
+      "id": "sc_conjugate",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "(3 + √(2))(3 − √(2)) = 9 − 2 = 7. The middle terms cancel, so no root is left.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three plus root two and three minus root two are called conjugates. Only the sign in the middle changes."
+        },
+        {
+          "id": "s2",
+          "speak": "Multiply them, as in the warm-up with x plus five and x minus five. You get nine, minus three root two, plus three root two, minus two."
+        },
+        {
+          "id": "s3",
+          "speak": "The two middle terms cancel. Nine minus two is seven, a whole number. In general, a plus root b times a minus root b is a squared minus b."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "(3 + √(2))(3 − √(2))"
+            },
+            {
+              "id": "k1",
+              "display": "= 9 − 3√(2) + 3√(2) − 2",
+              "note": "four products"
+            },
+            {
+              "id": "k2",
+              "display": "= 9 − 2 = 7",
+              "note": "middle terms cancel"
+            },
+            {
+              "id": "k3",
+              "display": "(a + √b)(a − √b) = a² − b"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "conjugates"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "nine"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "cancel"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "general"
+        }
+      ]
+    },
+    {
+      "id": "sc_rationalise_bi",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Multiply top and bottom by the conjugate: 7/(3 + √(2)) = 7(3 − √(2))/7 = 3 − √(2).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now the bottom is three plus root two. Multiplying by root two alone would leave a root. So multiply the top and the bottom by the conjugate, three minus root two."
+        },
+        {
+          "id": "s2",
+          "speak": "The bottom becomes nine minus two, which is seven. The top is seven times the bracket three minus root two."
+        },
+        {
+          "id": "s3",
+          "speak": "Seven over seven is one, so the answer is three minus root two. No root is left in the denominator."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "b0",
+              "display": "7/(3 + √(2))"
+            },
+            {
+              "id": "b1",
+              "display": "= 7(3 − √(2))/((3 + √(2))(3 − √(2)))",
+              "note": "× the conjugate"
+            },
+            {
+              "id": "b2",
+              "display": "= 7(3 − √(2))/(9 − 2)"
+            },
+            {
+              "id": "b3",
+              "display": "= 7(3 − √(2))/7 = 3 − √(2)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "b0",
+          "on_word": "bottom"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "b1",
+          "on_word": "conjugate"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "b2",
+          "on_word": "seven"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "b3",
+          "on_word": "answer"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Rationalise 4/(3 − √(5)): multiply top and bottom by 3 + √(5), work out the bottom, then cancel.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us rationalise four over three minus root five. The conjugate of three minus root five is three plus root five."
+        },
+        {
+          "id": "s2",
+          "speak": "Multiply the top and the bottom by three plus root five. The bottom is a squared minus b, as in the warm-up. Nine minus five is four."
+        },
+        {
+          "id": "s3",
+          "speak": "The top is four times the bracket three plus root five. Four over four is one, so the answer is three plus root five."
+        },
+        {
+          "id": "s4",
+          "speak": "Check with decimals. Three minus root five is about zero point seven six four. Four divided by that is about five point two four. Three plus root five is also about five point two four."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "4/(3 − √(5))"
+            },
+            {
+              "id": "w1",
+              "display": "= 4(3 + √(5))/((3 − √(5))(3 + √(5)))",
+              "note": "× the conjugate 3 + √(5)"
+            },
+            {
+              "id": "w2",
+              "display": "= 4(3 + √(5))/(9 − 5)",
+              "note": "bottom: a² − b"
+            },
+            {
+              "id": "w3",
+              "display": "= 4(3 + √(5))/4"
+            },
+            {
+              "id": "w4",
+              "display": "= 3 + √(5)"
+            },
+            {
+              "id": "w5",
+              "display": "Check: 3 − √(5) ≈ 0.764, 4 ÷ 0.764 ≈ 5.24, 3 + √(5) ≈ 5.24 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "rationalise"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "Multiply"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "four"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "top"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "answer"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "w5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. The first steps are done. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "When you add, check that the surds are alike. For a conjugate, work out the bottom first."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "√(75) + √(12)"
+            },
+            {
+              "id": "f1",
+              "display": "= 5√(3) + 2√(3)",
+              "note": "simplified"
+            },
+            {
+              "id": "f2",
+              "display": "= ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Take out the largest square factor. Add only like surds. Clear the bottom with the root or the conjugate.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: simplify a surd by taking out its largest square factor. Two: multiply under one root, but never split a root over plus or minus."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: add or subtract only like surds. Four: to rationalise, multiply the top and the bottom by the root, or by the conjugate."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "√(50) = √(25 × 2) = 5√(2)",
+            "√a × √b = √(ab), but √(a + b) ≠ √a + √b",
+            "3√(2) + 5√(2) = 8√(2); √(2) + √(3) stays",
+            "Bottom √b: × √b. Bottom a ± √b: × the conjugate"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand (x + 5)(x − 5).",
+        "speak": "Expand the bracket x plus five, times the bracket x minus five."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 5)(x − 5)",
+        "expression": "(x+5)*(x-5)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² − 25",
+          "speak": "x squared minus twenty five",
+          "correct": true,
+          "expression": "x**2-25"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 25",
+          "speak": "x squared plus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out 5 × (−5) as +25."
+          ],
+          "expression": "x**2+25"
+        },
+        {
+          "id": "o3",
+          "display": "x² − 10x − 25",
+          "speak": "x squared minus ten x minus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote both middle terms as −5x instead of +5x and −5x."
+          ],
+          "expression": "x**2-10*x-25"
+        },
+        {
+          "id": "o4",
+          "display": "2x − 25",
+          "speak": "two x minus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote x × x as 2x."
+          ],
+          "expression": "2*x-25"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a product of two brackets that differ only in the middle sign."
+      },
+      "hints": [
+        {
+          "display": "Multiply each term in the first bracket by each term in the second.",
+          "speak": "Multiply each term in the first bracket by each term in the second."
+        },
+        {
+          "display": "The four products are x², −5x, +5x and −25.",
+          "speak": "The four products are x squared, negative five x, positive five x, and negative twenty five."
+        },
+        {
+          "display": "The two middle terms cancel.",
+          "speak": "The two middle terms cancel."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply every term in one bracket by every term in the other.",
+          "speak": "Not quite. Multiply every term in one bracket by every term in the other."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 5)(x − 5) = x² − 5x + 5x − 25",
+          "speak": "bracket x plus five close bracket times bracket x minus five close bracket equals x squared minus five x plus five x minus twenty five"
+        },
+        {
+          "display": "= x² − 25",
+          "speak": "The middle terms cancel, so the answer is x squared minus twenty five."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Which is equal to (2 × 7)²?",
+        "speak": "Which is equal to two times seven, all squared?"
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(2 × 7)²",
+        "expression": "(2*7)**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2² × 7²",
+          "speak": "two squared times seven squared",
+          "correct": true,
+          "expression": "2**2*7**2"
+        },
+        {
+          "id": "o2",
+          "display": "2 × 7²",
+          "speak": "two times seven squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared only the second factor."
+          ],
+          "expression": "2*7**2"
+        },
+        {
+          "id": "o3",
+          "display": "2² × 7",
+          "speak": "two squared times seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared only the first factor."
+          ],
+          "expression": "2**2*7"
+        },
+        {
+          "id": "o4",
+          "display": "2² + 7²",
+          "speak": "two squared plus seven squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared each factor, then added instead of multiplying."
+          ],
+          "expression": "2**2+7**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Applies a power to every factor of a product: (ab)² = a²b²."
+      },
+      "hints": [
+        {
+          "display": "The power applies to the whole bracket.",
+          "speak": "The power applies to the whole bracket."
+        },
+        {
+          "display": "(2 × 7)² = (2 × 7) × (2 × 7)",
+          "speak": "Two times seven, squared, is two times seven, times two times seven."
+        },
+        {
+          "display": "Each factor appears twice.",
+          "speak": "Each factor appears twice."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. A power outside a bracket applies to every factor inside.",
+          "speak": "Not quite. A power outside a bracket applies to every factor inside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(2 × 7)² = 2 × 7 × 2 × 7",
+          "speak": "Two times seven, squared, is two times seven times two times seven."
+        },
+        {
+          "display": "= 2² × 7² = 196",
+          "speak": "That is two squared times seven squared, which is one hundred and ninety six."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n√(75) + √(12)\n= 5√(3) + 2√(3)\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with root seventy five plus root twelve. The next line is five root three plus two root three. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(75) + √(12)",
+        "expression": "sqrt(75)+sqrt(12)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "7√(3)",
+          "speak": "seven root three",
+          "correct": true,
+          "expression": "7*sqrt(3)"
+        },
+        {
+          "id": "o2",
+          "display": "√(87)",
+          "speak": "root eighty seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers under the roots (75 + 12)."
+          ],
+          "expression": "sqrt(87)"
+        },
+        {
+          "id": "o3",
+          "display": "10√(3)",
+          "speak": "ten root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the numbers in front (5 × 2) instead of adding them."
+          ],
+          "expression": "10*sqrt(3)"
+        },
+        {
+          "id": "o4",
+          "display": "7√(6)",
+          "speak": "seven root six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers under the roots (3 + 3) as well as the numbers in front."
+          ],
+          "expression": "7*sqrt(6)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Adds two like surds after the simplifying step is modelled."
+      },
+      "hints": [
+        {
+          "display": "Are 5√(3) and 2√(3) like surds?",
+          "speak": "Are five root three and two root three like surds?"
+        },
+        {
+          "display": "Add them as you add 5a + 2a.",
+          "speak": "Add them as you add five a plus two a."
+        },
+        {
+          "display": "The root √(3) stays the same. 5 + 2 = 7.",
+          "speak": "The root three stays the same. Five plus two is seven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. For like surds, keep the root and add the numbers in front.",
+          "speak": "Not quite. For like surds, keep the root and add the numbers in front."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5√(3) + 2√(3) = (5 + 2)√(3)",
+          "speak": "Five root three plus two root three: the root stays, and five plus two is seven."
+        },
+        {
+          "display": "= 7√(3)",
+          "speak": "equals seven root three"
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n6/(2 + √(3))\n= 6(2 − √(3))/((2 + √(3))(2 − √(3)))\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with six over two plus root three. The next line multiplies the top and the bottom by the conjugate, two minus root three. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "6/(2 + √(3))",
+        "expression": "6/(2+sqrt(3))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "12 − 6√(3)",
+          "speak": "twelve minus six root three",
+          "correct": true,
+          "expression": "12-6*sqrt(3)"
+        },
+        {
+          "id": "o2",
+          "display": "12 + 6√(3)",
+          "speak": "twelve plus six root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: a sign slip when multiplying out 6(2 − √(3))."
+          ],
+          "expression": "12+6*sqrt(3)"
+        },
+        {
+          "id": "o3",
+          "display": "12 − √(3)",
+          "speak": "twelve minus root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the first term of the bracket by 6."
+          ],
+          "expression": "12-sqrt(3)"
+        },
+        {
+          "id": "o4",
+          "display": "(12 − 6√(3))/7",
+          "speak": "bracket twelve minus six root three close bracket over seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom as 4 + 3 instead of 4 − 3."
+          ],
+          "expression": "(12-6*sqrt(3))/7"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes rationalising with a conjugate after the multiplying step is modelled."
+      },
+      "hints": [
+        {
+          "display": "Work out the bottom first.",
+          "speak": "Work out the bottom first."
+        },
+        {
+          "display": "(2 + √(3))(2 − √(3)) = 2² − 3",
+          "speak": "Two plus root three, times two minus root three, is two squared minus three."
+        },
+        {
+          "display": "The bottom is 4 − 3 = 1.",
+          "speak": "The bottom is four minus three, which is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out the bottom as a² − b, then multiply out the top.",
+          "speak": "Not quite. Work out the bottom as a squared minus b, then multiply out the top."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Bottom: (2 + √(3))(2 − √(3)) = 4 − 3 = 1",
+          "speak": "The bottom is four minus three, which is one."
+        },
+        {
+          "display": "Top: 6(2 − √(3)) = 12 − 6√(3)",
+          "speak": "The top is six times two, minus six root three."
+        },
+        {
+          "display": "Answer: 12 − 6√(3)",
+          "speak": "So the answer is twelve minus six root three."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(72).",
+        "speak": "Simplify root seventy two."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(72)",
+        "expression": "sqrt(72)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6√(2)",
+          "speak": "six root two",
+          "correct": true,
+          "expression": "6*sqrt(2)"
+        },
+        {
+          "id": "o2",
+          "display": "36√(2)",
+          "speak": "thirty six root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the square factor 36 outside without taking its root."
+          ],
+          "expression": "36*sqrt(2)"
+        },
+        {
+          "id": "o3",
+          "display": "6√(12)",
+          "speak": "six root twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 72 by the root 6 instead of by the square 36."
+          ],
+          "expression": "6*sqrt(12)"
+        },
+        {
+          "id": "o4",
+          "display": "8.5",
+          "speak": "eight point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave a rounded decimal, not the exact surd."
+          ],
+          "expression": "8.5"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies a surd by taking out its largest square factor."
+      },
+      "hints": [
+        {
+          "display": "Find the largest square number that divides 72.",
+          "speak": "Find the largest square number that divides seventy two."
+        },
+        {
+          "display": "72 = 36 × 2, and 36 is a square number.",
+          "speak": "Seventy two is thirty six times two, and thirty six is a square number."
+        },
+        {
+          "display": "√(36) = 6, so 6 comes outside the root.",
+          "speak": "Root thirty six is six, so six comes outside the root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the largest square factor, then take its root outside.",
+          "speak": "Not quite. Find the largest square factor, then take its root outside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(72) = √(36 × 2)",
+          "speak": "root seventy two equals the square root of the whole of thirty six times two"
+        },
+        {
+          "display": "= √(36) × √(2)",
+          "speak": "equals root thirty six times root two"
+        },
+        {
+          "display": "= 6√(2)",
+          "speak": "Root thirty six is six, so the answer is six root two."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(45).",
+        "speak": "Simplify root forty five."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(45)",
+        "expression": "sqrt(45)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3√(5)",
+          "speak": "three root five",
+          "correct": true,
+          "expression": "3*sqrt(5)"
+        },
+        {
+          "id": "o2",
+          "display": "9√(5)",
+          "speak": "nine root five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the square factor 9 outside without taking its root."
+          ],
+          "expression": "9*sqrt(5)"
+        },
+        {
+          "id": "o3",
+          "display": "3√(15)",
+          "speak": "three root fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 45 by the root 3 instead of by the square 9."
+          ],
+          "expression": "3*sqrt(15)"
+        },
+        {
+          "id": "o4",
+          "display": "6.7",
+          "speak": "six point seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave a rounded decimal, not the exact surd."
+          ],
+          "expression": "6.7"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies a surd by taking out its largest square factor."
+      },
+      "hints": [
+        {
+          "display": "Find the largest square number that divides 45.",
+          "speak": "Find the largest square number that divides forty five."
+        },
+        {
+          "display": "45 = 9 × 5, and 9 is a square number.",
+          "speak": "Forty five is nine times five, and nine is a square number."
+        },
+        {
+          "display": "√(9) = 3, so 3 comes outside the root.",
+          "speak": "Root nine is three, so three comes outside the root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the largest square factor, then take its root outside.",
+          "speak": "Not quite. Find the largest square factor, then take its root outside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(45) = √(9 × 5)",
+          "speak": "root forty five equals the square root of the whole of nine times five"
+        },
+        {
+          "display": "= √(9) × √(5)",
+          "speak": "equals root nine times root five"
+        },
+        {
+          "display": "= 3√(5)",
+          "speak": "Root nine is three, so the answer is three root five."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(98).",
+        "speak": "Simplify root ninety eight."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(98)",
+        "expression": "sqrt(98)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "7√(2)",
+          "speak": "seven root two",
+          "correct": true,
+          "expression": "7*sqrt(2)"
+        },
+        {
+          "id": "o2",
+          "display": "49√(2)",
+          "speak": "forty nine root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the square factor 49 outside without taking its root."
+          ],
+          "expression": "49*sqrt(2)"
+        },
+        {
+          "id": "o3",
+          "display": "7√(14)",
+          "speak": "seven root fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 98 by the root 7 instead of by the square 49."
+          ],
+          "expression": "7*sqrt(14)"
+        },
+        {
+          "id": "o4",
+          "display": "9.9",
+          "speak": "nine point nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave a rounded decimal, not the exact surd."
+          ],
+          "expression": "9.9"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies a surd by taking out its largest square factor."
+      },
+      "hints": [
+        {
+          "display": "Find the largest square number that divides 98.",
+          "speak": "Find the largest square number that divides ninety eight."
+        },
+        {
+          "display": "98 = 49 × 2, and 49 is a square number.",
+          "speak": "Ninety eight is forty nine times two, and forty nine is a square number."
+        },
+        {
+          "display": "√(49) = 7, so 7 comes outside the root.",
+          "speak": "Root forty nine is seven, so seven comes outside the root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the largest square factor, then take its root outside.",
+          "speak": "Not quite. Find the largest square factor, then take its root outside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(98) = √(49 × 2)",
+          "speak": "root ninety eight equals the square root of the whole of forty nine times two"
+        },
+        {
+          "display": "= √(49) × √(2)",
+          "speak": "equals root forty nine times root two"
+        },
+        {
+          "display": "= 7√(2)",
+          "speak": "Root forty nine is seven, so the answer is seven root two."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(300).",
+        "speak": "Simplify root three hundred."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(300)",
+        "expression": "sqrt(300)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "10√(3)",
+          "speak": "ten root three",
+          "correct": true,
+          "expression": "10*sqrt(3)"
+        },
+        {
+          "id": "o2",
+          "display": "100√(3)",
+          "speak": "one hundred root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the square factor 100 outside without taking its root."
+          ],
+          "expression": "100*sqrt(3)"
+        },
+        {
+          "id": "o3",
+          "display": "10√(30)",
+          "speak": "ten root thirty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 300 by the root 10 instead of by the square 100."
+          ],
+          "expression": "10*sqrt(30)"
+        },
+        {
+          "id": "o4",
+          "display": "17.3",
+          "speak": "seventeen point three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave a rounded decimal, not the exact surd."
+          ],
+          "expression": "17.3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies a surd by taking out its largest square factor."
+      },
+      "hints": [
+        {
+          "display": "Find the largest square number that divides 300.",
+          "speak": "Find the largest square number that divides three hundred."
+        },
+        {
+          "display": "300 = 100 × 3, and 100 is a square number.",
+          "speak": "Three hundred is one hundred times three, and one hundred is a square number."
+        },
+        {
+          "display": "√(100) = 10, so 10 comes outside the root.",
+          "speak": "Root one hundred is ten, so ten comes outside the root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the largest square factor, then take its root outside.",
+          "speak": "Not quite. Find the largest square factor, then take its root outside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(300) = √(100 × 3)",
+          "speak": "root three hundred equals the square root of the whole of one hundred times three"
+        },
+        {
+          "display": "= √(100) × √(3)",
+          "speak": "equals root one hundred times root three"
+        },
+        {
+          "display": "= 10√(3)",
+          "speak": "Root one hundred is ten, so the answer is ten root three."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "√(18) + √(8)",
+          "speak": "root eighteen plus root eight",
+          "expr": "sqrt(18)+sqrt(8)"
+        },
+        {
+          "display": "= 3√(2) + 2√(2)",
+          "speak": "equals three root two plus two root two",
+          "expr": "3*sqrt(2)+2*sqrt(2)"
+        },
+        {
+          "display": "= 5√(4)",
+          "speak": "equals five root four",
+          "expr": "5*sqrt(4)"
+        },
+        {
+          "display": "= 10",
+          "speak": "equals ten",
+          "expr": "10"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a surd rule has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which rule takes you from one to the next?",
+          "speak": "Check each line against the line before it. Which rule takes you from one to the next?"
+        },
+        {
+          "display": "When you add like surds, what happens to the root?",
+          "speak": "When you add like surds, what happens to the root?"
+        },
+        {
+          "display": "Look closely at line 3.",
+          "speak": "Look closely at line three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each step with the rule it uses.",
+          "speak": "Not quite. Check each step with the rule it uses."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line.",
+          "speak": "Line three is the first wrong line."
+        },
+        {
+          "display": "Like surds keep their root: 3√(2) + 2√(2) = 5√(2), not 5√(4). Line 3 added the 2s under the root.",
+          "speak": "Like surds keep their root. Three root two plus two root two is five root two, not five root four. Line three added the twos under the root."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "√(16 + 9)",
+          "speak": "the square root of the whole of sixteen plus nine",
+          "expr": "sqrt(16+9)"
+        },
+        {
+          "display": "= √(16) + √(9)",
+          "speak": "equals root sixteen plus root nine",
+          "expr": "sqrt(16)+sqrt(9)"
+        },
+        {
+          "display": "= 4 + 3",
+          "speak": "equals four plus three",
+          "expr": "4+3"
+        },
+        {
+          "display": "= 7",
+          "speak": "equals seven",
+          "expr": "7"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a surd rule has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which rule takes you from one to the next?",
+          "speak": "Check each line against the line before it. Which rule takes you from one to the next?"
+        },
+        {
+          "display": "Can a root be split over a plus sign?",
+          "speak": "Can a root be split over a plus sign?"
+        },
+        {
+          "display": "Look closely at line 2.",
+          "speak": "Look closely at line two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each step with the rule it uses.",
+          "speak": "Not quite. Check each step with the rule it uses."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line.",
+          "speak": "Line two is the first wrong line."
+        },
+        {
+          "display": "A root does not split over a sum: √(16 + 9) = √(25) = 5, but line 2 gives 7.",
+          "speak": "A root does not split over a sum. The square root of the whole of sixteen plus nine is root twenty five, which is five. Line two gives seven."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "12/√(3)",
+          "speak": "twelve over root three",
+          "expr": "12/sqrt(3)"
+        },
+        {
+          "display": "= 12√(3)/(√(3) × √(3))",
+          "speak": "equals twelve root three over bracket root three times root three close bracket",
+          "expr": "12*sqrt(3)/(sqrt(3)*sqrt(3))"
+        },
+        {
+          "display": "= 12√(3)/3",
+          "speak": "equals twelve root three over three",
+          "expr": "12*sqrt(3)/3"
+        },
+        {
+          "display": "= 4",
+          "speak": "equals four",
+          "expr": "4"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a surd rule has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which rule takes you from one to the next?",
+          "speak": "Check each line against the line before it. Which rule takes you from one to the next?"
+        },
+        {
+          "display": "What is 12√(3) ÷ 3? Does the √(3) stay?",
+          "speak": "What is twelve root three divided by three? Does the root three stay?"
+        },
+        {
+          "display": "Look closely at line 4.",
+          "speak": "Look closely at line four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each step with the rule it uses.",
+          "speak": "Not quite. Check each step with the rule it uses."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 4 is the first wrong line.",
+          "speak": "Line four is the first wrong line."
+        },
+        {
+          "display": "12√(3)/3 = 4√(3). Line 4 cancelled the √(3) as if it were 3.",
+          "speak": "Twelve root three over three is four root three. Line four lost the root three."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "5/(3 + √(2))",
+          "speak": "five over bracket three plus root two close bracket",
+          "expr": "5/(3+sqrt(2))"
+        },
+        {
+          "display": "= 5(3 − √(2))/((3 + √(2))(3 − √(2)))",
+          "speak": "equals five times bracket three minus root two close bracket over bracket three plus root two close bracket times bracket three minus root two close bracket",
+          "expr": "5*(3-sqrt(2))/((3+sqrt(2))*(3-sqrt(2)))"
+        },
+        {
+          "display": "= 5(3 − √(2))/(9 + 2)",
+          "speak": "equals five times bracket three minus root two close bracket over bracket nine plus two close bracket",
+          "expr": "5*(3-sqrt(2))/(9+2)"
+        },
+        {
+          "display": "= (15 − 5√(2))/11",
+          "speak": "equals bracket fifteen minus five root two close bracket over eleven",
+          "expr": "(15-5*sqrt(2))/11"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a surd rule has been misused."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it. Which rule takes you from one to the next?",
+          "speak": "Check each line against the line before it. Which rule takes you from one to the next?"
+        },
+        {
+          "display": "(a + √b)(a − √b) = a² − b. Check the bottom of each line.",
+          "speak": "A plus root b, times a minus root b, is a squared minus b. Check the bottom of each line."
+        },
+        {
+          "display": "Look closely at line 3.",
+          "speak": "Look closely at line three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each step with the rule it uses.",
+          "speak": "Not quite. Check each step with the rule it uses."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line.",
+          "speak": "Line three is the first wrong line."
+        },
+        {
+          "display": "(3 + √(2))(3 − √(2)) = 9 − 2 = 7. Line 3 used 9 + 2.",
+          "speak": "Three plus root two, times three minus root two, is nine minus two, which is seven. Line three used nine plus two."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Rationalise the denominator of 2/(3 + √(7)).",
+        "speak": "Rationalise the denominator of two over bracket three plus root seven close bracket."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2/(3 + √(7))",
+        "expression": "2/(3+sqrt(7))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3 − √(7)",
+          "speak": "three minus root seven",
+          "correct": true,
+          "expression": "3-sqrt(7)"
+        },
+        {
+          "id": "o2",
+          "display": "3 + √(7)",
+          "speak": "three plus root seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: kept the sign of the denominator instead of changing it in the conjugate."
+          ],
+          "expression": "3+sqrt(7)"
+        },
+        {
+          "id": "o3",
+          "display": "(3 − √(7))/8",
+          "speak": "bracket three minus root seven close bracket over eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom as 9 + 7 instead of 9 − 7."
+          ],
+          "expression": "(3-sqrt(7))/8"
+        },
+        {
+          "id": "o4",
+          "display": "6 − 2√(7)",
+          "speak": "six minus two root seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied out the top but did not divide by the new bottom, 2."
+          ],
+          "expression": "6-2*sqrt(7)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rationalises a denominator of the form a ± √b with its conjugate and simplifies."
+      },
+      "hints": [
+        {
+          "display": "Multiply the top and the bottom by the conjugate.",
+          "speak": "Multiply the top and the bottom by the conjugate."
+        },
+        {
+          "display": "The conjugate of 3 + √(7) is 3 − √(7).",
+          "speak": "The conjugate of three plus root seven is three minus root seven."
+        },
+        {
+          "display": "The bottom becomes 3² − 7 = 2.",
+          "speak": "The bottom becomes three squared minus seven, which is two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply by the conjugate, work out the bottom as a² − b, then cancel.",
+          "speak": "Not quite. Multiply by the conjugate, work out the bottom as a squared minus b, then cancel."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2/(3 + √(7)) = 2(3 − √(7))/((3 + √(7))(3 − √(7)))",
+          "speak": "Multiply the top and the bottom by the conjugate, three minus root seven."
+        },
+        {
+          "display": "= 2(3 − √(7))/(9 − 7)",
+          "speak": "The bottom is nine minus seven."
+        },
+        {
+          "display": "= 2(3 − √(7))/2 = 3 − √(7)",
+          "speak": "That is two. Two over two is one, so the answer is three minus root seven."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Rationalise the denominator of 6/(4 − √(10)).",
+        "speak": "Rationalise the denominator of six over bracket four minus root ten close bracket."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "6/(4 − √(10))",
+        "expression": "6/(4-sqrt(10))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4 + √(10)",
+          "speak": "four plus root ten",
+          "correct": true,
+          "expression": "4+sqrt(10)"
+        },
+        {
+          "id": "o2",
+          "display": "4 − √(10)",
+          "speak": "four minus root ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: kept the sign of the denominator instead of changing it in the conjugate."
+          ],
+          "expression": "4-sqrt(10)"
+        },
+        {
+          "id": "o3",
+          "display": "(12 + 3√(10))/13",
+          "speak": "bracket twelve plus three root ten close bracket over thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom as 16 + 10 instead of 16 − 10."
+          ],
+          "expression": "(12+3*sqrt(10))/13"
+        },
+        {
+          "id": "o4",
+          "display": "24 + 6√(10)",
+          "speak": "twenty four plus six root ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied out the top but did not divide by the new bottom, 6."
+          ],
+          "expression": "24+6*sqrt(10)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rationalises a denominator of the form a ± √b with its conjugate and simplifies."
+      },
+      "hints": [
+        {
+          "display": "Multiply the top and the bottom by the conjugate.",
+          "speak": "Multiply the top and the bottom by the conjugate."
+        },
+        {
+          "display": "The conjugate of 4 − √(10) is 4 + √(10).",
+          "speak": "The conjugate of four minus root ten is four plus root ten."
+        },
+        {
+          "display": "The bottom becomes 4² − 10 = 6.",
+          "speak": "The bottom becomes four squared minus ten, which is six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply by the conjugate, work out the bottom as a² − b, then cancel.",
+          "speak": "Not quite. Multiply by the conjugate, work out the bottom as a squared minus b, then cancel."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6/(4 − √(10)) = 6(4 + √(10))/((4 − √(10))(4 + √(10)))",
+          "speak": "Multiply the top and the bottom by the conjugate, four plus root ten."
+        },
+        {
+          "display": "= 6(4 + √(10))/(16 − 10)",
+          "speak": "The bottom is sixteen minus ten."
+        },
+        {
+          "display": "= 6(4 + √(10))/6 = 4 + √(10)",
+          "speak": "That is six. Six over six is one, so the answer is four plus root ten."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Rationalise the denominator of 4/(5 + √(21)).",
+        "speak": "Rationalise the denominator of four over bracket five plus root twenty one close bracket."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "4/(5 + √(21))",
+        "expression": "4/(5+sqrt(21))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5 − √(21)",
+          "speak": "five minus root twenty one",
+          "correct": true,
+          "expression": "5-sqrt(21)"
+        },
+        {
+          "id": "o2",
+          "display": "5 + √(21)",
+          "speak": "five plus root twenty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: kept the sign of the denominator instead of changing it in the conjugate."
+          ],
+          "expression": "5+sqrt(21)"
+        },
+        {
+          "id": "o3",
+          "display": "(10 − 2√(21))/23",
+          "speak": "bracket ten minus two root twenty one close bracket over twenty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom as 25 + 21 instead of 25 − 21."
+          ],
+          "expression": "(10-2*sqrt(21))/23"
+        },
+        {
+          "id": "o4",
+          "display": "20 − 4√(21)",
+          "speak": "twenty minus four root twenty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied out the top but did not divide by the new bottom, 4."
+          ],
+          "expression": "20-4*sqrt(21)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rationalises a denominator of the form a ± √b with its conjugate and simplifies."
+      },
+      "hints": [
+        {
+          "display": "Multiply the top and the bottom by the conjugate.",
+          "speak": "Multiply the top and the bottom by the conjugate."
+        },
+        {
+          "display": "The conjugate of 5 + √(21) is 5 − √(21).",
+          "speak": "The conjugate of five plus root twenty one is five minus root twenty one."
+        },
+        {
+          "display": "The bottom becomes 5² − 21 = 4.",
+          "speak": "The bottom becomes five squared minus twenty one, which is four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply by the conjugate, work out the bottom as a² − b, then cancel.",
+          "speak": "Not quite. Multiply by the conjugate, work out the bottom as a squared minus b, then cancel."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4/(5 + √(21)) = 4(5 − √(21))/((5 + √(21))(5 − √(21)))",
+          "speak": "Multiply the top and the bottom by the conjugate, five minus root twenty one."
+        },
+        {
+          "display": "= 4(5 − √(21))/(25 − 21)",
+          "speak": "The bottom is twenty five minus twenty one."
+        },
+        {
+          "display": "= 4(5 − √(21))/4 = 5 − √(21)",
+          "speak": "That is four. Four over four is one, so the answer is five minus root twenty one."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Rationalise the denominator of 9/(4 + √(7)).",
+        "speak": "Rationalise the denominator of nine over bracket four plus root seven close bracket."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "9/(4 + √(7))",
+        "expression": "9/(4+sqrt(7))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4 − √(7)",
+          "speak": "four minus root seven",
+          "correct": true,
+          "expression": "4-sqrt(7)"
+        },
+        {
+          "id": "o2",
+          "display": "4 + √(7)",
+          "speak": "four plus root seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: kept the sign of the denominator instead of changing it in the conjugate."
+          ],
+          "expression": "4+sqrt(7)"
+        },
+        {
+          "id": "o3",
+          "display": "(36 − 9√(7))/23",
+          "speak": "bracket thirty six minus nine root seven close bracket over twenty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom as 16 + 7 instead of 16 − 7."
+          ],
+          "expression": "(36-9*sqrt(7))/23"
+        },
+        {
+          "id": "o4",
+          "display": "36 − 9√(7)",
+          "speak": "thirty six minus nine root seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied out the top but did not divide by the new bottom, 9."
+          ],
+          "expression": "36-9*sqrt(7)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rationalises a denominator of the form a ± √b with its conjugate and simplifies."
+      },
+      "hints": [
+        {
+          "display": "Multiply the top and the bottom by the conjugate.",
+          "speak": "Multiply the top and the bottom by the conjugate."
+        },
+        {
+          "display": "The conjugate of 4 + √(7) is 4 − √(7).",
+          "speak": "The conjugate of four plus root seven is four minus root seven."
+        },
+        {
+          "display": "The bottom becomes 4² − 7 = 9.",
+          "speak": "The bottom becomes four squared minus seven, which is nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply by the conjugate, work out the bottom as a² − b, then cancel.",
+          "speak": "Not quite. Multiply by the conjugate, work out the bottom as a squared minus b, then cancel."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9/(4 + √(7)) = 9(4 − √(7))/((4 + √(7))(4 − √(7)))",
+          "speak": "Multiply the top and the bottom by the conjugate, four minus root seven."
+        },
+        {
+          "display": "= 9(4 − √(7))/(16 − 7)",
+          "speak": "The bottom is sixteen minus seven."
+        },
+        {
+          "display": "= 9(4 − √(7))/9 = 4 − √(7)",
+          "speak": "That is nine. Nine over nine is one, so the answer is four minus root seven."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(50) + √(18) − √(8).",
+        "speak": "Simplify root fifty plus root eighteen minus root eight."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(50) + √(18) − √(8)",
+        "expression": "sqrt(50)+sqrt(18)-sqrt(8)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6√(2)",
+          "speak": "six root two",
+          "correct": true,
+          "expression": "6*sqrt(2)"
+        },
+        {
+          "id": "o2",
+          "display": "√(60)",
+          "speak": "root sixty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added and subtracted the numbers under the roots (50 + 18 − 8)."
+          ],
+          "expression": "sqrt(60)"
+        },
+        {
+          "id": "o3",
+          "display": "10√(2)",
+          "speak": "ten root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the last term instead of subtracting it (5 + 3 + 2)."
+          ],
+          "expression": "10*sqrt(2)"
+        },
+        {
+          "id": "o4",
+          "display": "30√(2)",
+          "speak": "thirty root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the numbers in front (5 × 3 × 2)."
+          ],
+          "expression": "30*sqrt(2)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies each surd, then adds and subtracts like surds."
+      },
+      "hints": [
+        {
+          "display": "Simplify each surd first.",
+          "speak": "Simplify each surd first."
+        },
+        {
+          "display": "√(50) = 5√(2), √(18) = 3√(2), √(8) = 2√(2).",
+          "speak": "root fifty equals five root two, root eighteen equals three root two, root eight equals two root two."
+        },
+        {
+          "display": "5 + 3 − 2 = 6",
+          "speak": "five plus three minus two is six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Simplify each surd, then combine only the numbers in front.",
+          "speak": "Not quite. Simplify each surd, then combine only the numbers in front."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(50) + √(18) − √(8) = 5√(2) + 3√(2) − 2√(2)",
+          "speak": "root fifty plus root eighteen minus root eight equals five root two plus three root two minus two root two"
+        },
+        {
+          "display": "= 6√(2)",
+          "speak": "All three are like surds, so keep root two and work out five plus three minus two. The answer is six root two."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(27) + √(75) − √(12).",
+        "speak": "Simplify root twenty seven plus root seventy five minus root twelve."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(27) + √(75) − √(12)",
+        "expression": "sqrt(27)+sqrt(75)-sqrt(12)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6√(3)",
+          "speak": "six root three",
+          "correct": true,
+          "expression": "6*sqrt(3)"
+        },
+        {
+          "id": "o2",
+          "display": "√(90)",
+          "speak": "root ninety",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added and subtracted the numbers under the roots (27 + 75 − 12)."
+          ],
+          "expression": "sqrt(90)"
+        },
+        {
+          "id": "o3",
+          "display": "10√(3)",
+          "speak": "ten root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the last term instead of subtracting it (3 + 5 + 2)."
+          ],
+          "expression": "10*sqrt(3)"
+        },
+        {
+          "id": "o4",
+          "display": "30√(3)",
+          "speak": "thirty root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the numbers in front (3 × 5 × 2)."
+          ],
+          "expression": "30*sqrt(3)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies each surd, then adds and subtracts like surds."
+      },
+      "hints": [
+        {
+          "display": "Simplify each surd first.",
+          "speak": "Simplify each surd first."
+        },
+        {
+          "display": "√(27) = 3√(3), √(75) = 5√(3), √(12) = 2√(3).",
+          "speak": "root twenty seven equals three root three, root seventy five equals five root three, root twelve equals two root three."
+        },
+        {
+          "display": "3 + 5 − 2 = 6",
+          "speak": "three plus five minus two is six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Simplify each surd, then combine only the numbers in front.",
+          "speak": "Not quite. Simplify each surd, then combine only the numbers in front."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(27) + √(75) − √(12) = 3√(3) + 5√(3) − 2√(3)",
+          "speak": "root twenty seven plus root seventy five minus root twelve equals three root three plus five root three minus two root three"
+        },
+        {
+          "display": "= 6√(3)",
+          "speak": "All three are like surds, so keep root three and work out three plus five minus two. The answer is six root three."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(20) + √(80) − √(45).",
+        "speak": "Simplify root twenty plus root eighty minus root forty five."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(20) + √(80) − √(45)",
+        "expression": "sqrt(20)+sqrt(80)-sqrt(45)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3√(5)",
+          "speak": "three root five",
+          "correct": true,
+          "expression": "3*sqrt(5)"
+        },
+        {
+          "id": "o2",
+          "display": "√(55)",
+          "speak": "root fifty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added and subtracted the numbers under the roots (20 + 80 − 45)."
+          ],
+          "expression": "sqrt(55)"
+        },
+        {
+          "id": "o3",
+          "display": "9√(5)",
+          "speak": "nine root five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the last term instead of subtracting it (2 + 4 + 3)."
+          ],
+          "expression": "9*sqrt(5)"
+        },
+        {
+          "id": "o4",
+          "display": "24√(5)",
+          "speak": "twenty four root five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the numbers in front (2 × 4 × 3)."
+          ],
+          "expression": "24*sqrt(5)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies each surd, then adds and subtracts like surds."
+      },
+      "hints": [
+        {
+          "display": "Simplify each surd first.",
+          "speak": "Simplify each surd first."
+        },
+        {
+          "display": "√(20) = 2√(5), √(80) = 4√(5), √(45) = 3√(5).",
+          "speak": "root twenty equals two root five, root eighty equals four root five, root forty five equals three root five."
+        },
+        {
+          "display": "2 + 4 − 3 = 3",
+          "speak": "two plus four minus three is three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Simplify each surd, then combine only the numbers in front.",
+          "speak": "Not quite. Simplify each surd, then combine only the numbers in front."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(20) + √(80) − √(45) = 2√(5) + 4√(5) − 3√(5)",
+          "speak": "root twenty plus root eighty minus root forty five equals two root five plus four root five minus three root five"
+        },
+        {
+          "display": "= 3√(5)",
+          "speak": "All three are like surds, so keep root five and work out two plus four minus three. The answer is three root five."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify √(8) + √(72) − √(32).",
+        "speak": "Simplify root eight plus root seventy two minus root thirty two."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(8) + √(72) − √(32)",
+        "expression": "sqrt(8)+sqrt(72)-sqrt(32)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4√(2)",
+          "speak": "four root two",
+          "correct": true,
+          "expression": "4*sqrt(2)"
+        },
+        {
+          "id": "o2",
+          "display": "√(48)",
+          "speak": "root forty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added and subtracted the numbers under the roots (8 + 72 − 32)."
+          ],
+          "expression": "sqrt(48)"
+        },
+        {
+          "id": "o3",
+          "display": "12√(2)",
+          "speak": "twelve root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the last term instead of subtracting it (2 + 6 + 4)."
+          ],
+          "expression": "12*sqrt(2)"
+        },
+        {
+          "id": "o4",
+          "display": "48√(2)",
+          "speak": "forty eight root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the numbers in front (2 × 6 × 4)."
+          ],
+          "expression": "48*sqrt(2)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Simplifies each surd, then adds and subtracts like surds."
+      },
+      "hints": [
+        {
+          "display": "Simplify each surd first.",
+          "speak": "Simplify each surd first."
+        },
+        {
+          "display": "√(8) = 2√(2), √(72) = 6√(2), √(32) = 4√(2).",
+          "speak": "root eight equals two root two, root seventy two equals six root two, root thirty two equals four root two."
+        },
+        {
+          "display": "2 + 6 − 4 = 4",
+          "speak": "two plus six minus four is four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Simplify each surd, then combine only the numbers in front.",
+          "speak": "Not quite. Simplify each surd, then combine only the numbers in front."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(8) + √(72) − √(32) = 2√(2) + 6√(2) − 4√(2)",
+          "speak": "root eight plus root seventy two minus root thirty two equals two root two plus six root two minus four root two"
+        },
+        {
+          "display": "= 4√(2)",
+          "speak": "All three are like surds, so keep root two and work out two plus six minus four. The answer is four root two."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Rationalise the denominator of 10/(6 − √(26)).",
+        "speak": "Rationalise the denominator of ten over bracket six minus root twenty six close bracket."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "10/(6 − √(26))",
+        "expression": "10/(6-sqrt(26))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6 + √(26)",
+          "speak": "six plus root twenty six",
+          "correct": true,
+          "expression": "6+sqrt(26)"
+        },
+        {
+          "id": "o2",
+          "display": "6 − √(26)",
+          "speak": "six minus root twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: kept the sign of the denominator instead of changing it in the conjugate."
+          ],
+          "expression": "6-sqrt(26)"
+        },
+        {
+          "id": "o3",
+          "display": "(30 + 5√(26))/31",
+          "speak": "bracket thirty plus five root twenty six close bracket over thirty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom as 36 + 26 instead of 36 − 26."
+          ],
+          "expression": "(30+5*sqrt(26))/31"
+        },
+        {
+          "id": "o4",
+          "display": "60 + 10√(26)",
+          "speak": "sixty plus ten root twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied out the top but did not divide by the new bottom, 10."
+          ],
+          "expression": "60+10*sqrt(26)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Rationalises a denominator of the form a ± √b with its conjugate and simplifies."
+      },
+      "hints": [
+        {
+          "display": "Multiply the top and the bottom by the conjugate.",
+          "speak": "Multiply the top and the bottom by the conjugate."
+        },
+        {
+          "display": "The conjugate of 6 − √(26) is 6 + √(26).",
+          "speak": "The conjugate of six minus root twenty six is six plus root twenty six."
+        },
+        {
+          "display": "The bottom becomes 6² − 26 = 10.",
+          "speak": "The bottom becomes six squared minus twenty six, which is ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply by the conjugate, work out the bottom as a² − b, then cancel.",
+          "speak": "Not quite. Multiply by the conjugate, work out the bottom as a squared minus b, then cancel."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "10/(6 − √(26)) = 10(6 + √(26))/((6 − √(26))(6 + √(26)))",
+          "speak": "Multiply the top and the bottom by the conjugate, six plus root twenty six."
+        },
+        {
+          "display": "= 10(6 + √(26))/(36 − 26)",
+          "speak": "The bottom is thirty six minus twenty six."
+        },
+        {
+          "display": "= 10(6 + √(26))/10 = 6 + √(26)",
+          "speak": "That is ten. Ten over ten is one, so the answer is six plus root twenty six."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Which of these is equal to 5√(3)?",
+        "speak": "Which of these is equal to five root three?"
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "5√(3)",
+        "expression": "5*sqrt(3)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "√(75)",
+          "speak": "root seventy five",
+          "correct": true,
+          "expression": "sqrt(75)"
+        },
+        {
+          "id": "o2",
+          "display": "√(15)",
+          "speak": "root fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put 5 under the root without squaring it (5 × 3)."
+          ],
+          "expression": "sqrt(15)"
+        },
+        {
+          "id": "o3",
+          "display": "√(8)",
+          "speak": "root eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 5 and 3 under the root."
+          ],
+          "expression": "sqrt(8)"
+        },
+        {
+          "id": "o4",
+          "display": "√(45)",
+          "speak": "root forty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared the 3 instead of the 5 (3² × 5)."
+          ],
+          "expression": "sqrt(45)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Reverses simplifying: writes k√m as a single root."
+      },
+      "hints": [
+        {
+          "display": "Put the 5 back under the root.",
+          "speak": "Put the five back under the root."
+        },
+        {
+          "display": "A number goes under a root as its square: 5 = √(25).",
+          "speak": "A number goes under a root as its square. Five is root twenty five."
+        },
+        {
+          "display": "√(25) × √(3) = √(25 × 3)",
+          "speak": "Root twenty five times root three is the square root of the whole of twenty five times three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the number in front before you put it under the root.",
+          "speak": "Not quite. Square the number in front before you put it under the root."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5√(3) = √(25) × √(3)",
+          "speak": "five root three equals root twenty five times root three"
+        },
+        {
+          "display": "= √(25 × 3) = √(75)",
+          "speak": "That is the square root of the whole of twenty five times three, which is root seventy five."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Work out √(2) × √(18). Type a whole number.",
+        "speak": "Work out root two times root eighteen. Type a whole number."
+      },
+      "calculation": {
+        "expression": "sqrt(2)*sqrt(18)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Multiplies two surds under one root and finds that the product is whole."
+      },
+      "hints": [
+        {
+          "display": "Multiply the numbers under the roots and keep one root.",
+          "speak": "Multiply the numbers under the roots and keep one root."
+        },
+        {
+          "display": "2 × 18 = 36",
+          "speak": "Two times eighteen is thirty six."
+        },
+        {
+          "display": "What is √(36)?",
+          "speak": "What is root thirty six?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. √a × √b = √(ab). Multiply under one root first.",
+          "speak": "Not quite. Root a times root b is the square root of a b. Multiply under one root first."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(2) × √(18) = √(2 × 18)",
+          "speak": "root two times root eighteen equals the square root of the whole of two times eighteen"
+        },
+        {
+          "display": "= √(36) = 6",
+          "speak": "That is root thirty six, which is six."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "A square store room in Enugu has a floor area of 48 m². Its side is √(48) m. Write the length of the side in simplest surd form, in metres.",
+        "speak": "A square store room in Enugu has a floor area of forty eight square metres. Its side is root forty eight metres. Write the length of the side in simplest surd form, in metres."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "√(48)",
+        "expression": "sqrt(48)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4√(3)",
+          "speak": "four root three",
+          "correct": true,
+          "expression": "4*sqrt(3)"
+        },
+        {
+          "id": "o2",
+          "display": "16√(3)",
+          "speak": "sixteen root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the square factor 16 outside without taking its root."
+          ],
+          "expression": "16*sqrt(3)"
+        },
+        {
+          "id": "o3",
+          "display": "4√(12)",
+          "speak": "four root twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 48 by the root 4 instead of by the square 16."
+          ],
+          "expression": "4*sqrt(12)"
+        },
+        {
+          "id": "o4",
+          "display": "6.9",
+          "speak": "six point nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave a rounded decimal, not the exact surd."
+          ],
+          "expression": "6.9"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Simplifies a surd by taking out its largest square factor."
+      },
+      "hints": [
+        {
+          "display": "Find the largest square number that divides 48.",
+          "speak": "Find the largest square number that divides forty eight."
+        },
+        {
+          "display": "48 = 16 × 3, and 16 is a square number.",
+          "speak": "Forty eight is sixteen times three, and sixteen is a square number."
+        },
+        {
+          "display": "√(16) = 4, so 4 comes outside the root.",
+          "speak": "Root sixteen is four, so four comes outside the root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the largest square factor, then take its root outside.",
+          "speak": "Not quite. Find the largest square factor, then take its root outside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "√(48) = √(16 × 3)",
+          "speak": "root forty eight equals the square root of the whole of sixteen times three"
+        },
+        {
+          "display": "= √(16) × √(3)",
+          "speak": "equals root sixteen times root three"
+        },
+        {
+          "display": "= 4√(3)",
+          "speak": "Root sixteen is four, so the answer is four root three metres."
+        }
+      ]
+    },
+    {
+      "id": "q_r5",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "A rectangular school garden bed is 3√(2) m long and 4√(6) m wide. Its area, in square metres, is 3√(2) × 4√(6). Write the area in simplest surd form.",
+        "speak": "A rectangular school garden bed is three root two metres long and four root six metres wide. Its area, in square metres, is three root two times four root six. Write the area in simplest surd form."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "3√(2) × 4√(6)",
+        "expression": "3*sqrt(2)*4*sqrt(6)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "24√(3)",
+          "speak": "twenty four root three",
+          "correct": true,
+          "expression": "24*sqrt(3)"
+        },
+        {
+          "id": "o2",
+          "display": "14√(3)",
+          "speak": "fourteen root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers in front (3 + 4) instead of multiplying, then simplified 7√(12)."
+          ],
+          "expression": "14*sqrt(3)"
+        },
+        {
+          "id": "o3",
+          "display": "24√(2)",
+          "speak": "twenty four root two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers under the roots (2 + 6), then simplified 12√(8)."
+          ],
+          "expression": "24*sqrt(2)"
+        },
+        {
+          "id": "o4",
+          "display": "48√(3)",
+          "speak": "forty eight root three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: simplified √(12) as 4√(3), taking 4 outside without its root."
+          ],
+          "expression": "48*sqrt(3)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses surd multiplication and simplifying to find an exact area."
+      },
+      "hints": [
+        {
+          "display": "Multiply the numbers in front, and multiply the numbers under the roots.",
+          "speak": "Multiply the numbers in front, and multiply the numbers under the roots."
+        },
+        {
+          "display": "3 × 4 = 12 and √(2) × √(6) = √(12)",
+          "speak": "Three times four is twelve, and root two times root six is root twelve."
+        },
+        {
+          "display": "Now simplify √(12) = 2√(3).",
+          "speak": "Now simplify root twelve. It is two root three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply the parts, then simplify the surd.",
+          "speak": "Not quite. Multiply the parts, then simplify the surd."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3√(2) × 4√(6) = 12√(12)",
+          "speak": "three root two times four root six equals twelve root twelve"
+        },
+        {
+          "display": "= 12 × 2√(3)",
+          "speak": "Root twelve is two root three, so this is twelve times two root three."
+        },
+        {
+          "display": "= 24√(3)",
+          "speak": "The area is twenty four root three square metres."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Simplify a surd",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Rationalise with the conjugate",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Simplify and combine surds",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_surd_line",
+      "representation": "number_line",
+      "targets_scene": "sc_surd",
+      "scene": {
+        "id": "sc_rp_surd_line",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "On a number line, √(50) sits a little past 7, because 7² = 49 and 8² = 64. No whole number lands on it.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at a number line from six to nine. Seven squared is forty nine, a little below fifty. Eight squared is sixty four, well above it."
+          },
+          {
+            "id": "s2",
+            "speak": "So root fifty sits a little past seven. No whole number lands on that point."
+          },
+          {
+            "id": "s3",
+            "speak": "Root forty nine lands on seven, so it is not a surd. Root fifty lands between whole numbers, and its decimal never ends, so it is a surd."
+          }
+        ],
+        "visual": {
+          "template": "number_line",
+          "params": {
+            "range": [
+              6,
+              9
+            ],
+            "elements": [
+              {
+                "id": "p7",
+                "kind": "point",
+                "at": "7",
+                "label": "7 = √(49)"
+              },
+              {
+                "id": "p8",
+                "kind": "point",
+                "at": "8",
+                "label": "8 = √(64)"
+              },
+              {
+                "id": "ps",
+                "kind": "point",
+                "at": "7.07",
+                "label": "√(50)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "p7",
+            "on_word": "Seven"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "p8",
+            "on_word": "Eight"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "ps",
+            "on_word": "sits"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_multiply_numbers",
+      "representation": "numbers_first",
+      "targets_scene": "sc_multiply",
+      "scene": {
+        "id": "sc_rp_multiply_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test with square numbers: √(4) × √(9) = 2 × 3 = 6, and √(4 × 9) = √(36) = 6. Both give 6.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the rule with numbers whose roots are whole. Root four is two and root nine is three. Two times three is six."
+          },
+          {
+            "id": "s2",
+            "speak": "Now multiply first. Four times nine is thirty six, and root thirty six is six. The same answer, so multiplying under one root works."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "√(4) × √(9) = 2 × 3 = 6"
+              },
+              {
+                "id": "n1",
+                "display": "√(4 × 9) = √(36) = 6"
+              },
+              {
+                "id": "n2",
+                "display": "Same answer ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "six"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_not_sum_concrete",
+      "representation": "concrete_case",
+      "targets_scene": "sc_not_sum",
+      "scene": {
+        "id": "sc_rp_not_sum_concrete",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "9 m² and 16 m² plots have 3 m and 4 m sides. A 25 m² plot has 5 m sides, not 7 m.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture two square plots. One has an area of nine square metres, so its side is three metres. The other has sixteen square metres, so its side is four metres."
+          },
+          {
+            "id": "s2",
+            "speak": "Put the areas together: twenty five square metres. A square plot of that area has a side of five metres, not three plus four, which is seven."
+          },
+          {
+            "id": "s3",
+            "speak": "Adding areas does not add the sides. In the same way, root nine plus root sixteen is not root twenty five."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "plot",
+                "label": "Plot"
+              },
+              {
+                "id": "area",
+                "label": "Area"
+              },
+              {
+                "id": "side",
+                "label": "Side"
+              }
+            ],
+            "rows": [
+              {
+                "id": "a",
+                "cells": [
+                  "First",
+                  "9 m²",
+                  "3 m"
+                ]
+              },
+              {
+                "id": "b",
+                "cells": [
+                  "Second",
+                  "16 m²",
+                  "4 m"
+                ]
+              },
+              {
+                "id": "c",
+                "cells": [
+                  "One plot",
+                  "25 m²",
+                  "5 m, not 7 m"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "a",
+            "on_word": "nine"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "b",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "c",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "side",
+            "on_word": "sides"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_simplify_sub",
+      "representation": "substitution_test",
+      "targets_scene": "sc_simplify",
+      "scene": {
+        "id": "sc_rp_simplify_sub",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Check by squaring: (5√(2))² = 25 × 2 = 50, so 5√(2) = √(50). But (25√(2))² = 1250, not 50.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Check an answer by squaring it. Five root two, squared, is twenty five times two, which is fifty. So five root two is root fifty."
+          },
+          {
+            "id": "s2",
+            "speak": "A common slip is to write twenty five root two. Squared, that is six hundred and twenty five times two, which is one thousand two hundred and fifty. Far too big."
+          },
+          {
+            "id": "s3",
+            "speak": "So the square factor comes out as its root: five, not twenty five."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "q0",
+                "display": "(5√(2))² = 25 × 2 = 50 ✓",
+                "note": "so 5√(2) = √(50)"
+              },
+              {
+                "id": "q1",
+                "display": "(25√(2))² = 625 × 2 = 1250 ✗"
+              },
+              {
+                "id": "q2",
+                "display": "√(25) = 5 comes out, not 25"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "q0",
+            "on_word": "fifty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "q1",
+            "on_word": "slip"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "q2",
+            "on_word": "root"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_like_concrete",
+      "representation": "concrete_case",
+      "targets_scene": "sc_like",
+      "scene": {
+        "id": "sc_rp_like_concrete",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "3 rice bags + 5 rice bags = 8 rice bags. But 2 rice bags + 3 bean bags stay as they are.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "At the market, three bags of rice and five bags of rice make eight bags of rice. The kind of bag stays the same."
+          },
+          {
+            "id": "s2",
+            "speak": "But two bags of rice and three bags of beans do not make five bags of anything. They stay as they are."
+          },
+          {
+            "id": "s3",
+            "speak": "Root two and root three are different kinds, like rice and beans. Three root two plus five root two is eight root two, but root two plus root three stays."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "have",
+                "label": "You have"
+              },
+              {
+                "id": "total",
+                "label": "Together"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "3 rice + 5 rice",
+                  "8 rice"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2 rice + 3 beans",
+                  "stays as it is"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "3√(2) + 5√(2)",
+                  "8√(2)"
+                ]
+              },
+              {
+                "id": "r4",
+                "cells": [
+                  "√(2) + √(3)",
+                  "stays as it is"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "eight"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "beans"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r3",
+            "on_word": "Three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r4",
+            "on_word": "stays"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_like_sub",
+      "representation": "substitution_test",
+      "targets_scene": "sc_like",
+      "scene": {
+        "id": "sc_rp_like_sub",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Decimal check: √(2) + √(2) ≈ 2.83, and 2√(2) ≈ 2.83. But √(4) = 2. So √(2) + √(2) = 2√(2), not √(4).",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Use decimals to test. Root two is about one point four one four. Root two plus root two is about two point eight three."
+          },
+          {
+            "id": "s2",
+            "speak": "Two root two is also about two point eight three. But root four is exactly two."
+          },
+          {
+            "id": "s3",
+            "speak": "So root two plus root two is two root two. Adding the numbers under the roots gives the wrong answer."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "d0",
+                "display": "√(2) + √(2) ≈ 1.414 + 1.414 ≈ 2.83"
+              },
+              {
+                "id": "d1",
+                "display": "2√(2) ≈ 2.83 ✓"
+              },
+              {
+                "id": "d2",
+                "display": "√(4) = 2 ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "d0",
+            "on_word": "eight"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "d1",
+            "on_word": "also"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "d2",
+            "on_word": "exactly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_mono_sub",
+      "representation": "substitution_test",
+      "targets_scene": "sc_rationalise_mono",
+      "scene": {
+        "id": "sc_rp_mono_sub",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "6/√(3) ≈ 6 ÷ 1.732 ≈ 3.46, and 2√(3) ≈ 3.46. Same value, so rationalising did not change the number.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test with decimals. Root three is about one point seven three two. Six divided by that is about three point four six."
+          },
+          {
+            "id": "s2",
+            "speak": "Two root three is two times one point seven three two, which is about three point four six as well."
+          },
+          {
+            "id": "s3",
+            "speak": "Same value. Multiplying the top and the bottom by root three changed the look of the number, not its size."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "t0",
+                "display": "6/√(3) ≈ 6 ÷ 1.732 ≈ 3.46"
+              },
+              {
+                "id": "t1",
+                "display": "2√(3) ≈ 2 × 1.732 ≈ 3.46"
+              },
+              {
+                "id": "t2",
+                "display": "Same value ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t0",
+            "on_word": "six"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t1",
+            "on_word": "Two"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "t2",
+            "on_word": "Same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_conjugate_grid",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_conjugate",
+      "scene": {
+        "id": "sc_rp_conjugate_grid",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "A grid shows all four products: 9, −3√(2), 3√(2) and −2. The root terms cancel: 9 − 2 = 7.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Use a grid. Write three and root two down the side, and three and negative root two across the top."
+          },
+          {
+            "id": "s2",
+            "speak": "Fill each box by multiplying. Three times three is nine. Three times negative root two is negative three root two. Root two times three is three root two."
+          },
+          {
+            "id": "s3",
+            "speak": "Root two times negative root two is negative two. Add all four boxes. The root terms cancel, and nine minus two is seven."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "side",
+                "label": "×"
+              },
+              {
+                "id": "c3",
+                "label": "3"
+              },
+              {
+                "id": "cr",
+                "label": "−√(2)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "row3",
+                "cells": [
+                  "3",
+                  "9",
+                  "−3√(2)"
+                ]
+              },
+              {
+                "id": "rowr",
+                "cells": [
+                  "√(2)",
+                  "3√(2)",
+                  "−2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "side",
+            "on_word": "side"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "row3",
+            "on_word": "nine"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "rowr",
+            "on_word": "Root"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "cr",
+            "on_word": "cancel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_bi_sub",
+      "representation": "substitution_test",
+      "targets_scene": "sc_rationalise_bi",
+      "scene": {
+        "id": "sc_rp_bi_sub",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "7/(3 + √(2)) ≈ 7 ÷ 4.414 ≈ 1.59, and 3 − √(2) ≈ 1.59. Same value.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test with decimals. Three plus root two is about four point four one four. Seven divided by that is about one point five nine."
+          },
+          {
+            "id": "s2",
+            "speak": "Three minus root two is about one point five eight six, which is also about one point five nine."
+          },
+          {
+            "id": "s3",
+            "speak": "The values match, so multiplying by the conjugate kept the number the same and cleared the root."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "u0",
+                "display": "7/(3 + √(2)) ≈ 7 ÷ 4.414 ≈ 1.59"
+              },
+              {
+                "id": "u1",
+                "display": "3 − √(2) ≈ 1.586 ≈ 1.59"
+              },
+              {
+                "id": "u2",
+                "display": "Same value ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "u0",
+            "on_word": "Seven"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "u1",
+            "on_word": "minus"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "u2",
+            "on_word": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_worked_contrast",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked_contrast",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Multiply by the same bracket and a root stays: (3 − √(5))² = 14 − 6√(5). Multiply by the conjugate and it goes.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two choices for four over three minus root five. Multiplying the top and the bottom by the same bracket, three minus root five, gives a bottom of fourteen minus six root five."
+          },
+          {
+            "id": "s2",
+            "speak": "A root is still there, so that choice does not help."
+          },
+          {
+            "id": "s3",
+            "speak": "Multiplying by the conjugate, three plus root five, gives nine minus five, which is four. No root is left, so the conjugate is the right choice."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "choice",
+                "label": "Multiply by"
+              },
+              {
+                "id": "bottom",
+                "label": "Bottom becomes"
+              }
+            ],
+            "rows": [
+              {
+                "id": "same",
+                "cells": [
+                  "3 − √(5)",
+                  "(3 − √(5))² = 14 − 6√(5): a root stays"
+                ]
+              },
+              {
+                "id": "conj",
+                "cells": [
+                  "3 + √(5)",
+                  "(3 − √(5))(3 + √(5)) = 9 − 5 = 4: no root"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "same",
+            "on_word": "fourteen"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "strike",
+            "target": "same",
+            "on_word": "still"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "conj",
+            "on_word": "conjugate"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "conj",
+            "on_word": "right"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.cand.root_of_sum_split",
+      "description": "Splitting a root over a sum, for example writing √(a + b) as √a + √b, or √9 + √16 as √25.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconceptions for kc.surds; needs human review"
+    },
+    {
+      "id": "misc.cand.unlike_roots_added",
+      "description": "Adding the numbers under the roots when adding surds, for example √2 + √2 = √4 or 3√2 + 2√2 = 5√4.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in the CDG; needs human review"
+    },
+    {
+      "id": "misc.cand.square_factor_unrooted",
+      "description": "Taking the square factor outside the root without taking its root, for example √72 = 36√2.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in the CDG; needs human review"
+    },
+    {
+      "id": "misc.cand.conjugate_sign",
+      "description": "Working out (a + √b)(a − √b) as a² + b, or keeping the same sign when forming the conjugate.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in the CDG; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy equivalence of every expression key, distractor and step, exact value of the numeric_answer key",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Notation: the validator's parser reads a root only when its argument is bracketed, so every display writes √(50), 5√(2) and so on. The app must draw √(…) as a radical sign with a bar over the contents and no brackets, otherwise learners see unusual notation. A human should confirm this rendering rule.",
+      "Not taught here: dividing surds as a separate rule (√a ÷ √b = √(a/b)). It appears only inside rationalising (√3 × √3 = 3). Dropped from the Dec 15 plan to keep the lesson at 16 scenes; proposed for a follow-up lesson or extra retention items.",
+      "Not taught here: cube roots and higher roots; surds as fractional indices (√a = a^½, which needs kc.negative_fractional_indices); denominators with two surds such as 6/(√5 − √3); expanding products such as (2 + √3)(1 + √3) as a skill of its own; equations with surds; square roots of surd expressions such as √(7 + 4√3); a proof that a surd is irrational (stated, not proved). A human should confirm which of these the JAMB and WAEC syllabuses need.",
+      "The KC has three prerequisites but the contract holds one prereq_detour. It points to kc.indices_laws (probe q_p2). Probe q_p1 tests kc.algebraic_expressions and should detour there; the app needs a per-probe detour field. kc.integer_arithmetic is not probed on its own (both probes use it).",
+      "All four misconceptions are author candidates (the CDG lists none for this KC) and need human review.",
+      "expression_equivalence checks value only. It cannot check that a key is in simplest form, so a distractor that equals the key in value (for example 2√18 for √72) cannot be used, and a learner who gives an unsimplified but equal form cannot be told apart. The keys are in simplest form by construction (asserted in build_lesson.py).",
+      "Slot A and q_r4 use a rounded decimal (for example 8.5 for √72) as a distractor. It is a wrong answer to 'simplify' because the decimal is not exact; a reviewer should confirm this is fair.",
+      "q_r4 and q_r5 carry units (m, m²) only in the stem, because expression_equivalence has no unit field. The stems state the unit to use.",
+      "q_r4 states the step side = √48 in the stem, because the validator needs the target √(48) in the stem. This makes the transfer item easier than intended; a formulate step (area → side) would need a surd-capable formulate format.",
+      "q_r3 is a typed numeric_answer (6); its likely slips (√36 left unevaluated, 36, 20) have no possible_interpretations because typed items have no options. They are named in plan.md.",
+      "step_error_spotting has no options, so hypotheses for picking the wrong line (kept in plan.md, slot B) cannot be logged per answer.",
+      "The number_line repair uses a point at 7.07 for √50 (exact value 7.0710…); the app's number_line must accept a decimal position and a text label.",
+      "The hook prediction on sc_hook has no evidence block; the app logs it as productive_challenge.",
+      "No dependency_application retention item yet: it needs the downstream lesson kc.special_angle_values.",
+      "Scene count is 16 (4 batches of 4), above the usual 10 to 14, because the KC covers simplifying, the four operations and two kinds of rationalising.",
+      "TTS: 'root fifty', 'the square root of the whole of', 'bracket ... close bracket' and 'all squared' phrasing need a listening check. Display uses ≈, ≠, ±, ✓ and ✗; the app font must support them.",
+      "Diagram templates (table, symbolic_steps, text_card, comparison_pair, number_line) must be implemented and reviewed in the app; symbolic_steps must render radicals over grouped numbers and fractions with a surd in the denominator.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}

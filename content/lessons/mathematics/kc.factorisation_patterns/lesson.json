@@ -1,0 +1,4641 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Common factors and the difference of two squares",
+  "lesson_id": "lesson.factorisation_patterns",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.factorisation_patterns",
+  "prerequisite_kcs": [
+    "kc.algebraic_expressions",
+    "kc.integer_arithmetic"
+  ],
+  "exams": [
+    "WAEC",
+    "JAMB"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 KC table (kc.factorisation_patterns, method.hcf_and_a2_b2_identity) and coverage matrix (Factorisation: common factor, a² − b², trinomials; J, W; Partial)",
+      "GLM exam-frequency data (JAMB: 2 primary items of 176; WAEC: 0 of 32 sub-part items counted)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Find the highest common factor (HCF) of the terms of an expression, numbers and letters, and take it out so that the bracket has no common factor left.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Recognise a difference of two squares and factorise it as (a + b)(a − b), including square coefficients and after taking out a common factor.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Use a² − b² = (a + b)(a − b) to evaluate a numerical difference of two squares.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Check a factorisation by expanding or substituting a number, find the first wrong line, and tell a fully factorised answer from a partly factorised one.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene. The predictions on sc_reverse and sc_dots are part of those concept scenes and are shown to every learner.",
+      "skip_when": "Not applicable: there is no hook scene to skip."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, bags and the HCF",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_reverse",
+          "sc_hcf"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Taking out the HCF and a new pattern",
+        "scene_ids": [
+          "sc_takeout",
+          "sc_fully",
+          "sc_deanchor",
+          "sc_dots"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Using the pattern",
+        "scene_ids": [
+          "sc_dots_spot",
+          "sc_numbers",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.algebraic_expressions",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Quick warm-up: expand two brackets.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions on expanding brackets. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "12 oranges and 18 mangoes fill 6 identical bags: 12 + 18 = 6 × (2 + 3).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A trader at Oyingbo market has twelve oranges and eighteen mangoes. She wants identical bags, with nothing left over."
+        },
+        {
+          "id": "s2",
+          "speak": "The most bags she can fill is six. Each bag holds two oranges and three mangoes."
+        },
+        {
+          "id": "s3",
+          "speak": "So twelve plus eighteen is six lots of two plus three. Six is the highest number that divides both twelve and eighteen."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "12 oranges + 18 mangoes",
+          "right": "6 bags × (2 oranges + 3 mangoes)",
+          "operation": "pack into identical bags",
+          "reveal": "12 + 18 = 6 × (2 + 3)"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "mangoes"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "identical"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "lots"
+        }
+      ]
+    },
+    {
+      "id": "sc_reverse",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Expanding: 3(x + 4) = 3x + 12. Factorising goes back: 3x + 12 = 3(x + 4).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Predict first. Three x plus twelve. Can you write it as a number times a bracket?"
+        },
+        {
+          "id": "s2",
+          "speak": "Expanding takes three times the bracket x plus four, and gives three x plus twelve."
+        },
+        {
+          "id": "s3",
+          "speak": "Factorising runs the other way. It starts with three x plus twelve and writes it as a product: three times the bracket x plus four."
+        },
+        {
+          "id": "s4",
+          "speak": "Three is a factor of both terms, like the six bags. You can always check a factorisation by expanding it again."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "r0",
+              "display": "3(x + 4) → 3x + 12",
+              "note": "expanding"
+            },
+            {
+              "id": "r1",
+              "display": "3x + 12 → 3(x + 4)",
+              "note": "factorising"
+            },
+            {
+              "id": "r2",
+              "display": "check: 3 × x + 3 × 4 = 3x + 12 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "r0",
+          "on_word": "Expanding"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "r1",
+          "on_word": "Factorising"
+        },
+        {
+          "id": "c3",
+          "segment": "s4",
+          "action": "show",
+          "target": "r2",
+          "on_word": "check"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Can 3x + 12 be written as a number times a bracket?",
+          "speak": "Can three x plus twelve be written as a number times a bracket?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_hcf",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The HCF of 6x² and 12x is 6x: the HCF of the numbers, times the letters in every term.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To factorise, first find the highest common factor of the terms. We call it the H C F."
+        },
+        {
+          "id": "s2",
+          "speak": "Take six x squared and twelve x. For the numbers, the highest number that divides six and twelve is six."
+        },
+        {
+          "id": "s3",
+          "speak": "For the letters, x is in both terms. x squared is x times x, so only one x is common to both."
+        },
+        {
+          "id": "s4",
+          "speak": "So the highest common factor is six times x, which is six x."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "part",
+              "label": "Part"
+            },
+            {
+              "id": "t1",
+              "label": "6x²"
+            },
+            {
+              "id": "t2",
+              "label": "12x"
+            },
+            {
+              "id": "common",
+              "label": "Common"
+            }
+          ],
+          "rows": [
+            {
+              "id": "nums",
+              "cells": [
+                "Number",
+                "6",
+                "12",
+                "6"
+              ]
+            },
+            {
+              "id": "lets",
+              "cells": [
+                "Letters",
+                "x × x",
+                "x",
+                "x"
+              ]
+            },
+            {
+              "id": "hcf",
+              "cells": [
+                "HCF",
+                "",
+                "",
+                "6x"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "part",
+          "on_word": "highest"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "nums",
+          "on_word": "numbers"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "lets",
+          "on_word": "letters"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "common",
+          "on_word": "common"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "hcf",
+          "on_word": "six"
+        }
+      ]
+    },
+    {
+      "id": "sc_takeout",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Divide every term by the HCF: 6x² + 12x = 6x(x + 2). A term equal to the HCF leaves 1: 8y² + 8y = 8y(y + 1).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now take the highest common factor out. Write six x outside a bracket, and divide every term by six x."
+        },
+        {
+          "id": "s2",
+          "speak": "Six x squared divided by six x is x. Twelve x divided by six x is two. So the answer is six x times the bracket x plus two."
+        },
+        {
+          "id": "s3",
+          "speak": "Careful when a term is the same as the factor. In eight y squared plus eight y, eight y divided by eight y is one, not zero. So the answer is eight y times the bracket y plus one."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "6x² + 12x"
+            },
+            {
+              "id": "t1",
+              "display": "6x² ÷ 6x = x,  12x ÷ 6x = 2",
+              "note": "divide every term"
+            },
+            {
+              "id": "t2",
+              "display": "= 6x(x + 2)"
+            },
+            {
+              "id": "t3",
+              "display": "8y² + 8y = 8y(y + 1)",
+              "note": "8y ÷ 8y = 1"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t0",
+          "on_word": "outside"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t1",
+          "on_word": "divided"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "answer"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "Careful"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "t3",
+          "on_word": "one"
+        }
+      ]
+    },
+    {
+      "id": "sc_fully",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O4"
+      ],
+      "caption": "2(3x² + 6x) equals 6x² + 12x but is not finished: the bracket still has a factor 3x. 6x(x + 2) is fully factorised.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at two times the bracket three x squared plus six x. It does equal six x squared plus twelve x. But it is not finished."
+        },
+        {
+          "id": "s2",
+          "speak": "Inside the bracket, three x divides both terms. Some factor is still common."
+        },
+        {
+          "id": "s3",
+          "speak": "An answer is fully factorised only when the bracket has no common factor left. Using the highest common factor at the start does this in one step."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "ans",
+              "label": "Answer"
+            },
+            {
+              "id": "inside",
+              "label": "Factor left in the bracket"
+            },
+            {
+              "id": "done",
+              "label": "Fully factorised?"
+            }
+          ],
+          "rows": [
+            {
+              "id": "p1",
+              "cells": [
+                "2(3x² + 6x)",
+                "3x",
+                "No"
+              ]
+            },
+            {
+              "id": "p2",
+              "cells": [
+                "3x(2x + 4)",
+                "2",
+                "No"
+              ]
+            },
+            {
+              "id": "p3",
+              "cells": [
+                "6x(x + 2)",
+                "none",
+                "Yes"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "p1",
+          "on_word": "finished"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "inside",
+          "on_word": "common"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "p2",
+          "on_word": "only"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "p3",
+          "on_word": "highest"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "done",
+          "on_word": "step"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Bags help with numbers only. The HCF can hold letters, a bag cannot hold x², and the next pattern has no bag picture.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The bags helped us see a common factor. But the picture stops working soon."
+        },
+        {
+          "id": "s2",
+          "speak": "A common factor can contain letters, such as six x, and a bag cannot hold x squared or a minus amount of fruit."
+        },
+        {
+          "id": "s3",
+          "speak": "The next pattern, a difference of two squares, has no bag picture at all. Keep the rule: divide every term by the highest common factor."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the bag picture stops",
+          "lines": [
+            "The HCF can contain letters: 6x",
+            "Terms can be negative or squared",
+            "a² − b² has no bag picture",
+            "Keep the rule: divide every term by the HCF"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "letters"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "minus"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "pattern"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_dots",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "(a + b)(a − b) = a² − ab + ab − b² = a² − b². So a² − b² = (a + b)(a − b).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Predict first. Can x squared minus nine be written as two brackets?"
+        },
+        {
+          "id": "s2",
+          "speak": "In the warm-up, x plus three times x minus three gave x squared minus nine. The middle terms, negative three x and three x, cancelled."
+        },
+        {
+          "id": "s3",
+          "speak": "The same happens for any a and b. a plus b, times a minus b, gives a squared minus a b plus a b minus b squared."
+        },
+        {
+          "id": "s4",
+          "speak": "The middle terms cancel, leaving a squared minus b squared. This is called the difference of two squares."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "d0",
+              "display": "(x + 3)(x − 3) = x² − 3x + 3x − 9 = x² − 9"
+            },
+            {
+              "id": "d1",
+              "display": "(a + b)(a − b)"
+            },
+            {
+              "id": "d2",
+              "display": "= a² − ab + ab − b²",
+              "note": "middle terms cancel"
+            },
+            {
+              "id": "d3",
+              "display": "a² − b² = (a + b)(a − b)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "d0",
+          "on_word": "warm"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "d1",
+          "on_word": "any"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "d2",
+          "on_word": "gives"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "strike",
+          "target": "d2",
+          "on_word": "cancel"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "d3",
+          "on_word": "difference"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Can x² − 9 be written as two brackets?",
+          "speak": "Can x squared minus nine be written as two brackets?"
+        },
+        "reveal_cue": "c1"
+      }
+    },
+    {
+      "id": "sc_dots_spot",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Check for two squares and a minus: 9x² − 25 = (3x)² − 5² = (3x + 5)(3x − 5). x² + 9 is a sum, so not this pattern.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To use the pattern, check two things. Each term must be a perfect square, and there must be a minus sign between them."
+        },
+        {
+          "id": "s2",
+          "speak": "Nine x squared is three x, all squared, and twenty five is five squared. So nine x squared minus twenty five is the bracket three x plus five, times the bracket three x minus five."
+        },
+        {
+          "id": "s3",
+          "speak": "x squared plus nine is a sum, not a difference. It does not factorise as x plus three times x minus three."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "expr",
+              "label": "Expression"
+            },
+            {
+              "id": "sq",
+              "label": "Two squares?"
+            },
+            {
+              "id": "minus",
+              "label": "Minus between?"
+            },
+            {
+              "id": "fac",
+              "label": "Factorised"
+            }
+          ],
+          "rows": [
+            {
+              "id": "e1",
+              "cells": [
+                "9x² − 25",
+                "(3x)², 5²",
+                "Yes",
+                "(3x + 5)(3x − 5)"
+              ]
+            },
+            {
+              "id": "e2",
+              "cells": [
+                "x² + 9",
+                "x², 3²",
+                "No",
+                "Not this pattern"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "sq",
+          "on_word": "square"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "minus",
+          "on_word": "minus"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "e1",
+          "on_word": "Nine"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "e2",
+          "on_word": "sum"
+        }
+      ]
+    },
+    {
+      "id": "sc_numbers",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "The pattern works with numbers: 56² − 44² = (56 + 44)(56 − 44) = 100 × 12 = 1200.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The pattern also saves work with numbers. Take fifty six squared minus forty four squared."
+        },
+        {
+          "id": "s2",
+          "speak": "Here a is fifty six and b is forty four. a plus b is one hundred, and a minus b is twelve."
+        },
+        {
+          "id": "s3",
+          "speak": "One hundred times twelve is one thousand two hundred. The long way, three thousand one hundred and thirty six minus one thousand nine hundred and thirty six, gives the same answer."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "n0",
+              "display": "56² − 44²"
+            },
+            {
+              "id": "n1",
+              "display": "= (56 + 44)(56 − 44)"
+            },
+            {
+              "id": "n2",
+              "display": "= 100 × 12 = 1200"
+            },
+            {
+              "id": "n3",
+              "display": "long way: 3136 − 1936 = 1200 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n0",
+          "on_word": "fifty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "n1",
+          "on_word": "hundred"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "n2",
+          "on_word": "times"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "n3",
+          "on_word": "long"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O4"
+      ],
+      "caption": "3x² − 75 = 3(x² − 25) = 3(x + 5)(x − 5). Check with x = 1: both give −72.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us factorise three x squared minus seventy five. First look for a common factor. Three divides both terms."
+        },
+        {
+          "id": "s2",
+          "speak": "Take it out: three times the bracket x squared minus twenty five."
+        },
+        {
+          "id": "s3",
+          "speak": "Inside the bracket, x squared minus twenty five is x squared minus five squared. So it is x plus five times x minus five."
+        },
+        {
+          "id": "s4",
+          "speak": "The answer is three times the bracket x plus five, times the bracket x minus five. Check with x equals one: the question gives negative seventy two, and three times six times negative four is also negative seventy two."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "3x² − 75"
+            },
+            {
+              "id": "w1",
+              "display": "= 3(x² − 25)",
+              "note": "common factor first"
+            },
+            {
+              "id": "w2",
+              "display": "= 3(x² − 5²)"
+            },
+            {
+              "id": "w3",
+              "display": "= 3(x + 5)(x − 5)",
+              "note": "difference of two squares"
+            },
+            {
+              "id": "w4",
+              "display": "x = 1:  3 − 75 = −72  and  3 × 6 × (−4) = −72 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "factorise"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "Take"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Inside"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3",
+          "on_word": "answer"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Your turn: the first step is done. Choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first step. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "If you are unsure, expand your choice. It must give the first line back exactly."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "12x² + 18x"
+            },
+            {
+              "id": "f1",
+              "display": "= 6(2x² + 3x)",
+              "note": "first step done"
+            },
+            {
+              "id": "f2",
+              "display": "= ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Take out the HCF. Leave no common factor. a² − b² = (a + b)(a − b). Check by expanding.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: find the highest common factor and divide every term by it. Two: the bracket must have no common factor left."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: a squared minus b squared is a plus b, times a minus b. It works with numbers too. Four: check your answer by expanding it."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Divide every term by the HCF",
+            "No common factor left in the bracket",
+            "a² − b² = (a + b)(a − b)",
+            "Check by expanding"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand 3x(x − 4).",
+        "speak": "Expand three x times the bracket x minus four."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "3x(x − 4)",
+        "expression": "3*x*(x-4)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3x² − 12x",
+          "speak": "three x squared minus twelve x",
+          "correct": true,
+          "expression": "3*x**2-12*x"
+        },
+        {
+          "id": "o2",
+          "display": "3x² − 4",
+          "speak": "three x squared minus four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the first term in the bracket by 3x."
+          ],
+          "expression": "3*x**2-4"
+        },
+        {
+          "id": "o3",
+          "display": "3x² − 12",
+          "speak": "three x squared minus twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied 3 by 4 but left out the x in the second product."
+          ],
+          "expression": "3*x**2-12"
+        },
+        {
+          "id": "o4",
+          "display": "3x² + 12x",
+          "speak": "three x squared plus twelve x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost the minus sign on the second product."
+          ],
+          "expression": "3*x**2+12*x"
+        }
+      ],
+      "require_form": "expanded",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a single bracket with a letter outside, multiplying every term inside."
+      },
+      "hints": [
+        {
+          "display": "The term outside multiplies every term inside.",
+          "speak": "The term outside multiplies every term inside."
+        },
+        {
+          "display": "Work out 3x × x and 3x × (−4).",
+          "speak": "Work out three x times x, and three x times negative four."
+        },
+        {
+          "display": "3x × x = 3x², and 3x × (−4) = −12x.",
+          "speak": "Three x times x is three x squared, and three x times negative four is negative twelve x."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with the question.",
+          "speak": "Not quite. Expand your answer and compare it with the question."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3x × x = 3x²",
+          "speak": "Three x times x is three x squared."
+        },
+        {
+          "display": "3x × (−4) = −12x",
+          "speak": "Three x times negative four is negative twelve x."
+        },
+        {
+          "display": "So 3x(x − 4) = 3x² − 12x.",
+          "speak": "So the answer is three x squared minus twelve x."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand (x + 3)(x − 3).",
+        "speak": "Expand the bracket x plus three, times the bracket x minus three."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 3)(x − 3)",
+        "expression": "(x+3)*(x-3)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² − 9",
+          "speak": "x squared minus nine",
+          "correct": true,
+          "expression": "x**2-9"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 9",
+          "speak": "x squared plus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 3 × (−3) as positive 9."
+          ],
+          "expression": "x**2+9"
+        },
+        {
+          "id": "o3",
+          "display": "x² − 6x − 9",
+          "speak": "x squared minus six x minus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave both middle terms a minus sign, so they did not cancel."
+          ],
+          "expression": "x**2-6*x-9"
+        },
+        {
+          "id": "o4",
+          "display": "x² + 6x − 9",
+          "speak": "x squared plus six x minus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave both middle terms a plus sign, so they did not cancel."
+          ],
+          "expression": "x**2+6*x-9"
+        }
+      ],
+      "require_form": "expanded",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a product of two brackets and handles the signs of the middle terms."
+      },
+      "hints": [
+        {
+          "display": "There are four products: each term in the first bracket times each term in the second.",
+          "speak": "There are four products: each term in the first bracket times each term in the second."
+        },
+        {
+          "display": "The four products are x², −3x, +3x and 3 × (−3).",
+          "speak": "The four products are x squared, negative three x, positive three x, and three times negative three."
+        },
+        {
+          "display": "−3x + 3x = 0, and 3 × (−3) = −9.",
+          "speak": "Negative three x plus three x is zero, and three times negative three is negative nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with the question.",
+          "speak": "Not quite. Expand your answer and compare it with the question."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 3)(x − 3) = x² − 3x + 3x − 9",
+          "speak": "Four products: x squared, negative three x, three x, and negative nine."
+        },
+        {
+          "display": "= x² − 9",
+          "speak": "The middle terms cancel. The answer is x squared minus nine."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n12x² + 18x\n= 6(2x² + 3x)\n= ?\nChoose the last line, fully factorised.",
+        "speak": "Complete the working. We start with twelve x squared plus eighteen x. The next line is six times the bracket two x squared plus three x. Choose the last line, fully factorised."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "12x² + 18x",
+        "expression": "12*x**2+18*x"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6x(2x + 3)",
+          "speak": "six x times the bracket two x plus three",
+          "correct": true,
+          "expression": "6*x*(2*x+3)"
+        },
+        {
+          "id": "o2",
+          "display": "6(2x + 3)",
+          "speak": "six times the bracket two x plus three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided each term in the bracket by x but did not put the x outside."
+          ],
+          "expression": "6*(2*x+3)"
+        },
+        {
+          "id": "o3",
+          "display": "6x(2x² + 3x)",
+          "speak": "six x times the bracket two x squared plus three x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put x outside the bracket without dividing the terms inside by x."
+          ],
+          "expression": "6*x*(2*x**2+3*x)"
+        },
+        {
+          "id": "o4",
+          "display": "6x(2x + 18)",
+          "speak": "six x times the bracket two x plus eighteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the first term by the HCF but not the second term."
+          ],
+          "expression": "6*x*(2*x+18)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a factorisation by taking out the common letter left in the bracket, with the first step modelled."
+      },
+      "hints": [
+        {
+          "display": "Look inside the bracket 2x² + 3x. Is there still a common factor?",
+          "speak": "Look inside the bracket two x squared plus three x. Is there still a common factor?"
+        },
+        {
+          "display": "Both terms inside have an x. Take it out too.",
+          "speak": "Both terms inside have an x. Take it out too."
+        },
+        {
+          "display": "2x² ÷ x = 2x and 3x ÷ x = 3. The x joins the 6 outside.",
+          "speak": "Two x squared divided by x is two x, and three x divided by x is three. The x joins the six outside."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with the question.",
+          "speak": "Not quite. Expand your answer and compare it with the question."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6(2x² + 3x)",
+          "speak": "We have six times the bracket two x squared plus three x."
+        },
+        {
+          "display": "= 6x(2x + 3)",
+          "speak": "Take x out of the bracket as well. The answer is six x times the bracket two x plus three."
+        },
+        {
+          "display": "Check: 6x × 2x + 6x × 3 = 12x² + 18x ✓",
+          "speak": "Check by expanding: six x times two x plus six x times three gives twelve x squared plus eighteen x."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n2x² − 18\n= 2(x² − 9)\n= ?\nChoose the last line, fully factorised.",
+        "speak": "Complete the working. We start with two x squared minus eighteen. The next line is two times the bracket x squared minus nine. Choose the last line, fully factorised."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2x² − 18",
+        "expression": "2*x**2-18"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2(x + 3)(x − 3)",
+          "speak": "two times the bracket x plus three, times the bracket x minus three",
+          "correct": true,
+          "expression": "2*(x+3)*(x-3)"
+        },
+        {
+          "id": "o2",
+          "display": "(x + 3)(x − 3)",
+          "speak": "the bracket x plus three, times the bracket x minus three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the common factor 2 when factorising the bracket."
+          ],
+          "expression": "(x+3)*(x-3)"
+        },
+        {
+          "id": "o3",
+          "display": "2(x − 3)²",
+          "speak": "two times the bracket x minus three, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "expression": "2*(x-3)**2"
+        },
+        {
+          "id": "o4",
+          "display": "2(x + 9)(x − 9)",
+          "speak": "two times the bracket x plus nine, times the bracket x minus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 9 in the brackets instead of its square root, 3."
+          ],
+          "expression": "2*(x+9)*(x-9)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Factorises the difference of two squares left after a common factor, with the first step modelled."
+      },
+      "hints": [
+        {
+          "display": "Look at the bracket x² − 9. What pattern is it?",
+          "speak": "Look at the bracket x squared minus nine. What pattern is it?"
+        },
+        {
+          "display": "x² − 9 = x² − 3². It is a difference of two squares.",
+          "speak": "x squared minus nine is x squared minus three squared. It is a difference of two squares."
+        },
+        {
+          "display": "x² − 3² = (x + 3)(x − 3). Keep the 2 in front.",
+          "speak": "x squared minus three squared is x plus three times x minus three. Keep the two in front."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with the question.",
+          "speak": "Not quite. Expand your answer and compare it with the question."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2(x² − 9) = 2(x² − 3²)",
+          "speak": "Nine is three squared, so the bracket is x squared minus three squared."
+        },
+        {
+          "display": "= 2(x + 3)(x − 3)",
+          "speak": "The answer is two times the bracket x plus three, times the bracket x minus three."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 6x² + 12x fully.",
+        "speak": "Factorise six x squared plus twelve x fully."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "6x² + 12x",
+        "expression": "6*x**2+12*x"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6x(x + 2)",
+          "speak": "six x times the bracket x plus two",
+          "correct": true,
+          "expression": "6*x*(x+2)"
+        },
+        {
+          "id": "o2",
+          "display": "6x(x + 12)",
+          "speak": "six x times the bracket x plus twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the first term by 6x but not the second term."
+          ],
+          "expression": "6*x*(x+12)"
+        },
+        {
+          "id": "o3",
+          "display": "6x(x + 2x)",
+          "speak": "six x times the bracket x plus two x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the numbers by 6 but kept the x in the second term."
+          ],
+          "expression": "6*x*(x+2*x)"
+        },
+        {
+          "id": "o4",
+          "display": "6x(x² + 2)",
+          "speak": "six x times the bracket x squared plus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left x² inside the bracket, as if x² ÷ x were x²."
+          ],
+          "expression": "6*x*(x**2+2)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the HCF of the terms, numbers and letters, and divides every term by it, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the HCF: the biggest number and the letters that divide every term.",
+          "speak": "Find the highest common factor: the biggest number and the letters that divide every term."
+        },
+        {
+          "display": "The HCF is 6x. Divide each term by 6x.",
+          "speak": "The highest common factor is six x. Divide each term by six x."
+        },
+        {
+          "display": "6x² ÷ 6x = x and 12x ÷ 6x = 2.",
+          "speak": "Six x squared divided by six x is x, and twelve x divided by six x is two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "HCF = 6x",
+          "speak": "The highest common factor is six x."
+        },
+        {
+          "display": "6x² ÷ 6x = x and 12x ÷ 6x = 2.",
+          "speak": "Six x squared divided by six x is x, and twelve x divided by six x is two."
+        },
+        {
+          "display": "Answer: 6x(x + 2)",
+          "speak": "The answer is six x times the bracket x plus two."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 15a² − 10a fully.",
+        "speak": "Factorise fifteen a squared minus ten a fully."
+      },
+      "variables": [
+        "a"
+      ],
+      "target": {
+        "display": "15a² − 10a",
+        "expression": "15*a**2-10*a"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5a(3a − 2)",
+          "speak": "five a times the bracket three a minus two",
+          "correct": true,
+          "expression": "5*a*(3*a-2)"
+        },
+        {
+          "id": "o2",
+          "display": "5a(3a − 10)",
+          "speak": "five a times the bracket three a minus ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the first term by 5a but not the second term."
+          ],
+          "expression": "5*a*(3*a-10)"
+        },
+        {
+          "id": "o3",
+          "display": "5a(3a − 2a)",
+          "speak": "five a times the bracket three a minus two a",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the numbers by 5 but kept the a in the second term."
+          ],
+          "expression": "5*a*(3*a-2*a)"
+        },
+        {
+          "id": "o4",
+          "display": "5a(3a + 2)",
+          "speak": "five a times the bracket three a plus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost the minus sign of the second term."
+          ],
+          "expression": "5*a*(3*a+2)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the HCF of the terms, numbers and letters, and divides every term by it, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the HCF: the biggest number and the letters that divide every term.",
+          "speak": "Find the highest common factor: the biggest number and the letters that divide every term."
+        },
+        {
+          "display": "The HCF is 5a. Divide each term by 5a.",
+          "speak": "The highest common factor is five a. Divide each term by five a."
+        },
+        {
+          "display": "15a² ÷ 5a = 3a and −10a ÷ 5a = −2.",
+          "speak": "Fifteen a squared divided by five a is three a, and negative ten a divided by five a is negative two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "HCF = 5a",
+          "speak": "The highest common factor is five a."
+        },
+        {
+          "display": "15a² ÷ 5a = 3a and −10a ÷ 5a = −2.",
+          "speak": "Fifteen a squared divided by five a is three a, and negative ten a divided by five a is negative two."
+        },
+        {
+          "display": "Answer: 5a(3a − 2)",
+          "speak": "The answer is five a times the bracket three a minus two."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 8y² + 8y fully.",
+        "speak": "Factorise eight y squared plus eight y fully."
+      },
+      "variables": [
+        "y"
+      ],
+      "target": {
+        "display": "8y² + 8y",
+        "expression": "8*y**2+8*y"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "8y(y + 1)",
+          "speak": "eight y times the bracket y plus one",
+          "correct": true,
+          "expression": "8*y*(y+1)"
+        },
+        {
+          "id": "o2",
+          "display": "8y(y)",
+          "speak": "eight y times y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left nothing in place of the term 8y, which is equal to the HCF."
+          ],
+          "expression": "8*y*(y)"
+        },
+        {
+          "id": "o3",
+          "display": "8y(y + 8)",
+          "speak": "eight y times the bracket y plus eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only the letter of the second term, leaving the 8."
+          ],
+          "expression": "8*y*(y+8)"
+        },
+        {
+          "id": "o4",
+          "display": "8y(y + y)",
+          "speak": "eight y times the bracket y plus y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the number 8 but kept the y in the second term."
+          ],
+          "expression": "8*y*(y+y)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the HCF of the terms, numbers and letters, and divides every term by it, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the HCF: the biggest number and the letters that divide every term.",
+          "speak": "Find the highest common factor: the biggest number and the letters that divide every term."
+        },
+        {
+          "display": "The HCF is 8y. Divide each term by 8y.",
+          "speak": "The highest common factor is eight y. Divide each term by eight y."
+        },
+        {
+          "display": "8y² ÷ 8y = y and 8y ÷ 8y = 1.",
+          "speak": "Eight y squared divided by eight y is y, and eight y divided by eight y is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "HCF = 8y",
+          "speak": "The highest common factor is eight y."
+        },
+        {
+          "display": "8y² ÷ 8y = y and 8y ÷ 8y = 1.",
+          "speak": "Eight y squared divided by eight y is y, and eight y divided by eight y is one."
+        },
+        {
+          "display": "Answer: 8y(y + 1)",
+          "speak": "The answer is eight y times the bracket y plus one."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 4p²q − 6pq² fully.",
+        "speak": "Factorise four p squared q minus six p q squared fully."
+      },
+      "variables": [
+        "p",
+        "q"
+      ],
+      "target": {
+        "display": "4p²q − 6pq²",
+        "expression": "4*p**2*q-6*p*q**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2pq(2p − 3q)",
+          "speak": "two p q times the bracket two p minus three q",
+          "correct": true,
+          "expression": "2*p*q*(2*p-3*q)"
+        },
+        {
+          "id": "o2",
+          "display": "2pq(2p − 3)",
+          "speak": "two p q times the bracket two p minus three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided −6pq² by 2pq but dropped the q that is left over."
+          ],
+          "expression": "2*p*q*(2*p-3)"
+        },
+        {
+          "id": "o3",
+          "display": "2pq(2p² − 3q²)",
+          "speak": "two p q times the bracket two p squared minus three q squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the numbers by 2 but did not divide the letters."
+          ],
+          "expression": "2*p*q*(2*p**2-3*q**2)"
+        },
+        {
+          "id": "o4",
+          "display": "2pq(2p + 3q)",
+          "speak": "two p q times the bracket two p plus three q",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost the minus sign of the second term."
+          ],
+          "expression": "2*p*q*(2*p+3*q)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the HCF of the terms, numbers and letters, and divides every term by it, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the HCF: the biggest number and the letters that divide every term.",
+          "speak": "Find the highest common factor: the biggest number and the letters that divide every term."
+        },
+        {
+          "display": "The HCF is 2pq. Divide each term by 2pq.",
+          "speak": "The highest common factor is two p q. Divide each term by two p q."
+        },
+        {
+          "display": "4p²q ÷ 2pq = 2p and −6pq² ÷ 2pq = −3q.",
+          "speak": "Four p squared q divided by two p q is two p, and negative six p q squared divided by two p q is negative three q."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "HCF = 2pq",
+          "speak": "The highest common factor is two p q."
+        },
+        {
+          "display": "4p²q ÷ 2pq = 2p and −6pq² ÷ 2pq = −3q.",
+          "speak": "Four p squared q divided by two p q is two p, and negative six p q squared divided by two p q is negative three q."
+        },
+        {
+          "display": "Answer: 2pq(2p − 3q)",
+          "speak": "The answer is two p q times the bracket two p minus three q."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 9x² − 25.",
+        "speak": "Factorise nine x squared minus twenty five."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "9x² − 25",
+        "expression": "9*x**2-25"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(3x + 5)(3x − 5)",
+          "speak": "the bracket three x plus five, times the bracket three x minus five",
+          "correct": true,
+          "expression": "(3*x+5)*(3*x-5)"
+        },
+        {
+          "id": "o2",
+          "display": "(3x − 5)²",
+          "speak": "the bracket three x minus five, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "expression": "(3*x-5)**2"
+        },
+        {
+          "id": "o3",
+          "display": "(9x + 5)(9x − 5)",
+          "speak": "the bracket nine x plus five, times the bracket nine x minus five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 9 in the brackets instead of its square root, 3."
+          ],
+          "expression": "(9*x+5)*(9*x-5)"
+        },
+        {
+          "id": "o4",
+          "display": "(3x + 5)²",
+          "speak": "the bracket three x plus five, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave both brackets a plus sign."
+          ],
+          "expression": "(3*x+5)**2"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes each term as a square and factorises a difference of two squares, without help."
+      },
+      "hints": [
+        {
+          "display": "Is each term a perfect square, with a minus sign between them?",
+          "speak": "Is each term a perfect square, with a minus sign between them?"
+        },
+        {
+          "display": "Write it as (3x)² − 5².",
+          "speak": "Write it as three x, all squared, minus five squared."
+        },
+        {
+          "display": "a² − b² = (a + b)(a − b), with a = 3x and b = 5.",
+          "speak": "a squared minus b squared is a plus b times a minus b, with a equal to three x and b equal to five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9x² − 25 = (3x)² − 5²",
+          "speak": "Write nine x squared minus twenty five as three x, all squared, minus five squared."
+        },
+        {
+          "display": "= (3x + 5)(3x − 5)",
+          "speak": "The answer is the bracket three x plus five, times the bracket three x minus five."
+        },
+        {
+          "display": "Check: the middle terms cancel when you expand.",
+          "speak": "Check by expanding: the two middle terms cancel."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 4p² − 81.",
+        "speak": "Factorise four p squared minus eighty one."
+      },
+      "variables": [
+        "p"
+      ],
+      "target": {
+        "display": "4p² − 81",
+        "expression": "4*p**2-81"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(2p + 9)(2p − 9)",
+          "speak": "the bracket two p plus nine, times the bracket two p minus nine",
+          "correct": true,
+          "expression": "(2*p+9)*(2*p-9)"
+        },
+        {
+          "id": "o2",
+          "display": "(2p − 9)²",
+          "speak": "the bracket two p minus nine, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "expression": "(2*p-9)**2"
+        },
+        {
+          "id": "o3",
+          "display": "(4p + 9)(4p − 9)",
+          "speak": "the bracket four p plus nine, times the bracket four p minus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 4 in the brackets instead of its square root, 2."
+          ],
+          "expression": "(4*p+9)*(4*p-9)"
+        },
+        {
+          "id": "o4",
+          "display": "(2p + 9)²",
+          "speak": "the bracket two p plus nine, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave both brackets a plus sign."
+          ],
+          "expression": "(2*p+9)**2"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes each term as a square and factorises a difference of two squares, without help."
+      },
+      "hints": [
+        {
+          "display": "Is each term a perfect square, with a minus sign between them?",
+          "speak": "Is each term a perfect square, with a minus sign between them?"
+        },
+        {
+          "display": "Write it as (2p)² − 9².",
+          "speak": "Write it as two p, all squared, minus nine squared."
+        },
+        {
+          "display": "a² − b² = (a + b)(a − b), with a = 2p and b = 9.",
+          "speak": "a squared minus b squared is a plus b times a minus b, with a equal to two p and b equal to nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4p² − 81 = (2p)² − 9²",
+          "speak": "Write four p squared minus eighty one as two p, all squared, minus nine squared."
+        },
+        {
+          "display": "= (2p + 9)(2p − 9)",
+          "speak": "The answer is the bracket two p plus nine, times the bracket two p minus nine."
+        },
+        {
+          "display": "Check: the middle terms cancel when you expand.",
+          "speak": "Check by expanding: the two middle terms cancel."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 16m² − 1.",
+        "speak": "Factorise sixteen m squared minus one."
+      },
+      "variables": [
+        "m"
+      ],
+      "target": {
+        "display": "16m² − 1",
+        "expression": "16*m**2-1"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(4m + 1)(4m − 1)",
+          "speak": "the bracket four m plus one, times the bracket four m minus one",
+          "correct": true,
+          "expression": "(4*m+1)*(4*m-1)"
+        },
+        {
+          "id": "o2",
+          "display": "(4m − 1)²",
+          "speak": "the bracket four m minus one, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "expression": "(4*m-1)**2"
+        },
+        {
+          "id": "o3",
+          "display": "(16m + 1)(16m − 1)",
+          "speak": "the bracket sixteen m plus one, times the bracket sixteen m minus one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 16 in the brackets instead of its square root, 4."
+          ],
+          "expression": "(16*m+1)*(16*m-1)"
+        },
+        {
+          "id": "o4",
+          "display": "(4m + 1)²",
+          "speak": "the bracket four m plus one, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave both brackets a plus sign."
+          ],
+          "expression": "(4*m+1)**2"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes each term as a square and factorises a difference of two squares, without help."
+      },
+      "hints": [
+        {
+          "display": "Is each term a perfect square, with a minus sign between them?",
+          "speak": "Is each term a perfect square, with a minus sign between them?"
+        },
+        {
+          "display": "Write it as (4m)² − 1².",
+          "speak": "Write it as four m, all squared, minus one squared."
+        },
+        {
+          "display": "a² − b² = (a + b)(a − b), with a = 4m and b = 1.",
+          "speak": "a squared minus b squared is a plus b times a minus b, with a equal to four m and b equal to one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "16m² − 1 = (4m)² − 1²",
+          "speak": "Write sixteen m squared minus one as four m, all squared, minus one squared."
+        },
+        {
+          "display": "= (4m + 1)(4m − 1)",
+          "speak": "The answer is the bracket four m plus one, times the bracket four m minus one."
+        },
+        {
+          "display": "Check: the middle terms cancel when you expand.",
+          "speak": "Check by expanding: the two middle terms cancel."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 25 − x².",
+        "speak": "Factorise twenty five minus x squared."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "25 − x²",
+        "expression": "25-1*x**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(5 + x)(5 − x)",
+          "speak": "the bracket five plus x, times the bracket five minus x",
+          "correct": true,
+          "expression": "(5+1*x)*(5-1*x)"
+        },
+        {
+          "id": "o2",
+          "display": "(x + 5)(x − 5)",
+          "speak": "the bracket x plus five, times the bracket x minus five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the order of the squares, which gives x² − 25."
+          ],
+          "expression": "(1*x+5)*(1*x-5)"
+        },
+        {
+          "id": "o3",
+          "display": "(5 − x)²",
+          "speak": "the bracket five minus x, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "expression": "(5-1*x)**2"
+        },
+        {
+          "id": "o4",
+          "display": "(25 + x)(25 − x)",
+          "speak": "the bracket twenty five plus x, times the bracket twenty five minus x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 25 in the brackets instead of its square root, 5."
+          ],
+          "expression": "(25+1*x)*(25-1*x)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes each term as a square and factorises a difference of two squares, without help."
+      },
+      "hints": [
+        {
+          "display": "Is each term a perfect square, with a minus sign between them?",
+          "speak": "Is each term a perfect square, with a minus sign between them?"
+        },
+        {
+          "display": "Write it as 5² − x².",
+          "speak": "Write it as five squared minus x squared."
+        },
+        {
+          "display": "a² − b² = (a + b)(a − b), with a = 5 and b = x.",
+          "speak": "a squared minus b squared is a plus b times a minus b, with a equal to five and b equal to x."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer: it must give the question back exactly.",
+          "speak": "Not quite. Expand your answer. It must give the question back exactly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "25 − x² = 5² − x²",
+          "speak": "Write twenty five minus x squared as five squared minus x squared."
+        },
+        {
+          "display": "= (5 + x)(5 − x)",
+          "speak": "The answer is the bracket five plus x, times the bracket five minus x."
+        },
+        {
+          "display": "Check: the middle terms cancel when you expand.",
+          "speak": "Check by expanding: the two middle terms cancel."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Use a² − b² = (a + b)(a − b) to evaluate 67² − 33². Here a = 67 and b = 33.",
+        "speak": "Use a squared minus b squared equals a plus b times a minus b, to evaluate sixty seven squared minus thirty three squared. Here a is sixty seven and b is thirty three."
+      },
+      "calculation": {
+        "expression": "a**2-b**2",
+        "quantities": {
+          "a": {
+            "value": "67",
+            "unit": ""
+          },
+          "b": {
+            "value": "33",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "3400",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3400",
+          "speak": "three thousand four hundred",
+          "correct": true,
+          "value": "3400"
+        },
+        {
+          "id": "o2",
+          "display": "1156",
+          "speak": "one thousand one hundred and fifty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "value": "1156",
+          "error_expression": "(a-b)**2"
+        },
+        {
+          "id": "o3",
+          "display": "68",
+          "speak": "sixty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took squaring as doubling, so worked out 2a − 2b."
+          ],
+          "value": "68",
+          "error_expression": "2*(a-b)"
+        },
+        {
+          "id": "o4",
+          "display": "5578",
+          "speak": "five thousand five hundred and seventy eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two squares instead of subtracting."
+          ],
+          "value": "5578",
+          "error_expression": "a**2+b**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Applies the difference of two squares to numbers, adding and subtracting before multiplying, without help."
+      },
+      "hints": [
+        {
+          "display": "Here a and b are numbers. Find a + b and a − b.",
+          "speak": "Here a and b are numbers. Find a plus b, and a minus b."
+        },
+        {
+          "display": "a + b = 67 + 33 and a − b = 67 − 33.",
+          "speak": "a plus b is sixty seven plus thirty three, and a minus b is sixty seven minus thirty three."
+        },
+        {
+          "display": "Multiply 100 by 34.",
+          "speak": "Multiply one hundred by thirty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add the two numbers, subtract them, then multiply the results.",
+          "speak": "Not quite. Add the two numbers, subtract them, then multiply the results."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "67² − 33² = (67 + 33)(67 − 33)",
+          "speak": "Write it as sixty seven plus thirty three, times sixty seven minus thirty three."
+        },
+        {
+          "display": "= 100 × 34",
+          "speak": "That is one hundred times thirty four."
+        },
+        {
+          "display": "= 3400",
+          "speak": "The answer is three thousand four hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Use a² − b² = (a + b)(a − b) to evaluate 85² − 15². Here a = 85 and b = 15.",
+        "speak": "Use a squared minus b squared equals a plus b times a minus b, to evaluate eighty five squared minus fifteen squared. Here a is eighty five and b is fifteen."
+      },
+      "calculation": {
+        "expression": "a**2-b**2",
+        "quantities": {
+          "a": {
+            "value": "85",
+            "unit": ""
+          },
+          "b": {
+            "value": "15",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "7000",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "7000",
+          "speak": "seven thousand",
+          "correct": true,
+          "value": "7000"
+        },
+        {
+          "id": "o2",
+          "display": "4900",
+          "speak": "four thousand nine hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "value": "4900",
+          "error_expression": "(a-b)**2"
+        },
+        {
+          "id": "o3",
+          "display": "140",
+          "speak": "one hundred and forty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took squaring as doubling, so worked out 2a − 2b."
+          ],
+          "value": "140",
+          "error_expression": "2*(a-b)"
+        },
+        {
+          "id": "o4",
+          "display": "7450",
+          "speak": "seven thousand four hundred and fifty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two squares instead of subtracting."
+          ],
+          "value": "7450",
+          "error_expression": "a**2+b**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Applies the difference of two squares to numbers, adding and subtracting before multiplying, without help."
+      },
+      "hints": [
+        {
+          "display": "Here a and b are numbers. Find a + b and a − b.",
+          "speak": "Here a and b are numbers. Find a plus b, and a minus b."
+        },
+        {
+          "display": "a + b = 85 + 15 and a − b = 85 − 15.",
+          "speak": "a plus b is eighty five plus fifteen, and a minus b is eighty five minus fifteen."
+        },
+        {
+          "display": "Multiply 100 by 70.",
+          "speak": "Multiply one hundred by seventy."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add the two numbers, subtract them, then multiply the results.",
+          "speak": "Not quite. Add the two numbers, subtract them, then multiply the results."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "85² − 15² = (85 + 15)(85 − 15)",
+          "speak": "Write it as eighty five plus fifteen, times eighty five minus fifteen."
+        },
+        {
+          "display": "= 100 × 70",
+          "speak": "That is one hundred times seventy."
+        },
+        {
+          "display": "= 7000",
+          "speak": "The answer is seven thousand."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Use a² − b² = (a + b)(a − b) to evaluate 7.5² − 2.5². Here a = 7.5 and b = 2.5.",
+        "speak": "Use a squared minus b squared equals a plus b times a minus b, to evaluate seven point five squared minus two point five squared. Here a is seven point five and b is two point five."
+      },
+      "calculation": {
+        "expression": "a**2-b**2",
+        "quantities": {
+          "a": {
+            "value": "7.5",
+            "unit": ""
+          },
+          "b": {
+            "value": "2.5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "50",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "50",
+          "speak": "fifty",
+          "correct": true,
+          "value": "50"
+        },
+        {
+          "id": "o2",
+          "display": "25",
+          "speak": "twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "value": "25",
+          "error_expression": "(a-b)**2"
+        },
+        {
+          "id": "o3",
+          "display": "10",
+          "speak": "ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took squaring as doubling, so worked out 2a − 2b."
+          ],
+          "value": "10",
+          "error_expression": "2*(a-b)"
+        },
+        {
+          "id": "o4",
+          "display": "62.5",
+          "speak": "sixty two point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two squares instead of subtracting."
+          ],
+          "value": "62.5",
+          "error_expression": "a**2+b**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Applies the difference of two squares to numbers, adding and subtracting before multiplying, without help."
+      },
+      "hints": [
+        {
+          "display": "Here a and b are numbers. Find a + b and a − b.",
+          "speak": "Here a and b are numbers. Find a plus b, and a minus b."
+        },
+        {
+          "display": "a + b = 7.5 + 2.5 and a − b = 7.5 − 2.5.",
+          "speak": "a plus b is seven point five plus two point five, and a minus b is seven point five minus two point five."
+        },
+        {
+          "display": "Multiply 10 by 5.",
+          "speak": "Multiply ten by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add the two numbers, subtract them, then multiply the results.",
+          "speak": "Not quite. Add the two numbers, subtract them, then multiply the results."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "7.5² − 2.5² = (7.5 + 2.5)(7.5 − 2.5)",
+          "speak": "Write it as seven point five plus two point five, times seven point five minus two point five."
+        },
+        {
+          "display": "= 10 × 5",
+          "speak": "That is ten times five."
+        },
+        {
+          "display": "= 50",
+          "speak": "The answer is fifty."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Use a² − b² = (a + b)(a − b) to evaluate 102² − 98². Here a = 102 and b = 98.",
+        "speak": "Use a squared minus b squared equals a plus b times a minus b, to evaluate one hundred and two squared minus ninety eight squared. Here a is one hundred and two and b is ninety eight."
+      },
+      "calculation": {
+        "expression": "a**2-b**2",
+        "quantities": {
+          "a": {
+            "value": "102",
+            "unit": ""
+          },
+          "b": {
+            "value": "98",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "800",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "800",
+          "speak": "eight hundred",
+          "correct": true,
+          "value": "800"
+        },
+        {
+          "id": "o2",
+          "display": "16",
+          "speak": "sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "value": "16",
+          "error_expression": "(a-b)**2"
+        },
+        {
+          "id": "o3",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took squaring as doubling, so worked out 2a − 2b."
+          ],
+          "value": "8",
+          "error_expression": "2*(a-b)"
+        },
+        {
+          "id": "o4",
+          "display": "20008",
+          "speak": "twenty thousand and eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two squares instead of subtracting."
+          ],
+          "value": "20008",
+          "error_expression": "a**2+b**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Applies the difference of two squares to numbers, adding and subtracting before multiplying, without help."
+      },
+      "hints": [
+        {
+          "display": "Here a and b are numbers. Find a + b and a − b.",
+          "speak": "Here a and b are numbers. Find a plus b, and a minus b."
+        },
+        {
+          "display": "a + b = 102 + 98 and a − b = 102 − 98.",
+          "speak": "a plus b is one hundred and two plus ninety eight, and a minus b is one hundred and two minus ninety eight."
+        },
+        {
+          "display": "Multiply 200 by 4.",
+          "speak": "Multiply two hundred by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add the two numbers, subtract them, then multiply the results.",
+          "speak": "Not quite. Add the two numbers, subtract them, then multiply the results."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "102² − 98² = (102 + 98)(102 − 98)",
+          "speak": "Write it as one hundred and two plus ninety eight, times one hundred and two minus ninety eight."
+        },
+        {
+          "display": "= 200 × 4",
+          "speak": "That is two hundred times four."
+        },
+        {
+          "display": "= 800",
+          "speak": "The answer is eight hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "5x² − 45",
+          "speak": "five x squared minus forty five",
+          "expr": "5*x**2-45"
+        },
+        {
+          "display": "= 5(x² − 9)",
+          "speak": "equals five times the bracket x squared minus nine",
+          "expr": "5*(x**2-9)"
+        },
+        {
+          "display": "= 5(x² − 3²)",
+          "speak": "equals five times the bracket x squared minus three squared",
+          "expr": "5*(x**2-3**2)"
+        },
+        {
+          "display": "= 5(x − 3)²",
+          "speak": "equals five times the bracket x minus three, all squared",
+          "expr": "5*(x-3)**2"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a factorisation stops being equal to the expression it started from."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: −40, line 2: −40, line 3: −40, line 4: 20.",
+          "speak": "With x equal to one, line one gives negative forty, line two gives negative forty, line three gives negative forty, line four gives twenty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: −40, line 2: −40, line 3: −40, line 4: 20.",
+          "speak": "line one gives negative forty, line two gives negative forty, line three gives negative forty, line four gives twenty."
+        },
+        {
+          "display": "Line 4 is the first that changes: x² − 3² is (x + 3)(x − 3), not (x − 3)².",
+          "speak": "Line four is the first that changes. x squared minus three squared is x plus three times x minus three, not x minus three, all squared."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "9x² − 16",
+          "speak": "nine x squared minus sixteen",
+          "expr": "9*x**2-16"
+        },
+        {
+          "display": "= (3x)² − 4²",
+          "speak": "equals three x, all squared, minus four squared",
+          "expr": "(3*x)**2-4**2"
+        },
+        {
+          "display": "= (9x + 4)(9x − 4)",
+          "speak": "equals the bracket nine x plus four, times the bracket nine x minus four",
+          "expr": "(9*x+4)*(9*x-4)"
+        },
+        {
+          "display": "= 81x² − 16",
+          "speak": "equals eighty one x squared minus sixteen",
+          "expr": "81*x**2-16"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a factorisation stops being equal to the expression it started from."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: −7, line 2: −7, line 3: 65, line 4: 65.",
+          "speak": "With x equal to one, line one gives negative seven, line two gives negative seven, line three gives sixty five, line four gives sixty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: −7, line 2: −7, line 3: 65, line 4: 65.",
+          "speak": "line one gives negative seven, line two gives negative seven, line three gives sixty five, line four gives sixty five."
+        },
+        {
+          "display": "Line 3 is the first that changes: the square root of 9x² is 3x, so the brackets need 3x, not 9x.",
+          "speak": "Line three is the first that changes. The square root of nine x squared is three x, so the brackets need three x, not nine x."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "a"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "12a² + 8a",
+          "speak": "twelve a squared plus eight a",
+          "expr": "12*a**2+8*a"
+        },
+        {
+          "display": "= 4a(3a + 8)",
+          "speak": "equals four a times the bracket three a plus eight",
+          "expr": "4*a*(3*a+8)"
+        },
+        {
+          "display": "= 4a × 3a + 4a × 8",
+          "speak": "equals four a times three a, plus four a times eight",
+          "expr": "4*a*3*a+4*a*8"
+        },
+        {
+          "display": "= 12a² + 32a",
+          "speak": "equals twelve a squared plus thirty two a",
+          "expr": "12*a**2+32*a"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a factorisation stops being equal to the expression it started from."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put a = 1 into every line. Equal lines give the same number.",
+          "speak": "Put a equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With a = 1: line 1: 20, line 2: 44, line 3: 44, line 4: 44.",
+          "speak": "With a equal to one, line one gives twenty, line two gives forty four, line three gives forty four, line four gives forty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put a equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put a = 1 into every line and compare.",
+          "speak": "Put a equals one into every line and compare."
+        },
+        {
+          "display": "line 1: 20, line 2: 44, line 3: 44, line 4: 44.",
+          "speak": "line one gives twenty, line two gives forty four, line three gives forty four, line four gives forty four."
+        },
+        {
+          "display": "Line 2 is the first that changes: 8a ÷ 4a is 2, so the bracket should be (3a + 2).",
+          "speak": "Line two is the first that changes. Eight a divided by four a is two, so the bracket should be three a plus two."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "x² + 16",
+          "speak": "x squared plus sixteen",
+          "expr": "x**2+16"
+        },
+        {
+          "display": "= x² + 4²",
+          "speak": "equals x squared plus four squared",
+          "expr": "x**2+4**2"
+        },
+        {
+          "display": "= (x + 4)(x − 4)",
+          "speak": "equals the bracket x plus four, times the bracket x minus four",
+          "expr": "(x+4)*(x-4)"
+        },
+        {
+          "display": "= x² − 16",
+          "speak": "equals x squared minus sixteen",
+          "expr": "x**2-16"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a factorisation stops being equal to the expression it started from."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: 17, line 2: 17, line 3: −15, line 4: −15.",
+          "speak": "With x equal to one, line one gives seventeen, line two gives seventeen, line three gives negative fifteen, line four gives negative fifteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: 17, line 2: 17, line 3: −15, line 4: −15.",
+          "speak": "line one gives seventeen, line two gives seventeen, line three gives negative fifteen, line four gives negative fifteen."
+        },
+        {
+          "display": "Line 3 is the first that changes: x² + 4² is a sum of squares, and (x + 4)(x − 4) gives a difference.",
+          "speak": "Line three is the first that changes. x squared plus four squared is a sum of two squares, but x plus four times x minus four gives a difference."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Each answer below equals 8x² + 12x. Which one is 8x² + 12x fully factorised?",
+        "speak": "Each answer below equals eight x squared plus twelve x. Which one is eight x squared plus twelve x fully factorised?"
+      },
+      "rationale": {
+        "display": "4x is the HCF of 8x² and 12x, so 4x(2x + 3) leaves no common factor in the bracket.",
+        "speak": "Four x is the highest common factor of eight x squared and twelve x, so four x times the bracket two x plus three leaves no common factor in the bracket."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4x(2x + 3)",
+          "speak": "four x times the bracket two x plus three",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "2x(4x + 6)",
+          "speak": "two x times the bracket four x plus six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took out a common factor that is not the highest; 4x + 6 still has a factor 2."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "4(2x² + 3x)",
+          "speak": "four times the bracket two x squared plus three x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took out the number but not the common letter x."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x(8x + 12)",
+          "speak": "x times the bracket eight x plus twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took out the letter but not the common number 4."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Tells a fully factorised expression from partly factorised ones that are equal to it, after a delay."
+      },
+      "hints": [
+        {
+          "display": "Look inside each bracket. Is there a factor left that divides both terms?",
+          "speak": "Look inside each bracket. Is there a factor left that divides both terms?"
+        },
+        {
+          "display": "The HCF of 8x² and 12x is 4x.",
+          "speak": "The highest common factor of eight x squared and twelve x is four x."
+        },
+        {
+          "display": "Only one answer has 4x outside the bracket.",
+          "speak": "Only one answer has four x outside the bracket."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look inside the bracket for a factor that still divides both terms.",
+          "speak": "Not quite. Look inside the bracket for a factor that still divides both terms."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "All four answers expand to 8x² + 12x.",
+          "speak": "All four answers expand to eight x squared plus twelve x."
+        },
+        {
+          "display": "HCF of 8x² and 12x = 4x, so the full answer is 4x(2x + 3).",
+          "speak": "The highest common factor is four x, so the full answer is four x times the bracket two x plus three."
+        },
+        {
+          "display": "In the others the bracket still has a common factor: 4x + 6 has 2, 2x² + 3x has x, 8x + 12 has 4.",
+          "speak": "In the others the bracket still has a common factor. Four x plus six has two. Two x squared plus three x has x. Eight x plus twelve has four."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Factorise 49 − 4y².",
+        "speak": "Factorise forty nine minus four y squared."
+      },
+      "variables": [
+        "y"
+      ],
+      "target": {
+        "display": "49 − 4y²",
+        "expression": "49-4*y**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "(7 + 2y)(7 − 2y)",
+          "speak": "the bracket seven plus two y, times the bracket seven minus two y",
+          "correct": true,
+          "expression": "(7+2*y)*(7-2*y)"
+        },
+        {
+          "id": "o2",
+          "display": "(2y + 7)(2y − 7)",
+          "speak": "the bracket two y plus seven, times the bracket two y minus seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the order of the squares, which gives 4y² − 49."
+          ],
+          "expression": "(2*y+7)*(2*y-7)"
+        },
+        {
+          "id": "o3",
+          "display": "(7 − 2y)²",
+          "speak": "the bracket seven minus two y, all squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote a² − b² as (a − b)²."
+          ],
+          "expression": "(7-2*y)**2"
+        },
+        {
+          "id": "o4",
+          "display": "(7 + 4y)(7 − 4y)",
+          "speak": "the bracket seven plus four y, times the bracket seven minus four y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used 4y in the brackets instead of the square root of 4y², which is 2y."
+          ],
+          "expression": "(7+4*y)*(7-4*y)"
+        }
+      ],
+      "require_form": "factorised",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Still factorises a difference of two squares, number first, after a delay."
+      },
+      "hints": [
+        {
+          "display": "Write each term as a square.",
+          "speak": "Write each term as a square."
+        },
+        {
+          "display": "49 = 7² and 4y² = (2y)².",
+          "speak": "Forty nine is seven squared, and four y squared is two y, all squared."
+        },
+        {
+          "display": "a = 7 and b = 2y, so the answer is (a + b)(a − b).",
+          "speak": "a is seven and b is two y, so the answer is a plus b, times a minus b."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with the question.",
+          "speak": "Not quite. Expand your answer and compare it with the question."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "49 − 4y² = 7² − (2y)²",
+          "speak": "Forty nine minus four y squared is seven squared minus two y, all squared."
+        },
+        {
+          "display": "= (7 + 2y)(7 − 2y)",
+          "speak": "The answer is the bracket seven plus two y, times the bracket seven minus two y."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A square compound in Owerri has sides of 53 m. A square building with sides of 47 m stands inside it. Find the area of the compound, in m², that the building does not cover.",
+        "speak": "A square compound in Owerri has sides of fifty three metres. A square building with sides of forty seven metres stands inside it. Find the area of the compound, in square metres, that the building does not cover."
+      },
+      "calculation": {
+        "expression": "a**2-b**2",
+        "quantities": {
+          "a": {
+            "value": "53",
+            "unit": "m"
+          },
+          "b": {
+            "value": "47",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "600",
+        "unit": "m²"
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Recognises a difference of two squares in an area problem and evaluates it quickly."
+      },
+      "hints": [
+        {
+          "display": "Uncovered area = area of compound − area of building.",
+          "speak": "The uncovered area is the area of the compound minus the area of the building."
+        },
+        {
+          "display": "That is 53² − 47², a difference of two squares.",
+          "speak": "That is fifty three squared minus forty seven squared, a difference of two squares."
+        },
+        {
+          "display": "(53 + 47)(53 − 47) = 100 × 6.",
+          "speak": "Work out fifty three plus forty seven, times fifty three minus forty seven, which is one hundred times six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Subtract the building's area from the compound's area, using a² − b² = (a + b)(a − b).",
+          "speak": "Not quite. Subtract the area of the building from the area of the compound, using a plus b times a minus b."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Area left = 53² − 47²",
+          "speak": "The area left is fifty three squared minus forty seven squared."
+        },
+        {
+          "display": "= (53 + 47)(53 − 47) = 100 × 6",
+          "speak": "This is one hundred times six."
+        },
+        {
+          "display": "= 600 m²",
+          "speak": "The answer is six hundred square metres."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "A rectangle has area (x² − 49) m² and length (x + 7) m. Its width is (x² − 49) ÷ (x + 7). Simplify this to find the width.",
+        "speak": "A rectangle has area x squared minus forty nine square metres, and length x plus seven metres. Its width is x squared minus forty nine, divided by x plus seven. Simplify this to find the width."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x² − 49) ÷ (x + 7)",
+        "expression": "(x**2-49)/(x+7)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x − 7",
+          "speak": "x minus seven",
+          "correct": true,
+          "expression": "x-7"
+        },
+        {
+          "id": "o2",
+          "display": "x + 7",
+          "speak": "x plus seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the length again instead of the other factor of x² − 49."
+          ],
+          "expression": "x+7"
+        },
+        {
+          "id": "o3",
+          "display": "x − 49",
+          "speak": "x minus forty nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only the x² term by x."
+          ],
+          "expression": "x-49"
+        },
+        {
+          "id": "o4",
+          "display": "x² − 7",
+          "speak": "x squared minus seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided only the number 49 by 7."
+          ],
+          "expression": "x**2-7"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses the difference of two squares to find a missing side from an area, in a new setting."
+      },
+      "hints": [
+        {
+          "display": "Factorise the area first.",
+          "speak": "Factorise the area first."
+        },
+        {
+          "display": "x² − 49 = (x + 7)(x − 7).",
+          "speak": "x squared minus forty nine is x plus seven, times x minus seven."
+        },
+        {
+          "display": "Area = length × width, and the length is (x + 7).",
+          "speak": "Area is length times width, and the length is x plus seven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Expand your answer and compare it with the question.",
+          "speak": "Not quite. Expand your answer and compare it with the question."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 49 = (x + 7)(x − 7)",
+          "speak": "x squared minus forty nine is x plus seven, times x minus seven."
+        },
+        {
+          "display": "(x + 7)(x − 7) ÷ (x + 7) = x − 7",
+          "speak": "Divide by x plus seven. The width is x minus seven metres."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Take out the HCF",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Factorise a difference of two squares",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Evaluate with a² − b²",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numbers_reverse",
+      "representation": "numbers_first",
+      "targets_scene": "sc_reverse",
+      "scene": {
+        "id": "sc_rp_numbers_reverse",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "With numbers: 3 × (10 + 4) = 30 + 12 = 42. Read it backwards: 30 + 12 = 3 × (10 + 4).",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try it with numbers. Three times the bracket ten plus four is thirty plus twelve, which is forty two."
+          },
+          {
+            "id": "s2",
+            "speak": "Now read it backwards. Thirty plus twelve: three goes into both, so it is three times the bracket ten plus four."
+          },
+          {
+            "id": "s3",
+            "speak": "Put x in place of ten and you get three x plus twelve equals three times the bracket x plus four. That backwards step is factorising."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "3 × (10 + 4) = 30 + 12 = 42",
+                "note": "expanding"
+              },
+              {
+                "id": "n1",
+                "display": "30 + 12 = 3 × (10 + 4)",
+                "note": "factorising"
+              },
+              {
+                "id": "n2",
+                "display": "3x + 12 = 3(x + 4)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "forty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "backwards"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "factorising"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_hcf",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_hcf",
+      "scene": {
+        "id": "sc_rp_walk_hcf",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Break each term into factors: 6x² = 2 × 3 × x × x, 12x = 2 × 2 × 3 × x. Common: 2 × 3 × x = 6x.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Break each term into its smallest factors. Six x squared is two times three times x times x."
+          },
+          {
+            "id": "s2",
+            "speak": "Twelve x is two times two times three times x."
+          },
+          {
+            "id": "s3",
+            "speak": "Circle the factors in both lists: one two, one three and one x. Multiply them: two times three times x is six x."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "h0",
+                "display": "6x² = 2 × 3 × x × x"
+              },
+              {
+                "id": "h1",
+                "display": "12x = 2 × 2 × 3 × x"
+              },
+              {
+                "id": "h2",
+                "display": "common: 2, 3, x"
+              },
+              {
+                "id": "h3",
+                "display": "HCF = 2 × 3 × x = 6x"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "h0",
+            "on_word": "smallest"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "h1",
+            "on_word": "Twelve"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "h2",
+            "on_word": "Circle"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "h3",
+            "on_word": "Multiply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_takeout",
+      "representation": "substitution_test",
+      "targets_scene": "sc_takeout",
+      "scene": {
+        "id": "sc_rp_sub_takeout",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O4"
+        ],
+        "caption": "Test with x = 1: 6x² + 12x = 18 and 6x(x + 2) = 18, but 6x(x + 12) = 78.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a test. Put x equals one into the question and into an answer."
+          },
+          {
+            "id": "s2",
+            "speak": "Six x squared plus twelve x gives six plus twelve, which is eighteen. Six x times the bracket x plus two gives six times three, also eighteen."
+          },
+          {
+            "id": "s3",
+            "speak": "Six x times the bracket x plus twelve gives six times thirteen, which is seventy eight. It does not match, so the twelve was not divided by six x."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "expr",
+                "label": "Expression"
+              },
+              {
+                "id": "val",
+                "label": "Value when x = 1"
+              }
+            ],
+            "rows": [
+              {
+                "id": "e1",
+                "cells": [
+                  "6x² + 12x",
+                  "6 + 12 = 18"
+                ]
+              },
+              {
+                "id": "e2",
+                "cells": [
+                  "6x(x + 2)",
+                  "6 × 3 = 18 ✓"
+                ]
+              },
+              {
+                "id": "e3",
+                "cells": [
+                  "6x(x + 12)",
+                  "6 × 13 = 78 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "val",
+            "on_word": "test"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "e1",
+            "on_word": "eighteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "e2",
+            "on_word": "also"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "e3",
+            "on_word": "seventy"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "strike",
+            "target": "e3",
+            "on_word": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_takeout",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_takeout",
+      "scene": {
+        "id": "sc_rp_walk_takeout",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "One division per term: 8y² ÷ 8y = y and 8y ÷ 8y = 1. So 8y² + 8y = 8y(y + 1).",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Do one division for each term, and write each result in the bracket."
+          },
+          {
+            "id": "s2",
+            "speak": "Eight y squared divided by eight y is y. Eight y divided by eight y is one, because anything divided by itself is one."
+          },
+          {
+            "id": "s3",
+            "speak": "The bracket must have two terms, because the question had two terms. So the answer is eight y times the bracket y plus one."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "v0",
+                "display": "8y² + 8y,  HCF = 8y"
+              },
+              {
+                "id": "v1",
+                "display": "8y² ÷ 8y = y"
+              },
+              {
+                "id": "v2",
+                "display": "8y ÷ 8y = 1",
+                "note": "not 0"
+              },
+              {
+                "id": "v3",
+                "display": "= 8y(y + 1)",
+                "note": "two terms in, two terms out"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v0",
+            "on_word": "division"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "v1",
+            "on_word": "squared"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "v2",
+            "on_word": "itself"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "v3",
+            "on_word": "answer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_fully",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_fully",
+      "scene": {
+        "id": "sc_rp_contrast_fully",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O4"
+        ],
+        "caption": "Three answers, all equal to 6x² + 12x. Only 6x(x + 2) has nothing common left inside.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here are three answers. Expand each one and you get six x squared plus twelve x every time. So they are all equal."
+          },
+          {
+            "id": "s2",
+            "speak": "Now look only inside the brackets. Three x squared plus six x still shares three x. Two x plus four still shares two."
+          },
+          {
+            "id": "s3",
+            "speak": "x plus two shares nothing. That one is fully factorised."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "ans",
+                "label": "Answer"
+              },
+              {
+                "id": "bracket",
+                "label": "Inside the bracket"
+              },
+              {
+                "id": "shares",
+                "label": "Still shares"
+              }
+            ],
+            "rows": [
+              {
+                "id": "a1",
+                "cells": [
+                  "2(3x² + 6x)",
+                  "3x² + 6x",
+                  "3x"
+                ]
+              },
+              {
+                "id": "a2",
+                "cells": [
+                  "3x(2x + 4)",
+                  "2x + 4",
+                  "2"
+                ]
+              },
+              {
+                "id": "a3",
+                "cells": [
+                  "6x(x + 2)",
+                  "x + 2",
+                  "nothing ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "ans",
+            "on_word": "three"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "bracket",
+            "on_word": "inside"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "a1",
+            "on_word": "shares"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "a2",
+            "on_word": "still"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "a3",
+            "on_word": "nothing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_dots",
+      "representation": "numbers_first",
+      "targets_scene": "sc_dots",
+      "scene": {
+        "id": "sc_rp_numbers_dots",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "10² − 4² = 100 − 16 = 84, and (10 + 4)(10 − 4) = 14 × 6 = 84. But (10 − 4)² = 36.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try numbers. Ten squared minus four squared is one hundred minus sixteen, which is eighty four."
+          },
+          {
+            "id": "s2",
+            "speak": "Ten plus four is fourteen, and ten minus four is six. Fourteen times six is eighty four. It matches."
+          },
+          {
+            "id": "s3",
+            "speak": "Ten minus four, all squared, is six squared, which is thirty six. It does not match. So a squared minus b squared is not a minus b, all squared."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "10² − 4² = 100 − 16 = 84"
+              },
+              {
+                "id": "n1",
+                "display": "(10 + 4)(10 − 4) = 14 × 6 = 84 ✓"
+              },
+              {
+                "id": "n2",
+                "display": "(10 − 4)² = 6² = 36 ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "eighty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "matches"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "n2",
+            "on_word": "not"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_diagram_dots",
+      "representation": "diagram",
+      "targets_scene": "sc_dots",
+      "scene": {
+        "id": "sc_rp_diagram_dots",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "10 by 10 square minus a 4 by 4 corner leaves 84. Moving the top strip makes a 14 by 6 rectangle.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with a square of side ten. Cut a square of side four from one corner. The shape left has area ten squared minus four squared."
+          },
+          {
+            "id": "s2",
+            "speak": "Cut the shape along the dashed line. The bottom piece is ten by six. The top strip is six by four."
+          },
+          {
+            "id": "s3",
+            "speak": "Turn the strip and put it beside the bottom piece. Now you have one rectangle, ten plus four long and ten minus four wide. Fourteen times six is eighty four."
+          }
+        ],
+        "visual": {
+          "template": "geometric_figure",
+          "params": {
+            "points": {
+              "A": [
+                0,
+                0
+              ],
+              "B": [
+                10,
+                0
+              ],
+              "G": [
+                10,
+                6
+              ],
+              "F": [
+                6,
+                6
+              ],
+              "E": [
+                6,
+                10
+              ],
+              "D": [
+                0,
+                10
+              ],
+              "H": [
+                0,
+                6
+              ]
+            },
+            "segments": [
+              {
+                "id": "AB",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "BG",
+                "from": "B",
+                "to": "G"
+              },
+              {
+                "id": "GF",
+                "from": "G",
+                "to": "F"
+              },
+              {
+                "id": "FE",
+                "from": "F",
+                "to": "E"
+              },
+              {
+                "id": "ED",
+                "from": "E",
+                "to": "D"
+              },
+              {
+                "id": "DA",
+                "from": "D",
+                "to": "A"
+              },
+              {
+                "id": "HF",
+                "from": "H",
+                "to": "F"
+              }
+            ],
+            "lengths": [
+              {
+                "id": "lAB",
+                "segment": "AB",
+                "value": "10",
+                "label": "10"
+              },
+              {
+                "id": "lBG",
+                "segment": "BG",
+                "value": "6",
+                "label": "6"
+              },
+              {
+                "id": "lGF",
+                "segment": "GF",
+                "value": "4",
+                "label": "4"
+              },
+              {
+                "id": "lFE",
+                "segment": "FE",
+                "value": "4",
+                "label": "4"
+              },
+              {
+                "id": "lED",
+                "segment": "ED",
+                "value": "6",
+                "label": "6"
+              },
+              {
+                "id": "lDA",
+                "segment": "DA",
+                "value": "10",
+                "label": "10"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "lAB",
+            "on_word": "ten"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "lGF",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "HF",
+            "on_word": "dashed"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "lBG",
+            "on_word": "bottom"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "lED",
+            "on_word": "Turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_spot",
+      "representation": "substitution_test",
+      "targets_scene": "sc_dots_spot",
+      "scene": {
+        "id": "sc_rp_sub_spot",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O4"
+        ],
+        "caption": "Test with x = 1: x² + 9 = 10 but (x + 3)(x − 3) = −8. And 9x² − 4 = 5 = (3x + 2)(3x − 2).",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the pattern with x equals one. x squared plus nine gives ten. x plus three times x minus three gives four times negative two, which is negative eight."
+          },
+          {
+            "id": "s2",
+            "speak": "They do not match, so a sum of two squares does not factorise this way."
+          },
+          {
+            "id": "s3",
+            "speak": "Nine x squared minus four gives five. Three x plus two times three x minus two gives five times one, also five. That one is a true difference of two squares."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "expr",
+                "label": "Expression"
+              },
+              {
+                "id": "val",
+                "label": "Value when x = 1"
+              }
+            ],
+            "rows": [
+              {
+                "id": "e1",
+                "cells": [
+                  "x² + 9",
+                  "10"
+                ]
+              },
+              {
+                "id": "e2",
+                "cells": [
+                  "(x + 3)(x − 3)",
+                  "4 × (−2) = −8 ✗"
+                ]
+              },
+              {
+                "id": "e3",
+                "cells": [
+                  "9x² − 4",
+                  "5"
+                ]
+              },
+              {
+                "id": "e4",
+                "cells": [
+                  "(3x + 2)(3x − 2)",
+                  "5 × 1 = 5 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "e1",
+            "on_word": "ten"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "e2",
+            "on_word": "eight"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "strike",
+            "target": "e2",
+            "on_word": "match"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "e3",
+            "on_word": "Nine"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "e4",
+            "on_word": "also"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_numbers",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_numbers",
+      "scene": {
+        "id": "sc_rp_walk_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "85² − 15² the long way: 7225 − 225 = 7000. The short way: 100 × 70 = 7000.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work out eighty five squared minus fifteen squared two ways."
+          },
+          {
+            "id": "s2",
+            "speak": "The long way: eighty five squared is seven thousand two hundred and twenty five, and fifteen squared is two hundred and twenty five. The difference is seven thousand."
+          },
+          {
+            "id": "s3",
+            "speak": "The short way: eighty five plus fifteen is one hundred, and eighty five minus fifteen is seventy. One hundred times seventy is seven thousand."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "l0",
+                "display": "85² − 15²"
+              },
+              {
+                "id": "l1",
+                "display": "long: 7225 − 225 = 7000"
+              },
+              {
+                "id": "l2",
+                "display": "short: (85 + 15)(85 − 15) = 100 × 70 = 7000"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "l0",
+            "on_word": "ways"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "l1",
+            "on_word": "long"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "l2",
+            "on_word": "short"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_worked",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_contrast_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "3x² − 75: take out 3 first, then x² − 25 is two squares. Without that step, 3x² is not a square.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two ways to start three x squared minus seventy five."
+          },
+          {
+            "id": "s2",
+            "speak": "If you look for squares straight away, you get stuck. Three x squared is not a perfect square, and neither is seventy five."
+          },
+          {
+            "id": "s3",
+            "speak": "If you take out the common factor three first, the bracket is x squared minus twenty five. Both of those are squares, so the pattern works."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "way",
+                "label": "Start"
+              },
+              {
+                "id": "bracket",
+                "label": "What is left"
+              },
+              {
+                "id": "ok",
+                "label": "Two squares?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "w1",
+                "cells": [
+                  "look for squares first",
+                  "3x² − 75",
+                  "No"
+                ]
+              },
+              {
+                "id": "w2",
+                "cells": [
+                  "take out 3 first",
+                  "3(x² − 25)",
+                  "Yes: x², 5²"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "way",
+            "on_word": "Compare"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "w1",
+            "on_word": "stuck"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "w2",
+            "on_word": "first"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "ok",
+            "on_word": "squares"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.partial_common_factor",
+      "description": "Taking out a common factor that is not the highest, so the bracket still has a common factor, for example 8x² + 12x = 2x(4x + 6).",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG v0.6 lists no misconception for this KC; needs human review"
+    },
+    {
+      "id": "misc.hcf_term_left_empty",
+      "description": "Leaving nothing, or 0, in the bracket for a term equal to the common factor, for example 8y² + 8y = 8y(y).",
+      "status": "candidate",
+      "source": "authoring hypothesis; not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.difference_of_squares_as_square",
+      "description": "Writing a² − b² as (a − b)², for example x² − 9 = (x − 3)². Related to the accepted misc.binomial_expansion_freshman of kc.algebraic_expressions.",
+      "status": "candidate",
+      "source": "authoring hypothesis; not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.sum_of_squares_factorised",
+      "description": "Factorising a sum of two squares as if it were a difference, for example x² + 16 = (x + 4)(x − 4).",
+      "status": "candidate",
+      "source": "authoring hypothesis; not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.square_root_of_coefficient_missed",
+      "description": "Using the coefficient itself instead of its square root in the brackets, for example 9x² − 16 = (9x + 4)(9x − 4).",
+      "status": "candidate",
+      "source": "authoring hypothesis; not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy equivalence and factorised form of every expression key and distractor, first wrong step of every step list, exact values and error_expressions of every numeric option, units and geometric figure scale",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG KC table, coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "The CDG lists no misconception for this KC. All five misconceptions (partial_common_factor, hcf_term_left_empty, difference_of_squares_as_square, sum_of_squares_factorised, square_root_of_coefficient_missed) are author candidates and need human review.",
+      "Not taught here (grouping): factorising four terms by grouping, and a bracket as the common factor, such as x(a + b) + 2(a + b) = (a + b)(x + 2). The coverage matrix lists grouping beside this topic; proposed as a short follow-up lesson or a CDG decision on which KC owns it.",
+      "Not taught here: a negative common factor such as −3x − 6 = −3(x + 2); repeated difference of squares such as x⁴ − 16; perfect-square and other trinomials (kc.factorisation_quadratic_trinomial); sums and differences of cubes (kc.cubes_and_expansion_factorisation); cancelling in algebraic fractions (kc.algebraic_fractions).",
+      "A partly factorised answer such as 2x(4x + 6) is algebraically equal to the question, so expression_equivalence cannot use it as a distractor. Full versus partial factorisation is taught in sc_fully and checked only by the choose_option item q_r1 (a REVIEW item). A contract field such as require_form: fully_factorised would let the validator check this.",
+      "Only one prereq_detour fits the schema. Both probes detour to kc.algebraic_expressions, whose own probe covers signed-integer arithmetic (kc.integer_arithmetic).",
+      "step_error_spotting has no options, so hypotheses for picking the wrong line cannot be logged per answer. q_r3 is a typed numeric_answer, so its likely slips (36, 12, 5018) are not logged with possible_interpretations.",
+      "Slot C uses choose_value with no unit (pure numbers). The validator proves the values, but the app must show plain numbers without a unit.",
+      "q_r4 (rectangle width) is algebraic division; the walkthrough cancels (x + 7), which is valid only for x ≠ −7. A side length makes x + 7 positive, so this is safe in context, but a reviewer should confirm the wording.",
+      "rp_diagram_dots uses geometric_figure for an L-shape and describes moving a strip; the template draws one static figure, so the rearranged 14 by 6 rectangle is described in narration only. An animation or second figure would show it better.",
+      "sc_hcf and the other table visuals use the table template; cues can target rows and columns only, not single cells.",
+      "The predictions on sc_reverse and sc_dots have no evidence block; the app logs them as productive_challenge.",
+      "No dependency_application retention item yet: it needs a linked downstream lesson (for example kc.factorisation_quadratic_trinomial or kc.algebraic_fractions).",
+      "TTS: single letters (a, b, p, q, x, y, m) and 'H C F' need lexicon entries; phrases such as 'all squared' and 'times the bracket' need a listening check.",
+      "Diagram templates (table, symbolic_steps, text_card, comparison_pair, geometric_figure) must be implemented and reviewed in the app; symbolic_steps must render x², arrows and the ✓ and ✗ marks.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}

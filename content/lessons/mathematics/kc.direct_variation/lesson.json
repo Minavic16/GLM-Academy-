@@ -1,0 +1,4528 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Direct variation",
+  "lesson_id": "lesson.direct_variation",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.direct_variation",
+  "prerequisite_kcs": [
+    "kc.linear_equations_one_var",
+    "kc.ratio_proportion_rate"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Direct variation, J,W, covered)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 4 primary items of 176; WAEC: 0 of 32 sub-part items)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain that y varies directly as x (y ∝ x) when y ÷ x is the same number k for every pair of values, and use this to decide whether a table shows direct variation.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Find the constant k from one pair of values, write the equation of variation y = kx, and use it to find a missing value of y or of x.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Use y ∝ x² (y = kx²) to find k and a missing value.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in someone else's direct-variation working.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a petrol pump",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_constant"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "The rule y = kx",
+        "scene_ids": [
+          "sc_equation",
+          "sc_find_k",
+          "sc_use",
+          "sc_not_every"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Limits, squares and an example",
+        "scene_ids": [
+          "sc_deanchor",
+          "sc_square",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.linear_equations_one_var",
+      "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.ratio_proportion_rate; see qa.outstanding_issues)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: y varies directly as x. When x = 2, y = 10. When x = 4, is y 12, 20 or 40?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a new phrase: y varies directly as x. You will soon see exactly what it means."
+        },
+        {
+          "id": "s2",
+          "speak": "When x is two, y is ten. Now x goes up to four. Is y twelve, twenty or forty? Make a guess."
+        },
+        {
+          "id": "s3",
+          "speak": "Keep your guess. The next scenes will show you how to decide."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Predict",
+          "lines": [
+            "y varies directly as x",
+            "x = 2 → y = 10",
+            "x = 4 → y = 12, 20 or 40?"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "varies"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "ten"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "guess"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "line3",
+          "on_word": "Keep"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "When x = 4, is y 12, 20 or 40?",
+          "speak": "When x is four, is y twelve, twenty or forty?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Petrol at ₦1000 per litre: 2 litres cost ₦2000, 5 litres cost ₦5000. Naira ÷ litres is always 1000.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture a filling station that sells petrol at one thousand naira per litre. The pump shows two numbers together: the litres and the naira."
+        },
+        {
+          "id": "s2",
+          "speak": "Two litres cost two thousand naira. Five litres cost five thousand naira. Ten litres cost ten thousand naira. Zero litres cost zero naira."
+        },
+        {
+          "id": "s3",
+          "speak": "Double the litres and the cost doubles. For every sale, naira divided by litres gives one thousand."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "litres",
+              "label": "Litres"
+            },
+            {
+              "id": "naira",
+              "label": "Cost (₦)"
+            },
+            {
+              "id": "rate",
+              "label": "Cost ÷ litres"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r0",
+              "cells": [
+                "0",
+                "0",
+                "no sale"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "2",
+                "2000",
+                "1000"
+              ]
+            },
+            {
+              "id": "r5",
+              "cells": [
+                "5",
+                "5000",
+                "1000"
+              ]
+            },
+            {
+              "id": "r10",
+              "cells": [
+                "10",
+                "10000",
+                "1000"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "litres",
+          "on_word": "litres"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r5",
+          "on_word": "Five"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "r10",
+          "on_word": "Ten"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "r0",
+          "on_word": "Zero"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "rate",
+          "on_word": "divided"
+        }
+      ]
+    },
+    {
+      "id": "sc_constant",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "y varies directly as x when y ÷ x is the same for every pair. 10 ÷ 2 = 5, so x = 4 gives y = 20.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "In mathematics we say y varies directly as x when y divided by x gives the same number for every pair of values."
+        },
+        {
+          "id": "s2",
+          "speak": "Back to your guess. When x is two, y is ten, and ten divided by two is five. So y is five times x every time."
+        },
+        {
+          "id": "s3",
+          "speak": "When x is four, y is twenty, not twelve. Twenty divided by four is also five. So for any two pairs, y over x on one pair equals y over x on the other."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "x",
+              "label": "x"
+            },
+            {
+              "id": "y",
+              "label": "y"
+            },
+            {
+              "id": "ratio",
+              "label": "y ÷ x"
+            }
+          ],
+          "rows": [
+            {
+              "id": "p1",
+              "cells": [
+                "2",
+                "10",
+                "5"
+              ]
+            },
+            {
+              "id": "p2",
+              "cells": [
+                "4",
+                "20",
+                "5"
+              ]
+            },
+            {
+              "id": "p3",
+              "cells": [
+                "6",
+                "30",
+                "5"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "ratio",
+          "on_word": "divided"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "p1",
+          "on_word": "ten"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "p2",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "p3",
+          "on_word": "pairs"
+        }
+      ]
+    },
+    {
+      "id": "sc_equation",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "If y ÷ x is always k, then y = kx. k is the constant of variation. We write y ∝ x.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Call that fixed number k. If y divided by x is always k, multiply both sides by x. Then y equals k x."
+        },
+        {
+          "id": "s2",
+          "speak": "The number k is called the constant of variation. In the table, k is five, so y equals five x."
+        },
+        {
+          "id": "s3",
+          "speak": "We write y varies directly as x with the sign on the screen. It always means y equals k x for some fixed k."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "e0",
+              "display": "y ÷ x = k"
+            },
+            {
+              "id": "e1",
+              "display": "y = kx",
+              "note": "× x on both sides"
+            },
+            {
+              "id": "e2",
+              "display": "k = 5: y = 5x"
+            },
+            {
+              "id": "e3",
+              "display": "y ∝ x means y = kx"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "e0",
+          "on_word": "Call"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "e1",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "e2",
+          "on_word": "five"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "e3",
+          "on_word": "sign"
+        }
+      ]
+    },
+    {
+      "id": "sc_find_k",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "One pair of values gives k. y = 18 when x = 3, so 18 = 3k, k = 6, and y = 6x.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To use direct variation, first find k. One pair of values is enough. Suppose y is eighteen when x is three."
+        },
+        {
+          "id": "s2",
+          "speak": "Put the pair into y equals k x: eighteen equals three k. Divide both sides by three: k equals six."
+        },
+        {
+          "id": "s3",
+          "speak": "Now write the equation of variation: y equals six x. It works for every pair in this relationship."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "y = kx"
+            },
+            {
+              "id": "f1",
+              "display": "18 = 3k",
+              "note": "put in y = 18, x = 3"
+            },
+            {
+              "id": "f2",
+              "display": "k = 6",
+              "note": "÷ 3"
+            },
+            {
+              "id": "f3",
+              "display": "y = 6x"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f0",
+          "on_word": "find"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f1",
+          "on_word": "eighteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "f2",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "f3",
+          "on_word": "equation"
+        }
+      ]
+    },
+    {
+      "id": "sc_use",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Use y = 6x both ways. When x = 7, y = 42. When y = 15, 6x = 15, so x = 2.5.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "With y equals six x you can find any missing value. To find y, put in x. When x is seven, y is six times seven, which is forty two."
+        },
+        {
+          "id": "s2",
+          "speak": "To find x, put in y and solve. When y is fifteen, six x equals fifteen. Divide both sides by six: x is two point five."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "u0",
+              "display": "y = 6x"
+            },
+            {
+              "id": "u1",
+              "display": "x = 7: y = 6 × 7 = 42"
+            },
+            {
+              "id": "u2",
+              "display": "y = 15: 6x = 15"
+            },
+            {
+              "id": "u3",
+              "display": "x = 15 ÷ 6 = 2.5",
+              "note": "÷ 6"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "u0",
+          "on_word": "missing"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "u1",
+          "on_word": "seven"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "u2",
+          "on_word": "fifteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "u3",
+          "on_word": "Divide"
+        }
+      ]
+    },
+    {
+      "id": "sc_not_every",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Growing together is not enough. Taxi: ₦500 plus ₦200 per km. 1 km costs ₦700, 2 km ₦900. Fare ÷ km changes.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Be careful. Two amounts can grow together without varying directly. A taxi charges five hundred naira to start, plus two hundred naira for each kilometre."
+        },
+        {
+          "id": "s2",
+          "speak": "One kilometre costs seven hundred naira. Two kilometres cost nine hundred naira. The fare grows, but it does not double when the distance doubles."
+        },
+        {
+          "id": "s3",
+          "speak": "Fare divided by kilometres is seven hundred, then four hundred and fifty. It changes, so this is not direct variation. Always test y divided by x."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "km",
+              "label": "Distance (km)"
+            },
+            {
+              "id": "fare",
+              "label": "Fare (₦)"
+            },
+            {
+              "id": "rate",
+              "label": "Fare ÷ km"
+            }
+          ],
+          "rows": [
+            {
+              "id": "t1",
+              "cells": [
+                "1",
+                "700",
+                "700"
+              ]
+            },
+            {
+              "id": "t2",
+              "cells": [
+                "2",
+                "900",
+                "450"
+              ]
+            },
+            {
+              "id": "t4",
+              "cells": [
+                "4",
+                "1300",
+                "325"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "km",
+          "on_word": "taxi"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t1",
+          "on_word": "One"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "rate",
+          "on_word": "divided"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "t4",
+          "on_word": "changes"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The pump sells only positive amounts, and its price changes. In variation, x, y and k can be negative or fractions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The petrol pump helped us see the idea, but it has limits. The pump only sells positive amounts, and the price per litre changes from month to month."
+        },
+        {
+          "id": "s2",
+          "speak": "In direct variation, x and y can be negative or fractions, and k can be negative or a fraction too. k stays fixed for one relationship only."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the pump: y divided by x is the same for every pair."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the pump picture stops",
+          "lines": [
+            "Pump: positive amounts only; price changes over time",
+            "Variation: x, y and k can be negative or fractions",
+            "Keep the rule: y ÷ x is the same for every pair"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "limits"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "negative"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "line3",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_square",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "y ∝ x² means y = kx². y = 12 when x = 2, so 12 = 4k and k = 3. When x = 5, y = 3 × 25 = 75.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes y varies directly as the square of x. Then y divided by x squared is fixed, so y equals k x squared."
+        },
+        {
+          "id": "s2",
+          "speak": "Suppose y is twelve when x is two. Two squared is four, so twelve equals four k, and k is three."
+        },
+        {
+          "id": "s3",
+          "speak": "When x is five, square it first: five squared is twenty five. Then y is three times twenty five, which is seventy five."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "q0",
+              "display": "y = kx²"
+            },
+            {
+              "id": "q1",
+              "display": "12 = k × 2² = 4k"
+            },
+            {
+              "id": "q2",
+              "display": "k = 3",
+              "note": "÷ 4"
+            },
+            {
+              "id": "q3",
+              "display": "x = 5: y = 3 × 5² = 3 × 25 = 75"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "q0",
+          "on_word": "square"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "q1",
+          "on_word": "four"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "q2",
+          "on_word": "three"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "q3",
+          "on_word": "seventy"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Worked: P ∝ Q, P = 20 when Q = 8. 20 = 8k, k = 2.5, P = 2.5Q. When Q = 14, P = 35.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a full example. P varies directly as Q, and P is twenty when Q is eight. Find P when Q is fourteen."
+        },
+        {
+          "id": "s2",
+          "speak": "Write P equals k Q. Put in the pair: twenty equals eight k. Divide both sides by eight, as in the warm-up: k is two point five."
+        },
+        {
+          "id": "s3",
+          "speak": "So P equals two point five Q. When Q is fourteen, P is two point five times fourteen, which is thirty five."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: thirty five divided by fourteen is two point five, the same k."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "P = kQ"
+            },
+            {
+              "id": "w1",
+              "display": "20 = 8k",
+              "note": "put in P = 20, Q = 8"
+            },
+            {
+              "id": "w2",
+              "display": "k = 20 ÷ 8 = 2.5",
+              "note": "÷ 8, like 4k = 30 in the warm-up"
+            },
+            {
+              "id": "w3",
+              "display": "P = 2.5Q"
+            },
+            {
+              "id": "w4",
+              "display": "Q = 14: P = 2.5 × 14 = 35"
+            },
+            {
+              "id": "w5",
+              "display": "Check: 35 ÷ 14 = 2.5 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "example"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "pair"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "equals"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "fourteen"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "w5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: the first steps are done. Choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps, up to the equation of variation. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "Put the new value into the equation. If x is squared, square it first."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "21 = 3k, so k = 7"
+            },
+            {
+              "id": "f1",
+              "display": "y = 7x"
+            },
+            {
+              "id": "f2",
+              "display": "x = 8: y = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "equation"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "y ÷ x is the same for every pair. y = kx. One pair gives k. For y ∝ x², use y = kx².",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: y varies directly as x when y divided by x is the same for every pair. Two: then y equals k x."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: one pair of values gives k. Four: if y varies as the square of x, use y equals k x squared."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "y ÷ x is the same for every pair",
+            "y = kx",
+            "One pair gives k",
+            "y ∝ x²: y = kx²"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 4k = 30.",
+        "speak": "Solve four k equals thirty."
+      },
+      "variables": [
+        "k"
+      ],
+      "equations": [
+        {
+          "display": "4k = 30",
+          "lhs": "4*k",
+          "rhs": "30"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "k = 15/2",
+          "speak": "k equals fifteen over two",
+          "correct": true,
+          "solutions": [
+            {
+              "k": "15/2"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "k = 120",
+          "speak": "k equals one hundred and twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied 30 by 4 instead of dividing."
+          ],
+          "solutions": [
+            {
+              "k": "120"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "k = 26",
+          "speak": "k equals twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 4 away from 30 instead of dividing."
+          ],
+          "solutions": [
+            {
+              "k": "26"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "k = 2/15",
+          "speak": "k equals two over fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 4 by 30, the wrong way round."
+          ],
+          "solutions": [
+            {
+              "k": "2/15"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a one-step equation ak = b whose answer is not a whole number."
+      },
+      "hints": [
+        {
+          "display": "What is being done to k?",
+          "speak": "What is being done to k?"
+        },
+        {
+          "display": "k is multiplied by 4. Undo that.",
+          "speak": "k is multiplied by four. Undo that."
+        },
+        {
+          "display": "Divide both sides by 4.",
+          "speak": "Divide both sides by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Undo the multiplication on k.",
+          "speak": "Not quite. Undo the multiplication on k."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4k = 30",
+          "speak": "Four k equals thirty."
+        },
+        {
+          "display": "Divide both sides by 4: k = 30/4 = 15/2, which is 7.5.",
+          "speak": "Divide both sides by four. k equals thirty over four, which is fifteen over two, or seven point five."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "3 loaves of bread cost ₦1800. At the same price each, what do 5 loaves cost?",
+        "speak": "Three loaves of bread cost one thousand eight hundred naira. At the same price each, what do five loaves cost?"
+      },
+      "calculation": {
+        "expression": "C/n*m",
+        "quantities": {
+          "C": {
+            "value": "1800",
+            "unit": ""
+          },
+          "n": {
+            "value": "3",
+            "unit": ""
+          },
+          "m": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "3000",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "₦3000",
+          "speak": "three thousand naira",
+          "correct": true,
+          "value": "3000"
+        },
+        {
+          "id": "b",
+          "display": "₦600",
+          "speak": "six hundred naira",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the cost of 1 loaf and stopped."
+          ],
+          "value": "600",
+          "error_expression": "C/n"
+        },
+        {
+          "id": "c",
+          "display": "₦9000",
+          "speak": "nine thousand naira",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the cost of 3 loaves by 5."
+          ],
+          "value": "9000",
+          "error_expression": "C*m"
+        },
+        {
+          "id": "d",
+          "display": "₦1080",
+          "speak": "one thousand and eighty naira",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled by 3/5 instead of 5/3, the wrong way round."
+          ],
+          "value": "1080",
+          "error_expression": "C*n/m"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the cost of one unit to scale a price (unitary method)."
+      },
+      "hints": [
+        {
+          "display": "Find the cost of 1 loaf first.",
+          "speak": "Find the cost of one loaf first."
+        },
+        {
+          "display": "₦1800 ÷ 3 = ₦600 for 1 loaf.",
+          "speak": "One thousand eight hundred naira divided by three is six hundred naira for one loaf."
+        },
+        {
+          "display": "Now multiply ₦600 by 5.",
+          "speak": "Now multiply six hundred naira by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the cost of one loaf first.",
+          "speak": "Not quite. Find the cost of one loaf first."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1 loaf costs ₦1800 ÷ 3 = ₦600.",
+          "speak": "One loaf costs one thousand eight hundred divided by three, which is six hundred naira."
+        },
+        {
+          "display": "5 loaves cost ₦600 × 5 = ₦3000.",
+          "speak": "Five loaves cost six hundred times five, which is three thousand naira."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as x, and y = 21 when x = 3. Working: 21 = 3k, so k = 7 and y = 7x. Find y when x = 8.",
+        "speak": "y varies directly as x, and y is twenty one when x is three. Working: twenty one equals three k, so k is seven and y equals seven x. Find y when x is eight."
+      },
+      "calculation": {
+        "expression": "a/b*c",
+        "quantities": {
+          "a": {
+            "value": "21",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "56",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "56",
+          "speak": "fifty six",
+          "correct": true,
+          "value": "56"
+        },
+        {
+          "id": "o2",
+          "display": "15",
+          "speak": "fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added k and the new x instead of multiplying."
+          ],
+          "value": "15",
+          "error_expression": "a/b+c"
+        },
+        {
+          "id": "o3",
+          "display": "26",
+          "speak": "twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the change in x, 5, to y."
+          ],
+          "value": "26",
+          "error_expression": "a+(c-b)"
+        },
+        {
+          "id": "o4",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k and stopped."
+          ],
+          "value": "7",
+          "error_expression": "a/b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes the last step of a direct-variation problem by putting the new x into y = kx."
+      },
+      "hints": [
+        {
+          "display": "The last line uses y = 7x.",
+          "speak": "The last line uses y equals seven x."
+        },
+        {
+          "display": "Put x = 8 into y = 7x.",
+          "speak": "Put x equals eight into y equals seven x."
+        },
+        {
+          "display": "Work out 7 × 8.",
+          "speak": "Work out seven times eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 7x, so when x = 8, y = 7 × 8 = 56.",
+          "speak": "y equals seven x, so when x is eight, y is seven times eight, which is fifty six."
+        },
+        {
+          "display": "Check: 56 ÷ 8 = 7, the same k.",
+          "speak": "Check: fifty six divided by eight is seven, the same k."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as the square of x, and y = 18 when x = 3. Working: 18 = 9k, so k = 2 and y = 2x². Find y when x = 4.",
+        "speak": "y varies directly as the square of x, and y is eighteen when x is three. Working: eighteen equals nine k, so k is two and y equals two x squared. Find y when x is four."
+      },
+      "calculation": {
+        "expression": "a/b**2*c**2",
+        "quantities": {
+          "a": {
+            "value": "18",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "32",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "32",
+          "speak": "thirty two",
+          "correct": true,
+          "value": "32"
+        },
+        {
+          "id": "o2",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: forgot the square and worked out 2 × 4."
+          ],
+          "value": "8",
+          "error_expression": "a/b**2*c"
+        },
+        {
+          "id": "o3",
+          "display": "64",
+          "speak": "sixty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 2 × 4 instead of squaring 4 only."
+          ],
+          "value": "64",
+          "error_expression": "(a/b**2*c)**2"
+        },
+        {
+          "id": "o4",
+          "display": "24",
+          "speak": "twenty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = kx, as if y varied directly as x."
+          ],
+          "value": "24",
+          "error_expression": "a/b*c"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes the last step of a y ∝ x² problem, squaring the new x before multiplying by k."
+      },
+      "hints": [
+        {
+          "display": "The last line uses y = 2x².",
+          "speak": "The last line uses y equals two x squared."
+        },
+        {
+          "display": "Square 4 first.",
+          "speak": "Square four first."
+        },
+        {
+          "display": "4² = 16, then work out 2 × 16.",
+          "speak": "Four squared is sixteen. Then work out two times sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the new x first, then multiply by k.",
+          "speak": "Not quite. Square the new x first, then multiply by k."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 4: x² = 16, so y = 2 × 16 = 32.",
+          "speak": "When x is four, x squared is sixteen, so y is two times sixteen, which is thirty two."
+        },
+        {
+          "display": "Check: 32 ÷ 16 = 2, the same k.",
+          "speak": "Check: thirty two divided by sixteen is two, the same k."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as x, and y = 12 when x = 4. Find y when x = 10.",
+        "speak": "y varies directly as x, and y is twelve when x is four. Find y when x is ten."
+      },
+      "calculation": {
+        "expression": "a/b*c",
+        "quantities": {
+          "a": {
+            "value": "12",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          },
+          "c": {
+            "value": "10",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "30",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "30",
+          "speak": "thirty",
+          "correct": true,
+          "value": "30"
+        },
+        {
+          "id": "o2",
+          "display": "18",
+          "speak": "eighteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the change in x, 6, to y instead of multiplying."
+          ],
+          "value": "18",
+          "error_expression": "a+(c-b)"
+        },
+        {
+          "id": "o3",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k and stopped."
+          ],
+          "value": "3",
+          "error_expression": "a/b"
+        },
+        {
+          "id": "o4",
+          "display": "4.8",
+          "speak": "four point eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled y by 4/10 instead of 10/4, the wrong way round."
+          ],
+          "value": "4.8",
+          "error_expression": "a*b/c"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds k from one pair, writes y = kx and uses it for a new x, without adding differences."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx and put in the pair you know.",
+          "speak": "Write y equals k x and put in the pair you know."
+        },
+        {
+          "display": "12 = 4k, so k = 3.",
+          "speak": "Twelve equals four k, so k is three."
+        },
+        {
+          "display": "Now work out 3 × 10.",
+          "speak": "Now work out three times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx and 12 = 4k, so k = 3.",
+          "speak": "y equals k x, and twelve equals four k, so k is three."
+        },
+        {
+          "display": "y = 3x. When x = 10, y = 3 × 10 = 30.",
+          "speak": "y equals three x. When x is ten, y is three times ten, which is thirty."
+        },
+        {
+          "display": "Check: 30 ÷ 10 = 3.",
+          "speak": "Check: thirty divided by ten is three."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as x, and y = 35 when x = 5. Find y when x = 10.",
+        "speak": "y varies directly as x, and y is thirty five when x is five. Find y when x is ten."
+      },
+      "calculation": {
+        "expression": "a/b*c",
+        "quantities": {
+          "a": {
+            "value": "35",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          },
+          "c": {
+            "value": "10",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "70",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "70",
+          "speak": "seventy",
+          "correct": true,
+          "value": "70"
+        },
+        {
+          "id": "o2",
+          "display": "40",
+          "speak": "forty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the change in x, 5, to y instead of multiplying."
+          ],
+          "value": "40",
+          "error_expression": "a+(c-b)"
+        },
+        {
+          "id": "o3",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k and stopped."
+          ],
+          "value": "7",
+          "error_expression": "a/b"
+        },
+        {
+          "id": "o4",
+          "display": "17.5",
+          "speak": "seventeen point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled y by 5/10 instead of 10/5, the wrong way round."
+          ],
+          "value": "17.5",
+          "error_expression": "a*b/c"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds k from one pair, writes y = kx and uses it for a new x, without adding differences."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx and put in the pair you know.",
+          "speak": "Write y equals k x and put in the pair you know."
+        },
+        {
+          "display": "35 = 5k, so k = 7.",
+          "speak": "Thirty five equals five k, so k is seven."
+        },
+        {
+          "display": "Now work out 7 × 10.",
+          "speak": "Now work out seven times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx and 35 = 5k, so k = 7.",
+          "speak": "y equals k x, and thirty five equals five k, so k is seven."
+        },
+        {
+          "display": "y = 7x. When x = 10, y = 7 × 10 = 70.",
+          "speak": "y equals seven x. When x is ten, y is seven times ten, which is seventy."
+        },
+        {
+          "display": "Check: 70 ÷ 10 = 7.",
+          "speak": "Check: seventy divided by ten is seven."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as x, and y = 15 when x = 6. Find y when x = 8.",
+        "speak": "y varies directly as x, and y is fifteen when x is six. Find y when x is eight."
+      },
+      "calculation": {
+        "expression": "a/b*c",
+        "quantities": {
+          "a": {
+            "value": "15",
+            "unit": ""
+          },
+          "b": {
+            "value": "6",
+            "unit": ""
+          },
+          "c": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "20",
+          "speak": "twenty",
+          "correct": true,
+          "value": "20"
+        },
+        {
+          "id": "o2",
+          "display": "17",
+          "speak": "seventeen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the change in x, 2, to y instead of multiplying."
+          ],
+          "value": "17",
+          "error_expression": "a+(c-b)"
+        },
+        {
+          "id": "o3",
+          "display": "2.5",
+          "speak": "two point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k and stopped."
+          ],
+          "value": "2.5",
+          "error_expression": "a/b"
+        },
+        {
+          "id": "o4",
+          "display": "11.25",
+          "speak": "eleven point two five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled y by 6/8 instead of 8/6, the wrong way round."
+          ],
+          "value": "11.25",
+          "error_expression": "a*b/c"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds k from one pair, writes y = kx and uses it for a new x, without adding differences."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx and put in the pair you know.",
+          "speak": "Write y equals k x and put in the pair you know."
+        },
+        {
+          "display": "15 = 6k, so k = 2.5.",
+          "speak": "Fifteen equals six k, so k is two point five."
+        },
+        {
+          "display": "Now work out 2.5 × 8.",
+          "speak": "Now work out two point five times eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx and 15 = 6k, so k = 2.5.",
+          "speak": "y equals k x, and fifteen equals six k, so k is two point five."
+        },
+        {
+          "display": "y = 2.5x. When x = 8, y = 2.5 × 8 = 20.",
+          "speak": "y equals two point five x. When x is eight, y is two point five times eight, which is twenty."
+        },
+        {
+          "display": "Check: 20 ÷ 8 = 2.5.",
+          "speak": "Check: twenty divided by eight is two point five."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as x, and y = −24 when x = 6. Find y when x = 5.",
+        "speak": "y varies directly as x, and y is negative twenty four when x is six. Find y when x is five."
+      },
+      "calculation": {
+        "expression": "a/b*c",
+        "quantities": {
+          "a": {
+            "value": "-24",
+            "unit": ""
+          },
+          "b": {
+            "value": "6",
+            "unit": ""
+          },
+          "c": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-20",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−20",
+          "speak": "negative twenty",
+          "correct": true,
+          "value": "-20"
+        },
+        {
+          "id": "o2",
+          "display": "−25",
+          "speak": "negative twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the change in x, −1, to y instead of multiplying."
+          ],
+          "value": "-25",
+          "error_expression": "a+(c-b)"
+        },
+        {
+          "id": "o3",
+          "display": "−4",
+          "speak": "negative four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k and stopped."
+          ],
+          "value": "-4",
+          "error_expression": "a/b"
+        },
+        {
+          "id": "o4",
+          "display": "−28.8",
+          "speak": "negative twenty eight point eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled y by 6/5 instead of 5/6, the wrong way round."
+          ],
+          "value": "-28.8",
+          "error_expression": "a*b/c"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds k from one pair, writes y = kx and uses it for a new x, without adding differences."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx and put in the pair you know.",
+          "speak": "Write y equals k x and put in the pair you know."
+        },
+        {
+          "display": "−24 = 6k, so k = −4.",
+          "speak": "Negative twenty four equals six k, so k is negative four."
+        },
+        {
+          "display": "Now work out −4 × 5.",
+          "speak": "Now work out negative four times five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx and −24 = 6k, so k = −4.",
+          "speak": "y equals k x, and negative twenty four equals six k, so k is negative four."
+        },
+        {
+          "display": "y = −4x. When x = 5, y = −4 × 5 = −20.",
+          "speak": "y equals negative four x. When x is five, y is negative four times five, which is negative twenty."
+        },
+        {
+          "display": "Check: −20 ÷ 5 = −4.",
+          "speak": "Check: negative twenty divided by five is negative four."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "y varies directly as x, and y = 20 when x = 4. Emeka found y when x = 7, using \"y ÷ x is the same for both pairs\". Which line is the first wrong line?",
+        "speak": "y varies directly as x, and y is twenty when x is four. Emeka found y when x is seven, using the rule that y divided by x is the same for both pairs. Which line is the first wrong line?"
+      },
+      "variables": [
+        "y"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "y/7 = 20/4",
+          "speak": "Line one: y over seven equals twenty over four",
+          "lhs": "y/7",
+          "rhs": "(20)/(4)"
+        },
+        {
+          "display": "y/7 = 16",
+          "speak": "Line two: y over seven equals sixteen",
+          "lhs": "y/7",
+          "rhs": "16"
+        },
+        {
+          "display": "y = 16 × 7",
+          "speak": "Line three: y equals sixteen times seven",
+          "lhs": "y",
+          "rhs": "16*7"
+        },
+        {
+          "display": "y = 112",
+          "speak": "Line four: y equals one hundred and twelve",
+          "lhs": "y",
+          "rhs": "112"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where direct-variation working stops being true (k found by subtraction, added instead of multiplied, square dropped, or a wrong last step)."
+      },
+      "hints": [
+        {
+          "display": "Work out the right answer yourself first.",
+          "speak": "Work out the right answer yourself first."
+        },
+        {
+          "display": "Check each line against the one before it. y ÷ x must be found by dividing, and y = kx means multiply.",
+          "speak": "Check each line against the one before it. y divided by x must be found by dividing, and y equals k x means multiply."
+        },
+        {
+          "display": "Look at how 20/4 became 16.",
+          "speak": "Look at how twenty over four became sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one step at a time.",
+          "speak": "Not quite. Check each line against the line before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. 20/4 means 20 ÷ 4 = 5, not 20 − 4. The answer is y = 5 × 7 = 35.",
+          "speak": "Line two is the first wrong line. Twenty over four means twenty divided by four, which is five, not twenty minus four. The answer is five times seven, which is thirty five."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "y varies directly as x, and y = 18 when x = 6. Ngozi found y when x = 10, using \"y ÷ x is the same for both pairs\". Which line is the first wrong line?",
+        "speak": "y varies directly as x, and y is eighteen when x is six. Ngozi found y when x is ten, using the rule that y divided by x is the same for both pairs. Which line is the first wrong line?"
+      },
+      "variables": [
+        "y"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "y/10 = 18/6",
+          "speak": "Line one: y over ten equals eighteen over six",
+          "lhs": "y/10",
+          "rhs": "(18)/(6)"
+        },
+        {
+          "display": "y/10 = 3",
+          "speak": "Line two: y over ten equals three",
+          "lhs": "y/10",
+          "rhs": "3"
+        },
+        {
+          "display": "y = 3 + 10",
+          "speak": "Line three: y equals three plus ten",
+          "lhs": "y",
+          "rhs": "3+10"
+        },
+        {
+          "display": "y = 13",
+          "speak": "Line four: y equals thirteen",
+          "lhs": "y",
+          "rhs": "13"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where direct-variation working stops being true (k found by subtraction, added instead of multiplied, square dropped, or a wrong last step)."
+      },
+      "hints": [
+        {
+          "display": "Work out the right answer yourself first.",
+          "speak": "Work out the right answer yourself first."
+        },
+        {
+          "display": "Check each line against the one before it. y ÷ x must be found by dividing, and y = kx means multiply.",
+          "speak": "Check each line against the one before it. y divided by x must be found by dividing, and y equals k x means multiply."
+        },
+        {
+          "display": "From y/10 = 3, what do you do to both sides to get y?",
+          "speak": "From y over ten equals three, what do you do to both sides to get y?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one step at a time.",
+          "speak": "Not quite. Check each line against the line before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line. y/10 = 3 means y = 3 × 10 = 30, not 3 + 10.",
+          "speak": "Line three is the first wrong line. y over ten equals three means y is three times ten, which is thirty, not three plus ten."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "y varies directly as x, and y = 14 when x = 2. Tunde found y when x = 5, using \"y ÷ x is the same for both pairs\". Which line is the first wrong line?",
+        "speak": "y varies directly as x, and y is fourteen when x is two. Tunde found y when x is five, using the rule that y divided by x is the same for both pairs. Which line is the first wrong line?"
+      },
+      "variables": [
+        "y"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "y/5 = 14/2",
+          "speak": "Line one: y over five equals fourteen over two",
+          "lhs": "y/5",
+          "rhs": "(14)/(2)"
+        },
+        {
+          "display": "2y = 14 × 5",
+          "speak": "Line two: two y equals fourteen times five",
+          "lhs": "2*y",
+          "rhs": "14*5"
+        },
+        {
+          "display": "2y = 70",
+          "speak": "Line three: two y equals seventy",
+          "lhs": "2*y",
+          "rhs": "70"
+        },
+        {
+          "display": "y = 140",
+          "speak": "Line four: y equals one hundred and forty",
+          "lhs": "y",
+          "rhs": "140"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where direct-variation working stops being true (k found by subtraction, added instead of multiplied, square dropped, or a wrong last step)."
+      },
+      "hints": [
+        {
+          "display": "Work out the right answer yourself first.",
+          "speak": "Work out the right answer yourself first."
+        },
+        {
+          "display": "Check each line against the one before it. y ÷ x must be found by dividing, and y = kx means multiply.",
+          "speak": "Check each line against the one before it. y divided by x must be found by dividing, and y equals k x means multiply."
+        },
+        {
+          "display": "Lines 2 and 3 are true. Look at how line 3 became line 4.",
+          "speak": "Lines two and three are true. Look at how line three became line four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one step at a time.",
+          "speak": "Not quite. Check each line against the line before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 4 is the first wrong line. From 2y = 70, divide both sides by 2: y = 35, not 140.",
+          "speak": "Line four is the first wrong line. From two y equals seventy, divide both sides by two. y is thirty five, not one hundred and forty."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "y varies directly as the square of x, and y = 45 when x = 3. Bisi found y when x = 2, using \"y ÷ x² is the same for both pairs\". Which line is the first wrong line?",
+        "speak": "y varies directly as the square of x, and y is forty five when x is three. Bisi found y when x is two, using the rule that y divided by x squared is the same for both pairs. Which line is the first wrong line?"
+      },
+      "variables": [
+        "y"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "y/2² = 45/3²",
+          "speak": "Line one: y over two squared equals forty five over three squared",
+          "lhs": "y/2**2",
+          "rhs": "(45)/(3**2)"
+        },
+        {
+          "display": "y/4 = 45/3",
+          "speak": "Line two: y over four equals forty five over three",
+          "lhs": "y/4",
+          "rhs": "(45)/(3)"
+        },
+        {
+          "display": "y/4 = 15",
+          "speak": "Line three: y over four equals fifteen",
+          "lhs": "y/4",
+          "rhs": "15"
+        },
+        {
+          "display": "y = 60",
+          "speak": "Line four: y equals sixty",
+          "lhs": "y",
+          "rhs": "60"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where direct-variation working stops being true (k found by subtraction, added instead of multiplied, square dropped, or a wrong last step)."
+      },
+      "hints": [
+        {
+          "display": "Work out the right answer yourself first.",
+          "speak": "Work out the right answer yourself first."
+        },
+        {
+          "display": "Check each line against the one before it. y ÷ x must be found by dividing, and y = kx means multiply.",
+          "speak": "Check each line against the one before it. y divided by x must be found by dividing, and y equals k x means multiply."
+        },
+        {
+          "display": "Compare the bottom of the right side in line 1 and line 2.",
+          "speak": "Compare the bottom of the right side in line one and line two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one step at a time.",
+          "speak": "Not quite. Check each line against the line before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. 3² = 9, so 45/3² = 45/9 = 5 and y = 5 × 4 = 20.",
+          "speak": "Line two is the first wrong line. Three squared is nine, so forty five over three squared is five, and y is five times four, which is twenty."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 3,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which table shows y varying directly as x?",
+        "speak": "Which table shows y varying directly as x?"
+      },
+      "rationale": {
+        "display": "Only x: 1, 2, 3 → y: 5, 10, 15 keeps y ÷ x = 5 for every pair.",
+        "speak": "Only the table where x is one, two, three, and y is five, ten, fifteen keeps y divided by x equal to five for every pair."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "x: 1, 2, 3 → y: 5, 10, 15",
+          "speak": "x is one, two, three, and y is five, ten, fifteen",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "x: 1, 2, 3 → y: 4, 7, 10",
+          "speak": "x is one, two, three, and y is four, seven, ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw equal steps in y and took that as direct variation."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x: 1, 2, 4 → y: 3, 6, 10",
+          "speak": "x is one, two, four, and y is three, six, ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked y ÷ x for the first two pairs only."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x: 1, 2, 3 → y: 1, 4, 9",
+          "speak": "x is one, two, three, and y is one, four, nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw y rise each time x rises and took that as enough."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests y ÷ x for every pair, and does not accept equal steps or growing together as direct variation."
+      },
+      "hints": [
+        {
+          "display": "Work out y ÷ x for each pair in a table.",
+          "speak": "Work out y divided by x for each pair in a table."
+        },
+        {
+          "display": "Check all three pairs, not only the first two.",
+          "speak": "Check all three pairs, not only the first two."
+        },
+        {
+          "display": "Only one table gives the same y ÷ x every time.",
+          "speak": "Only one table gives the same y divided by x every time."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out y ÷ x for every pair.",
+          "speak": "Not quite. Work out y divided by x for every pair."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5 ÷ 1 = 10 ÷ 2 = 15 ÷ 3 = 5, the same every time.",
+          "speak": "five divided by one, ten divided by two, fifteen divided by three: each gives five, the same every time."
+        },
+        {
+          "display": "In each other table, y ÷ x changes for at least one pair.",
+          "speak": "In each other table, y divided by x changes for at least one pair."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 3,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which table shows y varying directly as x?",
+        "speak": "Which table shows y varying directly as x?"
+      },
+      "rationale": {
+        "display": "Only x: 2, 4, 6 → y: 6, 12, 18 keeps y ÷ x = 3 for every pair.",
+        "speak": "Only the table where x is two, four, six, and y is six, twelve, eighteen keeps y divided by x equal to three for every pair."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "x: 2, 4, 6 → y: 6, 12, 18",
+          "speak": "x is two, four, six, and y is six, twelve, eighteen",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "x: 2, 4, 6 → y: 5, 9, 13",
+          "speak": "x is two, four, six, and y is five, nine, thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw equal steps in y and took that as direct variation."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x: 2, 4, 6 → y: 4, 8, 14",
+          "speak": "x is two, four, six, and y is four, eight, fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked y ÷ x for the first two pairs only."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x: 2, 4, 6 → y: 4, 16, 36",
+          "speak": "x is two, four, six, and y is four, sixteen, thirty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw y rise each time x rises and took that as enough."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests y ÷ x for every pair, and does not accept equal steps or growing together as direct variation."
+      },
+      "hints": [
+        {
+          "display": "Work out y ÷ x for each pair in a table.",
+          "speak": "Work out y divided by x for each pair in a table."
+        },
+        {
+          "display": "Check all three pairs, not only the first two.",
+          "speak": "Check all three pairs, not only the first two."
+        },
+        {
+          "display": "Only one table gives the same y ÷ x every time.",
+          "speak": "Only one table gives the same y divided by x every time."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out y ÷ x for every pair.",
+          "speak": "Not quite. Work out y divided by x for every pair."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6 ÷ 2 = 12 ÷ 4 = 18 ÷ 6 = 3, the same every time.",
+          "speak": "six divided by two, twelve divided by four, eighteen divided by six: each gives three, the same every time."
+        },
+        {
+          "display": "In each other table, y ÷ x changes for at least one pair.",
+          "speak": "In each other table, y divided by x changes for at least one pair."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 3,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which table shows y varying directly as x?",
+        "speak": "Which table shows y varying directly as x?"
+      },
+      "rationale": {
+        "display": "Only x: 1, 3, 5 → y: 7, 21, 35 keeps y ÷ x = 7 for every pair.",
+        "speak": "Only the table where x is one, three, five, and y is seven, twenty one, thirty five keeps y divided by x equal to seven for every pair."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "x: 1, 3, 5 → y: 7, 21, 35",
+          "speak": "x is one, three, five, and y is seven, twenty one, thirty five",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "x: 1, 3, 5 → y: 3, 7, 11",
+          "speak": "x is one, three, five, and y is three, seven, eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw equal steps in y and took that as direct variation."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x: 1, 3, 5 → y: 2, 6, 12",
+          "speak": "x is one, three, five, and y is two, six, twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked y ÷ x for the first two pairs only."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x: 1, 3, 5 → y: 1, 9, 25",
+          "speak": "x is one, three, five, and y is one, nine, twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw y rise each time x rises and took that as enough."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests y ÷ x for every pair, and does not accept equal steps or growing together as direct variation."
+      },
+      "hints": [
+        {
+          "display": "Work out y ÷ x for each pair in a table.",
+          "speak": "Work out y divided by x for each pair in a table."
+        },
+        {
+          "display": "Check all three pairs, not only the first two.",
+          "speak": "Check all three pairs, not only the first two."
+        },
+        {
+          "display": "Only one table gives the same y ÷ x every time.",
+          "speak": "Only one table gives the same y divided by x every time."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out y ÷ x for every pair.",
+          "speak": "Not quite. Work out y divided by x for every pair."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "7 ÷ 1 = 21 ÷ 3 = 35 ÷ 5 = 7, the same every time.",
+          "speak": "seven divided by one, twenty one divided by three, thirty five divided by five: each gives seven, the same every time."
+        },
+        {
+          "display": "In each other table, y ÷ x changes for at least one pair.",
+          "speak": "In each other table, y divided by x changes for at least one pair."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 3,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which table shows y varying directly as x?",
+        "speak": "Which table shows y varying directly as x?"
+      },
+      "rationale": {
+        "display": "Only x: 2, 3, 4 → y: 10, 15, 20 keeps y ÷ x = 5 for every pair.",
+        "speak": "Only the table where x is two, three, four, and y is ten, fifteen, twenty keeps y divided by x equal to five for every pair."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "x: 2, 3, 4 → y: 10, 15, 20",
+          "speak": "x is two, three, four, and y is ten, fifteen, twenty",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "x: 2, 3, 4 → y: 7, 10, 13",
+          "speak": "x is two, three, four, and y is seven, ten, thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw equal steps in y and took that as direct variation."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x: 2, 3, 4 → y: 6, 9, 14",
+          "speak": "x is two, three, four, and y is six, nine, fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked y ÷ x for the first two pairs only."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x: 2, 3, 4 → y: 4, 9, 16",
+          "speak": "x is two, three, four, and y is four, nine, sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw y rise each time x rises and took that as enough."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests y ÷ x for every pair, and does not accept equal steps or growing together as direct variation."
+      },
+      "hints": [
+        {
+          "display": "Work out y ÷ x for each pair in a table.",
+          "speak": "Work out y divided by x for each pair in a table."
+        },
+        {
+          "display": "Check all three pairs, not only the first two.",
+          "speak": "Check all three pairs, not only the first two."
+        },
+        {
+          "display": "Only one table gives the same y ÷ x every time.",
+          "speak": "Only one table gives the same y divided by x every time."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out y ÷ x for every pair.",
+          "speak": "Not quite. Work out y divided by x for every pair."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "10 ÷ 2 = 15 ÷ 3 = 20 ÷ 4 = 5, the same every time.",
+          "speak": "ten divided by two, fifteen divided by three, twenty divided by four: each gives five, the same every time."
+        },
+        {
+          "display": "In each other table, y ÷ x changes for at least one pair.",
+          "speak": "In each other table, y divided by x changes for at least one pair."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as the square of x, and y = 48 when x = 4. Find y when x = 3.",
+        "speak": "y varies directly as the square of x, and y is forty eight when x is four. Find y when x is three."
+      },
+      "calculation": {
+        "expression": "a/b**2*c**2",
+        "quantities": {
+          "a": {
+            "value": "48",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          },
+          "c": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "27",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "27",
+          "speak": "twenty seven",
+          "correct": true,
+          "value": "27"
+        },
+        {
+          "id": "o2",
+          "display": "36",
+          "speak": "thirty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = kx, forgetting the square."
+          ],
+          "value": "36",
+          "error_expression": "a/b*c"
+        },
+        {
+          "id": "o3",
+          "display": "9",
+          "speak": "nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k but did not square the new x."
+          ],
+          "value": "9",
+          "error_expression": "a/b**2*c"
+        },
+        {
+          "id": "o4",
+          "display": "81",
+          "speak": "eighty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared k × x instead of x only."
+          ],
+          "value": "81",
+          "error_expression": "(a/b**2*c)**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses y = kx² to find k from one pair and y for a new x, squaring x both times."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx² and put in the pair you know.",
+          "speak": "Write y equals k x squared and put in the pair you know."
+        },
+        {
+          "display": "48 = 16k, so k = 3.",
+          "speak": "Forty eight equals sixteen k, so k is three."
+        },
+        {
+          "display": "Square 3 first, then multiply by 3.",
+          "speak": "Square three first, then multiply by three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square x in both places: when you find k and when you use it.",
+          "speak": "Not quite. Square x in both places: when you find k and when you use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx²: 48 = k × 4² = 16k, so k = 3.",
+          "speak": "y equals k x squared. Forty eight equals k times four squared, which is sixteen k, so k is three."
+        },
+        {
+          "display": "x = 3: y = 3 × 3² = 3 × 9 = 27.",
+          "speak": "When x is three, y is three times three squared, which is three times nine, that is twenty seven."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as the square of x, and y = 50 when x = 5. Find y when x = 2.",
+        "speak": "y varies directly as the square of x, and y is fifty when x is five. Find y when x is two."
+      },
+      "calculation": {
+        "expression": "a/b**2*c**2",
+        "quantities": {
+          "a": {
+            "value": "50",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "8",
+          "speak": "eight",
+          "correct": true,
+          "value": "8"
+        },
+        {
+          "id": "o2",
+          "display": "20",
+          "speak": "twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = kx, forgetting the square."
+          ],
+          "value": "20",
+          "error_expression": "a/b*c"
+        },
+        {
+          "id": "o3",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k but did not square the new x."
+          ],
+          "value": "4",
+          "error_expression": "a/b**2*c"
+        },
+        {
+          "id": "o4",
+          "display": "16",
+          "speak": "sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared k × x instead of x only."
+          ],
+          "value": "16",
+          "error_expression": "(a/b**2*c)**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses y = kx² to find k from one pair and y for a new x, squaring x both times."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx² and put in the pair you know.",
+          "speak": "Write y equals k x squared and put in the pair you know."
+        },
+        {
+          "display": "50 = 25k, so k = 2.",
+          "speak": "Fifty equals twenty five k, so k is two."
+        },
+        {
+          "display": "Square 2 first, then multiply by 2.",
+          "speak": "Square two first, then multiply by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square x in both places: when you find k and when you use it.",
+          "speak": "Not quite. Square x in both places: when you find k and when you use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx²: 50 = k × 5² = 25k, so k = 2.",
+          "speak": "y equals k x squared. Fifty equals k times five squared, which is twenty five k, so k is two."
+        },
+        {
+          "display": "x = 2: y = 2 × 2² = 2 × 4 = 8.",
+          "speak": "When x is two, y is two times two squared, which is two times four, that is eight."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as the square of x, and y = 36 when x = 3. Find y when x = 5.",
+        "speak": "y varies directly as the square of x, and y is thirty six when x is three. Find y when x is five."
+      },
+      "calculation": {
+        "expression": "a/b**2*c**2",
+        "quantities": {
+          "a": {
+            "value": "36",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "100",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "100",
+          "speak": "one hundred",
+          "correct": true,
+          "value": "100"
+        },
+        {
+          "id": "o2",
+          "display": "60",
+          "speak": "sixty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = kx, forgetting the square."
+          ],
+          "value": "60",
+          "error_expression": "a/b*c"
+        },
+        {
+          "id": "o3",
+          "display": "20",
+          "speak": "twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k but did not square the new x."
+          ],
+          "value": "20",
+          "error_expression": "a/b**2*c"
+        },
+        {
+          "id": "o4",
+          "display": "400",
+          "speak": "four hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared k × x instead of x only."
+          ],
+          "value": "400",
+          "error_expression": "(a/b**2*c)**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses y = kx² to find k from one pair and y for a new x, squaring x both times."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx² and put in the pair you know.",
+          "speak": "Write y equals k x squared and put in the pair you know."
+        },
+        {
+          "display": "36 = 9k, so k = 4.",
+          "speak": "Thirty six equals nine k, so k is four."
+        },
+        {
+          "display": "Square 5 first, then multiply by 4.",
+          "speak": "Square five first, then multiply by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square x in both places: when you find k and when you use it.",
+          "speak": "Not quite. Square x in both places: when you find k and when you use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx²: 36 = k × 3² = 9k, so k = 4.",
+          "speak": "y equals k x squared. Thirty six equals k times three squared, which is nine k, so k is four."
+        },
+        {
+          "display": "x = 5: y = 4 × 5² = 4 × 25 = 100.",
+          "speak": "When x is five, y is four times five squared, which is four times twenty five, that is one hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as the square of x, and y = 20 when x = 2. Find y when x = 3.",
+        "speak": "y varies directly as the square of x, and y is twenty when x is two. Find y when x is three."
+      },
+      "calculation": {
+        "expression": "a/b**2*c**2",
+        "quantities": {
+          "a": {
+            "value": "20",
+            "unit": ""
+          },
+          "b": {
+            "value": "2",
+            "unit": ""
+          },
+          "c": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "45",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "45",
+          "speak": "forty five",
+          "correct": true,
+          "value": "45"
+        },
+        {
+          "id": "o2",
+          "display": "30",
+          "speak": "thirty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = kx, forgetting the square."
+          ],
+          "value": "30",
+          "error_expression": "a/b*c"
+        },
+        {
+          "id": "o3",
+          "display": "15",
+          "speak": "fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k but did not square the new x."
+          ],
+          "value": "15",
+          "error_expression": "a/b**2*c"
+        },
+        {
+          "id": "o4",
+          "display": "225",
+          "speak": "two hundred and twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared k × x instead of x only."
+          ],
+          "value": "225",
+          "error_expression": "(a/b**2*c)**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses y = kx² to find k from one pair and y for a new x, squaring x both times."
+      },
+      "hints": [
+        {
+          "display": "Write y = kx² and put in the pair you know.",
+          "speak": "Write y equals k x squared and put in the pair you know."
+        },
+        {
+          "display": "20 = 4k, so k = 5.",
+          "speak": "Twenty equals four k, so k is five."
+        },
+        {
+          "display": "Square 3 first, then multiply by 5.",
+          "speak": "Square three first, then multiply by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square x in both places: when you find k and when you use it.",
+          "speak": "Not quite. Square x in both places: when you find k and when you use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = kx²: 20 = k × 2² = 4k, so k = 5.",
+          "speak": "y equals k x squared. Twenty equals k times two squared, which is four k, so k is five."
+        },
+        {
+          "display": "x = 3: y = 5 × 3² = 5 × 9 = 45.",
+          "speak": "When x is three, y is five times three squared, which is five times nine, that is forty five."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "y varies directly as x, and y = 28 when x = 4. Find x when y = 63.",
+        "speak": "y varies directly as x, and y is twenty eight when x is four. Find x when y is sixty three."
+      },
+      "calculation": {
+        "expression": "c*b/a",
+        "quantities": {
+          "a": {
+            "value": "28",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          },
+          "c": {
+            "value": "63",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "9",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Finds k, then solves kx = y for a missing x after a delay (reverse use)."
+      },
+      "hints": [
+        {
+          "display": "Find k first: 28 = 4k.",
+          "speak": "Find k first. Twenty eight equals four k."
+        },
+        {
+          "display": "k = 7, so y = 7x. Put y = 63 in.",
+          "speak": "k is seven, so y equals seven x. Put y equals sixty three in."
+        },
+        {
+          "display": "Solve 7x = 63.",
+          "speak": "Solve seven x equals sixty three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "28 = 4k, so k = 7 and y = 7x.",
+          "speak": "Twenty eight equals four k, so k is seven and y equals seven x."
+        },
+        {
+          "display": "63 = 7x, so x = 63 ÷ 7 = 9.",
+          "speak": "Sixty three equals seven x, so x is sixty three divided by seven, which is nine."
+        },
+        {
+          "display": "Check: 63 ÷ 9 = 7, the same k.",
+          "speak": "Check: sixty three divided by nine is seven, the same k."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "y varies directly as x. In the table, x: 2, 5, 9 and y: 6, 15, ?. Find the missing value of y.",
+        "speak": "y varies directly as x. In the table, x is two, five and nine, and y is six, fifteen and a missing value. Find the missing value of y."
+      },
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "x",
+              "label": "x"
+            },
+            {
+              "id": "y",
+              "label": "y"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "2",
+                "6"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "5",
+                "15"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "9",
+                "?"
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a/b*c",
+        "quantities": {
+          "a": {
+            "value": "6",
+            "unit": ""
+          },
+          "b": {
+            "value": "2",
+            "unit": ""
+          },
+          "c": {
+            "value": "9",
+            "unit": ""
+          },
+          "d": {
+            "value": "15",
+            "unit": ""
+          },
+          "e": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "27",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "27",
+          "speak": "twenty seven",
+          "correct": true,
+          "value": "27"
+        },
+        {
+          "id": "o2",
+          "display": "19",
+          "speak": "nineteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the change in x, 4, to the last y."
+          ],
+          "value": "19",
+          "error_expression": "d+(c-e)"
+        },
+        {
+          "id": "o3",
+          "display": "24",
+          "speak": "twenty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: repeated the last step in y, 9, as if the steps were equal."
+          ],
+          "value": "24",
+          "error_expression": "d+(d-a)"
+        },
+        {
+          "id": "o4",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave k instead of y."
+          ],
+          "value": "3",
+          "error_expression": "a/b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Reads k from a table of values and uses it to fill a gap, in a new representation."
+      },
+      "hints": [
+        {
+          "display": "Find y ÷ x for a full pair.",
+          "speak": "Find y divided by x for a full pair."
+        },
+        {
+          "display": "6 ÷ 2 = 3 and 15 ÷ 5 = 3, so k = 3.",
+          "speak": "Six divided by two is three, and fifteen divided by five is three, so k is three."
+        },
+        {
+          "display": "Work out 3 × 9.",
+          "speak": "Work out three times nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first, then use it.",
+          "speak": "Not quite. Find k first, then use it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "k = 6 ÷ 2 = 3 (and 15 ÷ 5 = 3).",
+          "speak": "k is six divided by two, which is three. Fifteen divided by five is also three."
+        },
+        {
+          "display": "Missing y = 3 × 9 = 27.",
+          "speak": "The missing y is three times nine, which is twenty seven."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "formulate_relation",
+      "stem": {
+        "display": "Which equation can be solved to find x?",
+        "speak": "Which equation can be solved to find x?"
+      },
+      "context": {
+        "display": "The cost of rice varies directly as its mass. 5 kg of rice costs ₦7500. A bag of x kg of the same rice costs ₦18000.",
+        "speak": "The cost of rice varies directly as its mass. Five kilograms of rice costs seven thousand five hundred naira. A bag of x kilograms of the same rice costs eighteen thousand naira."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "1500",
+          "b": "0"
+        },
+        "op": "=",
+        "rhs": "18000"
+      },
+      "answer": "12",
+      "options": [
+        {
+          "id": "a",
+          "display": "1500x = 18000",
+          "speak": "one thousand five hundred x equals eighteen thousand",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "1500",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "18000"
+          }
+        },
+        {
+          "id": "b",
+          "display": "7500x = 18000",
+          "speak": "seven thousand five hundred x equals eighteen thousand",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the cost of 5 kg as the cost of 1 kg."
+          ],
+          "relation": {
+            "lhs": {
+              "a": "7500",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "18000"
+          }
+        },
+        {
+          "id": "c",
+          "display": "5x = 18000",
+          "speak": "five x equals eighteen thousand",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass 5 kg as the constant k."
+          ],
+          "relation": {
+            "lhs": {
+              "a": "5",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "18000"
+          }
+        },
+        {
+          "id": "d",
+          "display": "1500x = 7500",
+          "speak": "one thousand five hundred x equals seven thousand five hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k but used the old cost instead of the new one."
+          ],
+          "relation": {
+            "lhs": {
+              "a": "1500",
+              "b": "0"
+            },
+            "op": "=",
+            "rhs": "7500"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Turns a direct-variation story about money into the equation kx = y, with k found from the given pair."
+      },
+      "hints": [
+        {
+          "display": "Cost varies directly as mass, so cost = k × mass.",
+          "speak": "Cost varies directly as mass, so cost equals k times mass."
+        },
+        {
+          "display": "Find k from 5 kg and ₦7500: k = 7500 ÷ 5.",
+          "speak": "Find k from five kilograms and seven thousand five hundred naira. k is seven thousand five hundred divided by five."
+        },
+        {
+          "display": "k = 1500. Now use the cost ₦18000.",
+          "speak": "k is one thousand five hundred. Now use the cost of eighteen thousand naira."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find k first: the cost of one kilogram.",
+          "speak": "Not quite. Find k first: the cost of one kilogram."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "k = 7500 ÷ 5 = 1500 naira per kg, so cost = 1500 × mass.",
+          "speak": "k is seven thousand five hundred divided by five, which is one thousand five hundred naira per kilogram. So cost equals one thousand five hundred times mass."
+        },
+        {
+          "display": "1500x = 18000, so x = 12. The bag holds 12 kg.",
+          "speak": "One thousand five hundred x equals eighteen thousand, so x is twelve. The bag holds twelve kilograms."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The mass of a round metal plate of fixed thickness varies directly as the square of its radius. A plate of radius 10 cm has mass 400 g. Find the mass of a plate of radius 15 cm.",
+        "speak": "The mass of a round metal plate of fixed thickness varies directly as the square of its radius. A plate of radius ten centimetres has mass four hundred grams. Find the mass of a plate of radius fifteen centimetres."
+      },
+      "calculation": {
+        "expression": "M/r1**2*r2**2",
+        "quantities": {
+          "M": {
+            "value": "400",
+            "unit": "g"
+          },
+          "r1": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "r2": {
+            "value": "15",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "900",
+        "unit": "g"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "900 g",
+          "speak": "nine hundred grams",
+          "correct": true,
+          "value": "900",
+          "unit": "g"
+        },
+        {
+          "id": "b",
+          "display": "600 g",
+          "speak": "six hundred grams",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used mass ∝ radius, forgetting the square."
+          ],
+          "value": "600",
+          "unit": "g",
+          "error_expression": "M*r2/r1"
+        },
+        {
+          "id": "c",
+          "display": "1200 g",
+          "speak": "one thousand two hundred grams",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled the scale factor 1.5 instead of squaring it."
+          ],
+          "value": "1200",
+          "unit": "g",
+          "error_expression": "M*2*r2/r1"
+        },
+        {
+          "id": "d",
+          "display": "60 g",
+          "speak": "sixty grams",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found k but did not square the new radius (4 × 15)."
+          ],
+          "value": "60",
+          "unit": "g"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Applies y ∝ x² to a measured object with units, squaring the radius both times."
+      },
+      "hints": [
+        {
+          "display": "Mass = k × radius².",
+          "speak": "Mass equals k times radius squared."
+        },
+        {
+          "display": "400 = k × 10² = 100k, so k = 4 g per cm².",
+          "speak": "Four hundred equals k times ten squared, which is one hundred k. So k is four grams per square centimetre."
+        },
+        {
+          "display": "Square 15, then multiply by 4.",
+          "speak": "Square fifteen, then multiply by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the radius in both places.",
+          "speak": "Not quite. Square the radius in both places."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "400 = k × 10², so k = 400 ÷ 100 = 4.",
+          "speak": "Four hundred equals k times ten squared, so k is four hundred divided by one hundred, which is four."
+        },
+        {
+          "display": "Mass = 4 × 15² = 4 × 225 = 900 g.",
+          "speak": "The mass is four times fifteen squared, which is four times two hundred and twenty five, that is nine hundred grams."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Find k, then y",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Which table shows direct variation?",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "y varies as the square of x",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_graph_constant",
+      "representation": "graph",
+      "targets_scene": "sc_constant",
+      "scene": {
+        "id": "sc_rp_graph_constant",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "On a graph, y = 5x is a straight line through (0, 0). The guess (4, 12) is off the line.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Plot the pairs from the table: two and ten, four and twenty, six and thirty. Add zero and zero."
+          },
+          {
+            "id": "s2",
+            "speak": "The points sit on one straight line through the origin. Every step of two along x rises ten in y."
+          },
+          {
+            "id": "s3",
+            "speak": "Now plot the guess: four and twelve. It sits below the line, so it does not belong to this relationship."
+          }
+        ],
+        "visual": {
+          "template": "xy_graph",
+          "params": {
+            "x_axis": {
+              "label": "x",
+              "unit": "",
+              "min": 0,
+              "max": 7
+            },
+            "y_axis": {
+              "label": "y",
+              "unit": "",
+              "min": 0,
+              "max": 35
+            },
+            "series": [
+              {
+                "id": "line",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    6,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "id": "guess",
+                "x": 4,
+                "y": 12,
+                "label": "guess (4, 12)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line",
+            "on_word": "Plot"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "line",
+            "on_word": "straight"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "guess",
+            "on_word": "guess"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_constant",
+      "representation": "concrete_case",
+      "targets_scene": "sc_constant",
+      "scene": {
+        "id": "sc_rp_concrete_constant",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Sachet water at ₦50 each: 3 sachets cost ₦150, 6 sachets cost ₦300. Cost ÷ sachets is 50 every time.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of sachets of water at fifty naira each. Three sachets cost one hundred and fifty naira."
+          },
+          {
+            "id": "s2",
+            "speak": "Six sachets cost three hundred naira. Double the sachets and the cost doubles."
+          },
+          {
+            "id": "s3",
+            "speak": "Divide the cost by the number of sachets: you get fifty every time. That fixed fifty is what direct variation means."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "3 sachets → ₦150",
+            "right": "6 sachets → ₦300",
+            "operation": "cost ÷ sachets",
+            "reveal": "150 ÷ 3 = 50 and 300 ÷ 6 = 50"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "Three"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "Six"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "Divide"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "fifty"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_equation",
+      "representation": "numbers_first",
+      "targets_scene": "sc_equation",
+      "scene": {
+        "id": "sc_rp_numbers_equation",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Write each y as a product: 10 = 5 × 2, 20 = 5 × 4, 30 = 5 × 6. Every y is 5 times its x: y = 5x.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at the numbers before the letters. Ten is five times two. Twenty is five times four. Thirty is five times six."
+          },
+          {
+            "id": "s2",
+            "speak": "Every y is five times its own x. Writing that with letters gives y equals five x."
+          },
+          {
+            "id": "s3",
+            "speak": "The five is the constant k. For another relationship k is another number, but the shape y equals k x stays."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n1",
+                "display": "10 = 5 × 2"
+              },
+              {
+                "id": "n2",
+                "display": "20 = 5 × 4"
+              },
+              {
+                "id": "n3",
+                "display": "30 = 5 × 6"
+              },
+              {
+                "id": "n4",
+                "display": "y = 5 × x = 5x"
+              },
+              {
+                "id": "n5",
+                "display": "In general: y = kx"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "Ten"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "n2",
+            "on_word": "Twenty"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "n3",
+            "on_word": "Thirty"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "n4",
+            "on_word": "letters"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "n5",
+            "on_word": "shape"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_findk",
+      "representation": "substitution_test",
+      "targets_scene": "sc_find_k",
+      "scene": {
+        "id": "sc_rp_sub_findk",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test each k with x = 3. Only k = 6 gives y = 18. k = 15 gives 45 and k = 1/6 gives 1/2.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a way to test a value of k. We know y is eighteen when x is three."
+          },
+          {
+            "id": "s2",
+            "speak": "Try k equals fifteen, from eighteen minus three: fifteen times three is forty five, not eighteen."
+          },
+          {
+            "id": "s3",
+            "speak": "Try k equals one sixth, from three over eighteen: one sixth of three is one half. Try k equals six: six times three is eighteen. Only six works."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "k",
+                "label": "k tried"
+              },
+              {
+                "id": "kx",
+                "label": "k × 3"
+              },
+              {
+                "id": "ok",
+                "label": "= 18?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t15",
+                "cells": [
+                  "15",
+                  "45",
+                  "no"
+                ]
+              },
+              {
+                "id": "t16",
+                "cells": [
+                  "1/6",
+                  "1/2",
+                  "no"
+                ]
+              },
+              {
+                "id": "t6",
+                "cells": [
+                  "6",
+                  "18",
+                  "yes"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "k",
+            "on_word": "test"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t15",
+            "on_word": "fifteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "t16",
+            "on_word": "sixth"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "t6",
+            "on_word": "six"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_line_use",
+      "representation": "number_line",
+      "targets_scene": "sc_use",
+      "scene": {
+        "id": "sc_rp_line_use",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "For y = 6x, each whole step in x is 6 on the y line. 15 is halfway from 12 to 18, so x = 2.5.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture the y values on a number line. For y equals six x, x equals one gives six, two gives twelve, three gives eighteen."
+          },
+          {
+            "id": "s2",
+            "speak": "Fifteen sits exactly halfway between twelve and eighteen."
+          },
+          {
+            "id": "s3",
+            "speak": "So x sits halfway between two and three. x is two point five. Check: six times two point five is fifteen."
+          }
+        ],
+        "visual": {
+          "template": "number_line",
+          "params": {
+            "range": [
+              0,
+              24
+            ],
+            "elements": [
+              {
+                "id": "p6",
+                "kind": "point",
+                "at": "6",
+                "label": "x = 1"
+              },
+              {
+                "id": "p12",
+                "kind": "point",
+                "at": "12",
+                "label": "x = 2"
+              },
+              {
+                "id": "p18",
+                "kind": "point",
+                "at": "18",
+                "label": "x = 3"
+              },
+              {
+                "id": "p15",
+                "kind": "point",
+                "at": "15",
+                "label": "x = 2.5",
+                "hidden": true
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "p6",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "p12",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "p18",
+            "on_word": "eighteen"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "p15",
+            "on_word": "halfway"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_not_every",
+      "representation": "substitution_test",
+      "targets_scene": "sc_not_every",
+      "scene": {
+        "id": "sc_rp_sub_not_every",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test x = 0. In direct variation y = k × 0 = 0. The taxi charges ₦500 for 0 km, so it is not direct variation.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a quick test. In direct variation, y equals k x. Put x equals zero: y is k times zero, which is zero."
+          },
+          {
+            "id": "s2",
+            "speak": "So zero litres of petrol cost zero naira. That fits."
+          },
+          {
+            "id": "s3",
+            "speak": "The taxi charges five hundred naira before it moves, for zero kilometres. Zero distance does not give zero fare, so the taxi fare does not vary directly as the distance."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Petrol: 0 litres → ₦0",
+            "right": "Taxi: 0 km → ₦500",
+            "operation": "test x = 0",
+            "reveal": "Direct variation needs y = 0 when x = 0"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "test"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "left",
+            "on_word": "petrol"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "right",
+            "on_word": "taxi"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "directly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_square",
+      "representation": "numbers_first",
+      "targets_scene": "sc_square",
+      "scene": {
+        "id": "sc_rp_numbers_square",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "y = 3x² gives 3, 12, 27, 48 for x = 1, 2, 3, 4. Double x and y becomes 4 times as big.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work out y equals three x squared for x equals one, two, three and four. You get three, twelve, twenty seven and forty eight."
+          },
+          {
+            "id": "s2",
+            "speak": "When x doubles from one to two, y goes from three to twelve: four times as big. From two to four, y goes from twelve to forty eight: four times again."
+          },
+          {
+            "id": "s3",
+            "speak": "y divided by x squared is three every time. That fixed three is k."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "x",
+                "label": "x"
+              },
+              {
+                "id": "x2",
+                "label": "x²"
+              },
+              {
+                "id": "y",
+                "label": "y = 3x²"
+              },
+              {
+                "id": "r",
+                "label": "y ÷ x²"
+              }
+            ],
+            "rows": [
+              {
+                "id": "s1r",
+                "cells": [
+                  "1",
+                  "1",
+                  "3",
+                  "3"
+                ]
+              },
+              {
+                "id": "s2r",
+                "cells": [
+                  "2",
+                  "4",
+                  "12",
+                  "3"
+                ]
+              },
+              {
+                "id": "s3r",
+                "cells": [
+                  "3",
+                  "9",
+                  "27",
+                  "3"
+                ]
+              },
+              {
+                "id": "s4r",
+                "cells": [
+                  "4",
+                  "16",
+                  "48",
+                  "3"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "y",
+            "on_word": "three"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "s2r",
+            "on_word": "doubles"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "s4r",
+            "on_word": "again"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "r",
+            "on_word": "divided"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_worked",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_walk_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Another route: P ÷ Q is the same for both pairs, so P/14 = 20/8. Then P = 14 × 2.5 = 35.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another route to the worked example. P divided by Q is the same for both pairs."
+          },
+          {
+            "id": "s2",
+            "speak": "So P over fourteen equals twenty over eight. Twenty over eight is two point five."
+          },
+          {
+            "id": "s3",
+            "speak": "Multiply both sides by fourteen: P is fourteen times two point five, which is thirty five. The same answer as before."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "v0",
+                "display": "P/14 = 20/8"
+              },
+              {
+                "id": "v1",
+                "display": "P/14 = 2.5"
+              },
+              {
+                "id": "v2",
+                "display": "P = 14 × 2.5 = 35",
+                "note": "× 14"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v0",
+            "on_word": "route"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "v1",
+            "on_word": "eight"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "v2",
+            "on_word": "Multiply"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.dv_additive_change",
+      "description": "Adds the change in x to y instead of multiplying, for example y = 10 at x = 2 gives y = 12 at x = 4 (hook guess, slot A, q_f1, q_r2, q_b2).",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 (the CDG lists no misconceptions for this KC); needs human review"
+    },
+    {
+      "id": "misc.dv_growing_together",
+      "description": "Takes any pair of amounts that rise together, or rise in equal steps, as direct variation without testing y ÷ x (slot C, sc_not_every).",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.dv_square_omitted",
+      "description": "Uses y = kx, or forgets to square the new x, when y varies as the square of x (slot D, q_f2, q_b4, q_r4).",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy check of the probe solution set and the first wrong line of every slot B item, exact values and error_expressions of every choose_value item, the formulate_relation key, the numeric_answer value",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every slot C table key and distractor",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG v0.6 coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Contract gap: no format checks 'which table shows direct variation'. Slot C (q_c1 to q_c4) uses choose_option with a rationale, so the validator lists them as REVIEW. build_lesson.py computes y ÷ x for every pair of every option table and asserts the key and the feature each distractor's hypothesis names; a checker must still confirm them.",
+      "q_r4 option d (60 g) has no error_expression: the slip (k × new radius, 4 × 15) has units g per cm, so the validator cannot recompute it in grams. It is checked in build_lesson.py and shows as a REVIEW line.",
+      "Naira amounts are written without thousands commas (₦1800, ₦18000) because the validator's number check does not read commas. A display rule in the app could add them.",
+      "Slot B (step_error_spotting) uses the 'y ÷ x is the same for both pairs' route (y/7 = 20/4), taught in sc_constant and rp_walk_worked, because the format needs every line to be an equation in y. step_error_spotting has no options, so hypotheses for picking a wrong line cannot be logged per answer (they are listed in plan.md).",
+      "The contract allows one prereq_detour. q_p1 wrong goes to kc.linear_equations_one_var; q_p2 wrong should go to kc.ratio_proportion_rate, which the app cannot be told yet.",
+      "Not taught here (proposed second lesson): direct variation with other powers and roots, y ∝ x³ and y ∝ √x; √x needs kc.surds, which is not a prerequisite.",
+      "Not taught here: the graph of y = kx as a straight line through the origin with gradient k (used only as a repair picture, rp_graph_constant). It needs kc.gradient, which is not a prerequisite.",
+      "Not taught here: inverse, joint and partial variation (separate KC kc.inverse_joint_partial_variation), and variation with physical units such as Hooke's law (physics KC kc.elasticity_hookes_law).",
+      "All three misconceptions are author candidates (the CDG lists none for this KC) and need human review.",
+      "No dependency_application retention item yet: it needs a lesson for kc.inverse_joint_partial_variation, which lists this KC as a prerequisite.",
+      "The anchor uses petrol at ₦1000 per litre. Pump prices in Nigeria change often; the de-anchor says so. A human should decide whether a fixed-price item (sachet water, used in rp_concrete_constant) is a better anchor.",
+      "The sign ∝ is shown on screen but read aloud as 'varies directly as'; the TTS lexicon needs this, and 'x squared' for x².",
+      "Diagram templates (table, symbolic_steps, comparison_pair, xy_graph, number_line, text_card) must be implemented and reviewed in the app; symbolic_steps must render ∝, x², fractions written with / and the ✓ mark. rp_graph_constant's xy_graph marker (the guess point) is not range-checked by the validator.",
+      "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored."
+    ]
+  }
+}

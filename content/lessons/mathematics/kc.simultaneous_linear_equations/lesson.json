@@ -1,0 +1,4615 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Simultaneous linear equations in two unknowns",
+  "lesson_id": "lesson.simultaneous_linear_equations",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.simultaneous_linear_equations",
+  "prerequisite_kcs": [
+    "kc.algebraic_expressions",
+    "kc.linear_equations_one_var"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 (row kc.simultaneous_linear_equations, prerequisites and edges)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 2 primary + 2 secondary of 176 items; WAEC: 1 primary of 32 sub-part items)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain that the solution of a pair of linear equations is one pair of values (x, y) that makes both equations true, and check a pair by putting it into both equations.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Solve a pair of linear equations by elimination: add or subtract the equations, multiplying one whole equation first when needed, then put the first value back to find the second.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Solve a pair of linear equations by substitution when one equation gives y in terms of x.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in someone else's working for a pair of equations.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and two receipts",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_both"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Remove one letter",
+        "scene_ids": [
+          "sc_subtract",
+          "sc_add",
+          "sc_multiply",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Substitution and an example",
+        "scene_ids": [
+          "sc_substitute",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.linear_equations_one_var",
+      "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.algebraic_expressions; see qa.outstanding_issues)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: Ada says a yam costs ₦3,000 and a plantain ₦1,500. Do her prices fit both receipts?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here are two receipts from the same stall in Oyingbo market. Receipt one: one tuber of yam and one bunch of plantain, four thousand five hundred naira."
+        },
+        {
+          "id": "s2",
+          "speak": "Receipt two: two tubers of yam and one bunch of plantain, seven thousand naira."
+        },
+        {
+          "id": "s3",
+          "speak": "Ada says a yam costs three thousand naira and a plantain costs one thousand five hundred naira. Do you think she is right? Keep your guess."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Receipt 1: 1 yam + 1 plantain = ₦4,500",
+          "right": "Receipt 2: 2 yams + 1 plantain = ₦7,000",
+          "operation": "Ada: yam ₦3,000, plantain ₦1,500",
+          "reveal": "Is Ada right?"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "Receipt"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "Receipt"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "operation",
+          "on_word": "Ada"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "guess"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Do Ada's prices, yam ₦3,000 and plantain ₦1,500, fit both receipts?",
+          "speak": "Do Ada's prices, yam three thousand naira and plantain one thousand five hundred naira, fit both receipts?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Receipt 2 has one more yam than receipt 1 and costs ₦2,500 more. So a yam costs ₦2,500 and a plantain ₦2,000.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Put the two receipts side by side. Receipt two has the same plantain, and one more yam."
+        },
+        {
+          "id": "s2",
+          "speak": "It costs seven thousand minus four thousand five hundred more. That is two thousand five hundred naira. The only extra thing is one yam, so a yam costs two thousand five hundred naira."
+        },
+        {
+          "id": "s3",
+          "speak": "Then receipt one tells us the plantain: four thousand five hundred minus two thousand five hundred is two thousand naira."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "1 yam + 1 plantain = ₦4,500",
+          "right": "2 yams + 1 plantain = ₦7,000",
+          "operation": "difference: 1 yam = ₦2,500",
+          "reveal": "plantain = ₦4,500 − ₦2,500 = ₦2,000"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "side"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "right",
+          "on_word": "side"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "extra"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "plantain"
+        }
+      ]
+    },
+    {
+      "id": "sc_both",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "x + y = 4,500 and 2x + y = 7,000. The solution is one pair that fits both: x = 2,500, y = 2,000.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Write x for the price of a yam and y for the price of a plantain. Receipt one says x plus y equals four thousand five hundred. Receipt two says two x plus y equals seven thousand."
+        },
+        {
+          "id": "s2",
+          "speak": "Ada's pair fits the first equation, but it gives seven thousand five hundred for the second. So it is not the answer."
+        },
+        {
+          "id": "s3",
+          "speak": "The pair x equals two thousand five hundred, y equals two thousand fits both. The solution is one pair that makes both equations true."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "pair",
+              "label": "Pair (x, y)"
+            },
+            {
+              "id": "e1",
+              "label": "x + y"
+            },
+            {
+              "id": "e2",
+              "label": "2x + y"
+            }
+          ],
+          "rows": [
+            {
+              "id": "ada",
+              "cells": [
+                "Ada: (3,000, 1,500)",
+                "4,500 ✓",
+                "7,500 ✗"
+              ]
+            },
+            {
+              "id": "sol",
+              "cells": [
+                "(2,500, 2,000)",
+                "4,500 ✓",
+                "7,000 ✓"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "e1",
+          "on_word": "one"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "e2",
+          "on_word": "two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "ada",
+          "on_word": "Ada's"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "sol",
+          "on_word": "both"
+        }
+      ]
+    },
+    {
+      "id": "sc_subtract",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Same y term in both: subtract. (2x + y) − (x + y) = 7,000 − 4,500, so x = 2,500. The y terms cancel.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The receipt trick, written with letters. Both equations have exactly one y."
+        },
+        {
+          "id": "s2",
+          "speak": "Take the first equation away from the second, side by side. Two x minus x is x. y minus y is nothing. Seven thousand minus four thousand five hundred is two thousand five hundred."
+        },
+        {
+          "id": "s3",
+          "speak": "So x equals two thousand five hundred. When one letter has exactly the same term in both equations, subtract to remove it."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "u0",
+              "display": "2x + y = 7,000"
+            },
+            {
+              "id": "u1",
+              "display": "x + y = 4,500"
+            },
+            {
+              "id": "u2",
+              "display": "x = 2,500",
+              "note": "subtract: y − y = 0"
+            },
+            {
+              "id": "u3",
+              "display": "2,500 + y = 4,500 → y = 2,000"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "u0",
+          "on_word": "letters"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "u1",
+          "on_word": "one"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "u2",
+          "on_word": "nothing"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "u2",
+          "on_word": "remove"
+        }
+      ]
+    },
+    {
+      "id": "sc_add",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Opposite y terms: add. x + y = 7 and x − y = 5 add to 2x = 12, so x = 6 and y = 1.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now take x plus y equals seven, and x minus y equals five. Here one equation has plus y and the other has minus y."
+        },
+        {
+          "id": "s2",
+          "speak": "Subtracting would not remove y. Adding does: plus y and minus y make zero. Two x equals twelve, so x equals six."
+        },
+        {
+          "id": "s3",
+          "speak": "Put x equals six into x plus y equals seven: y equals one. Opposite terms, add. The same term, subtract."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "d0",
+              "display": "x + y = 7"
+            },
+            {
+              "id": "d1",
+              "display": "x − y = 5"
+            },
+            {
+              "id": "d2",
+              "display": "2x = 12",
+              "note": "add: y + (−y) = 0"
+            },
+            {
+              "id": "d3",
+              "display": "x = 6, y = 1"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "d0",
+          "on_word": "seven"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "d1",
+          "on_word": "five"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "d2",
+          "on_word": "Adding"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "d3",
+          "on_word": "one"
+        }
+      ]
+    },
+    {
+      "id": "sc_multiply",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "No match yet? 2x + 3y = 12 and x + y = 5. Double the whole second equation: 2x + 2y = 10. Then subtract: y = 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes no letter matches. Take two x plus three y equals twelve, and x plus y equals five."
+        },
+        {
+          "id": "s2",
+          "speak": "Multiply the whole second equation by two, both sides: two x plus two y equals ten. Now the x terms match."
+        },
+        {
+          "id": "s3",
+          "speak": "Subtract: y equals two. Then x plus two equals five, so x equals three. Multiply every term, including the number on the right."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "m0",
+              "display": "2x + 3y = 12"
+            },
+            {
+              "id": "m1",
+              "display": "x + y = 5"
+            },
+            {
+              "id": "m2",
+              "display": "2x + 2y = 10",
+              "note": "× 2, both sides"
+            },
+            {
+              "id": "m3",
+              "display": "y = 2",
+              "note": "subtract"
+            },
+            {
+              "id": "m4",
+              "display": "x + 2 = 5 → x = 3"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "m0",
+          "on_word": "twelve"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "m1",
+          "on_word": "five"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "m2",
+          "on_word": "Multiply"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "m3",
+          "on_word": "Subtract"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "m4",
+          "on_word": "three"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Prices are positive. In equations x and y can be negative or fractions, and some pairs have no single answer.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The receipts helped us see the idea. But the picture has limits."
+        },
+        {
+          "id": "s2",
+          "speak": "Prices are positive amounts of money. In a pair of equations, x and y can be negative numbers or fractions."
+        },
+        {
+          "id": "s3",
+          "speak": "Some pairs have no solution at all. For example, x plus y equals three and x plus y equals five can never both be true. Other pairs have many solutions. In this lesson every pair has exactly one. Keep the method, not the receipts."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Picture versus rule",
+          "lines": [
+            "Receipts: positive prices",
+            "Equations: x and y can be negative or fractions",
+            "x + y = 3 and x + y = 5: no solution"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "limits"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "Prices"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "negative"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "never"
+        }
+      ]
+    },
+    {
+      "id": "sc_substitute",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "When one equation says y = 2x − 1, put 2x − 1 in place of y: 3x + (2x − 1) = 14, so x = 3 and y = 5.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at y equals two x minus one, and three x plus y equals fourteen. The first equation already tells you what y is."
+        },
+        {
+          "id": "s2",
+          "speak": "So put two x minus one in place of y in the second equation. Three x plus two x minus one equals fourteen. Now there is only one letter."
+        },
+        {
+          "id": "s3",
+          "speak": "Five x equals fifteen, so x equals three. Then y equals two times three minus one, which is five. This is called substitution."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "b0",
+              "display": "y = 2x − 1"
+            },
+            {
+              "id": "b1",
+              "display": "3x + y = 14"
+            },
+            {
+              "id": "b2",
+              "display": "3x + (2x − 1) = 14",
+              "note": "put 2x − 1 for y"
+            },
+            {
+              "id": "b3",
+              "display": "5x = 15 → x = 3"
+            },
+            {
+              "id": "b4",
+              "display": "y = 2 × 3 − 1 = 5"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "b0",
+          "on_word": "already"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "b1",
+          "on_word": "fourteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "b2",
+          "on_word": "place"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "b3",
+          "on_word": "fifteen"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "b4",
+          "on_word": "substitution"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Worked: 3x + 2y = 13 and 5x − 4y = 7. Double the first, add to remove y: 11x = 33, x = 3, then y = 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Solve three x plus two y equals thirteen, and five x minus four y equals seven. The y terms are plus two y and minus four y. Doubling the first equation makes plus four y."
+        },
+        {
+          "id": "s2",
+          "speak": "Six x plus four y equals twenty six. Add the second equation. Plus four y and minus four y cancel, as the bracket signs did in the second warm-up question. Eleven x equals thirty three, so x equals three."
+        },
+        {
+          "id": "s3",
+          "speak": "Put x equals three into the first equation: nine plus two y equals thirteen, a one-letter equation like the first warm-up question. So y equals two."
+        },
+        {
+          "id": "s4",
+          "speak": "Check both equations. Nine plus four is thirteen. Fifteen minus eight is seven."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "3x + 2y = 13  and  5x − 4y = 7"
+            },
+            {
+              "id": "w1",
+              "display": "6x + 4y = 26",
+              "note": "first × 2"
+            },
+            {
+              "id": "w2",
+              "display": "11x = 33 → x = 3",
+              "note": "add"
+            },
+            {
+              "id": "w3",
+              "display": "9 + 2y = 13 → y = 2",
+              "note": "put x = 3 back"
+            },
+            {
+              "id": "w4",
+              "display": "Check: 9 + 4 = 13 ✓, 15 − 8 = 7 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "Solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Eleven"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "nine"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: the first steps are done. Choose the full answer.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps. You finish: find the second letter and choose the pair."
+        },
+        {
+          "id": "s2",
+          "speak": "Put the value you have into the easier equation. Then check your pair in both equations."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "5x + 2y = 19  and  3x + 2y = 13"
+            },
+            {
+              "id": "f1",
+              "display": "2x = 6 → x = 3",
+              "note": "subtract"
+            },
+            {
+              "id": "f2",
+              "display": "y = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "finish"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "One pair fits both equations. Same term: subtract. Opposite terms: add. Multiply a whole equation if needed. Or substitute. Check both.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: the solution is one pair that makes both equations true. Two: if a letter has the same term in both, such as plus two y and plus two y, subtract. If the terms are opposite, add."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: if nothing matches, multiply one whole equation first, both sides. Four: if one equation gives y, put it into the other. Then find the second letter and check both equations."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "One pair fits both equations",
+            "Same term: subtract. Opposite terms: add",
+            "Multiply a whole equation, both sides",
+            "Substitute, find the other letter, check both"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 4x − 7 = 2x + 5.",
+        "speak": "Solve four x minus seven equals two x plus five."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "4x − 7 = 2x + 5",
+          "lhs": "4*x-7",
+          "rhs": "2*x+5"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 6",
+          "speak": "x equals six",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "6"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added 2x to the left side instead of taking it away."
+          ],
+          "solutions": [
+            {
+              "x": "2"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = −1",
+          "speak": "x equals negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 7 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "-1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 12",
+          "speak": "x equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found 2x = 12 but did not divide by 2."
+          ],
+          "solutions": [
+            {
+              "x": "12"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a linear equation with x on both sides."
+      },
+      "hints": [
+        {
+          "display": "Gather the x terms on one side first.",
+          "speak": "Gather the x terms on one side first."
+        },
+        {
+          "display": "Take 2x from both sides, then add 7: 2x = 12.",
+          "speak": "Take two x from both sides, then add seven. Two x equals twelve."
+        },
+        {
+          "display": "Now divide both sides by 2.",
+          "speak": "Now divide both sides by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4x − 7 = 2x + 5",
+          "speak": "Four x minus seven equals two x plus five."
+        },
+        {
+          "display": "Take 2x from both sides: 2x − 7 = 5. Add 7: 2x = 12.",
+          "speak": "Take two x from both sides: two x minus seven equals five. Add seven: two x equals twelve."
+        },
+        {
+          "display": "Divide by 2: x = 6. Check: 24 − 7 = 17 and 12 + 5 = 17.",
+          "speak": "Divide by two: x equals six. Check: twenty four minus seven is seventeen, and twelve plus five is seventeen."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify (3x + 2y) − (x − 2y).",
+        "speak": "Simplify three x plus two y, minus the bracket x minus two y."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "target": {
+        "display": "(3x + 2y) − (x − 2y)",
+        "expression": "(3*x+2*y)-(x-2*y)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "2x + 4y",
+          "speak": "two x plus four y",
+          "correct": true,
+          "expression": "2*x+4*y"
+        },
+        {
+          "id": "b",
+          "display": "2x",
+          "speak": "two x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took away x but left the − 2y as it was, so 2y − 2y cancelled."
+          ],
+          "expression": "2*x"
+        },
+        {
+          "id": "c",
+          "display": "4x",
+          "speak": "four x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the second bracket instead of taking it away."
+          ],
+          "expression": "4*x"
+        },
+        {
+          "id": "d",
+          "display": "6xy",
+          "speak": "six x y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms, adding 3, 2, −1 and 2 into one term."
+          ],
+          "expression": "6*x*y"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Takes away a whole bracket, changing the sign of every term inside, and collects like terms."
+      },
+      "hints": [
+        {
+          "display": "The minus sign in front of the bracket applies to every term inside it.",
+          "speak": "The minus sign in front of the bracket applies to every term inside it."
+        },
+        {
+          "display": "− (x − 2y) = − x + 2y.",
+          "speak": "Minus the bracket x minus two y is negative x plus two y."
+        },
+        {
+          "display": "Now collect: 3x − x and 2y + 2y.",
+          "speak": "Now collect: three x minus x, and two y plus two y."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(3x + 2y) − (x − 2y) = 3x + 2y − x + 2y",
+          "speak": "Remove the bracket. Three x plus two y minus x plus two y."
+        },
+        {
+          "display": "= 2x + 4y",
+          "speak": "That is two x plus four y."
+        },
+        {
+          "display": "Check with x = 1, y = 1: 5 − (−1) = 6 and 2 + 4 = 6.",
+          "speak": "Check with x and y both one. Five minus negative one is six, and two plus four is also six."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 5x + 2y = 19 and 3x + 2y = 13. Subtracting gives 2x = 6, so x = 3. Choose the full answer.",
+        "speak": "Solve five x plus two y equals nineteen, and three x plus two y equals thirteen. Subtracting gives two x equals six, so x equals three. Choose the full answer."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "5x + 2y = 19",
+          "lhs": "5*x+2*y",
+          "rhs": "19"
+        },
+        {
+          "display": "3x + 2y = 13",
+          "lhs": "3*x+2*y",
+          "rhs": "13"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 3, y = 17",
+          "speak": "x equals three, y equals seventeen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: from 15 + 2y = 19, moved 15 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "17"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 3, y = 4",
+          "speak": "x equals three, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found 2y = 4 but did not divide by 2."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "4"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 3, y = 8",
+          "speak": "x equals three, y equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 3 in place of 5x, not 5 × 3, so 3 + 2y = 19."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "8"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes an elimination by putting the first value back into an equation and solving for the second letter."
+      },
+      "hints": [
+        {
+          "display": "Put x = 3 into 5x + 2y = 19.",
+          "speak": "Put x equals three into five x plus two y equals nineteen."
+        },
+        {
+          "display": "5x means 5 × 3, so 15 + 2y = 19.",
+          "speak": "Five x means five times three, so fifteen plus two y equals nineteen."
+        },
+        {
+          "display": "Take 15 from both sides: 2y = 4.",
+          "speak": "Take fifteen from both sides. Two y equals four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 3 into 5x + 2y = 19: 15 + 2y = 19.",
+          "speak": "Put x equals three into the first equation: fifteen plus two y equals nineteen."
+        },
+        {
+          "display": "2y = 4, so y = 2.",
+          "speak": "Two y equals four, so y equals two."
+        },
+        {
+          "display": "Check the other equation: 3 × 3 + 2 × 2 = 9 + 4 = 13.",
+          "speak": "Check the other equation. Three times three plus two times two is nine plus four, which is thirteen."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve y = x + 3 and 2x + y = 18. Putting x + 3 in place of y gives 3x + 3 = 18, so x = 5. Choose the full answer.",
+        "speak": "Solve y equals x plus three, and two x plus y equals eighteen. Putting x plus three in place of y gives three x plus three equals eighteen, so x equals five. Choose the full answer."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "y = x + 3",
+          "lhs": "y",
+          "rhs": "x+3"
+        },
+        {
+          "display": "2x + y = 18",
+          "lhs": "2*x+y",
+          "rhs": "18"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 5, y = 8",
+          "speak": "x equals five, y equals eight",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "5",
+              "y": "8"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 5, y = 2",
+          "speak": "x equals five, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out x − 3 instead of x + 3."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 5, y = 5",
+          "speak": "x equals five, y equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote the value of x again as the value of y."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "5"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 5, y = 13",
+          "speak": "x equals five, y equals thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put x = 5 into 2x + y = 18 as 5 + y = 18, losing the 2."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "13"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a substitution by using the equation that gives y in terms of x."
+      },
+      "hints": [
+        {
+          "display": "The first equation already gives y once x is known.",
+          "speak": "The first equation already gives y once x is known."
+        },
+        {
+          "display": "y = x + 3, and x = 5.",
+          "speak": "y equals x plus three, and x equals five."
+        },
+        {
+          "display": "y = 5 + 3.",
+          "speak": "y equals five plus three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = x + 3 = 5 + 3 = 8.",
+          "speak": "y equals x plus three, which is five plus three, which is eight."
+        },
+        {
+          "display": "Check: 2 × 5 + 8 = 18.",
+          "speak": "Check: two times five plus eight is eighteen."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: 2x + 3y = 13 and x + 2y = 8.",
+        "speak": "Solve the pair: two x plus three y equals thirteen, and x plus two y equals eight."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "2x + 3y = 13",
+          "lhs": "2*x+3*y",
+          "rhs": "13"
+        },
+        {
+          "display": "x + 2y = 8",
+          "lhs": "x+2*y",
+          "rhs": "8"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 2, y = 3",
+          "speak": "x equals two, y equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 18, y = −5",
+          "speak": "x equals eighteen, y equals negative five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the left side of x + 2y = 8 by 2 but not the right side."
+          ],
+          "solutions": [
+            {
+              "x": "18",
+              "y": "-5"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 5, y = 3",
+          "speak": "x equals five, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put y = 3 into x + 2y = 8 as x + 3 = 8, forgetting to multiply y by 2."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "3"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies one whole equation so the x terms match, subtracts, and finds both values."
+      },
+      "hints": [
+        {
+          "display": "Make the x terms match.",
+          "speak": "Make the x terms match."
+        },
+        {
+          "display": "Multiply the whole of x + 2y = 8 by 2: 2x + 4y = 16.",
+          "speak": "Multiply the whole of the second equation by two: two x plus four y equals sixteen."
+        },
+        {
+          "display": "Subtract the first equation from it: y = 3.",
+          "speak": "Subtract the first equation from it: y equals three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Multiply x + 2y = 8 by 2: 2x + 4y = 16.",
+          "speak": "Multiply the second equation by two: two x plus four y equals sixteen."
+        },
+        {
+          "display": "Subtract 2x + 3y = 13: y = 3.",
+          "speak": "Subtract the first equation: y equals three."
+        },
+        {
+          "display": "Put y = 3 into x + 2y = 8: x + 6 = 8, so x = 2.",
+          "speak": "Put y equals three into the second equation: x plus six equals eight, so x equals two."
+        },
+        {
+          "display": "Check the first equation: 2 × 2 + 3 × 3 = 13.",
+          "speak": "Check the first equation. Two times two, plus three times three, is thirteen."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: 3x + y = 15 and x + 2y = 10.",
+        "speak": "Solve the pair: three x plus y equals fifteen, and x plus two y equals ten."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "3x + y = 15",
+          "lhs": "3*x+y",
+          "rhs": "15"
+        },
+        {
+          "display": "x + 2y = 10",
+          "lhs": "x+2*y",
+          "rhs": "10"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 4, y = 3",
+          "speak": "x equals four, y equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "4",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 3, y = 4",
+          "speak": "x equals three, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "4"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 12, y = −1",
+          "speak": "x equals twelve, y equals negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the left side of x + 2y = 10 by 3 but not the right side."
+          ],
+          "solutions": [
+            {
+              "x": "12",
+              "y": "-1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 7, y = 3",
+          "speak": "x equals seven, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put y = 3 into x + 2y = 10 as x + 3 = 10, forgetting to multiply y by 2."
+          ],
+          "solutions": [
+            {
+              "x": "7",
+              "y": "3"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies one whole equation so the x terms match, subtracts, and finds both values."
+      },
+      "hints": [
+        {
+          "display": "Make the x terms match.",
+          "speak": "Make the x terms match."
+        },
+        {
+          "display": "Multiply the whole of x + 2y = 10 by 3: 3x + 6y = 30.",
+          "speak": "Multiply the whole of the second equation by three: three x plus six y equals thirty."
+        },
+        {
+          "display": "Subtract the first equation from it: 5y = 15.",
+          "speak": "Subtract the first equation from it: five y equals fifteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Multiply x + 2y = 10 by 3: 3x + 6y = 30.",
+          "speak": "Multiply the second equation by three: three x plus six y equals thirty."
+        },
+        {
+          "display": "Subtract 3x + y = 15: 5y = 15, so y = 3.",
+          "speak": "Subtract the first equation: five y equals fifteen, so y equals three."
+        },
+        {
+          "display": "Put y = 3 into x + 2y = 10: x + 6 = 10, so x = 4.",
+          "speak": "Put y equals three into the second equation: x plus six equals ten, so x equals four."
+        },
+        {
+          "display": "Check the first equation: 3 × 4 + 3 = 15.",
+          "speak": "Check the first equation. Three times four, plus three, is fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: 4x + y = 22 and x + 3y = 11.",
+        "speak": "Solve the pair: four x plus y equals twenty two, and x plus three y equals eleven."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "4x + y = 22",
+          "lhs": "4*x+y",
+          "rhs": "22"
+        },
+        {
+          "display": "x + 3y = 11",
+          "lhs": "x+3*y",
+          "rhs": "11"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 5, y = 2",
+          "speak": "x equals five, y equals two",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "5",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 2, y = 5",
+          "speak": "x equals two, y equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "5"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 14, y = −1",
+          "speak": "x equals fourteen, y equals negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the left side of x + 3y = 11 by 4 but not the right side."
+          ],
+          "solutions": [
+            {
+              "x": "14",
+              "y": "-1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 9, y = 2",
+          "speak": "x equals nine, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put y = 2 into x + 3y = 11 as x + 2 = 11, forgetting to multiply y by 3."
+          ],
+          "solutions": [
+            {
+              "x": "9",
+              "y": "2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies one whole equation so the x terms match, subtracts, and finds both values."
+      },
+      "hints": [
+        {
+          "display": "Make the x terms match.",
+          "speak": "Make the x terms match."
+        },
+        {
+          "display": "Multiply the whole of x + 3y = 11 by 4: 4x + 12y = 44.",
+          "speak": "Multiply the whole of the second equation by four: four x plus twelve y equals forty four."
+        },
+        {
+          "display": "Subtract the first equation from it: 11y = 22.",
+          "speak": "Subtract the first equation from it: eleven y equals twenty two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Multiply x + 3y = 11 by 4: 4x + 12y = 44.",
+          "speak": "Multiply the second equation by four: four x plus twelve y equals forty four."
+        },
+        {
+          "display": "Subtract 4x + y = 22: 11y = 22, so y = 2.",
+          "speak": "Subtract the first equation: eleven y equals twenty two, so y equals two."
+        },
+        {
+          "display": "Put y = 2 into x + 3y = 11: x + 6 = 11, so x = 5.",
+          "speak": "Put y equals two into the second equation: x plus six equals eleven, so x equals five."
+        },
+        {
+          "display": "Check the first equation: 4 × 5 + 2 = 22.",
+          "speak": "Check the first equation. Four times five, plus two, is twenty two."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: 3x − y = 7 and x + 2y = 7.",
+        "speak": "Solve the pair: three x minus y equals seven, and x plus two y equals seven."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "3x − y = 7",
+          "lhs": "3*x-y",
+          "rhs": "7"
+        },
+        {
+          "display": "x + 2y = 7",
+          "lhs": "x+2*y",
+          "rhs": "7"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 2, y = 3",
+          "speak": "x equals two, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 7, y = 0",
+          "speak": "x equals seven, y equals zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the left side of x + 2y = 7 by 3 but not the right side."
+          ],
+          "solutions": [
+            {
+              "x": "7",
+              "y": "0"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 5, y = 2",
+          "speak": "x equals five, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put y = 2 into x + 2y = 7 as x + 2 = 7, forgetting to multiply y by 2."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies one whole equation so the x terms match, subtracts, and finds both values."
+      },
+      "hints": [
+        {
+          "display": "Make the x terms match.",
+          "speak": "Make the x terms match."
+        },
+        {
+          "display": "Multiply the whole of x + 2y = 7 by 3: 3x + 6y = 21.",
+          "speak": "Multiply the whole of the second equation by three: three x plus six y equals twenty one."
+        },
+        {
+          "display": "Subtract the first equation from it: 7y = 14.",
+          "speak": "Subtract the first equation from it: seven y equals fourteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Multiply x + 2y = 7 by 3: 3x + 6y = 21.",
+          "speak": "Multiply the second equation by three: three x plus six y equals twenty one."
+        },
+        {
+          "display": "Subtract 3x − y = 7: 7y = 14, so y = 2.",
+          "speak": "Subtract the first equation: seven y equals fourteen, so y equals two."
+        },
+        {
+          "display": "Put y = 2 into x + 2y = 7: x + 4 = 7, so x = 3.",
+          "speak": "Put y equals two into the second equation: x plus four equals seven, so x equals three."
+        },
+        {
+          "display": "Check the first equation: 3 × 3 − 2 = 7.",
+          "speak": "Check the first equation. Three times three, minus two, is seven."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: y = 2x − 5 and 4x + 3y = 15.",
+        "speak": "Solve the pair: y equals two x minus five, and four x plus three y equals fifteen."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "y = 2x − 5",
+          "lhs": "y",
+          "rhs": "2*x-5"
+        },
+        {
+          "display": "4x + 3y = 15",
+          "lhs": "4*x+3*y",
+          "rhs": "15"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3, y = 1",
+          "speak": "x equals three, y equals one",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "1"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 1, y = 3",
+          "speak": "x equals one, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "1",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 2, y = −1",
+          "speak": "x equals two, y equals negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 3(2x − 5) as 6x − 5, multiplying only the first term in the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "-1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 0, y = −5",
+          "speak": "x equals zero, y equals negative five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 15 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "0",
+              "y": "-5"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Replaces y by its expression in x inside a bracket, solves for x, then finds y."
+      },
+      "hints": [
+        {
+          "display": "Replace y in the second equation with 2x − 5, in a bracket.",
+          "speak": "Replace y in the second equation with two x minus five, in a bracket."
+        },
+        {
+          "display": "4x + 3(2x − 5) = 15, so 4x + 6x − 15 = 15.",
+          "speak": "Four x plus three times the bracket two x minus five, equals fifteen. So four x plus six x minus fifteen equals fifteen."
+        },
+        {
+          "display": "Collect the x terms: 10x = 30.",
+          "speak": "Collect the x terms: ten x equals thirty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4x + 3(2x − 5) = 15, so 4x + 6x − 15 = 15.",
+          "speak": "Four x plus three times the bracket two x minus five, equals fifteen. So four x plus six x minus fifteen equals fifteen."
+        },
+        {
+          "display": "10x = 30, so x = 3.",
+          "speak": "Ten x equals thirty, so x equals three."
+        },
+        {
+          "display": "y = 2x − 5 with x = 3: y = 1.",
+          "speak": "Put x equals three into y equals two x minus five: y equals one."
+        },
+        {
+          "display": "Check: 4 × 3 + 3 × 1 = 15.",
+          "speak": "Check: four times three, plus three times one, is fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: y = x + 3 and x + 2y = 12.",
+        "speak": "Solve the pair: y equals x plus three, and x plus two y equals twelve."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "y = x + 3",
+          "lhs": "y",
+          "rhs": "x+3"
+        },
+        {
+          "display": "x + 2y = 12",
+          "lhs": "x+2*y",
+          "rhs": "12"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 2, y = 5",
+          "speak": "x equals two, y equals five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "5"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 5, y = 2",
+          "speak": "x equals five, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 3, y = 6",
+          "speak": "x equals three, y equals six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 2(x + 3) as 2x + 3, multiplying only the first term in the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "6"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 6, y = 9",
+          "speak": "x equals six, y equals nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the + 6 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "6",
+              "y": "9"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Replaces y by its expression in x inside a bracket, solves for x, then finds y."
+      },
+      "hints": [
+        {
+          "display": "Replace y in the second equation with x + 3, in a bracket.",
+          "speak": "Replace y in the second equation with x plus three, in a bracket."
+        },
+        {
+          "display": "x + 2(x + 3) = 12, so x + 2x + 6 = 12.",
+          "speak": "x plus two times the bracket x plus three, equals twelve. So x plus two x plus six equals twelve."
+        },
+        {
+          "display": "Collect the x terms: 3x = 6.",
+          "speak": "Collect the x terms: three x equals six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x + 2(x + 3) = 12, so x + 2x + 6 = 12.",
+          "speak": "x plus two times the bracket x plus three, equals twelve. So x plus two x plus six equals twelve."
+        },
+        {
+          "display": "3x = 6, so x = 2.",
+          "speak": "Three x equals six, so x equals two."
+        },
+        {
+          "display": "y = x + 3 with x = 2: y = 5.",
+          "speak": "Put x equals two into y equals x plus three: y equals five."
+        },
+        {
+          "display": "Check: 2 + 2 × 5 = 12.",
+          "speak": "Check: two, plus two times five, is twelve."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: y = 3x − 5 and x + 3y = 15.",
+        "speak": "Solve the pair: y equals three x minus five, and x plus three y equals fifteen."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "y = 3x − 5",
+          "lhs": "y",
+          "rhs": "3*x-5"
+        },
+        {
+          "display": "x + 3y = 15",
+          "lhs": "x+3*y",
+          "rhs": "15"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3, y = 4",
+          "speak": "x equals three, y equals four",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "4"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 4, y = 3",
+          "speak": "x equals four, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "4",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 2, y = 1",
+          "speak": "x equals two, y equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 3(3x − 5) as 9x − 5, multiplying only the first term in the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 0, y = −5",
+          "speak": "x equals zero, y equals negative five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 15 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "0",
+              "y": "-5"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Replaces y by its expression in x inside a bracket, solves for x, then finds y."
+      },
+      "hints": [
+        {
+          "display": "Replace y in the second equation with 3x − 5, in a bracket.",
+          "speak": "Replace y in the second equation with three x minus five, in a bracket."
+        },
+        {
+          "display": "x + 3(3x − 5) = 15, so x + 9x − 15 = 15.",
+          "speak": "x plus three times the bracket three x minus five, equals fifteen. So x plus nine x minus fifteen equals fifteen."
+        },
+        {
+          "display": "Collect the x terms: 10x = 30.",
+          "speak": "Collect the x terms: ten x equals thirty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x + 3(3x − 5) = 15, so x + 9x − 15 = 15.",
+          "speak": "x plus three times the bracket three x minus five, equals fifteen. So x plus nine x minus fifteen equals fifteen."
+        },
+        {
+          "display": "10x = 30, so x = 3.",
+          "speak": "Ten x equals thirty, so x equals three."
+        },
+        {
+          "display": "y = 3x − 5 with x = 3: y = 4.",
+          "speak": "Put x equals three into y equals three x minus five: y equals four."
+        },
+        {
+          "display": "Check: 3 + 3 × 4 = 15.",
+          "speak": "Check: three, plus three times four, is fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: y = 2x + 4 and 2x + 3y = 20.",
+        "speak": "Solve the pair: y equals two x plus four, and two x plus three y equals twenty."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "y = 2x + 4",
+          "lhs": "y",
+          "rhs": "2*x+4"
+        },
+        {
+          "display": "2x + 3y = 20",
+          "lhs": "2*x+3*y",
+          "rhs": "20"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 1, y = 6",
+          "speak": "x equals one, y equals six",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "1",
+              "y": "6"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 6, y = 1",
+          "speak": "x equals six, y equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "6",
+              "y": "1"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 2, y = 8",
+          "speak": "x equals two, y equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 3(2x + 4) as 6x + 4, multiplying only the first term in the bracket."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "8"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 4, y = 12",
+          "speak": "x equals four, y equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the + 12 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "4",
+              "y": "12"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Replaces y by its expression in x inside a bracket, solves for x, then finds y."
+      },
+      "hints": [
+        {
+          "display": "Replace y in the second equation with 2x + 4, in a bracket.",
+          "speak": "Replace y in the second equation with two x plus four, in a bracket."
+        },
+        {
+          "display": "2x + 3(2x + 4) = 20, so 2x + 6x + 12 = 20.",
+          "speak": "Two x plus three times the bracket two x plus four, equals twenty. So two x plus six x plus twelve equals twenty."
+        },
+        {
+          "display": "Collect the x terms: 8x = 8.",
+          "speak": "Collect the x terms: eight x equals eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2x + 3(2x + 4) = 20, so 2x + 6x + 12 = 20.",
+          "speak": "Two x plus three times the bracket two x plus four, equals twenty. So two x plus six x plus twelve equals twenty."
+        },
+        {
+          "display": "8x = 8, so x = 1.",
+          "speak": "Eight x equals eight, so x equals one."
+        },
+        {
+          "display": "y = 2x + 4 with x = 1: y = 6.",
+          "speak": "Put x equals one into y equals two x plus four: y equals six."
+        },
+        {
+          "display": "Check: 2 × 1 + 3 × 6 = 20.",
+          "speak": "Check: two times one, plus three times six, is twenty."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Emeka solves y = 2x − 5 and 4x + 3y = 15 by substitution. Which line is the first wrong line?",
+        "speak": "Emeka solves y equals two x minus five, and four x plus three y equals fifteen, by substitution. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "4x + 3(2x − 5) = 15",
+          "speak": "Line one: four x plus three times the bracket two x minus five, equals fifteen",
+          "lhs": "4*x+3*(2*x-5)",
+          "rhs": "15"
+        },
+        {
+          "display": "4x + 6x − 5 = 15",
+          "speak": "Line two: four x plus six x minus five equals fifteen",
+          "lhs": "4*x+6*x-5",
+          "rhs": "15"
+        },
+        {
+          "display": "10x = 20",
+          "speak": "Line three: ten x equals twenty",
+          "lhs": "10*x",
+          "rhs": "20"
+        },
+        {
+          "display": "x = 2",
+          "speak": "Line four: x equals two",
+          "lhs": "x",
+          "rhs": "2"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where working for a pair of equations stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it.",
+          "speak": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it."
+        },
+        {
+          "display": "Multiply both terms in the bracket by 3.",
+          "speak": "Multiply both terms in the bracket by three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. 3(2x − 5) = 6x − 15, not 6x − 5. Then 10x = 30, x = 3 and y = 1.",
+          "speak": "Line two is the first wrong line. Three times the bracket two x minus five is six x minus fifteen, not six x minus five. Then ten x equals thirty, x equals three and y equals one."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Kemi solves 2x + 3y = 12 and 2x − y = 4. She finds y = 2 and puts it into the first equation. Which line is the first wrong line?",
+        "speak": "Kemi solves two x plus three y equals twelve, and two x minus y equals four. She finds y equals two and puts it into the first equation. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "2x + 3(2) = 12",
+          "speak": "Line one: two x plus three times two equals twelve",
+          "lhs": "2*x+3*(2)",
+          "rhs": "12"
+        },
+        {
+          "display": "2x + 6 = 12",
+          "speak": "Line two: two x plus six equals twelve",
+          "lhs": "2*x+6",
+          "rhs": "12"
+        },
+        {
+          "display": "2x = 18",
+          "speak": "Line three: two x equals eighteen",
+          "lhs": "2*x",
+          "rhs": "18"
+        },
+        {
+          "display": "x = 9",
+          "speak": "Line four: x equals nine",
+          "lhs": "x",
+          "rhs": "9"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where working for a pair of equations stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it.",
+          "speak": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it."
+        },
+        {
+          "display": "From 2x + 6 = 12, what must you do to both sides?",
+          "speak": "From two x plus six equals twelve, what must you do to both sides?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line. Take 6 from both sides: 2x = 6, so x = 3. Line 3 added 6 instead.",
+          "speak": "Line three is the first wrong line. Take six from both sides: two x equals six, so x equals three. Line three added six instead."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Tunde solves 3x + 2y = 18 and 3x − y = 9 by subtracting the second equation from the first. Which line is the first wrong line?",
+        "speak": "Tunde solves three x plus two y equals eighteen, and three x minus y equals nine, by subtracting the second equation from the first. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "step_kind": "equation",
+      "pivot": "y",
+      "steps": [
+        {
+          "display": "(3x + 2y) − (3x − y) = 18 − 9",
+          "speak": "Line one: three x plus two y, minus the bracket three x minus y, equals eighteen minus nine",
+          "lhs": "(3*x+2*y)-(3*x-y)",
+          "rhs": "18-9"
+        },
+        {
+          "display": "3x + 2y − 3x − y = 9",
+          "speak": "Line two: three x plus two y minus three x minus y equals nine",
+          "lhs": "3*x+2*y-3*x-y",
+          "rhs": "9"
+        },
+        {
+          "display": "y = 9",
+          "speak": "Line three: y equals nine",
+          "lhs": "y",
+          "rhs": "9"
+        },
+        {
+          "display": "x = 6",
+          "speak": "Line four: x equals six",
+          "lhs": "x",
+          "rhs": "6"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where working for a pair of equations stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it.",
+          "speak": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it."
+        },
+        {
+          "display": "Look at what happened to the − y inside the second bracket.",
+          "speak": "Look at what happened to the negative y inside the second bracket."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. Taking away − y gives + y, so the line is 3y = 9. Then y = 3 and x = 4.",
+          "speak": "Line two is the first wrong line. Taking away negative y gives plus y, so the line is three y equals nine. Then y equals three and x equals four."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Bisi solves x + 2y = 8 and 3x − 2y = 8 by adding the two equations. Which line is the first wrong line?",
+        "speak": "Bisi solves x plus two y equals eight, and three x minus two y equals eight, by adding the two equations. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "step_kind": "equation",
+      "pivot": "x",
+      "steps": [
+        {
+          "display": "(x + 2y) + (3x − 2y) = 8 + 8",
+          "speak": "Line one: x plus two y, plus the bracket three x minus two y, equals eight plus eight",
+          "lhs": "(x+2*y)+(3*x-2*y)",
+          "rhs": "8+8"
+        },
+        {
+          "display": "x + 3x + 2y − 2y = 16",
+          "speak": "Line two: x plus three x plus two y minus two y equals sixteen",
+          "lhs": "x+3*x+2*y-2*y",
+          "rhs": "16"
+        },
+        {
+          "display": "4x = 16",
+          "speak": "Line three: four x equals sixteen",
+          "lhs": "4*x",
+          "rhs": "16"
+        },
+        {
+          "display": "x = 12",
+          "speak": "Line four: x equals twelve",
+          "lhs": "x",
+          "rhs": "12"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where working for a pair of equations stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it.",
+          "speak": "A bracket multiplied by a number multiplies every term. Taking away a negative term adds it."
+        },
+        {
+          "display": "Line 3 is right. How do you undo 4 × x?",
+          "speak": "Line three is right. How do you undo four times x?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 4 is the first wrong line. 4x means 4 × x, so divide by 4: x = 4. Line 4 took 4 away instead. Then y = 2.",
+          "speak": "Line four is the first wrong line. Four x means four times x, so divide by four: x equals four. Line four took four away instead. Then y equals two."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Which pair makes both x + 2y = 7 and 3x − y = 7 true?",
+        "speak": "Which pair makes both x plus two y equals seven, and three x minus y equals seven, true?"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "x + 2y = 7",
+          "lhs": "x+2*y",
+          "rhs": "7"
+        },
+        {
+          "display": "3x − y = 7",
+          "lhs": "3*x-y",
+          "rhs": "7"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 5, y = 1",
+          "speak": "x equals five, y equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the first equation only."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "1"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 2, y = −1",
+          "speak": "x equals two, y equals negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the second equation only."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "-1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 2, y = 3",
+          "speak": "x equals two, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the x and y values of the right pair."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "3"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests candidate pairs in both equations and accepts only the pair that makes both true."
+      },
+      "hints": [
+        {
+          "display": "Put each pair into both equations.",
+          "speak": "Put each pair into both equations."
+        },
+        {
+          "display": "A pair must give 7 in the first equation and 7 in the second.",
+          "speak": "A pair must give seven in the first equation and seven in the second."
+        },
+        {
+          "display": "Try x = 3, y = 2 in both.",
+          "speak": "Try x equals three, y equals two in both."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 3, y = 2 gives 7 and 7. Both are true.",
+          "speak": "x equals three, y equals two gives seven and seven. Both are true."
+        },
+        {
+          "display": "x = 5, y = 1 gives 7 and 14: only the first is true.",
+          "speak": "x equals five, y equals one gives seven and fourteen, so only the first equation is true."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Which pair makes both 2x + y = 9 and x − y = 3 true?",
+        "speak": "Which pair makes both two x plus y equals nine, and x minus y equals three, true?"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "2x + y = 9",
+          "lhs": "2*x+y",
+          "rhs": "9"
+        },
+        {
+          "display": "x − y = 3",
+          "lhs": "x-y",
+          "rhs": "3"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 4, y = 1",
+          "speak": "x equals four, y equals one",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "4",
+              "y": "1"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 3, y = 3",
+          "speak": "x equals three, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the first equation only."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 5, y = 2",
+          "speak": "x equals five, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the second equation only."
+          ],
+          "solutions": [
+            {
+              "x": "5",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 1, y = 4",
+          "speak": "x equals one, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the x and y values of the right pair."
+          ],
+          "solutions": [
+            {
+              "x": "1",
+              "y": "4"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests candidate pairs in both equations and accepts only the pair that makes both true."
+      },
+      "hints": [
+        {
+          "display": "Put each pair into both equations.",
+          "speak": "Put each pair into both equations."
+        },
+        {
+          "display": "A pair must give 9 in the first equation and 3 in the second.",
+          "speak": "A pair must give nine in the first equation and three in the second."
+        },
+        {
+          "display": "Try x = 4, y = 1 in both.",
+          "speak": "Try x equals four, y equals one in both."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 4, y = 1 gives 9 and 3. Both are true.",
+          "speak": "x equals four, y equals one gives nine and three. Both are true."
+        },
+        {
+          "display": "x = 3, y = 3 gives 9 and 0: only the first is true.",
+          "speak": "x equals three, y equals three gives nine and zero, so only the first equation is true."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Which pair makes both 2x + y = 7 and x − 3y = −7 true?",
+        "speak": "Which pair makes both two x plus y equals seven, and x minus three y equals negative seven, true?"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "2x + y = 7",
+          "lhs": "2*x+y",
+          "rhs": "7"
+        },
+        {
+          "display": "x − 3y = −7",
+          "lhs": "x-3*y",
+          "rhs": "-7"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 2, y = 3",
+          "speak": "x equals two, y equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 1, y = 5",
+          "speak": "x equals one, y equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the first equation only."
+          ],
+          "solutions": [
+            {
+              "x": "1",
+              "y": "5"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = −1, y = 2",
+          "speak": "x equals negative one, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the second equation only."
+          ],
+          "solutions": [
+            {
+              "x": "-1",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the x and y values of the right pair."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests candidate pairs in both equations and accepts only the pair that makes both true."
+      },
+      "hints": [
+        {
+          "display": "Put each pair into both equations.",
+          "speak": "Put each pair into both equations."
+        },
+        {
+          "display": "A pair must give 7 in the first equation and −7 in the second.",
+          "speak": "A pair must give seven in the first equation and negative seven in the second."
+        },
+        {
+          "display": "Try x = 2, y = 3 in both.",
+          "speak": "Try x equals two, y equals three in both."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 2, y = 3 gives 7 and −7. Both are true.",
+          "speak": "x equals two, y equals three gives seven and negative seven. Both are true."
+        },
+        {
+          "display": "x = 1, y = 5 gives 7 and −14: only the first is true.",
+          "speak": "x equals one, y equals five gives seven and negative fourteen, so only the first equation is true."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Which pair makes both 3x + 2y = 12 and x − y = −1 true?",
+        "speak": "Which pair makes both three x plus two y equals twelve, and x minus y equals negative one, true?"
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "3x + 2y = 12",
+          "lhs": "3*x+2*y",
+          "rhs": "12"
+        },
+        {
+          "display": "x − y = −1",
+          "lhs": "x-y",
+          "rhs": "-1"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 2, y = 3",
+          "speak": "x equals two, y equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 4, y = 0",
+          "speak": "x equals four, y equals zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the first equation only."
+          ],
+          "solutions": [
+            {
+              "x": "4",
+              "y": "0"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 0, y = 1",
+          "speak": "x equals zero, y equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checked the second equation only."
+          ],
+          "solutions": [
+            {
+              "x": "0",
+              "y": "1"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the x and y values of the right pair."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests candidate pairs in both equations and accepts only the pair that makes both true."
+      },
+      "hints": [
+        {
+          "display": "Put each pair into both equations.",
+          "speak": "Put each pair into both equations."
+        },
+        {
+          "display": "A pair must give 12 in the first equation and −1 in the second.",
+          "speak": "A pair must give twelve in the first equation and negative one in the second."
+        },
+        {
+          "display": "Try x = 2, y = 3 in both.",
+          "speak": "Try x equals two, y equals three in both."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 2, y = 3 gives 12 and −1. Both are true.",
+          "speak": "x equals two, y equals three gives twelve and negative one. Both are true."
+        },
+        {
+          "display": "x = 4, y = 0 gives 12 and 4: only the first is true.",
+          "speak": "x equals four, y equals zero gives twelve and four, so only the first equation is true."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: 5x + 2y = 16 and 3x − 2y = 0.",
+        "speak": "Solve the pair: five x plus two y equals sixteen, and three x minus two y equals zero."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "5x + 2y = 16",
+          "lhs": "5*x+2*y",
+          "rhs": "16"
+        },
+        {
+          "display": "3x − 2y = 0",
+          "lhs": "3*x-2*y",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 2, y = 3",
+          "speak": "x equals two, y equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "3"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 3, y = 2",
+          "speak": "x equals three, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ],
+          "solutions": [
+            {
+              "x": "3",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 2, y = 6",
+          "speak": "x equals two, y equals six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put x = 2 into 5x + 2y = 16 and wrote y in place of 2y."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "6"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 2, y = 13",
+          "speak": "x equals two, y equals thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: from 10 + 2y = 16, moved 10 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "x": "2",
+              "y": "13"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Some time later, solves a pair by adding the equations when the y coefficients are opposite."
+      },
+      "hints": [
+        {
+          "display": "The y terms are + 2y and − 2y.",
+          "speak": "The y terms are plus two y and minus two y."
+        },
+        {
+          "display": "Add the equations: 8x = 16.",
+          "speak": "Add the equations. Eight x equals sixteen."
+        },
+        {
+          "display": "x = 2. Then 10 + 2y = 16.",
+          "speak": "x equals two. Then ten plus two y equals sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Add: 8x = 16, so x = 2.",
+          "speak": "Add the equations: eight x equals sixteen, so x equals two."
+        },
+        {
+          "display": "10 + 2y = 16, so 2y = 6 and y = 3.",
+          "speak": "Ten plus two y equals sixteen, so two y equals six and y equals three."
+        },
+        {
+          "display": "Check: 3 × 2 − 2 × 3 = 0.",
+          "speak": "Check: three times two, minus two times three, is zero."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the pair: a = 2b + 1 and 3a − 4b = 9.",
+        "speak": "Solve the pair: a equals two b plus one, and three a minus four b equals nine."
+      },
+      "variables": [
+        "a",
+        "b"
+      ],
+      "equations": [
+        {
+          "display": "a = 2b + 1",
+          "lhs": "a",
+          "rhs": "2*b+1"
+        },
+        {
+          "display": "3a − 4b = 9",
+          "lhs": "3*a-4*b",
+          "rhs": "9"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "a = 7, b = 3",
+          "speak": "a equals seven, b equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "a": "7",
+              "b": "3"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "a = 3, b = 7",
+          "speak": "a equals three, b equals seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the a and b values."
+          ],
+          "solutions": [
+            {
+              "a": "3",
+              "b": "7"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "a = 9, b = 4",
+          "speak": "a equals nine, b equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 3(2b + 1) as 6b + 1, multiplying only the first term in the bracket."
+          ],
+          "solutions": [
+            {
+              "a": "9",
+              "b": "4"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "a = 13, b = 6",
+          "speak": "a equals thirteen, b equals six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: from 2b + 3 = 9, moved the + 3 across the = sign without changing its sign."
+          ],
+          "solutions": [
+            {
+              "a": "13",
+              "b": "6"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Uses substitution with new letters, a and b."
+      },
+      "hints": [
+        {
+          "display": "The letters are new; the method is the same. Replace a in the second equation.",
+          "speak": "The letters are new. The method is the same. Replace a in the second equation."
+        },
+        {
+          "display": "3(2b + 1) − 4b = 9.",
+          "speak": "Three times the bracket two b plus one, minus four b, equals nine."
+        },
+        {
+          "display": "6b + 3 − 4b = 9, so 2b = 6.",
+          "speak": "Six b plus three minus four b equals nine, so two b equals six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3(2b + 1) − 4b = 9, so 2b + 3 = 9 and b = 3.",
+          "speak": "Three times the bracket two b plus one, minus four b, equals nine. So two b plus three equals nine, and b equals three."
+        },
+        {
+          "display": "a = 2 × 3 + 1 = 7. Check: 21 − 12 = 9.",
+          "speak": "a equals two times three plus one, which is seven. Check: twenty one minus twelve is nine."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "At a fruit stall in Onitsha, 3 pineapples and 2 watermelons cost ₦5,400. 1 pineapple and 1 watermelon cost ₦2,200. So 3p + 2w = 5400 and p + w = 2200, where p and w are the prices in naira. Find p and w.",
+        "speak": "At a fruit stall in Onitsha, three pineapples and two watermelons cost five thousand four hundred naira. One pineapple and one watermelon cost two thousand two hundred naira. So three p plus two w equals five thousand four hundred, and p plus w equals two thousand two hundred, where p and w are the prices in naira. Find p and w."
+      },
+      "variables": [
+        "p",
+        "w"
+      ],
+      "equations": [
+        {
+          "display": "3p + 2w = 5400",
+          "lhs": "3*p+2*w",
+          "rhs": "5400"
+        },
+        {
+          "display": "p + w = 2200",
+          "lhs": "p+w",
+          "rhs": "2200"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "p = 1000, w = 1200",
+          "speak": "p equals one thousand, w equals one thousand two hundred",
+          "correct": true,
+          "solutions": [
+            {
+              "p": "1000",
+              "w": "1200"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "p = 1200, w = 1000",
+          "speak": "p equals one thousand two hundred, w equals one thousand",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the two prices."
+          ],
+          "solutions": [
+            {
+              "p": "1200",
+              "w": "1000"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "p = 1000, w = 2400",
+          "speak": "p equals one thousand, w equals two thousand four hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put p = 1000 into 3p + 2w = 5400 and wrote w in place of 2w."
+          ],
+          "solutions": [
+            {
+              "p": "1000",
+              "w": "2400"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "p = 1080, w = 1080",
+          "speak": "p equals one thousand and eighty, w equals one thousand and eighty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: shared ₦5,400 equally between all 5 fruits instead of using both equations."
+          ],
+          "solutions": [
+            {
+              "p": "1080",
+              "w": "1080"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Solves a pair given in a market setting by making one coefficient match and subtracting."
+      },
+      "hints": [
+        {
+          "display": "Make the w terms match.",
+          "speak": "Make the w terms match."
+        },
+        {
+          "display": "Double p + w = 2200: 2p + 2w = 4400.",
+          "speak": "Double the second equation: two p plus two w equals four thousand four hundred."
+        },
+        {
+          "display": "Subtract: p = 1000.",
+          "speak": "Subtract it from the first equation: p equals one thousand."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2p + 2w = 4400. Subtract from 3p + 2w = 5400: p = 1000.",
+          "speak": "Two p plus two w equals four thousand four hundred. Take it away from the first equation: p equals one thousand."
+        },
+        {
+          "display": "w = 2200 − 1000 = 1200. A pineapple costs ₦1,000 and a watermelon ₦1,200.",
+          "speak": "w equals two thousand two hundred minus one thousand, which is one thousand two hundred. A pineapple costs one thousand naira and a watermelon one thousand two hundred naira."
+        },
+        {
+          "display": "Check: 3 × 1000 + 2 × 1200 = 5400.",
+          "speak": "Check: three thousand plus two thousand four hundred is five thousand four hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A school in Bauchi buys 40 tickets for a trip to Yankari Game Reserve. A student ticket costs ₦500 and a teacher ticket costs ₦1500. The tickets cost ₦26000 in all. So s + t = 40 and 500s + 1500t = 26000. How many teacher tickets did the school buy?",
+        "speak": "A school in Bauchi buys forty tickets for a trip to Yankari Game Reserve. A student ticket costs five hundred naira and a teacher ticket costs one thousand five hundred naira. The tickets cost twenty six thousand naira in all. So s plus t equals forty, and five hundred s plus one thousand five hundred t equals twenty six thousand. How many teacher tickets did the school buy?"
+      },
+      "calculation": {
+        "expression": "(T-p*n)/(q-p)",
+        "quantities": {
+          "n": {
+            "value": "40",
+            "unit": ""
+          },
+          "p": {
+            "value": "500",
+            "unit": ""
+          },
+          "q": {
+            "value": "1500",
+            "unit": ""
+          },
+          "T": {
+            "value": "26000",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Solves a pair set in a school-trip story by substitution and gives one value."
+      },
+      "hints": [
+        {
+          "display": "From s + t = 40, s = 40 − t.",
+          "speak": "From s plus t equals forty, s equals forty minus t."
+        },
+        {
+          "display": "500(40 − t) + 1500t = 26000.",
+          "speak": "Five hundred times the bracket forty minus t, plus one thousand five hundred t, equals twenty six thousand."
+        },
+        {
+          "display": "20000 + 1000t = 26000.",
+          "speak": "Twenty thousand plus one thousand t equals twenty six thousand."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use s = 40 − t in the second equation, then check your answer in both equations.",
+          "speak": "Not quite. Use s equals forty minus t in the second equation, then check your answer in both equations."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "s = 40 − t, so 500(40 − t) + 1500t = 26000.",
+          "speak": "s equals forty minus t, so five hundred times the bracket forty minus t, plus one thousand five hundred t, equals twenty six thousand."
+        },
+        {
+          "display": "20000 + 1000t = 26000, so 1000t = 6000 and t = 6.",
+          "speak": "Twenty thousand plus one thousand t equals twenty six thousand, so one thousand t equals six thousand and t equals six."
+        },
+        {
+          "display": "So 6 teacher tickets and 34 student tickets. Check: 17000 + 9000 = 26000.",
+          "speak": "So six teacher tickets and thirty four student tickets. Check: seventeen thousand plus nine thousand is twenty six thousand."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Multiply one equation, then eliminate",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Substitution",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Which pair fits both equations",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_sub_both",
+      "representation": "substitution_test",
+      "targets_scene": "sc_both",
+      "scene": {
+        "id": "sc_rp_sub_both",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Pairs that fit x + y = 7: (5, 2), (6, 1), (7, 0) and more. Test each in x − y = 5. Only (6, 1) fits both.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Many pairs fit x plus y equals seven. Five and two. Six and one. Seven and zero. And more."
+          },
+          {
+            "id": "s2",
+            "speak": "Test each one in the second equation, x minus y equals five. Five minus two is three, so no. Six minus one is five, yes. Seven minus zero is seven, no."
+          },
+          {
+            "id": "s3",
+            "speak": "Only one pair passes both tests: x equals six, y equals one. That pair is the solution."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "pr",
+                "label": "Pair (x, y)"
+              },
+              {
+                "id": "t1",
+                "label": "x + y = 7?"
+              },
+              {
+                "id": "t2",
+                "label": "x − y = 5?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "p52",
+                "cells": [
+                  "(5, 2)",
+                  "7 ✓",
+                  "3 ✗"
+                ]
+              },
+              {
+                "id": "p61",
+                "cells": [
+                  "(6, 1)",
+                  "7 ✓",
+                  "5 ✓"
+                ]
+              },
+              {
+                "id": "p70",
+                "cells": [
+                  "(7, 0)",
+                  "7 ✓",
+                  "7 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t1",
+            "on_word": "Many"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t2",
+            "on_word": "Test"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "p52",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "p70",
+            "on_word": "seven"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "p61",
+            "on_word": "passes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_graph_both",
+      "representation": "graph",
+      "targets_scene": "sc_both",
+      "scene": {
+        "id": "sc_rp_graph_both",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Each equation is a straight line of pairs. x + y = 7 and x − y = 5 cross at one point: (6, 1).",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another way to see it. Every pair that fits x plus y equals seven lies on one straight line."
+          },
+          {
+            "id": "s2",
+            "speak": "Every pair that fits x minus y equals five lies on another straight line."
+          },
+          {
+            "id": "s3",
+            "speak": "The two lines cross at only one point, where x is six and y is one. That point is on both lines, so it fits both equations."
+          }
+        ],
+        "visual": {
+          "template": "coordinate_grid",
+          "params": {
+            "x_axis": {
+              "min": 0,
+              "max": 8
+            },
+            "y_axis": {
+              "min": -5,
+              "max": 8
+            },
+            "series": [
+              {
+                "id": "l_sum",
+                "points": [
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    7,
+                    0
+                  ]
+                ]
+              },
+              {
+                "id": "l_diff",
+                "points": [
+                  [
+                    0,
+                    -5
+                  ],
+                  [
+                    8,
+                    3
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "id": "pt",
+                "x": 6,
+                "y": 1,
+                "label": "(6, 1)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "trace",
+            "target": "l_sum",
+            "on_word": "line"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "trace",
+            "target": "l_diff",
+            "on_word": "another"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "pt",
+            "on_word": "cross"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "pulse",
+            "target": "pt",
+            "on_word": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_subtract",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_subtract",
+      "scene": {
+        "id": "sc_rp_walk_subtract",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Line the equations up, term under term. 2x − x = x. y − y = 0. 7,000 − 4,500 = 2,500. Only x is left.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Write the two equations one under the other, with x terms under x terms and y terms under y terms."
+          },
+          {
+            "id": "s2",
+            "speak": "Now take away each column. Two x minus x leaves x. y minus y leaves nothing. Seven thousand minus four thousand five hundred leaves two thousand five hundred."
+          },
+          {
+            "id": "s3",
+            "speak": "Because the y column became zero, only x is left: x equals two thousand five hundred."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "v0",
+                "display": "  2x + y = 7,000"
+              },
+              {
+                "id": "v1",
+                "display": "−  x + y = 4,500"
+              },
+              {
+                "id": "v2",
+                "display": "   x + 0 = 2,500",
+                "note": "column by column"
+              },
+              {
+                "id": "v3",
+                "display": "x = 2,500"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v0",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "v1",
+            "on_word": "under"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "v2",
+            "on_word": "column"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "v3",
+            "on_word": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_add",
+      "representation": "numbers_first",
+      "targets_scene": "sc_add",
+      "scene": {
+        "id": "sc_rp_numbers_add",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "With x = 6, y = 1: (6 + 1) + (6 − 1) = 7 + 5 = 12. The + 1 and − 1 cancel, leaving 6 + 6 = 2x.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try it with the answer numbers first. x is six and y is one. Six plus one is seven, and six minus one is five."
+          },
+          {
+            "id": "s2",
+            "speak": "Add the two left sides: six plus one, plus six minus one. The plus one and the minus one cancel. What is left is six plus six, which is two x."
+          },
+          {
+            "id": "s3",
+            "speak": "And seven plus five is twelve. So adding the equations gives two x equals twelve, with y gone."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "(6 + 1) + (6 − 1)"
+              },
+              {
+                "id": "n1",
+                "display": "= 6 + 6 + 1 − 1",
+                "note": "+ 1 and − 1 cancel"
+              },
+              {
+                "id": "n2",
+                "display": "= 12 = 7 + 5"
+              },
+              {
+                "id": "n3",
+                "display": "so 2x = 12"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "seven"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "cancel"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "n3",
+            "on_word": "gone"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_multiply",
+      "representation": "concrete_case",
+      "targets_scene": "sc_multiply",
+      "scene": {
+        "id": "sc_rp_concrete_multiply",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Double the order: 2 yams and 2 plantains cost ₦9,000. Every item and the total double.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Go back to the stall. One yam and one plantain cost four thousand five hundred naira."
+          },
+          {
+            "id": "s2",
+            "speak": "If you buy double, two yams and two plantains, you pay double: nine thousand naira. Every item doubles, and so does the total."
+          },
+          {
+            "id": "s3",
+            "speak": "Multiplying an equation works the same way. Every term on the left and the number on the right are multiplied."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "1 yam + 1 plantain = ₦4,500",
+            "right": "2 yams + 2 plantains = ₦9,000",
+            "operation": "× 2: every item and the total",
+            "reveal": "x + y = 4,500 → 2x + 2y = 9,000"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "stall"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "double"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "total"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "equation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_substitute",
+      "representation": "numbers_first",
+      "targets_scene": "sc_substitute",
+      "scene": {
+        "id": "sc_rp_numbers_substitute",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "y = 2x − 1 gives y for each x. Test each pair in 3x + y = 14: only x = 3, y = 5 fits.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The equation y equals two x minus one is a rule. Choose x, and it gives you y."
+          },
+          {
+            "id": "s2",
+            "speak": "x equals one gives y equals one. x equals two gives y equals three. x equals three gives y equals five."
+          },
+          {
+            "id": "s3",
+            "speak": "Now test each pair in three x plus y equals fourteen. Only x equals three, y equals five gives fourteen. Substitution finds that pair without guessing."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "cx",
+                "label": "x"
+              },
+              {
+                "id": "cy",
+                "label": "y = 2x − 1"
+              },
+              {
+                "id": "ct",
+                "label": "3x + y"
+              }
+            ],
+            "rows": [
+              {
+                "id": "q1",
+                "cells": [
+                  "1",
+                  "1",
+                  "4 ✗"
+                ]
+              },
+              {
+                "id": "q2",
+                "cells": [
+                  "2",
+                  "3",
+                  "9 ✗"
+                ]
+              },
+              {
+                "id": "q3",
+                "cells": [
+                  "3",
+                  "5",
+                  "14 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "cy",
+            "on_word": "rule"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "q1",
+            "on_word": "one"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "q2",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "ct",
+            "on_word": "test"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "q3",
+            "on_word": "fourteen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_worked",
+      "representation": "substitution_test",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_sub_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test x = 3, y = 2 in every line of the worked example: 26 = 26, 33 = 33, 13 = 13. Each line stays true.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a way to trust each step. Put x equals three and y equals two into every line of the worked example."
+          },
+          {
+            "id": "s2",
+            "speak": "Six x plus four y: eighteen plus eight is twenty six. True. Eleven x: thirty three. True."
+          },
+          {
+            "id": "s3",
+            "speak": "Three x plus two y: nine plus four is thirteen. True. Every line stays true, so no step broke the equations."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "ln",
+                "label": "Line"
+              },
+              {
+                "id": "val",
+                "label": "x = 3, y = 2"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t_a",
+                "cells": [
+                  "6x + 4y = 26",
+                  "18 + 8 = 26 ✓"
+                ]
+              },
+              {
+                "id": "t_b",
+                "cells": [
+                  "11x = 33",
+                  "33 = 33 ✓"
+                ]
+              },
+              {
+                "id": "t_c",
+                "cells": [
+                  "3x + 2y = 13",
+                  "9 + 4 = 13 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "val",
+            "on_word": "Put"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t_a",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t_b",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "t_c",
+            "on_word": "thirteen"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.sle_scale_one_side",
+      "description": "Multiplies only the left side (or only some terms) when multiplying an equation, for example x + 2y = 8 to 2x + 4y = 8.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC; needs human review"
+    },
+    {
+      "id": "misc.sle_bracket_first_term",
+      "description": "When substituting, multiplies only the first term of the bracket, for example 3(2x − 5) written as 6x − 5.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC; needs human review"
+    },
+    {
+      "id": "misc.sle_one_equation_check",
+      "description": "Accepts a pair that makes only one of the two equations true.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-17"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy solution of every pair (solve_equation keys and distractors), expression key of q_p2, first wrong line of every step_error_spotting item, numeric answer of q_r4",
+        "result": "pass",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, distractor hypotheses",
+        "result": "pending",
+        "date": "2026-12-17"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-17"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG v0.6 row, edges and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "The CDG lists no misconceptions for this KC. All three misconceptions are author candidates and need human review.",
+      "The contract allows one prereq_detour. q_p1 wrong goes to kc.linear_equations_one_var; q_p2 wrong should go to kc.algebraic_expressions, which the app cannot be told yet.",
+      "Not taught here (follow-up lesson or CDG split): the graphical method as a solving method. The graph appears only as a repair (rp_graph_both) to show what a solution means; kc.graphical_solutions_gradients covers it downstream.",
+      "Not taught here: pairs with no solution or infinitely many solutions. Named once in sc_deanchor only.",
+      "Not taught here: fraction or decimal coefficients (for example x/2 + y/3 = 4), which need clearing denominators first.",
+      "Not taught here as a check item: multiplying BOTH equations before eliminating (for example 3x + 4y = 10 and 2x + 3y = 7). Slot A always multiplies one equation; a second lesson should check both-equation scaling.",
+      "Not taught here: forming the two equations from a word problem (kc.formulating_equations). The transfer items give the equations inside the story.",
+      "Slot D (which pair fits both, stage 2) uses solve_equation; a learner may solve the pair instead of testing the options. Both are valid evidence of O1, but slot D does not prove the learner tests by substitution.",
+      "step_error_spotting has no options, so hypotheses for picking the wrong line (kept in plan.md, slot C) cannot be logged per answer.",
+      "q_r4 (typed numeric answer) and q_r3 print numbers without thousands commas inside the equations (26000, 5400) so the validator can find them; the story text uses ₦5,400 style where it can.",
+      "Market prices (yam ₦2,500, plantain ₦2,000, pineapple ₦1,000, watermelon ₦1,200, tickets ₦500 and ₦1,500) are illustrative; a human should confirm they look reasonable to learners in 2026.",
+      "No dependency_application retention item yet: it needs a lesson for a downstream KC (for example kc.simultaneous_linear_quadratic or kc.graphical_solutions_gradients).",
+      "Diagram templates (symbolic_steps, comparison_pair, table, text_card, coordinate_grid) must be implemented and reviewed in the app; symbolic_steps must render two letters, the naira sign, arrows and the ✓ and ✗ marks; rp_walk_subtract relies on column alignment of its lines.",
+      "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored."
+    ]
+  }
+}
