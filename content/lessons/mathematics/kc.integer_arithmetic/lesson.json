@@ -1,0 +1,3795 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Signed-number arithmetic",
+ "lesson_id": "lesson.integer_arithmetic",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.integer_arithmetic",
+ "prerequisite_kcs": [
+  "kc.number_system_classification"
+ ],
+ "exams": [
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Integers & rational numbers, W, covered)",
+   "waecsyllabus.com/mathematics"
+  ],
+  "note": "Third-party syllabus sources only, through the CDG v0.6 coverage matrix. The official WAEC and JAMB documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Add and subtract integers, including adding a negative number and subtracting a negative number, using movement on a number line.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O2",
+   "text": "Multiply and divide integers using the sign rules, and explain from a number pattern why a negative times a negative is positive.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O3",
+   "text": "Work out expressions with several operations on integers in the correct order.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "the warm-up probe is correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "the probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a picture",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Adding and subtracting",
+    "scene_ids": [
+     "sc_move",
+     "sc_add_negative",
+     "sc_sub_negative",
+     "sc_deanchor"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Multiplying, dividing and order",
+    "scene_ids": [
+     "sc_mult_one",
+     "sc_mult_two",
+     "sc_divide",
+     "sc_order"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Example and check",
+    "scene_ids": [
+     "sc_worked",
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 3,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.number_system_classification",
+   "trigger": "warm-up probe q_p1 incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Quick warm-up: one question on integers.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here is one quick question about integers. It shows me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "One quick question."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "question"
+    }
+   ],
+   "question_ids": [
+    "q_p1"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Predict first: Obi's balance is −₦300. He borrows ₦500 more. What is his balance now?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Obi owes a shop three hundred naira, so his balance is negative three hundred naira."
+    },
+    {
+     "id": "s2",
+     "speak": "Now he borrows five hundred naira more. Predict his new balance before we work it out."
+    },
+    {
+     "id": "s3",
+     "speak": "Let us find out on the next pages."
+    }
+   ],
+   "visual": {
+    "template": "comparison_pair",
+    "params": {
+     "left": "Balance: −₦300",
+     "operation": "borrow ₦500 more",
+     "right": "Balance: ?",
+     "reveal": "Balance: −₦800"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "left",
+     "on_word": "balance"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "operation",
+     "on_word": "borrows"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "reveal",
+     "on_word": "find"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "Is the new balance −₦800, −₦200, ₦200 or ₦800?",
+     "speak": "Is the new balance negative eight hundred naira, negative two hundred naira, two hundred naira or eight hundred naira?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Money you have is positive. Money you owe is negative. Owing ₦300 is −300.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Think about a shop balance. Money you have is a positive number. Money you owe is a negative number."
+    },
+    {
+     "id": "s2",
+     "speak": "If you owe three hundred naira, your balance is negative three hundred. It sits three hundred below zero on the number line."
+    },
+    {
+     "id": "s3",
+     "speak": "Getting money moves your balance up, to the right. Spending or borrowing moves it down, to the left."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -600,
+      600
+     ],
+     "elements": [
+      {
+       "id": "pz",
+       "kind": "point",
+       "at": "0",
+       "label": "0"
+      },
+      {
+       "id": "pp",
+       "kind": "point",
+       "at": "500",
+       "label": "500: you have ₦500"
+      },
+      {
+       "id": "pn",
+       "kind": "point",
+       "at": "-300",
+       "label": "−300: you owe ₦300",
+       "hidden": true
+      },
+      {
+       "id": "dir",
+       "kind": "relation",
+       "display": "← spend or borrow   get →",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "pp",
+     "on_word": "positive"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "pn",
+     "on_word": "below"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "pz",
+     "on_word": "zero"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "dir",
+     "on_word": "right"
+    }
+   ]
+  },
+  {
+   "id": "sc_move",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Adding a positive number moves right. Subtracting a positive number moves left: −300 − 500 = −800.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Adding a positive number moves you to the right on the number line. Subtracting a positive number moves you to the left."
+    },
+    {
+     "id": "s2",
+     "speak": "Obi starts at negative three hundred. Borrowing five hundred naira is subtracting five hundred, so he moves five hundred to the left."
+    },
+    {
+     "id": "s3",
+     "speak": "He lands on negative eight hundred. His debt grew, so his balance went further below zero."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -1000,
+      200
+     ],
+     "elements": [
+      {
+       "id": "start",
+       "kind": "point",
+       "at": "-300",
+       "label": "−300"
+      },
+      {
+       "id": "end",
+       "kind": "point",
+       "at": "-800",
+       "label": "−800",
+       "hidden": true
+      },
+      {
+       "id": "rel",
+       "kind": "relation",
+       "display": "−300 − 500 = −800",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "start",
+     "on_word": "starts"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "end",
+     "on_word": "lands"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "rel",
+     "on_word": "eight"
+    }
+   ]
+  },
+  {
+   "id": "sc_add_negative",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Adding a negative number moves left, the same as subtracting: 7 + (−4) = 7 − 4 = 3.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now add a negative number. Adding a debt makes a balance smaller, so you move to the left."
+    },
+    {
+     "id": "s2",
+     "speak": "Seven plus negative four means start at seven and move four to the left. You land on three."
+    },
+    {
+     "id": "s3",
+     "speak": "So adding negative four gives the same answer as subtracting four."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -2,
+      10
+     ],
+     "elements": [
+      {
+       "id": "p7",
+       "kind": "point",
+       "at": "7",
+       "label": "7"
+      },
+      {
+       "id": "p3",
+       "kind": "point",
+       "at": "3",
+       "label": "3",
+       "hidden": true
+      },
+      {
+       "id": "rel",
+       "kind": "relation",
+       "display": "7 + (−4) = 7 − 4 = 3",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "p7",
+     "on_word": "start"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "p3",
+     "on_word": "land"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "rel",
+     "on_word": "same"
+    }
+   ]
+  },
+  {
+   "id": "sc_sub_negative",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Subtracting a negative number moves right, the same as adding: 5 − (−3) = 5 + 3 = 8.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Subtracting a negative number means taking away a debt. When a debt of three naira is cancelled, you are better off, so you move to the right."
+    },
+    {
+     "id": "s2",
+     "speak": "Five minus negative three means start at five and move three to the right. You land on eight."
+    },
+    {
+     "id": "s3",
+     "speak": "So subtracting negative three gives the same answer as adding three."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -2,
+      10
+     ],
+     "elements": [
+      {
+       "id": "p5",
+       "kind": "point",
+       "at": "5",
+       "label": "5"
+      },
+      {
+       "id": "p8",
+       "kind": "point",
+       "at": "8",
+       "label": "8",
+       "hidden": true
+      },
+      {
+       "id": "rel",
+       "kind": "relation",
+       "display": "5 − (−3) = 5 + 3 = 8",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "pulse",
+     "target": "p5",
+     "on_word": "cancelled"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "p8",
+     "on_word": "land"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "rel",
+     "on_word": "same"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Money explains adding and subtracting. It cannot explain (−3) × (−4). There is no debt times a debt.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The money picture works well for adding and subtracting, including taking away a debt."
+    },
+    {
+     "id": "s2",
+     "speak": "But it stops working for multiplying two negatives. What would negative three times negative four mean? You cannot multiply a debt by a debt."
+    },
+    {
+     "id": "s3",
+     "speak": "So for multiplying and dividing we use number patterns instead. Keep the moves on the number line and leave the shop behind."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the picture stops",
+     "lines": [
+      "+ and −: money works",
+      "× and ÷ of two negatives: money does not",
+      "Next: number patterns"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "works"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "stops"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "patterns"
+    }
+   ]
+  },
+  {
+   "id": "sc_mult_one",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "3 × (−4) means three lots of −4: (−4) + (−4) + (−4) = −12. One negative sign gives a negative answer.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Three times negative four means three lots of negative four."
+    },
+    {
+     "id": "s2",
+     "speak": "Negative four, plus negative four, plus negative four. Each one moves four to the left, so we reach negative twelve."
+    },
+    {
+     "id": "s3",
+     "speak": "One negative number in a multiplication gives a negative answer. Negative four times three is also negative twelve."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "m0",
+       "display": "3 × (−4)"
+      },
+      {
+       "id": "m1",
+       "display": "= (−4) + (−4) + (−4)",
+       "note": "three lots of −4"
+      },
+      {
+       "id": "m2",
+       "display": "= −12"
+      },
+      {
+       "id": "m3",
+       "display": "(−4) × 3 = −12",
+       "note": "order does not change it"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "m0",
+     "on_word": "lots"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "m1",
+     "on_word": "plus"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "m2",
+     "on_word": "reach"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "m3",
+     "on_word": "also"
+    }
+   ]
+  },
+  {
+   "id": "sc_mult_two",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Pattern: 1 × (−4) = −4, 0 × (−4) = 0, (−1) × (−4) = 4. Each answer goes up by 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Look at a pattern. Two times negative four is negative eight. One times negative four is negative four. Zero times negative four is zero."
+    },
+    {
+     "id": "s2",
+     "speak": "Each time the first number goes down by one, the answer goes up by four."
+    },
+    {
+     "id": "s3",
+     "speak": "Keep the pattern going. Negative one times negative four must be four. So a negative times a negative is positive."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "k1",
+       "display": "2 × (−4) = −8"
+      },
+      {
+       "id": "k2",
+       "display": "1 × (−4) = −4",
+       "note": "up 4"
+      },
+      {
+       "id": "k3",
+       "display": "0 × (−4) = 0",
+       "note": "up 4"
+      },
+      {
+       "id": "k4",
+       "display": "(−1) × (−4) = 4",
+       "note": "up 4"
+      },
+      {
+       "id": "k5",
+       "display": "(−2) × (−4) = 8",
+       "note": "up 4"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "k1",
+     "on_word": "Two"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "k2",
+     "on_word": "One"
+    },
+    {
+     "id": "c3",
+     "segment": "s1",
+     "action": "show",
+     "target": "k3",
+     "on_word": "Zero"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "pulse",
+     "target": "k3",
+     "on_word": "up"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "k4",
+     "on_word": "must"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "show",
+     "target": "k5",
+     "on_word": "positive"
+    }
+   ]
+  },
+  {
+   "id": "sc_divide",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Division undoes multiplication, so the sign rules match: −12 ÷ 3 = −4 and −12 ÷ (−3) = 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Division undoes multiplication. Three times negative four is negative twelve, so negative twelve divided by three is negative four."
+    },
+    {
+     "id": "s2",
+     "speak": "Negative three times four is negative twelve, so negative twelve divided by negative three is four."
+    },
+    {
+     "id": "s3",
+     "speak": "The rule is the same as for multiplying. Same signs give a positive answer. Different signs give a negative answer."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "d1",
+       "display": "3 × (−4) = −12  so  −12 ÷ 3 = −4"
+      },
+      {
+       "id": "d2",
+       "display": "(−3) × 4 = −12  so  −12 ÷ (−3) = 4"
+      },
+      {
+       "id": "d3",
+       "display": "Same signs: positive.  Different signs: negative."
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "d1",
+     "on_word": "undoes"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "d2",
+     "on_word": "divided"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "d3",
+     "on_word": "Same"
+    }
+   ]
+  },
+  {
+   "id": "sc_order",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Multiply and divide before adding and subtracting: −2 + 3 × (−4) = −2 + (−12) = −14.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "When an expression mixes operations, the order matters. Work out brackets first. Then multiply and divide, from left to right. Then add and subtract, from left to right."
+    },
+    {
+     "id": "s2",
+     "speak": "In negative two plus three times negative four, multiply first. Three times negative four is negative twelve."
+    },
+    {
+     "id": "s3",
+     "speak": "Then negative two plus negative twelve is negative fourteen. Adding first would give negative four, which is wrong."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "o0",
+       "display": "−2 + 3 × (−4)"
+      },
+      {
+       "id": "o1",
+       "display": "= −2 + (−12)",
+       "note": "multiply first"
+      },
+      {
+       "id": "o2",
+       "display": "= −14",
+       "note": "adding a negative moves left"
+      },
+      {
+       "id": "o3",
+       "display": "(−2 + 3) × (−4) = −4",
+       "note": "wrong order"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "o0",
+     "on_word": "order"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "o1",
+     "on_word": "multiply"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "o2",
+     "on_word": "fourteen"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "o3",
+     "on_word": "first"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "strike",
+     "target": "o3",
+     "on_word": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Multiply first: −5 − 4 × (−3) = −5 − (−12). Subtracting a negative is adding: −5 + 12 = 7.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Work out negative five minus four times negative three. Every number here is an integer, like the numbers in the warm-up."
+    },
+    {
+     "id": "s2",
+     "speak": "Multiply first. Four times negative three is negative twelve. We now have negative five minus negative twelve."
+    },
+    {
+     "id": "s3",
+     "speak": "Subtracting a negative is adding. Negative five plus twelve: start at negative five and move twelve to the right. The answer is seven."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "−5 − 4 × (−3)"
+      },
+      {
+       "id": "w1",
+       "display": "= −5 − (−12)",
+       "note": "multiply first"
+      },
+      {
+       "id": "w2",
+       "display": "= −5 + 12",
+       "note": "subtracting a negative is adding"
+      },
+      {
+       "id": "w3",
+       "display": "= 7"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "Work"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "Multiply"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "adding"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "answer"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Your turn: choose the last line.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. I will do the first step. You choose the last line."
+    },
+    {
+     "id": "s2",
+     "speak": "If you are unsure, picture the number line and count the moves."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "6 + (−2) × 5"
+      },
+      {
+       "id": "f1",
+       "display": "= 6 + (−10)",
+       "note": "multiply first"
+      },
+      {
+       "id": "f2",
+       "display": "= ?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f1",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "f2",
+     "on_word": "choose"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Three questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Three questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Three"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Remember these four rules.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is what to remember. One: adding a negative is the same as subtracting. Two: subtracting a negative is the same as adding."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: when you multiply or divide, same signs give a positive answer and different signs give a negative answer. Four: multiply and divide before you add and subtract."
+    },
+    {
+     "id": "s3",
+     "speak": "I will bring this back in a couple of weeks, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Adding a negative: move left",
+      "Subtracting a negative: move right",
+      "× or ÷: same signs +, different signs −",
+      "× and ÷ before + and −"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 1,
+   "bloom": "remember",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which list contains only integers?",
+    "speak": "Which list contains only integers?"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−4, 0, 9",
+     "speak": "negative four, zero, nine",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "−4, 0.5, 9",
+     "speak": "negative four, nought point five, nine",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks a decimal such as 0.5 is an integer."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "√2, 0, 9",
+     "speak": "the square root of two, zero, nine",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks a number with a root sign is an integer."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−1/2, 0, 9",
+     "speak": "negative one half, zero, nine",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks every negative number is an integer."
+     ]
+    }
+   ],
+   "rationale": {
+    "display": "Integers are the whole numbers, zero and the negatives of whole numbers. 0.5, √2 and −1/2 are not whole numbers.",
+    "speak": "Integers are the whole numbers, zero and the negatives of whole numbers. Nought point five, the square root of two and negative one half are not whole numbers."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Recognises integers among decimals, fractions and roots."
+   },
+   "hints": [
+    {
+     "display": "Integers are whole numbers, zero and the negatives of whole numbers.",
+     "speak": "Integers are whole numbers, zero and the negatives of whole numbers."
+    },
+    {
+     "display": "An integer has no decimal part and no fraction part.",
+     "speak": "An integer has no decimal part and no fraction part."
+    },
+    {
+     "display": "Check every number in each list. Only one list has no decimal, no fraction and no square root of 2.",
+     "speak": "Check every number in each list. Only one list has no decimal, no fraction and no square root of two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check each number: is it a whole number or the negative of one?",
+     "speak": "Not quite. Check each number: is it a whole number or the negative of one?"
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−4, 0 and 9 are integers.",
+     "speak": "Negative four, zero and nine are integers."
+    },
+    {
+     "display": "0.5, √2 and −1/2 are not integers, so the other lists fail.",
+     "speak": "Nought point five, the square root of two and negative one half are not integers, so the other lists fail."
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "6 + (−2) × 5 = 6 + (−10). Choose the value of 6 + (−10).",
+    "speak": "Six plus negative two times five equals six plus negative ten. Choose the value of six plus negative ten."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "6 + (−10)",
+    "expression": "6 + (-10)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−4",
+     "speak": "negative four",
+     "correct": true,
+     "expression": "-4"
+    },
+    {
+     "id": "o2",
+     "display": "16",
+     "speak": "sixteen",
+     "correct": false,
+     "expression": "16",
+     "possible_interpretations": [
+      "Possible: treated + (−10) as + 10."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "expression": "4",
+     "possible_interpretations": [
+      "Possible: worked out 10 − 6 and dropped the minus sign."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−16",
+     "speak": "negative sixteen",
+     "correct": false,
+     "expression": "-16",
+     "possible_interpretations": [
+      "Possible: added 6 and 10 and kept the minus sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of a mixed-operation expression with support."
+   },
+   "hints": [
+    {
+     "display": "Adding a negative moves left.",
+     "speak": "Adding a negative moves left."
+    },
+    {
+     "display": "Start at 6 and move 10 to the left.",
+     "speak": "Start at six and move ten to the left."
+    },
+    {
+     "display": "You pass 0 after 6 steps. Then 4 more steps.",
+     "speak": "You pass zero after six steps. Then four more steps."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Start at 6 on the number line and move 10 to the left.",
+     "speak": "Not quite. Start at six on the number line and move ten to the left."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 + (−10) = 6 − 10",
+     "speak": "Six plus negative ten equals six minus ten"
+    },
+    {
+     "display": "6 − 10 = −4",
+     "speak": "Six minus ten equals negative four"
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "(−24) ÷ (−4) − 9 = 6 − 9. Choose the value of 6 − 9.",
+    "speak": "Negative twenty four divided by negative four minus nine equals six minus nine. Choose the value of six minus nine."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "6 − 9",
+    "expression": "6 - 9"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": true,
+     "expression": "-3"
+    },
+    {
+     "id": "o2",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "expression": "3",
+     "possible_interpretations": [
+      "Possible: worked out 9 − 6 and kept a plus sign."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "expression": "15",
+     "possible_interpretations": [
+      "Possible: added instead of subtracting."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−15",
+     "speak": "negative fifteen",
+     "correct": false,
+     "expression": "-15",
+     "possible_interpretations": [
+      "Possible: added 6 and 9 and gave a minus sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of a mixed-operation expression with support."
+   },
+   "hints": [
+    {
+     "display": "Start at 6 on the number line.",
+     "speak": "Start at six on the number line."
+    },
+    {
+     "display": "Subtracting 9 moves 9 to the left.",
+     "speak": "Subtracting nine moves nine to the left."
+    },
+    {
+     "display": "You pass 0 after 6 steps. Then 3 more steps.",
+     "speak": "You pass zero after six steps. Then three more steps."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Start at 6 on the number line and move 9 to the left.",
+     "speak": "Not quite. Start at six on the number line and move nine to the left."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(−24) ÷ (−4) = 6, because two negatives give a positive.",
+     "speak": "Negative twenty four divided by negative four equals six, because two negatives give a positive."
+    },
+    {
+     "display": "6 − 9 = −3",
+     "speak": "Six minus nine equals negative three"
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out −7 − (−12).",
+    "speak": "Work out negative seven minus negative twelve."
+   },
+   "calculation": {
+    "expression": "a - b",
+    "quantities": {
+     "a": {
+      "value": "-7"
+     },
+     "b": {
+      "value": "-12"
+     }
+    }
+   },
+   "answer": {
+    "value": "5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5",
+     "speak": "five",
+     "correct": true,
+     "value": "5"
+    },
+    {
+     "id": "o2",
+     "display": "−19",
+     "speak": "negative nineteen",
+     "correct": false,
+     "value": "-19",
+     "error_expression": "a + b",
+     "possible_interpretations": [
+      "Possible: treated − (−12) as − 12."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": false,
+     "value": "-5",
+     "error_expression": "-(a - b)",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": false,
+     "value": "19",
+     "error_expression": "-a - b",
+     "possible_interpretations": [
+      "Possible: changed every minus sign to plus."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds and subtracts integers, including a negative number, without hints."
+   },
+   "hints": [
+    {
+     "display": "What does subtracting a negative number do?",
+     "speak": "What does subtracting a negative number do?"
+    },
+    {
+     "display": "It moves right, like adding.",
+     "speak": "It moves right, like adding."
+    },
+    {
+     "display": "Start at −7 and move 12 to the right.",
+     "speak": "Start at negative seven and move twelve to the right."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Subtracting a negative is the same as adding.",
+     "speak": "Not quite. Subtracting a negative is the same as adding."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−7 − (−12) = −7 + 12",
+     "speak": "Negative seven minus negative twelve equals negative seven plus twelve"
+    },
+    {
+     "display": "−7 + 12 = 5",
+     "speak": "Negative seven plus twelve equals five"
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out 8 + (−15).",
+    "speak": "Work out eight plus negative fifteen."
+   },
+   "calculation": {
+    "expression": "a + b",
+    "quantities": {
+     "a": {
+      "value": "8"
+     },
+     "b": {
+      "value": "-15"
+     }
+    }
+   },
+   "answer": {
+    "value": "-7"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−7",
+     "speak": "negative seven",
+     "correct": true,
+     "value": "-7"
+    },
+    {
+     "id": "o2",
+     "display": "23",
+     "speak": "twenty three",
+     "correct": false,
+     "value": "23",
+     "error_expression": "a - b",
+     "possible_interpretations": [
+      "Possible: treated + (−15) as + 15."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "value": "7",
+     "error_expression": "-(a + b)",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−23",
+     "speak": "negative twenty three",
+     "correct": false,
+     "value": "-23",
+     "error_expression": "-(a - b)",
+     "possible_interpretations": [
+      "Possible: added the sizes and kept the minus sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds and subtracts integers, including a negative number, without hints."
+   },
+   "hints": [
+    {
+     "display": "Adding a negative number moves left.",
+     "speak": "Adding a negative number moves left."
+    },
+    {
+     "display": "Start at 8.",
+     "speak": "Start at eight."
+    },
+    {
+     "display": "Move 15 to the left. You pass 0 after 8 steps.",
+     "speak": "Move fifteen to the left. You pass zero after eight steps."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Adding a negative is the same as subtracting.",
+     "speak": "Not quite. Adding a negative is the same as subtracting."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "8 + (−15) = 8 − 15",
+     "speak": "Eight plus negative fifteen equals eight minus fifteen"
+    },
+    {
+     "display": "8 − 15 = −7",
+     "speak": "Eight minus fifteen equals negative seven"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out −9 + 4.",
+    "speak": "Work out negative nine plus four."
+   },
+   "calculation": {
+    "expression": "a + b",
+    "quantities": {
+     "a": {
+      "value": "-9"
+     },
+     "b": {
+      "value": "4"
+     }
+    }
+   },
+   "answer": {
+    "value": "-5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": true,
+     "value": "-5"
+    },
+    {
+     "id": "o2",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "error_expression": "-a + b",
+     "possible_interpretations": [
+      "Possible: added the sizes and ignored the signs."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "error_expression": "-(a + b)",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−13",
+     "speak": "negative thirteen",
+     "correct": false,
+     "value": "-13",
+     "error_expression": "a - b",
+     "possible_interpretations": [
+      "Possible: added the sizes and kept the minus sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds and subtracts integers, including a negative number, without hints."
+   },
+   "hints": [
+    {
+     "display": "Start at −9 on the number line.",
+     "speak": "Start at negative nine on the number line."
+    },
+    {
+     "display": "Adding 4 moves 4 to the right.",
+     "speak": "Adding four moves four to the right."
+    },
+    {
+     "display": "After 4 steps you are still below 0.",
+     "speak": "After four steps you are still below zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Start at −9 and move 4 to the right.",
+     "speak": "Not quite. Start at negative nine and move four to the right."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Start at −9 and move 4 to the right.",
+     "speak": "Start at negative nine and move four to the right."
+    },
+    {
+     "display": "−9 + 4 = −5",
+     "speak": "Negative nine plus four equals negative five"
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out −6 − 8.",
+    "speak": "Work out negative six minus eight."
+   },
+   "calculation": {
+    "expression": "a - b",
+    "quantities": {
+     "a": {
+      "value": "-6"
+     },
+     "b": {
+      "value": "8"
+     }
+    }
+   },
+   "answer": {
+    "value": "-14"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−14",
+     "speak": "negative fourteen",
+     "correct": true,
+     "value": "-14"
+    },
+    {
+     "id": "o2",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "value": "14",
+     "error_expression": "-a + b",
+     "possible_interpretations": [
+      "Possible: thought the two minus signs make a plus."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "value": "-2",
+     "error_expression": "-(b + a)",
+     "possible_interpretations": [
+      "Possible: worked out 8 − 6 and kept the minus sign."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "error_expression": "b + a",
+     "possible_interpretations": [
+      "Possible: worked out the gap between 6 and 8."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds and subtracts integers, including a negative number, without hints."
+   },
+   "hints": [
+    {
+     "display": "Start at −6 on the number line.",
+     "speak": "Start at negative six on the number line."
+    },
+    {
+     "display": "Subtracting 8 moves 8 to the left.",
+     "speak": "Subtracting eight moves eight to the left."
+    },
+    {
+     "display": "You move further below 0.",
+     "speak": "You move further below zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Start at −6 and move 8 to the left.",
+     "speak": "Not quite. Start at negative six and move eight to the left."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Start at −6 and move 8 to the left.",
+     "speak": "Start at negative six and move eight to the left."
+    },
+    {
+     "display": "−6 − 8 = −14",
+     "speak": "Negative six minus eight equals negative fourteen"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde worked out the expression in line 1. Which line has the first error?",
+    "speak": "Tunde worked out the expression in line one. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "−3 × (−5) − 4 × 5",
+     "speak": "Negative three times negative five minus four times five",
+     "expr": "-3 * (-5) - 4 * 5"
+    },
+    {
+     "display": "= 15 − 4 × 5",
+     "speak": "Equals fifteen minus four times five",
+     "expr": "15 - 4 * 5"
+    },
+    {
+     "display": "= 11 × 5",
+     "speak": "Equals eleven times five",
+     "expr": "11 * 5"
+    },
+    {
+     "display": "= 55",
+     "speak": "Equals fifty five",
+     "expr": "55"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in worked integer arithmetic, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check the order of operations in each line.",
+     "speak": "Check the order of operations in each line."
+    },
+    {
+     "display": "Which comes first, subtracting or multiplying?",
+     "speak": "Which comes first, subtracting or multiplying?"
+    },
+    {
+     "display": "4 × 5 must be worked out before the subtraction.",
+     "speak": "Four times five must be worked out before the subtraction."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check whether each line keeps the order of operations.",
+     "speak": "Not quite. Check whether each line keeps the order of operations."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is right: (−3) × (−5) = 15.",
+     "speak": "Line two is right: negative three times negative five equals fifteen."
+    },
+    {
+     "display": "Line 3 subtracts before multiplying. 15 − 4 × 5 = 15 − 20 = −5, not 11 × 5.",
+     "speak": "Line three subtracts before multiplying. Fifteen minus four times five equals fifteen minus twenty equals negative five, not eleven times five."
+    },
+    {
+     "display": "So line 3 is the first error.",
+     "speak": "So line three is the first error."
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde worked out the expression in line 1. Which line has the first error?",
+    "speak": "Tunde worked out the expression in line one. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 4,
+   "steps": [
+    {
+     "display": "18 ÷ (−3) + 4 × (−2)",
+     "speak": "Eighteen divided by negative three plus four times negative two",
+     "expr": "18 / (-3) + 4 * (-2)"
+    },
+    {
+     "display": "= −6 + 4 × (−2)",
+     "speak": "Equals negative six plus four times negative two",
+     "expr": "-6 + 4 * (-2)"
+    },
+    {
+     "display": "= −6 + (−8)",
+     "speak": "Equals negative six plus negative eight",
+     "expr": "-6 + (-8)"
+    },
+    {
+     "display": "= 2",
+     "speak": "Equals two",
+     "expr": "2"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in worked integer arithmetic, without hints."
+   },
+   "hints": [
+    {
+     "display": "Test each line in turn.",
+     "speak": "Test each line in turn."
+    },
+    {
+     "display": "Adding a negative moves left.",
+     "speak": "Adding a negative moves left."
+    },
+    {
+     "display": "Start at −6 and move 8 to the left.",
+     "speak": "Start at negative six and move eight to the left."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line yourself and compare.",
+     "speak": "Not quite. Work out each line yourself and compare."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is right: 18 ÷ (−3) = −6.",
+     "speak": "Line two is right: eighteen divided by negative three equals negative six."
+    },
+    {
+     "display": "Line 3 is right: 4 × (−2) = −8.",
+     "speak": "Line three is right: four times negative two equals negative eight."
+    },
+    {
+     "display": "Line 4 is wrong: −6 + (−8) = −14, not 2. So line 4 is the first error.",
+     "speak": "Line four is wrong: negative six plus negative eight equals negative fourteen, not two. So line four is the first error."
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde worked out the expression in line 1. Which line has the first error?",
+    "speak": "Tunde worked out the expression in line one. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "−4 − (−9) × 2 + 1",
+     "speak": "Negative four minus negative nine times two plus one",
+     "expr": "-4 - (-9) * 2 + 1"
+    },
+    {
+     "display": "= 5 × 2 + 1",
+     "speak": "Equals five times two plus one",
+     "expr": "5 * 2 + 1"
+    },
+    {
+     "display": "= 10 + 1",
+     "speak": "Equals ten plus one",
+     "expr": "10 + 1"
+    },
+    {
+     "display": "= 11",
+     "speak": "Equals eleven",
+     "expr": "11"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in worked integer arithmetic, without hints."
+   },
+   "hints": [
+    {
+     "display": "What must be done before the subtraction?",
+     "speak": "What must be done before the subtraction?"
+    },
+    {
+     "display": "(−9) × 2 comes first.",
+     "speak": "Negative nine times two comes first."
+    },
+    {
+     "display": "Line 2 should be −4 − (−18) + 1.",
+     "speak": "Line two should be negative four minus negative eighteen plus one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the order of operations in line 2.",
+     "speak": "Not quite. Check the order of operations in line two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 subtracts before multiplying, so it is wrong.",
+     "speak": "Line two subtracts before multiplying, so it is wrong."
+    },
+    {
+     "display": "The right line is −4 − (−18) + 1 = −4 + 18 + 1 = 15.",
+     "speak": "The right line is negative four minus negative eighteen plus one equals negative four plus eighteen plus one equals fifteen."
+    },
+    {
+     "display": "So line 2 is the first error.",
+     "speak": "So line two is the first error."
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde worked out the expression in line 1. Which line has the first error?",
+    "speak": "Tunde worked out the expression in line one. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "(−20) ÷ 5 − 3 × (−2)",
+     "speak": "Negative twenty divided by five minus three times negative two",
+     "expr": "(-20) / 5 - 3 * (-2)"
+    },
+    {
+     "display": "= −4 − 3 × (−2)",
+     "speak": "Equals negative four minus three times negative two",
+     "expr": "-4 - 3 * (-2)"
+    },
+    {
+     "display": "= −4 − 6",
+     "speak": "Equals negative four minus six",
+     "expr": "-4 - 6"
+    },
+    {
+     "display": "= −10",
+     "speak": "Equals negative ten",
+     "expr": "-10"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in worked integer arithmetic, without hints."
+   },
+   "hints": [
+    {
+     "display": "What is 3 × (−2)?",
+     "speak": "What is three times negative two?"
+    },
+    {
+     "display": "It is −6.",
+     "speak": "It is negative six."
+    },
+    {
+     "display": "Subtracting −6 is the same as adding 6.",
+     "speak": "Subtracting negative six is the same as adding six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look closely at the signs in each line.",
+     "speak": "Not quite. Look closely at the signs in each line."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is right: (−20) ÷ 5 = −4.",
+     "speak": "Line two is right: negative twenty divided by five equals negative four."
+    },
+    {
+     "display": "Line 3 is wrong: 3 × (−2) = −6, and subtracting −6 is adding 6.",
+     "speak": "Line three is wrong: three times negative two equals negative six, and subtracting negative six is adding six."
+    },
+    {
+     "display": "The right value is −4 + 6 = 2. So line 3 is the first error.",
+     "speak": "The right value is negative four plus six equals two. So line three is the first error."
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out −2 + 3 × (−4).",
+    "speak": "Work out negative two plus three times negative four."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "−2 + 3 × (−4)",
+    "expression": "-2 + 3 * (-4)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−14",
+     "speak": "negative fourteen",
+     "correct": true,
+     "expression": "-14"
+    },
+    {
+     "id": "o2",
+     "display": "−4",
+     "speak": "negative four",
+     "correct": false,
+     "expression": "-4",
+     "possible_interpretations": [
+      "Possible: worked from left to right, (−2 + 3) × (−4)."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "expression": "10",
+     "possible_interpretations": [
+      "Possible: took 3 × (−4) as +12."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "expression": "14",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works out a mixed-operation integer expression in the correct order, without hints."
+   },
+   "hints": [
+    {
+     "display": "Which operation comes first?",
+     "speak": "Which operation comes first?"
+    },
+    {
+     "display": "3 × (−4) = −12.",
+     "speak": "Three times negative four equals negative twelve."
+    },
+    {
+     "display": "Then −2 + (−12): move 12 to the left from −2.",
+     "speak": "Then negative two plus negative twelve: move twelve to the left from negative two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply before you add.",
+     "speak": "Not quite. Multiply before you add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3 × (−4) = −12",
+     "speak": "Three times negative four equals negative twelve"
+    },
+    {
+     "display": "−2 + (−12) = −14",
+     "speak": "Negative two plus negative twelve equals negative fourteen"
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 20 ÷ (−5) − (−6).",
+    "speak": "Work out twenty divided by negative five minus negative six."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "20 ÷ (−5) − (−6)",
+    "expression": "20 / (-5) - (-6)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": true,
+     "expression": "2"
+    },
+    {
+     "id": "o2",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "expression": "10",
+     "possible_interpretations": [
+      "Possible: took 20 ÷ (−5) as +4."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−10",
+     "speak": "negative ten",
+     "correct": false,
+     "expression": "-10",
+     "possible_interpretations": [
+      "Possible: treated − (−6) as − 6."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "expression": "-2",
+     "possible_interpretations": [
+      "Possible: made both sign slips, 4 − 6."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works out a mixed-operation integer expression in the correct order, without hints."
+   },
+   "hints": [
+    {
+     "display": "Divide first.",
+     "speak": "Divide first."
+    },
+    {
+     "display": "20 ÷ (−5) = −4.",
+     "speak": "Twenty divided by negative five equals negative four."
+    },
+    {
+     "display": "Then −4 − (−6) is −4 + 6.",
+     "speak": "Then negative four minus negative six is negative four plus six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide first, then deal with the minus negative.",
+     "speak": "Not quite. Divide first, then deal with the minus negative."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "20 ÷ (−5) = −4",
+     "speak": "Twenty divided by negative five equals negative four"
+    },
+    {
+     "display": "−4 − (−6) = −4 + 6 = 2",
+     "speak": "Negative four minus negative six equals negative four plus six equals two"
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out (−3) × (−2) − 2 × 5.",
+    "speak": "Work out negative three times negative two minus two times five."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(−3) × (−2) − 2 × 5",
+    "expression": "(-3) * (-2) - 2 * 5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−4",
+     "speak": "negative four",
+     "correct": true,
+     "expression": "-4"
+    },
+    {
+     "id": "o2",
+     "display": "20",
+     "speak": "twenty",
+     "correct": false,
+     "expression": "20",
+     "possible_interpretations": [
+      "Possible: worked from left to right, (6 − 2) × 5."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−16",
+     "speak": "negative sixteen",
+     "correct": false,
+     "expression": "-16",
+     "possible_interpretations": [
+      "Possible: took (−3) × (−2) as −6."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "expression": "4",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works out a mixed-operation integer expression in the correct order, without hints."
+   },
+   "hints": [
+    {
+     "display": "Do both multiplications first.",
+     "speak": "Do both multiplications first."
+    },
+    {
+     "display": "(−3) × (−2) = 6 and 2 × 5 = 10.",
+     "speak": "Negative three times negative two equals six and two times five equals ten."
+    },
+    {
+     "display": "Then 6 − 10.",
+     "speak": "Then six minus ten."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Do both multiplications before you subtract.",
+     "speak": "Not quite. Do both multiplications before you subtract."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(−3) × (−2) = 6",
+     "speak": "Negative three times negative two equals six"
+    },
+    {
+     "display": "2 × 5 = 10",
+     "speak": "Two times five equals ten"
+    },
+    {
+     "display": "6 − 10 = −4",
+     "speak": "Six minus ten equals negative four"
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out −18 ÷ (−3) × 2 + (−7).",
+    "speak": "Work out negative eighteen divided by negative three times two plus negative seven."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "−18 ÷ (−3) × 2 + (−7)",
+    "expression": "-18 / (-3) * 2 + (-7)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5",
+     "speak": "five",
+     "correct": true,
+     "expression": "5"
+    },
+    {
+     "id": "o2",
+     "display": "−4",
+     "speak": "negative four",
+     "correct": false,
+     "expression": "-4",
+     "possible_interpretations": [
+      "Possible: multiplied before dividing, −18 ÷ (−6)."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−19",
+     "speak": "negative nineteen",
+     "correct": false,
+     "expression": "-19",
+     "possible_interpretations": [
+      "Possible: took −18 ÷ (−3) as −6."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": false,
+     "expression": "19",
+     "possible_interpretations": [
+      "Possible: treated + (−7) as + 7."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works out a mixed-operation integer expression in the correct order, without hints."
+   },
+   "hints": [
+    {
+     "display": "Multiply and divide in order from left to right.",
+     "speak": "Multiply and divide in order from left to right."
+    },
+    {
+     "display": "−18 ÷ (−3) = 6, then 6 × 2 = 12.",
+     "speak": "Negative eighteen divided by negative three equals six, then six times two equals twelve."
+    },
+    {
+     "display": "Then 12 + (−7).",
+     "speak": "Then twelve plus negative seven."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply and divide from left to right first, then add.",
+     "speak": "Not quite. Multiply and divide from left to right first, then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−18 ÷ (−3) = 6",
+     "speak": "Negative eighteen divided by negative three equals six"
+    },
+    {
+     "display": "6 × 2 = 12",
+     "speak": "Six times two equals twelve"
+    },
+    {
+     "display": "12 + (−7) = 12 − 7 = 5",
+     "speak": "Twelve plus negative seven equals twelve minus seven equals five"
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Work out −11 − (−4). Type your answer.",
+    "speak": "Work out negative eleven minus negative four. Type your answer."
+   },
+   "calculation": {
+    "expression": "a - b",
+    "quantities": {
+     "a": {
+      "value": "-11"
+     },
+     "b": {
+      "value": "-4"
+     }
+    }
+   },
+   "answer": {
+    "value": "-7"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Subtracts a negative integer correctly some weeks after the lesson, typing the answer."
+   },
+   "hints": [
+    {
+     "display": "Subtracting a negative number moves right.",
+     "speak": "Subtracting a negative number moves right."
+    },
+    {
+     "display": "Start at −11.",
+     "speak": "Start at negative eleven."
+    },
+    {
+     "display": "Move 4 to the right.",
+     "speak": "Move four to the right."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Subtracting a negative is the same as adding.",
+     "speak": "Not quite. Subtracting a negative is the same as adding."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−11 − (−4) = −11 + 4",
+     "speak": "Negative eleven minus negative four equals negative eleven plus four"
+    },
+    {
+     "display": "−11 + 4 = −7",
+     "speak": "Negative eleven plus four equals negative seven"
+    }
+   ]
+  },
+  {
+   "id": "q_r2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "On the number line, start at −2 and move 6 steps to the left. Where do you land?",
+    "speak": "On the number line, start at negative two and move six steps to the left. Where do you land?"
+   },
+   "calculation": {
+    "expression": "start - steps",
+    "quantities": {
+     "start": {
+      "value": "-2"
+     },
+     "steps": {
+      "value": "6"
+     }
+    }
+   },
+   "answer": {
+    "value": "-8"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−8",
+     "speak": "negative eight",
+     "correct": true,
+     "value": "-8"
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "start + steps",
+     "possible_interpretations": [
+      "Possible: moved right instead of left."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "value": "8",
+     "error_expression": "-(start - steps)",
+     "possible_interpretations": [
+      "Possible: dropped the minus sign of the answer."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−7",
+     "speak": "negative seven",
+     "correct": false,
+     "value": "-7",
+     "error_expression": "start - steps + 1",
+     "possible_interpretations": [
+      "Possible: counted the starting mark as the first step."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Reads a move on the number line as subtraction, in a new representation."
+   },
+   "hints": [
+    {
+     "display": "Left means smaller.",
+     "speak": "Left means smaller."
+    },
+    {
+     "display": "This is −2 − 6.",
+     "speak": "This is negative two minus six."
+    },
+    {
+     "display": "Count 6 jumps, not 6 marks.",
+     "speak": "Count six jumps, not six marks."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Count the jumps from −2, not the marks.",
+     "speak": "Not quite. Count the jumps from negative two, not the marks."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Moving 6 to the left is subtracting 6.",
+     "speak": "Moving six to the left is subtracting six."
+    },
+    {
+     "display": "−2 − 6 = −8",
+     "speak": "Negative two minus six equals negative eight"
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -10,
+      10
+     ],
+     "elements": [
+      {
+       "id": "s",
+       "kind": "point",
+       "at": "-2",
+       "label": "start: −2"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Frozen fish in a market freezer in Port Harcourt is at −18 °C. It is taken out and warms up by 9 degrees. What is its temperature now?",
+    "speak": "Frozen fish in a market freezer in Port Harcourt is at negative eighteen degrees Celsius. It is taken out and warms up by nine degrees. What is its temperature now?"
+   },
+   "calculation": {
+    "expression": "t0 + rise",
+    "quantities": {
+     "t0": {
+      "value": "-18"
+     },
+     "rise": {
+      "value": "9"
+     }
+    }
+   },
+   "answer": {
+    "value": "-9"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−9 °C",
+     "speak": "negative nine degrees Celsius",
+     "correct": true,
+     "value": "-9"
+    },
+    {
+     "id": "o2",
+     "display": "−27 °C",
+     "speak": "negative twenty seven degrees Celsius",
+     "correct": false,
+     "value": "-27",
+     "error_expression": "t0 - rise",
+     "possible_interpretations": [
+      "Possible: subtracted the rise instead of adding it."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "27 °C",
+     "speak": "twenty seven degrees Celsius",
+     "correct": false,
+     "value": "27",
+     "error_expression": "-t0 + rise",
+     "possible_interpretations": [
+      "Possible: ignored the minus sign of the starting temperature."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "9 °C",
+     "speak": "nine degrees Celsius",
+     "correct": false,
+     "value": "9",
+     "error_expression": "-(t0 + rise)",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Adds a positive change to a negative starting value in a temperature context."
+   },
+   "hints": [
+    {
+     "display": "Warming up means adding.",
+     "speak": "Warming up means adding."
+    },
+    {
+     "display": "This is −18 + 9.",
+     "speak": "This is negative eighteen plus nine."
+    },
+    {
+     "display": "Start at −18 and move 9 to the right. You are still below 0.",
+     "speak": "Start at negative eighteen and move nine to the right. You are still below zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Warming up is adding: start at −18 and move 9 to the right.",
+     "speak": "Not quite. Warming up is adding: start at negative eighteen and move nine to the right."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−18 + 9",
+     "speak": "Negative eighteen plus nine"
+    },
+    {
+     "display": "= −9, so the fish is at −9 °C.",
+     "speak": "Equals negative nine, so the fish is at negative nine degrees Celsius."
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A poultry farmer in Enugu writes each day's profit in naira. A loss is written as a negative number. Monday: −200. Tuesday: −150. Wednesday: 500. What is the total for the three days, in naira?",
+    "speak": "A poultry farmer in Enugu writes each day's profit in naira. A loss is written as a negative number. Monday: negative two hundred. Tuesday: negative one hundred and fifty. Wednesday: five hundred. What is the total for the three days, in naira?"
+   },
+   "calculation": {
+    "expression": "m + t + w",
+    "quantities": {
+     "m": {
+      "value": "-200"
+     },
+     "t": {
+      "value": "-150"
+     },
+     "w": {
+      "value": "500"
+     }
+    }
+   },
+   "answer": {
+    "value": "150"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "150 naira",
+     "speak": "one hundred and fifty naira",
+     "correct": true,
+     "value": "150"
+    },
+    {
+     "id": "o2",
+     "display": "−850 naira",
+     "speak": "negative eight hundred and fifty naira",
+     "correct": false,
+     "value": "-850",
+     "error_expression": "m + t - w",
+     "possible_interpretations": [
+      "Possible: treated every figure as a loss."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "850 naira",
+     "speak": "eight hundred and fifty naira",
+     "correct": false,
+     "value": "850",
+     "error_expression": "-m - t + w",
+     "possible_interpretations": [
+      "Possible: ignored all the minus signs."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−150 naira",
+     "speak": "negative one hundred and fifty naira",
+     "correct": false,
+     "value": "-150",
+     "error_expression": "-(m + t + w)",
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Adds positive and negative integers in a profit and loss context."
+   },
+   "hints": [
+    {
+     "display": "Add the three numbers.",
+     "speak": "Add the three numbers."
+    },
+    {
+     "display": "−200 + (−150) = −350.",
+     "speak": "Negative two hundred plus negative one hundred and fifty equals negative three hundred and fifty."
+    },
+    {
+     "display": "Then −350 + 500.",
+     "speak": "Then negative three hundred and fifty plus five hundred."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the two losses first, then add the profit.",
+     "speak": "Not quite. Add the two losses first, then add the profit."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−200 + (−150) = −350",
+     "speak": "Negative two hundred plus negative one hundred and fifty equals negative three hundred and fifty"
+    },
+    {
+     "display": "−350 + 500 = 150, a profit of ₦150.",
+     "speak": "Negative three hundred and fifty plus five hundred equals one hundred and fifty, a profit of one hundred and fifty naira."
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Add and subtract integers",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Mixed operations",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_concrete_move",
+   "representation": "concrete_case",
+   "targets_scene": "sc_move",
+   "scene": {
+    "id": "sc_rp_concrete_move",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Think of a lift. Ground floor is 0. From floor 2, going down 5 floors reaches floor −3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Picture a lift in an office building in Lagos. The ground floor is zero. Floors below the ground are negative, so the first basement is floor negative one."
+     },
+     {
+      "id": "s2",
+      "speak": "The lift starts on floor two and goes down five floors. Going down is subtracting."
+     },
+     {
+      "id": "s3",
+      "speak": "Count the floors: one, zero, negative one, negative two, negative three. Two minus five is negative three."
+     }
+    ],
+    "visual": {
+     "template": "text_card",
+     "params": {
+      "title": "A lift",
+      "lines": [
+       "Ground floor = 0",
+       "Start: floor 2",
+       "Down 5 floors: 2 − 5",
+       "Stop: floor −3"
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "line1",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "line2",
+      "on_word": "starts"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "line3",
+      "on_word": "down"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "line4",
+      "on_word": "Count"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_numbers_add_neg",
+   "representation": "numbers_first",
+   "targets_scene": "sc_add_negative",
+   "scene": {
+    "id": "sc_rp_numbers_add_neg",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "A pattern: add one less each time, and the answer goes down by one.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Look at a pattern with plain numbers. Seven plus two is nine. Seven plus one is eight. Seven plus zero is seven."
+     },
+     {
+      "id": "s2",
+      "speak": "Each time we add one less, the answer goes down by one. So seven plus negative one is six."
+     },
+     {
+      "id": "s3",
+      "speak": "Keep going down. Seven plus negative four is three. Adding a negative makes the answer smaller."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "a1",
+        "display": "7 + 2 = 9"
+       },
+       {
+        "id": "a2",
+        "display": "7 + 1 = 8"
+       },
+       {
+        "id": "a3",
+        "display": "7 + 0 = 7"
+       },
+       {
+        "id": "a4",
+        "display": "7 + (−1) = 6",
+        "note": "down 1"
+       },
+       {
+        "id": "a5",
+        "display": "7 + (−4) = 3",
+        "note": "down 1 each time"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "a1",
+      "on_word": "nine"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "a2",
+      "on_word": "eight"
+     },
+     {
+      "id": "c3",
+      "segment": "s1",
+      "action": "show",
+      "target": "a3",
+      "on_word": "zero"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "a4",
+      "on_word": "six"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "a5",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_numbers_sub_neg",
+   "representation": "numbers_first",
+   "targets_scene": "sc_sub_negative",
+   "scene": {
+    "id": "sc_rp_numbers_sub_neg",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "A pattern: subtract one less each time, and the answer goes up by one.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Look at a pattern with plain numbers. Five minus two is three. Five minus one is four. Five minus zero is five."
+     },
+     {
+      "id": "s2",
+      "speak": "Each time we subtract one less, the answer goes up by one. So five minus negative one is six."
+     },
+     {
+      "id": "s3",
+      "speak": "Keep going up. Five minus negative three is eight. Subtracting a negative makes the answer bigger."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "b1",
+        "display": "5 − 2 = 3"
+       },
+       {
+        "id": "b2",
+        "display": "5 − 1 = 4"
+       },
+       {
+        "id": "b3",
+        "display": "5 − 0 = 5"
+       },
+       {
+        "id": "b4",
+        "display": "5 − (−1) = 6",
+        "note": "up 1"
+       },
+       {
+        "id": "b5",
+        "display": "5 − (−3) = 8",
+        "note": "up 1 each time"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "b1",
+      "on_word": "three"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "b2",
+      "on_word": "four"
+     },
+     {
+      "id": "c3",
+      "segment": "s1",
+      "action": "show",
+      "target": "b3",
+      "on_word": "zero"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "b4",
+      "on_word": "six"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "b5",
+      "on_word": "eight"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_line_mult_one",
+   "representation": "number_line",
+   "targets_scene": "sc_mult_one",
+   "scene": {
+    "id": "sc_rp_line_mult_one",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "On the number line: three jumps of −4 from 0 land on −12.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start at zero on the number line."
+     },
+     {
+      "id": "s2",
+      "speak": "Make three jumps, each four steps to the left. The first jump lands on negative four, the next on negative eight, the last on negative twelve."
+     },
+     {
+      "id": "s3",
+      "speak": "Three jumps of negative four land on negative twelve. So three times negative four is negative twelve."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       -14,
+       2
+      ],
+      "elements": [
+       {
+        "id": "p0",
+        "kind": "point",
+        "at": "0",
+        "label": "0"
+       },
+       {
+        "id": "j1",
+        "kind": "point",
+        "at": "-4",
+        "label": "−4",
+        "hidden": true
+       },
+       {
+        "id": "j2",
+        "kind": "point",
+        "at": "-8",
+        "label": "−8",
+        "hidden": true
+       },
+       {
+        "id": "j3",
+        "kind": "point",
+        "at": "-12",
+        "label": "−12",
+        "hidden": true
+       },
+       {
+        "id": "rel",
+        "kind": "relation",
+        "display": "3 × (−4) = −12",
+        "hidden": true
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "p0",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "j1",
+      "on_word": "first"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "j2",
+      "on_word": "next"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "j3",
+      "on_word": "last"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "rel",
+      "on_word": "So"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_mult_two",
+   "representation": "concrete_case",
+   "targets_scene": "sc_mult_two",
+   "scene": {
+    "id": "sc_rp_concrete_mult_two",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "A tank loses 4 litres each hour. Three hours ago it held 12 litres more: (−3) × (−4) = 12.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A school water tank leaks. Its level changes by negative four litres every hour."
+     },
+     {
+      "id": "s2",
+      "speak": "Count time in hours from now. Three hours ago is time negative three. In the past the tank held more water, not less."
+     },
+     {
+      "id": "s3",
+      "speak": "Change from now equals time times the rate. Negative three times negative four is twelve. Three hours ago the tank held twelve litres more than now."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "time",
+        "label": "Time (hours from now)"
+       },
+       {
+        "id": "change",
+        "label": "Level compared with now (litres)"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r1",
+        "cells": [
+         "−3",
+         "+12"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "−2",
+         "+8"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "−1",
+         "+4"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "0",
+         "0"
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "1",
+         "−4"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r5",
+      "on_word": "leaks"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "time",
+      "on_word": "Count"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "r4",
+      "on_word": "now"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "r1",
+      "on_word": "twelve"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sub_divide",
+   "representation": "substitution_test",
+   "targets_scene": "sc_divide",
+   "scene": {
+    "id": "sc_rp_sub_divide",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Test a division by multiplying back: 4 × (−3) = −12 works; (−4) × (−3) = 12 does not.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Test an answer by multiplying back. For negative twelve divided by negative three, the answer times negative three must give negative twelve."
+     },
+     {
+      "id": "s2",
+      "speak": "Try four. Four times negative three is negative twelve. It works."
+     },
+     {
+      "id": "s3",
+      "speak": "Try negative four. Negative four times negative three is twelve, not negative twelve. It fails. So the answer is four."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "t0",
+        "display": "−12 ÷ (−3) = ?"
+       },
+       {
+        "id": "t1",
+        "display": "Try 4:  4 × (−3) = −12  ✓"
+       },
+       {
+        "id": "t2",
+        "display": "Try −4:  (−4) × (−3) = 12  ✗"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "t0",
+      "on_word": "Test"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "t1",
+      "on_word": "works"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "t2",
+      "on_word": "Try"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "strike",
+      "target": "t2",
+      "on_word": "fails"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_order",
+   "representation": "concrete_case",
+   "targets_scene": "sc_order",
+   "scene": {
+    "id": "sc_rp_concrete_order",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "You owe ₦2, then take 3 loans of ₦4 each. Your balance is −2 + 3 × (−4) = −14.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You already owe two naira. Then you take three more loans of four naira each."
+     },
+     {
+      "id": "s2",
+      "speak": "The three loans make twelve naira of new debt. Altogether you owe fourteen naira, so your balance is negative fourteen."
+     },
+     {
+      "id": "s3",
+      "speak": "Adding first, negative two plus three, would mean one loan of four naira. That is not what happened. The multiplying comes first."
+     }
+    ],
+    "visual": {
+     "template": "text_card",
+     "params": {
+      "title": "Loans",
+      "lines": [
+       "Owe ₦2: −2",
+       "3 loans of ₦4: 3 × (−4) = −12",
+       "Balance: −2 + (−12) = −14",
+       "Adding first gives −4: wrong"
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "line1",
+      "on_word": "owe"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "line2",
+      "on_word": "loans"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "line3",
+      "on_word": "Altogether"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "line4",
+      "on_word": "Adding"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_walk_worked",
+   "representation": "symbolic_walkthrough",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_walk_worked",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "The same example, one reason per line.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is the same example with a reason for every line. First, find the multiplication. Four times negative three has one negative sign, so it is negative twelve."
+     },
+     {
+      "id": "s2",
+      "speak": "Next, change minus negative twelve into plus twelve, because subtracting a negative is adding."
+     },
+     {
+      "id": "s3",
+      "speak": "Last, negative five plus twelve. Five steps reach zero, and seven more steps reach seven."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "l0",
+        "display": "−5 − 4 × (−3)"
+       },
+       {
+        "id": "l1",
+        "display": "4 × (−3) = −12",
+        "note": "one negative sign: negative"
+       },
+       {
+        "id": "l2",
+        "display": "−5 − (−12) = −5 + 12",
+        "note": "subtracting a negative is adding"
+       },
+       {
+        "id": "l3",
+        "display": "−5 + 12 = 7",
+        "note": "5 steps to 0, then 7 more"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "l0",
+      "on_word": "example"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "l1",
+      "on_word": "multiplication"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "l2",
+      "on_word": "change"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "l3",
+      "on_word": "reach"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.two_negatives_rule_overused",
+   "description": "Applies 'two negatives make a positive' to adding or subtracting, for example −6 − 8 = 14 or −3 + (−5) = 8.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review"
+  },
+  {
+   "id": "misc.subtract_negative_as_subtract",
+   "description": "Treats subtracting a negative as subtracting a positive, for example −7 − (−12) = −19.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review"
+  },
+  {
+   "id": "misc.negative_times_negative_negative",
+   "description": "Gives a negative answer for a negative times (or divided by) a negative.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review"
+  },
+  {
+   "id": "misc.order_left_to_right",
+   "description": "Works a mixed expression strictly from left to right, adding or subtracting before multiplying.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-16"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words, speak lint, sympy check of every expression key, distractor and step line, quantity check of every choose_value and numeric_answer item",
+    "result": "pass",
+    "date": "2026-12-16"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-16"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-16"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional (third-party sources via CDG v0.6 only). Exam tag is WAEC only, from the CDG coverage matrix (J count 0 of 176 items); a human should confirm whether JAMB should be added.",
+   "Misconceptions: the CDG lists none for this KC. All four in this lesson are author candidates (status candidate) and need human review.",
+   "Not taught here: powers of negative numbers, such as (−3)² = 9 against −3² = −9. Proposed for kc.indices_laws or a short follow-up scene here; a human should decide.",
+   "Not taught here: divisions that do not give an integer, such as −7 ÷ 2 = −3.5. Every division in this lesson is exact; non-integer answers belong to kc.fraction_decimal_operations.",
+   "Not checked here: comparing and ordering integers with < and > (the number line shows it informally). A human should decide whether it belongs to this KC or to kc.number_system_classification.",
+   "Not taught here: absolute value (modulus) |−5|. No KC in the CDG v0.6 inventory holds it.",
+   "Probe q_p1 uses choose_option (choosing a list of numbers); its key is a REVIEW item, not computed.",
+   "Slot B uses step_error_spotting, which has no options, so the old 'No line is wrong' choice and per-line error hypotheses are not carried. The error each wrong line stands for is stated in the walkthrough only. The contract has no field to tag a step error with a misconception.",
+   "number_line has no jump-arrow element in the registry, so moves are shown as start and end points plus a relation label. Requested: a jump element (start, length, direction) for sc_move, sc_add_negative, sc_sub_negative, rp_line_mult_one and q_r2.",
+   "The anchor (shop balance in naira) is chosen over the thermometer for variety; the gold inequalities lesson already uses the thermometer. Human to confirm.",
+   "The tank story in rp_concrete_mult_two models (−3) × (−4) with time before now as negative; a human should check that it reads clearly.",
+   "No dependency_application retention item yet: it needs a linked downstream KC lesson (for example kc.linear_equations_one_var, which already exists in v1).",
+   "15 main scenes (the brief suggests about 10 to 14): the hook is optional and the KC needs separate scenes for add-negative, subtract-negative, the two sign rules and order of operations.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+   "Visual templates (number_line, symbolic_steps, comparison_pair, text_card, table) must be implemented and reviewed in the app.",
+   "expression_equivalence and step_error_spotting items here are plain integer expressions; the schema requires a non-empty variables list, so each declares x although no expression uses it. A numeric-expression variant (no variables) would be cleaner.",
+   "The hook prediction is logged as productive_challenge against O1; it has no evidence block in the contract."
+  ]
+ }
+}

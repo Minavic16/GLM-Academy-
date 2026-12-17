@@ -1,0 +1,4584 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Algebraic expressions and substitution",
+  "lesson_id": "lesson.algebraic_expressions",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.algebraic_expressions",
+  "prerequisite_kcs": [
+    "kc.integer_arithmetic"
+  ],
+  "exams": [
+    "WAEC",
+    "JAMB"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Algebraic expressions & substitution, W, covered)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 1 secondary item of 176; WAEC: 0 of 32 sub-part items counted)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. The coverage matrix tags this topic W only; JAMB is listed because one JAMB item uses it and many JAMB topics depend on it. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Identify like terms and collect them, including terms with negative coefficients.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Substitute given values, including negative numbers, into an algebraic expression and evaluate it.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Expand a single bracket and a product of two brackets of the form (x + p)(x + q), including (a + b)² = a² + 2ab + b².",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in an expansion and test a claimed result by substituting a number.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene. The predictions on sc_collect and sc_square are part of those concept scenes and are shown to every learner.",
+      "skip_when": "Not applicable: there is no hook scene to skip."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, a picture and terms",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_terms",
+          "sc_collect"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Squares, substitution and one bracket",
+        "scene_ids": [
+          "sc_xsquared",
+          "sc_substitute",
+          "sc_deanchor",
+          "sc_bracket"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Two brackets and an example",
+        "scene_ids": [
+          "sc_two_brackets",
+          "sc_square",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.integer_arithmetic",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions with positive and negative numbers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions with positive and negative numbers. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "3 yams + 2 yams = 5 yams. But 3 yams + 2 tins stays as it is.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture a shopping list at Ogbete market in Enugu. Three tubers of yam and two more tubers of yam make five tubers of yam."
+        },
+        {
+          "id": "s2",
+          "speak": "But three tubers of yam and two tins of tomato paste do not make five of anything. The list stays as three yams and two tins."
+        },
+        {
+          "id": "s3",
+          "speak": "Like things can be counted together. Unlike things stay separate. Algebra works in a similar way."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "3 yams + 2 yams = 5 yams",
+          "right": "3 yams + 2 tins",
+          "operation": "count like things together",
+          "reveal": "unlike things stay separate"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "five"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "tins"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "counted"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "separate"
+        }
+      ]
+    },
+    {
+      "id": "sc_terms",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A term is a number times letters, like 5a or −2b. The number is the coefficient. Like terms have the same letters.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "In algebra a letter stands for a number. A term is a number multiplied by letters, such as five a, or negative two b. The number in front is called the coefficient."
+        },
+        {
+          "id": "s2",
+          "speak": "Terms are like terms when they have exactly the same letters. Five a and negative three a are like terms. Five a and four b are not."
+        },
+        {
+          "id": "s3",
+          "speak": "When no number is written, the coefficient is one. So m means one m."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "term",
+              "label": "Term"
+            },
+            {
+              "id": "coef",
+              "label": "Coefficient"
+            },
+            {
+              "id": "letters",
+              "label": "Letters"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "5a",
+                "5",
+                "a"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "−3a",
+                "−3",
+                "a"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "4b",
+                "4",
+                "b"
+              ]
+            },
+            {
+              "id": "r4",
+              "cells": [
+                "m",
+                "1",
+                "m"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "term",
+          "on_word": "term"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "coef",
+          "on_word": "coefficient"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "r1",
+          "on_word": "same"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "r2",
+          "on_word": "negative"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "not"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "show",
+          "target": "r4",
+          "on_word": "one"
+        }
+      ]
+    },
+    {
+      "id": "sc_collect",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Collect like terms by adding their coefficients, signs included: 5a − 2a + 3b + 4b = 3a + 7b.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Predict first. Is three x plus two x equal to five x, five x squared, or six x?"
+        },
+        {
+          "id": "s2",
+          "speak": "Three x means three lots of x. Add two more lots of x and you have five lots. So three x plus two x is five x. The letter stays the same."
+        },
+        {
+          "id": "s3",
+          "speak": "Now take five a minus two a plus three b plus four b. Each sign belongs to the term after it. Five a minus two a is three a. Three b plus four b is seven b."
+        },
+        {
+          "id": "s4",
+          "speak": "The answer is three a plus seven b. The a terms and the b terms stay apart, like the yams and the tins."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "3x + 2x = 5x"
+            },
+            {
+              "id": "k1",
+              "display": "5a − 2a + 3b + 4b"
+            },
+            {
+              "id": "k2",
+              "display": "= (5a − 2a) + (3b + 4b)",
+              "note": "group like terms"
+            },
+            {
+              "id": "k3",
+              "display": "= 3a + 7b"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "k0",
+          "on_word": "lots"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "k1",
+          "on_word": "Now"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "belongs"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "k3",
+          "on_word": "answer"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Is 3x + 2x equal to 5x, 5x² or 6x?",
+          "speak": "Is three x plus two x equal to five x, five x squared, or six x?"
+        },
+        "reveal_cue": "c1"
+      }
+    },
+    {
+      "id": "sc_xsquared",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "x² means x × x. So x² and x are not like terms: 3x² + 2x stays as it is.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "x squared means x times x. It is not two x. Two x means x plus x."
+        },
+        {
+          "id": "s2",
+          "speak": "So x squared and x are not like terms. Three x squared plus two x cannot be joined. It stays as it is."
+        },
+        {
+          "id": "s3",
+          "speak": "But three x squared plus five x squared is eight x squared, because both terms have x squared."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "q0",
+              "display": "x² = x × x"
+            },
+            {
+              "id": "q1",
+              "display": "2x = x + x"
+            },
+            {
+              "id": "q2",
+              "display": "3x² + 2x",
+              "note": "unlike terms: stays as it is"
+            },
+            {
+              "id": "q3",
+              "display": "3x² + 5x² = 8x²",
+              "note": "like terms"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "q0",
+          "on_word": "times"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "q1",
+          "on_word": "plus"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "q2",
+          "on_word": "joined"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "q3",
+          "on_word": "eight"
+        }
+      ]
+    },
+    {
+      "id": "sc_substitute",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "To substitute, put each value in brackets. When x = −3, x² = (−3)² = 9 and 2x = 2(−3) = −6.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To substitute means to put a number in place of a letter. Write the number in brackets first, especially when it is negative."
+        },
+        {
+          "id": "s2",
+          "speak": "Let x be negative three. x squared is negative three times negative three, which is positive nine."
+        },
+        {
+          "id": "s3",
+          "speak": "Two x is two times negative three, which is negative six. So x squared plus two x is nine minus six, which is three."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "v0",
+              "display": "x = −3"
+            },
+            {
+              "id": "v1",
+              "display": "x² = (−3)² = (−3) × (−3) = 9"
+            },
+            {
+              "id": "v2",
+              "display": "2x = 2 × (−3) = −6"
+            },
+            {
+              "id": "v3",
+              "display": "x² + 2x = 9 + (−6) = 3"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "v0",
+          "on_word": "brackets"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "v1",
+          "on_word": "positive"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "v2",
+          "on_word": "six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "v3",
+          "on_word": "So"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Letters stand for numbers, not things. 3y means 3 × y, and y can be negative or a fraction.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The market list helped us see like and unlike terms. But in algebra a letter stands for a number, not for a thing. Three y means three times y, not three yams."
+        },
+        {
+          "id": "s2",
+          "speak": "A letter can be negative or a fraction, which no tuber of yam can be. And the market has no picture for x times x."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the picture: only like terms join, and every letter is a number."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the market picture stops",
+          "lines": [
+            "A letter is a number, not a thing",
+            "3y means 3 × y",
+            "y can be −2 or ½",
+            "Keep the rule: only like terms join"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "number"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "times"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "negative"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_bracket",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "A number outside a bracket multiplies every term inside: 3(2x − 5) = 6x − 15.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A number written next to a bracket multiplies everything inside the bracket."
+        },
+        {
+          "id": "s2",
+          "speak": "Take three times the bracket two x minus five. Three times two x is six x. Three times negative five is negative fifteen."
+        },
+        {
+          "id": "s3",
+          "speak": "So it equals six x minus fifteen. A common slip is to multiply only the first term and write six x minus five."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "b0",
+              "display": "3(2x − 5)"
+            },
+            {
+              "id": "b1",
+              "display": "= 3 × 2x + 3 × (−5)"
+            },
+            {
+              "id": "b2",
+              "display": "= 6x − 15"
+            },
+            {
+              "id": "b3",
+              "display": "6x − 5",
+              "note": "only the first term multiplied ✗"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "b0",
+          "on_word": "bracket"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "b1",
+          "on_word": "fifteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "b2",
+          "on_word": "equals"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "b3",
+          "on_word": "slip"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "strike",
+          "target": "b3",
+          "on_word": "write"
+        }
+      ]
+    },
+    {
+      "id": "sc_two_brackets",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Two brackets: each term in the first multiplies each term in the second. (x + 2)(x + 3) = x² + 5x + 6.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now two brackets: x plus two, times x plus three. Each term in the first bracket multiplies each term in the second."
+        },
+        {
+          "id": "s2",
+          "speak": "Think of a rectangle with sides x plus two and x plus three. Split it into four parts: x squared, three x, two x and six."
+        },
+        {
+          "id": "s3",
+          "speak": "Add the parts. The two middle terms are like terms: three x plus two x is five x. So the answer is x squared plus five x plus six."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "by",
+              "label": "×"
+            },
+            {
+              "id": "cx",
+              "label": "x"
+            },
+            {
+              "id": "c3",
+              "label": "+3"
+            }
+          ],
+          "rows": [
+            {
+              "id": "rx",
+              "cells": [
+                "x",
+                "x²",
+                "3x"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "+2",
+                "2x",
+                "6"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "by",
+          "on_word": "multiplies"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "rx",
+          "on_word": "squared"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r2",
+          "on_word": "six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "c3",
+          "on_word": "three"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "cx",
+          "on_word": "two"
+        }
+      ]
+    },
+    {
+      "id": "sc_square",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "(x + 4)² means (x + 4)(x + 4) = x² + 8x + 16. It is not x² + 16.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Predict first. Is x plus four, all squared, equal to x squared plus sixteen?"
+        },
+        {
+          "id": "s2",
+          "speak": "Squared means times itself. So x plus four, all squared, is x plus four times x plus four. The four products are x squared, four x, four x and sixteen."
+        },
+        {
+          "id": "s3",
+          "speak": "The two middle terms give eight x. So the answer is x squared plus eight x plus sixteen. Writing only x squared plus sixteen drops the middle terms."
+        },
+        {
+          "id": "s4",
+          "speak": "Test it with x equals one. Five squared is twenty five. One plus sixteen is only seventeen. The full answer gives one plus eight plus sixteen, which is twenty five."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "e0",
+              "display": "(x + 4)²"
+            },
+            {
+              "id": "e1",
+              "display": "= (x + 4)(x + 4)"
+            },
+            {
+              "id": "e2",
+              "display": "= x² + 4x + 4x + 16"
+            },
+            {
+              "id": "e3",
+              "display": "= x² + 8x + 16"
+            },
+            {
+              "id": "e4",
+              "display": "x² + 16",
+              "note": "middle terms missing ✗"
+            },
+            {
+              "id": "e5",
+              "display": "x = 1:  5² = 25;  1 + 16 = 17 ✗;  1 + 8 + 16 = 25 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "e1",
+          "on_word": "itself"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "e2",
+          "on_word": "products"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "e3",
+          "on_word": "answer"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "e4",
+          "on_word": "drops"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "strike",
+          "target": "e4",
+          "on_word": "middle"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "e5",
+          "on_word": "Test"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Is (x + 4)² equal to x² + 16?",
+          "speak": "Is x plus four, all squared, equal to x squared plus sixteen?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "(x − 4)² = x² − 4x − 4x + 16 = x² − 8x + 16. Check with x = 1: both give 9.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us expand x minus four, all squared. Write it as two brackets: x minus four, times x minus four."
+        },
+        {
+          "id": "s2",
+          "speak": "Four products. x times x is x squared. x times negative four is negative four x. Negative four times x is negative four x. Negative four times negative four is positive sixteen, as in the warm-up."
+        },
+        {
+          "id": "s3",
+          "speak": "Collect the like terms: negative four x minus four x is negative eight x. The answer is x squared minus eight x plus sixteen."
+        },
+        {
+          "id": "s4",
+          "speak": "Check with x equals one. One minus four is negative three, and negative three squared is nine. One minus eight plus sixteen is also nine."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "(x − 4)²"
+            },
+            {
+              "id": "w1",
+              "display": "= (x − 4)(x − 4)"
+            },
+            {
+              "id": "w2",
+              "display": "= x² − 4x − 4x + 16",
+              "note": "four products"
+            },
+            {
+              "id": "w3",
+              "display": "= x² − 8x + 16",
+              "note": "collect like terms"
+            },
+            {
+              "id": "w4",
+              "display": "x = 1:  (1 − 4)² = 9  and  1 − 8 + 16 = 9 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "expand"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "brackets"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "answer"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "If you are unsure, put x equals one into the first line and into your answer. They should give the same number."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "3(2x − 5) + 4x"
+            },
+            {
+              "id": "f1",
+              "display": "= 6x − 15 + 4x",
+              "note": "bracket expanded"
+            },
+            {
+              "id": "f2",
+              "display": "= ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Like terms only. Brackets on values. Multiply every term. (a + b)² has a middle term 2ab.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: only like terms join, by adding their coefficients. Two: put each value in brackets when you substitute."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: a number outside a bracket multiplies every term inside. Four: a plus b, all squared, is a squared plus two a b plus b squared."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Only like terms join",
+            "Brackets on values when you substitute",
+            "Multiply every term in the bracket",
+            "(a + b)² = a² + 2ab + b²"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out −7 + 4.",
+        "speak": "Work out negative seven plus four."
+      },
+      "calculation": {
+        "expression": "a+b",
+        "quantities": {
+          "a": {
+            "value": "-7",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−3",
+          "speak": "negative three",
+          "correct": true,
+          "value": "-3"
+        },
+        {
+          "id": "o2",
+          "display": "−11",
+          "speak": "negative eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sizes, seven and four, and kept the negative sign."
+          ],
+          "value": "-11",
+          "error_expression": "a-b"
+        },
+        {
+          "id": "o3",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the right size but gave it the wrong sign."
+          ],
+          "value": "3",
+          "error_expression": "-(a+b)"
+        },
+        {
+          "id": "o4",
+          "display": "11",
+          "speak": "eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the sizes and ignored both signs."
+          ],
+          "value": "11",
+          "error_expression": "b-a"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Adds a negative and a positive whole number correctly."
+      },
+      "hints": [
+        {
+          "display": "Picture a number line.",
+          "speak": "Picture a number line."
+        },
+        {
+          "display": "Start at −7 and move 4 places to the right.",
+          "speak": "Start at negative seven and move four places to the right."
+        },
+        {
+          "display": "Moving right from −7 by 4 places lands between −7 and 0.",
+          "speak": "Moving right from negative seven by four places lands between negative seven and zero."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Start at −7 on the number line.",
+          "speak": "Start at negative seven on the number line."
+        },
+        {
+          "display": "Move 4 places right: −6, −5, −4, −3.",
+          "speak": "Move four places right: negative six, negative five, negative four, negative three."
+        },
+        {
+          "display": "So −7 + 4 = −3.",
+          "speak": "So negative seven plus four is negative three."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out (−3) × (−5).",
+        "speak": "Work out negative three times negative five."
+      },
+      "calculation": {
+        "expression": "a*b",
+        "quantities": {
+          "a": {
+            "value": "-3",
+            "unit": ""
+          },
+          "b": {
+            "value": "-5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "15",
+          "speak": "fifteen",
+          "correct": true,
+          "value": "15"
+        },
+        {
+          "id": "o2",
+          "display": "−15",
+          "speak": "negative fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the product of two negative numbers to be negative."
+          ],
+          "value": "-15",
+          "error_expression": "-(a*b)"
+        },
+        {
+          "id": "o3",
+          "display": "−8",
+          "speak": "negative eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers instead of multiplying them."
+          ],
+          "value": "-8",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o4",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted, negative three minus negative five."
+          ],
+          "value": "2",
+          "error_expression": "a-b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies two negative whole numbers and gets the correct sign."
+      },
+      "hints": [
+        {
+          "display": "Multiply the sizes first.",
+          "speak": "Multiply the sizes first."
+        },
+        {
+          "display": "Then decide the sign. What sign does negative times negative give?",
+          "speak": "Then decide the sign. What sign does negative times negative give?"
+        },
+        {
+          "display": "3 × 5 = 15, and two negatives give a positive.",
+          "speak": "Three times five is fifteen, and two negatives give a positive."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Sizes: 3 × 5 = 15.",
+          "speak": "The sizes give three times five, which is fifteen."
+        },
+        {
+          "display": "Signs: negative × negative = positive.",
+          "speak": "Negative times negative gives a positive."
+        },
+        {
+          "display": "So (−3) × (−5) = 15.",
+          "speak": "So negative three times negative five is fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n3(2x − 5) + 4x\n= 6x − 15 + 4x\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with three times the bracket two x minus five, plus four x. The next line is six x minus fifteen plus four x. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "3(2x − 5) + 4x",
+        "expression": "3*(2*x-5)+4*x"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "10x − 15",
+          "speak": "ten x minus fifteen",
+          "correct": true,
+          "expression": "10*x-15"
+        },
+        {
+          "id": "o2",
+          "display": "−5x",
+          "speak": "negative five x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms, six minus fifteen plus four, into one x term."
+          ],
+          "expression": "-5*x"
+        },
+        {
+          "id": "o3",
+          "display": "6x − 11",
+          "speak": "six x minus eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added four x to negative fifteen as if both were plain numbers."
+          ],
+          "expression": "6*x-11"
+        },
+        {
+          "id": "o4",
+          "display": "10x + 15",
+          "speak": "ten x plus fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost the minus sign on the number term."
+          ],
+          "expression": "10*x+15"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Collects like terms after a bracket has been expanded, with the expansion modelled."
+      },
+      "hints": [
+        {
+          "display": "Which terms in the second line are like terms?",
+          "speak": "Which terms in the second line are like terms?"
+        },
+        {
+          "display": "6x and 4x are like terms. −15 has no letter.",
+          "speak": "Six x and four x are like terms. Negative fifteen has no letter."
+        },
+        {
+          "display": "6x + 4x = 10x, and −15 stays as it is.",
+          "speak": "Six x plus four x is ten x, and negative fifteen stays as it is."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6x − 15 + 4x",
+          "speak": "We have six x minus fifteen plus four x."
+        },
+        {
+          "display": "= 6x + 4x − 15  (group like terms)",
+          "speak": "Group the like terms: six x plus four x, minus fifteen."
+        },
+        {
+          "display": "= 10x − 15",
+          "speak": "This gives ten x minus fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\n(x + 6)²\n= (x + 6)(x + 6)\n= x² + 6x + 6x + 36\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with x plus six, all squared. The next line is x plus six times x plus six. Then x squared plus six x plus six x plus thirty six. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 6)²",
+        "expression": "(x+6)**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² + 12x + 36",
+          "speak": "x squared plus twelve x plus thirty six",
+          "correct": true,
+          "expression": "x**2+12*x+36"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 36",
+          "speak": "x squared plus thirty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the two middle terms, as if (a + b)² were a² + b²."
+          ],
+          "expression": "x**2+36"
+        },
+        {
+          "id": "o3",
+          "display": "x² + 36x + 36",
+          "speak": "x squared plus thirty six x plus thirty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied six by six for the middle term instead of adding six x and six x."
+          ],
+          "expression": "x**2+36*x+36"
+        },
+        {
+          "id": "o4",
+          "display": "14x + 36",
+          "speak": "fourteen x plus thirty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took x squared as two x and joined it to the x terms."
+          ],
+          "expression": "14*x+36"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes the expansion of a perfect square by collecting the two middle terms, with the first steps modelled."
+      },
+      "hints": [
+        {
+          "display": "Look for like terms in the third line.",
+          "speak": "Look for like terms in the third line."
+        },
+        {
+          "display": "6x and 6x are like terms. x² and 36 are not like them.",
+          "speak": "Six x and six x are like terms. x squared and thirty six are not like them."
+        },
+        {
+          "display": "6x + 6x = 12x. Keep x² and 36.",
+          "speak": "Six x plus six x is twelve x. Keep x squared and thirty six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² + 6x + 6x + 36",
+          "speak": "We have x squared plus six x plus six x plus thirty six."
+        },
+        {
+          "display": "= x² + 12x + 36",
+          "speak": "The two middle terms join to give twelve x. The answer is x squared plus twelve x plus thirty six."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify 5a + 3b − 2a + 4b.",
+        "speak": "Simplify five a plus three b minus two a plus four b."
+      },
+      "variables": [
+        "a",
+        "b"
+      ],
+      "target": {
+        "display": "5a + 3b − 2a + 4b",
+        "expression": "5*a+(3)*b-2*a+4*b"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3a + 7b",
+          "speak": "three a plus seven b",
+          "correct": true,
+          "expression": "3*a+(7)*b"
+        },
+        {
+          "id": "o2",
+          "display": "7a + 7b",
+          "speak": "seven a plus seven b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the minus sign in front of 2a and added it."
+          ],
+          "expression": "7*a+(7)*b"
+        },
+        {
+          "id": "o3",
+          "display": "10ab",
+          "speak": "ten a b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms into one term with both letters."
+          ],
+          "expression": "10*a*b"
+        },
+        {
+          "id": "o4",
+          "display": "3a − b",
+          "speak": "three a minus b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of the last b term as well as the a term after the minus."
+          ],
+          "expression": "3*a+(-1)*b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Collects like terms with signed coefficients without help."
+      },
+      "hints": [
+        {
+          "display": "Group the like terms: a terms together, b terms together.",
+          "speak": "Group the like terms: a terms together, b terms together."
+        },
+        {
+          "display": "Each sign belongs to the term right after it.",
+          "speak": "Each sign belongs to the term right after it."
+        },
+        {
+          "display": "Work out 5a − 2a and 3b + 4b.",
+          "speak": "Work out five a minus two a, and three b plus four b."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a terms: 5a − 2a = 3a",
+          "speak": "The a terms: five a minus two a gives three a."
+        },
+        {
+          "display": "b terms: 3b + 4b = 7b",
+          "speak": "The b terms: three b plus four b gives seven b."
+        },
+        {
+          "display": "Answer: 3a + 7b",
+          "speak": "The answer is three a plus seven b."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify 7x − 2y − 3x + 5y.",
+        "speak": "Simplify seven x minus two y minus three x plus five y."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "target": {
+        "display": "7x − 2y − 3x + 5y",
+        "expression": "7*x+(-2)*y-3*x+5*y"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4x + 3y",
+          "speak": "four x plus three y",
+          "correct": true,
+          "expression": "4*x+(3)*y"
+        },
+        {
+          "id": "o2",
+          "display": "10x + 3y",
+          "speak": "ten x plus three y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the minus sign in front of 3x and added it."
+          ],
+          "expression": "10*x+(3)*y"
+        },
+        {
+          "id": "o3",
+          "display": "7xy",
+          "speak": "seven x y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms into one term with both letters."
+          ],
+          "expression": "7*x*y"
+        },
+        {
+          "id": "o4",
+          "display": "4x − 7y",
+          "speak": "four x minus seven y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of the last y term as well as the x term after the minus."
+          ],
+          "expression": "4*x+(-7)*y"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Collects like terms with signed coefficients without help."
+      },
+      "hints": [
+        {
+          "display": "Group the like terms: x terms together, y terms together.",
+          "speak": "Group the like terms: x terms together, y terms together."
+        },
+        {
+          "display": "Each sign belongs to the term right after it.",
+          "speak": "Each sign belongs to the term right after it."
+        },
+        {
+          "display": "Work out 7x − 3x and −2y + 5y.",
+          "speak": "Work out seven x minus three x, and negative two y plus five y."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x terms: 7x − 3x = 4x",
+          "speak": "The x terms: seven x minus three x gives four x."
+        },
+        {
+          "display": "y terms: −2y + 5y = 3y",
+          "speak": "The y terms: negative two y plus five y gives three y."
+        },
+        {
+          "display": "Answer: 4x + 3y",
+          "speak": "The answer is four x plus three y."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify 4m + 6n − m − 2n.",
+        "speak": "Simplify four m plus six n minus m minus two n."
+      },
+      "variables": [
+        "m",
+        "n"
+      ],
+      "target": {
+        "display": "4m + 6n − m − 2n",
+        "expression": "4*m+(6)*n-1*m+-2*n"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3m + 4n",
+          "speak": "three m plus four n",
+          "correct": true,
+          "expression": "3*m+(4)*n"
+        },
+        {
+          "id": "o2",
+          "display": "5m + 4n",
+          "speak": "five m plus four n",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the minus sign in front of m and added it."
+          ],
+          "expression": "5*m+(4)*n"
+        },
+        {
+          "id": "o3",
+          "display": "7mn",
+          "speak": "seven m n",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms into one term with both letters."
+          ],
+          "expression": "7*m*n"
+        },
+        {
+          "id": "o4",
+          "display": "3m + 8n",
+          "speak": "three m plus eight n",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of the last n term as well as the m term after the minus."
+          ],
+          "expression": "3*m+(8)*n"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Collects like terms with signed coefficients without help."
+      },
+      "hints": [
+        {
+          "display": "Group the like terms: m terms together, n terms together.",
+          "speak": "Group the like terms: m terms together, n terms together."
+        },
+        {
+          "display": "Each sign belongs to the term right after it.",
+          "speak": "Each sign belongs to the term right after it."
+        },
+        {
+          "display": "Work out 4m − m and 6n − 2n.",
+          "speak": "Work out four m minus m, and six n minus two n."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m terms: 4m − m = 3m",
+          "speak": "The m terms: four m minus m gives three m."
+        },
+        {
+          "display": "n terms: 6n − 2n = 4n",
+          "speak": "The n terms: six n minus two n gives four n."
+        },
+        {
+          "display": "Answer: 3m + 4n",
+          "speak": "The answer is three m plus four n."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify 8p − 3q − 5p + 7q.",
+        "speak": "Simplify eight p minus three q minus five p plus seven q."
+      },
+      "variables": [
+        "p",
+        "q"
+      ],
+      "target": {
+        "display": "8p − 3q − 5p + 7q",
+        "expression": "8*p+(-3)*q-5*p+7*q"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3p + 4q",
+          "speak": "three p plus four q",
+          "correct": true,
+          "expression": "3*p+(4)*q"
+        },
+        {
+          "id": "o2",
+          "display": "13p + 4q",
+          "speak": "thirteen p plus four q",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the minus sign in front of 5p and added it."
+          ],
+          "expression": "13*p+(4)*q"
+        },
+        {
+          "id": "o3",
+          "display": "7pq",
+          "speak": "seven p q",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms into one term with both letters."
+          ],
+          "expression": "7*p*q"
+        },
+        {
+          "id": "o4",
+          "display": "3p − 10q",
+          "speak": "three p minus ten q",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of the last q term as well as the p term after the minus."
+          ],
+          "expression": "3*p+(-10)*q"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Collects like terms with signed coefficients without help."
+      },
+      "hints": [
+        {
+          "display": "Group the like terms: p terms together, q terms together.",
+          "speak": "Group the like terms: p terms together, q terms together."
+        },
+        {
+          "display": "Each sign belongs to the term right after it.",
+          "speak": "Each sign belongs to the term right after it."
+        },
+        {
+          "display": "Work out 8p − 5p and −3q + 7q.",
+          "speak": "Work out eight p minus five p, and negative three q plus seven q."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "p terms: 8p − 5p = 3p",
+          "speak": "The p terms: eight p minus five p gives three p."
+        },
+        {
+          "display": "q terms: −3q + 7q = 4q",
+          "speak": "The q terms: negative three q plus seven q gives four q."
+        },
+        {
+          "display": "Answer: 3p + 4q",
+          "speak": "The answer is three p plus four q."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of 3x² − 2y when x = −2 and y = 5.",
+        "speak": "Find the value of three x squared minus two y, when x equals negative two and y equals five."
+      },
+      "calculation": {
+        "expression": "3*x**2-2*y",
+        "quantities": {
+          "x": {
+            "value": "-2",
+            "unit": ""
+          },
+          "y": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2",
+          "speak": "two",
+          "correct": true,
+          "value": "2"
+        },
+        {
+          "id": "o2",
+          "display": "−22",
+          "speak": "negative twenty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took (−2)² as −4, a negative number."
+          ],
+          "value": "-22",
+          "error_expression": "-3*x**2-2*y"
+        },
+        {
+          "id": "o3",
+          "display": "26",
+          "speak": "twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared the whole term 3x instead of x alone."
+          ],
+          "value": "26",
+          "error_expression": "(3*x)**2-2*y"
+        },
+        {
+          "id": "o4",
+          "display": "−13",
+          "speak": "negative thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read 2y as the two-digit number 25 instead of 2 × 5."
+          ],
+          "value": "-13",
+          "error_expression": "3*x**2-(20+y)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes a negative value into a squared term and evaluates the expression without help."
+      },
+      "hints": [
+        {
+          "display": "Put each value in brackets before you work anything out.",
+          "speak": "Put each value in brackets before you work anything out."
+        },
+        {
+          "display": "Write 3(−2)² − 2(5). Square first.",
+          "speak": "Write three times negative two, squared, minus two times five. Square first."
+        },
+        {
+          "display": "(−2)² = 4, so the first term is 3 × 4.",
+          "speak": "Negative two, squared, is four, so the first term is three times four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3(−2)² − 2(5)",
+          "speak": "Put the values in brackets: three times negative two, squared, minus two times five."
+        },
+        {
+          "display": "= 3 × 4 − 10",
+          "speak": "Negative two squared is four. This gives three times four, minus ten."
+        },
+        {
+          "display": "= 12 − 10 = 2",
+          "speak": "That is twelve minus ten, which is two."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of 2a² − 3b when a = −3 and b = 4.",
+        "speak": "Find the value of two a squared minus three b, when a equals negative three and b equals four."
+      },
+      "calculation": {
+        "expression": "2*a**2-3*b",
+        "quantities": {
+          "a": {
+            "value": "-3",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6",
+          "speak": "six",
+          "correct": true,
+          "value": "6"
+        },
+        {
+          "id": "o2",
+          "display": "−30",
+          "speak": "negative thirty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took (−3)² as −9, a negative number."
+          ],
+          "value": "-30",
+          "error_expression": "-2*a**2-3*b"
+        },
+        {
+          "id": "o3",
+          "display": "24",
+          "speak": "twenty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared the whole term 2a instead of a alone."
+          ],
+          "value": "24",
+          "error_expression": "(2*a)**2-3*b"
+        },
+        {
+          "id": "o4",
+          "display": "−16",
+          "speak": "negative sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read 3b as the two-digit number 34 instead of 3 × 4."
+          ],
+          "value": "-16",
+          "error_expression": "2*a**2-(30+b)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes a negative value into a squared term and evaluates the expression without help."
+      },
+      "hints": [
+        {
+          "display": "Put each value in brackets before you work anything out.",
+          "speak": "Put each value in brackets before you work anything out."
+        },
+        {
+          "display": "Write 2(−3)² − 3(4). Square first.",
+          "speak": "Write two times negative three, squared, minus three times four. Square first."
+        },
+        {
+          "display": "(−3)² = 9, so the first term is 2 × 9.",
+          "speak": "Negative three, squared, is nine, so the first term is two times nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2(−3)² − 3(4)",
+          "speak": "Put the values in brackets: two times negative three, squared, minus three times four."
+        },
+        {
+          "display": "= 2 × 9 − 12",
+          "speak": "Negative three squared is nine. This gives two times nine, minus twelve."
+        },
+        {
+          "display": "= 18 − 12 = 6",
+          "speak": "That is eighteen minus twelve, which is six."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of 4p² − 5q when p = −1 and q = 2.",
+        "speak": "Find the value of four p squared minus five q, when p equals negative one and q equals two."
+      },
+      "calculation": {
+        "expression": "4*p**2-5*q",
+        "quantities": {
+          "p": {
+            "value": "-1",
+            "unit": ""
+          },
+          "q": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-6",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−6",
+          "speak": "negative six",
+          "correct": true,
+          "value": "-6"
+        },
+        {
+          "id": "o2",
+          "display": "−14",
+          "speak": "negative fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took (−1)² as −1, a negative number."
+          ],
+          "value": "-14",
+          "error_expression": "-4*p**2-5*q"
+        },
+        {
+          "id": "o3",
+          "display": "6",
+          "speak": "six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared the whole term 4p instead of p alone."
+          ],
+          "value": "6",
+          "error_expression": "(4*p)**2-5*q"
+        },
+        {
+          "id": "o4",
+          "display": "−48",
+          "speak": "negative forty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read 5q as the two-digit number 52 instead of 5 × 2."
+          ],
+          "value": "-48",
+          "error_expression": "4*p**2-(50+q)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes a negative value into a squared term and evaluates the expression without help."
+      },
+      "hints": [
+        {
+          "display": "Put each value in brackets before you work anything out.",
+          "speak": "Put each value in brackets before you work anything out."
+        },
+        {
+          "display": "Write 4(−1)² − 5(2). Square first.",
+          "speak": "Write four times negative one, squared, minus five times two. Square first."
+        },
+        {
+          "display": "(−1)² = 1, so the first term is 4 × 1.",
+          "speak": "Negative one, squared, is one, so the first term is four times one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4(−1)² − 5(2)",
+          "speak": "Put the values in brackets: four times negative one, squared, minus five times two."
+        },
+        {
+          "display": "= 4 × 1 − 10",
+          "speak": "Negative one squared is one. This gives four times one, minus ten."
+        },
+        {
+          "display": "= 4 − 10 = −6",
+          "speak": "That is four minus ten, which is negative six."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of 5m² − 2n when m = −2 and n = 3.",
+        "speak": "Find the value of five m squared minus two n, when m equals negative two and n equals three."
+      },
+      "calculation": {
+        "expression": "5*m**2-2*n",
+        "quantities": {
+          "m": {
+            "value": "-2",
+            "unit": ""
+          },
+          "n": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "14",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": true,
+          "value": "14"
+        },
+        {
+          "id": "o2",
+          "display": "−26",
+          "speak": "negative twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took (−2)² as −4, a negative number."
+          ],
+          "value": "-26",
+          "error_expression": "-5*m**2-2*n"
+        },
+        {
+          "id": "o3",
+          "display": "94",
+          "speak": "ninety four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared the whole term 5m instead of m alone."
+          ],
+          "value": "94",
+          "error_expression": "(5*m)**2-2*n"
+        },
+        {
+          "id": "o4",
+          "display": "−3",
+          "speak": "negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read 2n as the two-digit number 23 instead of 2 × 3."
+          ],
+          "value": "-3",
+          "error_expression": "5*m**2-(20+n)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes a negative value into a squared term and evaluates the expression without help."
+      },
+      "hints": [
+        {
+          "display": "Put each value in brackets before you work anything out.",
+          "speak": "Put each value in brackets before you work anything out."
+        },
+        {
+          "display": "Write 5(−2)² − 2(3). Square first.",
+          "speak": "Write five times negative two, squared, minus two times three. Square first."
+        },
+        {
+          "display": "(−2)² = 4, so the first term is 5 × 4.",
+          "speak": "Negative two, squared, is four, so the first term is five times four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5(−2)² − 2(3)",
+          "speak": "Put the values in brackets: five times negative two, squared, minus two times three."
+        },
+        {
+          "display": "= 5 × 4 − 6",
+          "speak": "Negative two squared is four. This gives five times four, minus six."
+        },
+        {
+          "display": "= 20 − 6 = 14",
+          "speak": "That is twenty minus six, which is fourteen."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand and simplify (x + 3)(x + 5).",
+        "speak": "Expand and simplify: x plus three, times x plus five."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 3)(x + 5)",
+        "expression": "(x+(3))*(x+(5))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² + 8x + 15",
+          "speak": "x squared plus eight x plus fifteen",
+          "correct": true,
+          "expression": "x**2+(8)*x+(15)"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 15",
+          "speak": "x squared plus fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the first terms and the last terms, and left out the middle terms."
+          ],
+          "expression": "x**2+(0)*x+(15)"
+        },
+        {
+          "id": "o3",
+          "display": "x² + 8x + 8",
+          "speak": "x squared plus eight x plus eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two numbers to get the last term instead of multiplying them."
+          ],
+          "expression": "x**2+(8)*x+(8)"
+        },
+        {
+          "id": "o4",
+          "display": "x² + 15x + 15",
+          "speak": "x squared plus fifteen x plus fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the two numbers to get the middle term instead of adding the x terms."
+          ],
+          "expression": "x**2+(15)*x+(15)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a product of two brackets and collects the middle terms without help."
+      },
+      "hints": [
+        {
+          "display": "There are four products: each term in the first bracket times each term in the second.",
+          "speak": "There are four products: each term in the first bracket times each term in the second."
+        },
+        {
+          "display": "The four products are x × x, x × 5, 3 × x and 3 × 5.",
+          "speak": "The four products are x times x, x times five, three times x, and three times five."
+        },
+        {
+          "display": "The middle terms give 5x + 3x = 8x, and 3 × 5 = 15.",
+          "speak": "The middle terms give five x plus three x, which is eight x. And three times five is fifteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 3)(x + 5) = x² + 5x + 3x + 15",
+          "speak": "Four products: x squared, five x, three x, and fifteen."
+        },
+        {
+          "display": "= x² + 8x + 15",
+          "speak": "Collect the middle terms. The answer is x squared plus eight x plus fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand and simplify (x − 2)(x + 6).",
+        "speak": "Expand and simplify: x minus two, times x plus six."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x − 2)(x + 6)",
+        "expression": "(x+(-2))*(x+(6))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² + 4x − 12",
+          "speak": "x squared plus four x minus twelve",
+          "correct": true,
+          "expression": "x**2+(4)*x+(-12)"
+        },
+        {
+          "id": "o2",
+          "display": "x² − 12",
+          "speak": "x squared minus twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the first terms and the last terms, and left out the middle terms."
+          ],
+          "expression": "x**2+(0)*x+(-12)"
+        },
+        {
+          "id": "o3",
+          "display": "x² + 4x + 4",
+          "speak": "x squared plus four x plus four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two numbers to get the last term instead of multiplying them."
+          ],
+          "expression": "x**2+(4)*x+(4)"
+        },
+        {
+          "id": "o4",
+          "display": "x² − 12x − 12",
+          "speak": "x squared minus twelve x minus twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the two numbers to get the middle term instead of adding the x terms."
+          ],
+          "expression": "x**2+(-12)*x+(-12)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a product of two brackets and collects the middle terms without help."
+      },
+      "hints": [
+        {
+          "display": "There are four products: each term in the first bracket times each term in the second.",
+          "speak": "There are four products: each term in the first bracket times each term in the second."
+        },
+        {
+          "display": "The four products are x × x, x × 6, (−2) × x and (−2) × 6.",
+          "speak": "The four products are x times x, x times six, negative two times x, and negative two times six."
+        },
+        {
+          "display": "The middle terms give 6x − 2x = 4x, and (−2) × 6 = −12.",
+          "speak": "The middle terms give six x minus two x, which is four x. And negative two times six is negative twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x − 2)(x + 6) = x² + 6x − 2x − 12",
+          "speak": "Four products: x squared, six x, negative two x, and negative twelve."
+        },
+        {
+          "display": "= x² + 4x − 12",
+          "speak": "Collect the middle terms. The answer is x squared plus four x minus twelve."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand and simplify (x + 4)(x − 7).",
+        "speak": "Expand and simplify: x plus four, times x minus seven."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 4)(x − 7)",
+        "expression": "(x+(4))*(x+(-7))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² − 3x − 28",
+          "speak": "x squared minus three x minus twenty eight",
+          "correct": true,
+          "expression": "x**2+(-3)*x+(-28)"
+        },
+        {
+          "id": "o2",
+          "display": "x² − 28",
+          "speak": "x squared minus twenty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the first terms and the last terms, and left out the middle terms."
+          ],
+          "expression": "x**2+(0)*x+(-28)"
+        },
+        {
+          "id": "o3",
+          "display": "x² − 3x − 3",
+          "speak": "x squared minus three x minus three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two numbers to get the last term instead of multiplying them."
+          ],
+          "expression": "x**2+(-3)*x+(-3)"
+        },
+        {
+          "id": "o4",
+          "display": "x² − 28x − 28",
+          "speak": "x squared minus twenty eight x minus twenty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the two numbers to get the middle term instead of adding the x terms."
+          ],
+          "expression": "x**2+(-28)*x+(-28)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a product of two brackets and collects the middle terms without help."
+      },
+      "hints": [
+        {
+          "display": "There are four products: each term in the first bracket times each term in the second.",
+          "speak": "There are four products: each term in the first bracket times each term in the second."
+        },
+        {
+          "display": "The four products are x × x, x × (−7), 4 × x and 4 × (−7).",
+          "speak": "The four products are x times x, x times negative seven, four times x, and four times negative seven."
+        },
+        {
+          "display": "The middle terms give −7x + 4x = −3x, and 4 × (−7) = −28.",
+          "speak": "The middle terms give negative seven x plus four x, which is negative three x. And four times negative seven is negative twenty eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 4)(x − 7) = x² − 7x + 4x − 28",
+          "speak": "Four products: x squared, negative seven x, four x, and negative twenty eight."
+        },
+        {
+          "display": "= x² − 3x − 28",
+          "speak": "Collect the middle terms. The answer is x squared minus three x minus twenty eight."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Expand and simplify (x − 3)(x − 5).",
+        "speak": "Expand and simplify: x minus three, times x minus five."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x − 3)(x − 5)",
+        "expression": "(x+(-3))*(x+(-5))"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² − 8x + 15",
+          "speak": "x squared minus eight x plus fifteen",
+          "correct": true,
+          "expression": "x**2+(-8)*x+(15)"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 15",
+          "speak": "x squared plus fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the first terms and the last terms, and left out the middle terms."
+          ],
+          "expression": "x**2+(0)*x+(15)"
+        },
+        {
+          "id": "o3",
+          "display": "x² − 8x − 8",
+          "speak": "x squared minus eight x minus eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two numbers to get the last term instead of multiplying them."
+          ],
+          "expression": "x**2+(-8)*x+(-8)"
+        },
+        {
+          "id": "o4",
+          "display": "x² + 15x + 15",
+          "speak": "x squared plus fifteen x plus fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the two numbers to get the middle term instead of adding the x terms."
+          ],
+          "expression": "x**2+(15)*x+(15)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Expands a product of two brackets and collects the middle terms without help."
+      },
+      "hints": [
+        {
+          "display": "There are four products: each term in the first bracket times each term in the second.",
+          "speak": "There are four products: each term in the first bracket times each term in the second."
+        },
+        {
+          "display": "The four products are x × x, x × (−5), (−3) × x and (−3) × (−5).",
+          "speak": "The four products are x times x, x times negative five, negative three times x, and negative three times negative five."
+        },
+        {
+          "display": "The middle terms give −5x − 3x = −8x, and (−3) × (−5) = 15.",
+          "speak": "The middle terms give negative five x minus three x, which is negative eight x. And negative three times negative five is fifteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x − 3)(x − 5) = x² − 5x − 3x + 15",
+          "speak": "Four products: x squared, negative five x, negative three x, and fifteen."
+        },
+        {
+          "display": "= x² − 8x + 15",
+          "speak": "Collect the middle terms. The answer is x squared minus eight x plus fifteen."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "(x + 4)² + 2x",
+          "speak": "x plus four, all squared, plus two x",
+          "expr": "(x+4)**2+2*x"
+        },
+        {
+          "display": "= (x + 4)(x + 4) + 2x",
+          "speak": "equals x plus four, times x plus four, plus two x",
+          "expr": "(x+4)*(x+4)+2*x"
+        },
+        {
+          "display": "= x² + 16 + 2x",
+          "speak": "equals x squared plus sixteen plus two x",
+          "expr": "x**2+16+2*x"
+        },
+        {
+          "display": "= x² + 2x + 16",
+          "speak": "equals x squared plus two x plus sixteen",
+          "expr": "x**2+2*x+16"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where an expansion stops being equal to the line before it."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: 27, line 2: 27, line 3: 19, line 4: 19.",
+          "speak": "With x equals one, line one gives twenty seven, line two gives twenty seven, line three gives nineteen, line four gives nineteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: 27, line 2: 27, line 3: 19, line 4: 19.",
+          "speak": "line one gives twenty seven, line two gives twenty seven, line three gives nineteen, line four gives nineteen."
+        },
+        {
+          "display": "Line 3 is the first that changes: the middle terms 4x + 4x = 8x are missing.",
+          "speak": "Line three is the first that changes. The middle terms, four x plus four x, are missing."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "(x − 3)²",
+          "speak": "x minus three, all squared",
+          "expr": "(x-3)**2"
+        },
+        {
+          "display": "= (x − 3)(x − 3)",
+          "speak": "equals x minus three, times x minus three",
+          "expr": "(x-3)*(x-3)"
+        },
+        {
+          "display": "= x² − 3x − 3x − 9",
+          "speak": "equals x squared minus three x minus three x minus nine",
+          "expr": "x**2-3*x-3*x-9"
+        },
+        {
+          "display": "= x² − 6x − 9",
+          "speak": "equals x squared minus six x minus nine",
+          "expr": "x**2-6*x-9"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where an expansion stops being equal to the line before it."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: 4, line 2: 4, line 3: −14, line 4: −14.",
+          "speak": "With x equals one, line one gives four, line two gives four, line three gives negative fourteen, line four gives negative fourteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: 4, line 2: 4, line 3: −14, line 4: −14.",
+          "speak": "line one gives four, line two gives four, line three gives negative fourteen, line four gives negative fourteen."
+        },
+        {
+          "display": "Line 3 is the first that changes: (−3) × (−3) is +9, not −9.",
+          "speak": "Line three is the first that changes. Negative three times negative three is positive nine, not negative nine."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "(x + 5)² − x²",
+          "speak": "x plus five, all squared, minus x squared",
+          "expr": "(x+5)**2-x**2"
+        },
+        {
+          "display": "= x² + 25 − x²",
+          "speak": "equals x squared plus twenty five minus x squared",
+          "expr": "x**2+25-x**2"
+        },
+        {
+          "display": "= x² − x² + 25",
+          "speak": "equals x squared minus x squared plus twenty five",
+          "expr": "x**2-x**2+25"
+        },
+        {
+          "display": "= 25",
+          "speak": "equals twenty five",
+          "expr": "25"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where an expansion stops being equal to the line before it."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: 35, line 2: 25, line 3: 25, line 4: 25.",
+          "speak": "With x equals one, line one gives thirty five, line two gives twenty five, line three gives twenty five, line four gives twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: 35, line 2: 25, line 3: 25, line 4: 25.",
+          "speak": "line one gives thirty five, line two gives twenty five, line three gives twenty five, line four gives twenty five."
+        },
+        {
+          "display": "Line 2 is the first that changes: the middle terms 5x + 5x = 10x are missing.",
+          "speak": "Line two is the first that changes. The middle terms, five x plus five x, are missing."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "2(x + 1)²",
+          "speak": "two times x plus one, all squared",
+          "expr": "2*(x+1)**2"
+        },
+        {
+          "display": "= 2(x + 1)(x + 1)",
+          "speak": "equals two times x plus one, times x plus one",
+          "expr": "2*(x+1)*(x+1)"
+        },
+        {
+          "display": "= 2(x² + 2x + 1)",
+          "speak": "equals two times the bracket x squared plus two x plus one",
+          "expr": "2*(x**2+2*x+1)"
+        },
+        {
+          "display": "= 2x² + 2x + 1",
+          "speak": "equals two x squared plus two x plus one",
+          "expr": "2*x**2+2*x+1"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where an expansion stops being equal to the line before it."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the line before it.",
+          "speak": "Check each line against the line before it."
+        },
+        {
+          "display": "Put x = 1 into every line. Equal lines give the same number.",
+          "speak": "Put x equals one into every line. Equal lines give the same number."
+        },
+        {
+          "display": "With x = 1: line 1: 8, line 2: 8, line 3: 8, line 4: 5.",
+          "speak": "With x equals one, line one gives eight, line two gives eight, line three gives eight, line four gives five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x = 1 into each line and see where the value first changes.",
+          "speak": "Not quite. Put x equals one into each line and see where the value first changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Put x = 1 into every line and compare.",
+          "speak": "Put x equals one into every line and compare."
+        },
+        {
+          "display": "line 1: 8, line 2: 8, line 3: 8, line 4: 5.",
+          "speak": "line one gives eight, line two gives eight, line three gives eight, line four gives five."
+        },
+        {
+          "display": "Line 4 is the first that changes: the 2 must multiply every term in the bracket, giving 2x² + 4x + 2.",
+          "speak": "Line four is the first that changes. The two must multiply every term in the bracket, giving two x squared plus four x plus two."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify 6k − 4m − 2k + 9m.",
+        "speak": "Simplify six k minus four m minus two k plus nine m."
+      },
+      "variables": [
+        "k",
+        "m"
+      ],
+      "target": {
+        "display": "6k − 4m − 2k + 9m",
+        "expression": "6*k-4*m-2*k+9*m"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4k + 5m",
+          "speak": "four k plus five m",
+          "correct": true,
+          "expression": "4*k+5*m"
+        },
+        {
+          "id": "o2",
+          "display": "8k + 5m",
+          "speak": "eight k plus five m",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the minus sign in front of 2k and added it."
+          ],
+          "expression": "8*k+5*m"
+        },
+        {
+          "id": "o3",
+          "display": "9km",
+          "speak": "nine k m",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joined unlike terms into one term with both letters."
+          ],
+          "expression": "9*k*m"
+        },
+        {
+          "id": "o4",
+          "display": "4k − 13m",
+          "speak": "four k minus thirteen m",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: carried the minus sign on to the next term as well, so 9m was subtracted."
+          ],
+          "expression": "4*k-13*m"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Still collects like terms with signed coefficients after a delay."
+      },
+      "hints": [
+        {
+          "display": "Group the k terms and the m terms.",
+          "speak": "Group the k terms and the m terms."
+        },
+        {
+          "display": "Each sign belongs to the term right after it.",
+          "speak": "Each sign belongs to the term right after it."
+        },
+        {
+          "display": "Work out 6k − 2k and −4m + 9m.",
+          "speak": "Work out six k minus two k, and negative four m plus nine m."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "k terms: 6k − 2k = 4k",
+          "speak": "The k terms: six k minus two k gives four k."
+        },
+        {
+          "display": "m terms: −4m + 9m = 5m",
+          "speak": "The m terms: negative four m plus nine m gives five m."
+        },
+        {
+          "display": "Answer: 4k + 5m",
+          "speak": "The answer is four k plus five m."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of (a + b)² when a = −2 and b = 5.",
+        "speak": "Find the value of a plus b, all squared, when a equals negative two and b equals five."
+      },
+      "calculation": {
+        "expression": "(a+b)**2",
+        "quantities": {
+          "a": {
+            "value": "-2",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "9",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "9",
+          "speak": "nine",
+          "correct": true,
+          "value": "9"
+        },
+        {
+          "id": "o2",
+          "display": "29",
+          "speak": "twenty nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out a squared plus b squared, as if (a + b)² were a² + b²."
+          ],
+          "value": "29",
+          "error_expression": "a**2+b**2"
+        },
+        {
+          "id": "o3",
+          "display": "6",
+          "speak": "six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled a + b instead of squaring it."
+          ],
+          "value": "6",
+          "error_expression": "2*(a+b)"
+        },
+        {
+          "id": "o4",
+          "display": "49",
+          "speak": "forty nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the negative sign of a, using 2 instead of −2."
+          ],
+          "value": "49",
+          "error_expression": "(b-a)**2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Substitutes a negative value into a squared bracket after a delay, working inside the bracket first."
+      },
+      "hints": [
+        {
+          "display": "Work out the bracket first.",
+          "speak": "Work out the bracket first."
+        },
+        {
+          "display": "a + b = −2 + 5. Then square the result.",
+          "speak": "a plus b is negative two plus five. Then square the result."
+        },
+        {
+          "display": "−2 + 5 = 3, and 3² = 3 × 3.",
+          "speak": "Negative two plus five is three, and three squared is three times three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a + b = −2 + 5 = 3",
+          "speak": "First the bracket: negative two plus five is three."
+        },
+        {
+          "display": "(a + b)² = 3² = 9",
+          "speak": "Then square it: three squared is nine."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A bus company in Lagos charges (150 + 40k) naira for a trip of k km. Find the fare, in naira, for a trip of 12 km.",
+        "speak": "A bus company in Lagos charges one hundred and fifty plus forty k naira for a trip of k kilometres. Find the fare, in naira, for a trip of twelve kilometres."
+      },
+      "calculation": {
+        "expression": "150+40*k",
+        "quantities": {
+          "k": {
+            "value": "12",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "630",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Substitutes into a formula met in an everyday pricing context, multiplying before adding."
+      },
+      "hints": [
+        {
+          "display": "Replace k with the distance.",
+          "speak": "Replace k with the distance."
+        },
+        {
+          "display": "40k means 40 × k. Multiply before you add.",
+          "speak": "Forty k means forty times k. Multiply before you add."
+        },
+        {
+          "display": "150 + 40 × 12 = 150 + 480.",
+          "speak": "One hundred and fifty plus forty times twelve is one hundred and fifty plus four hundred and eighty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work out 40 × 12 first, then add 150.",
+          "speak": "Not quite. Work out forty times twelve first, then add one hundred and fifty."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "k = 12, so 40k = 40 × 12 = 480",
+          "speak": "k is twelve, so forty k is forty times twelve, which is four hundred and eighty."
+        },
+        {
+          "display": "150 + 480 = 630 naira",
+          "speak": "One hundred and fifty plus four hundred and eighty is six hundred and thirty naira."
+        },
+        {
+          "display": "Not (150 + 40) × 12 = 2280, and not 150 × 12 + 40 = 1840.",
+          "speak": "Adding first and then multiplying gives two thousand two hundred and eighty, which is wrong. Multiplying one hundred and fifty by twelve instead of forty gives one thousand eight hundred and forty, also wrong."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "A square plot of farmland has sides of (x + 5) m. Its area is (x + 5)² m². Expand (x + 5)² to find the area.",
+        "speak": "A square plot of farmland has sides of x plus five metres. Its area is x plus five, all squared, square metres. Expand x plus five, all squared, to find the area."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(x + 5)²",
+        "expression": "(x+5)**2"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x² + 10x + 25",
+          "speak": "x squared plus ten x plus twenty five",
+          "correct": true,
+          "expression": "x**2+10*x+25"
+        },
+        {
+          "id": "o2",
+          "display": "x² + 25",
+          "speak": "x squared plus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the middle terms, as if (a + b)² were a² + b²."
+          ],
+          "expression": "x**2+25"
+        },
+        {
+          "id": "o3",
+          "display": "x² + 5x + 25",
+          "speak": "x squared plus five x plus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted only one of the two middle terms."
+          ],
+          "expression": "x**2+5*x+25"
+        },
+        {
+          "id": "o4",
+          "display": "4x + 20",
+          "speak": "four x plus twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the perimeter, four sides of x + 5, instead of the area."
+          ],
+          "expression": "4*x+20"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Expands a perfect square met as the area of a real plot of land."
+      },
+      "hints": [
+        {
+          "display": "Area of a square = side × side.",
+          "speak": "The area of a square is side times side."
+        },
+        {
+          "display": "(x + 5)² = (x + 5)(x + 5). There are four products.",
+          "speak": "x plus five, all squared, is x plus five times x plus five. There are four products."
+        },
+        {
+          "display": "The four products are x², 5x, 5x and 25.",
+          "speak": "The four products are x squared, five x, five x and twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put a small number in for the letter and test your answer.",
+          "speak": "Not quite. Put a small number in for the letter and test your answer."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 5)(x + 5) = x² + 5x + 5x + 25",
+          "speak": "x plus five times x plus five gives x squared plus five x plus five x plus twenty five."
+        },
+        {
+          "display": "= x² + 10x + 25  (square metres)",
+          "speak": "Collect the middle terms. The area is x squared plus ten x plus twenty five square metres."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Collect like terms",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Substitute and evaluate",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Expand two brackets",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_numbers_terms",
+      "representation": "numbers_first",
+      "targets_scene": "sc_terms",
+      "scene": {
+        "id": "sc_rp_numbers_terms",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test with numbers: like terms join, unlike terms do not.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Let a be two and b be ten. Five a plus three a is ten plus six, which is sixteen. Eight a is also sixteen. Like terms join."
+          },
+          {
+            "id": "s2",
+            "speak": "Now five a plus three b. That is ten plus thirty, which is forty. Eight a b would be eight times two times ten, which is one hundred and sixty. Unlike terms do not join."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "a = 2, b = 10"
+              },
+              {
+                "id": "n1",
+                "display": "5a + 3a = 10 + 6 = 16 = 8a ✓"
+              },
+              {
+                "id": "n2",
+                "display": "5a + 3b = 10 + 30 = 40"
+              },
+              {
+                "id": "n3",
+                "display": "8ab = 8 × 2 × 10 = 160 ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "ten"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "forty"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "n3",
+            "on_word": "hundred"
+          },
+          {
+            "id": "c5",
+            "segment": "s2",
+            "action": "strike",
+            "target": "n3",
+            "on_word": "Unlike"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_collect",
+      "representation": "substitution_test",
+      "targets_scene": "sc_collect",
+      "scene": {
+        "id": "sc_rp_sub_collect",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test your answer: put a = 1 and b = 2 into the question and into your answer.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a way to test an answer. Put a equals one and b equals two into the question and into your answer."
+          },
+          {
+            "id": "s2",
+            "speak": "Five a minus two a plus three b plus four b gives seventeen. Three a plus seven b also gives seventeen, so it matches."
+          },
+          {
+            "id": "s3",
+            "speak": "Seven a plus seven b gives twenty one. It does not match, so the minus sign in front of two a was lost."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "expr",
+                "label": "Expression"
+              },
+              {
+                "id": "val",
+                "label": "Value when a = 1, b = 2"
+              }
+            ],
+            "rows": [
+              {
+                "id": "e1",
+                "cells": [
+                  "5a − 2a + 3b + 4b",
+                  "5 − 2 + 6 + 8 = 17"
+                ]
+              },
+              {
+                "id": "e2",
+                "cells": [
+                  "3a + 7b",
+                  "3 + 14 = 17 ✓"
+                ]
+              },
+              {
+                "id": "e3",
+                "cells": [
+                  "7a + 7b",
+                  "7 + 14 = 21 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "val",
+            "on_word": "test"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "e1",
+            "on_word": "seventeen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "e2",
+            "on_word": "matches"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "e3",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "strike",
+            "target": "e3",
+            "on_word": "lost"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_xsquared",
+      "representation": "numbers_first",
+      "targets_scene": "sc_xsquared",
+      "scene": {
+        "id": "sc_rp_numbers_xsquared",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "x² and 2x give different numbers, so they are different terms.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try numbers. When x is five, x squared is twenty five, but two x is only ten. When x is three, x squared is nine and two x is six."
+          },
+          {
+            "id": "s2",
+            "speak": "When x is one, x squared is one and two x is two. x squared and two x are different numbers, so they are different terms."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "sq",
+                "label": "x²"
+              },
+              {
+                "id": "dbl",
+                "label": "2x"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t5",
+                "cells": [
+                  "5",
+                  "25",
+                  "10"
+                ]
+              },
+              {
+                "id": "t3",
+                "cells": [
+                  "3",
+                  "9",
+                  "6"
+                ]
+              },
+              {
+                "id": "t1",
+                "cells": [
+                  "1",
+                  "1",
+                  "2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t5",
+            "on_word": "five"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "t3",
+            "on_word": "three"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t1",
+            "on_word": "one"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "sq",
+            "on_word": "different"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_substitute",
+      "representation": "concrete_case",
+      "targets_scene": "sc_substitute",
+      "scene": {
+        "id": "sc_rp_concrete_substitute",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "An okada fare of 100 + 50k naira for k km. For 3 km: 100 + 50 × 3 = 250 naira.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "An okada rider charges one hundred plus fifty k naira for a trip of k kilometres."
+          },
+          {
+            "id": "s2",
+            "speak": "For a three kilometre trip, k is three. Fifty k means fifty times three, which is one hundred and fifty. The fare is one hundred plus one hundred and fifty, which is two hundred and fifty naira."
+          },
+          {
+            "id": "s3",
+            "speak": "Fifty k does not mean the digits five, zero, three side by side. A letter next to a number always means multiply."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Okada fare",
+            "lines": [
+              "Fare = 100 + 50k naira",
+              "k = 3",
+              "100 + 50 × 3 = 100 + 150 = 250 naira ✓",
+              "Not 100 + 503 ✗"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "charges"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "three"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "line3",
+            "on_word": "fare"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "line4",
+            "on_word": "digits"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "strike",
+            "target": "line4",
+            "on_word": "multiply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_substitute",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_substitute",
+      "scene": {
+        "id": "sc_rp_walk_substitute",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Write empty brackets first, then put the number inside: x² − 4x at x = −2 is 12.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Find x squared minus four x when x is negative two. First copy the expression with empty brackets where each x was."
+          },
+          {
+            "id": "s2",
+            "speak": "Now put negative two inside every bracket. Negative two, squared, is positive four. Four times negative two is negative eight."
+          },
+          {
+            "id": "s3",
+            "speak": "Four minus negative eight is four plus eight, which is twelve."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "w0",
+                "display": "x² − 4x,  x = −2"
+              },
+              {
+                "id": "w1",
+                "display": "( )² − 4( )",
+                "note": "empty brackets first"
+              },
+              {
+                "id": "w2",
+                "display": "(−2)² − 4(−2)",
+                "note": "fill every bracket"
+              },
+              {
+                "id": "w3",
+                "display": "= 4 − (−8)"
+              },
+              {
+                "id": "w4",
+                "display": "= 4 + 8 = 12"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "w0",
+            "on_word": "Find"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "w1",
+            "on_word": "empty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "w2",
+            "on_word": "inside"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "w3",
+            "on_word": "eight"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "w4",
+            "on_word": "twelve"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_bracket",
+      "representation": "numbers_first",
+      "targets_scene": "sc_bracket",
+      "scene": {
+        "id": "sc_rp_numbers_bracket",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "With numbers: 3(10 − 2) = 24 = 30 − 6. So 3 multiplies both terms.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Try it with numbers first. Three times the bracket ten minus two: ten minus two is eight, and three times eight is twenty four."
+          },
+          {
+            "id": "s2",
+            "speak": "Multiply both terms: thirty minus six is twenty four. It matches."
+          },
+          {
+            "id": "s3",
+            "speak": "Multiply only the first term: thirty minus two is twenty eight. It does not match. The three must multiply both terms."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "3(10 − 2) = 3 × 8 = 24"
+              },
+              {
+                "id": "n1",
+                "display": "3 × 10 − 3 × 2 = 30 − 6 = 24 ✓"
+              },
+              {
+                "id": "n2",
+                "display": "3 × 10 − 2 = 28 ✗"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "eight"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "first"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "n2",
+            "on_word": "match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_two",
+      "representation": "numbers_first",
+      "targets_scene": "sc_two_brackets",
+      "scene": {
+        "id": "sc_rp_numbers_two",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "12 × 13 = (10 + 2)(10 + 3) = 100 + 30 + 20 + 6 = 156. Four products, as with letters.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Twelve times thirteen is one hundred and fifty six. Write twelve as ten plus two and thirteen as ten plus three."
+          },
+          {
+            "id": "s2",
+            "speak": "Each part times each part: ten times ten is one hundred, ten times three is thirty, two times ten is twenty, two times three is six."
+          },
+          {
+            "id": "s3",
+            "speak": "One hundred plus thirty plus twenty plus six is one hundred and fifty six. Four products, exactly as with x plus two times x plus three."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "12 × 13 = 156"
+              },
+              {
+                "id": "n1",
+                "display": "(10 + 2)(10 + 3)"
+              },
+              {
+                "id": "n2",
+                "display": "= 100 + 30 + 20 + 6",
+                "note": "four products"
+              },
+              {
+                "id": "n3",
+                "display": "= 156 ✓"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "thirteen"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "Write"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "part"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "Four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_square",
+      "representation": "substitution_test",
+      "targets_scene": "sc_square",
+      "scene": {
+        "id": "sc_rp_sub_square",
+        "kind": "repair",
+        "objective_ids": [
+          "O3",
+          "O4"
+        ],
+        "caption": "Test with x = 1 and x = 2. Only x² + 8x + 16 matches (x + 4)² every time.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the two answers with numbers. When x is one, x plus four, all squared, is twenty five. x squared plus sixteen is seventeen. x squared plus eight x plus sixteen is twenty five."
+          },
+          {
+            "id": "s2",
+            "speak": "When x is two, the values are thirty six, twenty, and thirty six. Only the full answer matches both times."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "sq",
+                "label": "(x + 4)²"
+              },
+              {
+                "id": "bad",
+                "label": "x² + 16"
+              },
+              {
+                "id": "good",
+                "label": "x² + 8x + 16"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t1",
+                "cells": [
+                  "1",
+                  "25",
+                  "17 ✗",
+                  "25 ✓"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "2",
+                  "36",
+                  "20 ✗",
+                  "36 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "bad",
+            "on_word": "seventeen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t2",
+            "on_word": "two"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "good",
+            "on_word": "matches"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_square",
+      "representation": "numbers_first",
+      "targets_scene": "sc_square",
+      "scene": {
+        "id": "sc_rp_numbers_square",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "11² = 121, but 10² + 1² = 101. The missing 20 is 2 × 10 × 1.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Eleven squared is one hundred and twenty one. Write eleven as ten plus one."
+          },
+          {
+            "id": "s2",
+            "speak": "Ten squared plus one squared is only one hundred and one. Twenty is missing."
+          },
+          {
+            "id": "s3",
+            "speak": "The missing twenty is two times ten times one. That is the middle term, two a b, in a plus b, all squared."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n0",
+                "display": "11² = 121"
+              },
+              {
+                "id": "n1",
+                "display": "10² + 1² = 101 ✗"
+              },
+              {
+                "id": "n2",
+                "display": "121 − 101 = 20 = 2 × 10 × 1"
+              },
+              {
+                "id": "n3",
+                "display": "(a + b)² = a² + 2ab + b²"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n0",
+            "on_word": "Eleven"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n1",
+            "on_word": "only"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "strike",
+            "target": "n1",
+            "on_word": "missing"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "n2",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "middle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_worked",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_contrast_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "(x + 4)² and (x − 4)² differ only in the sign of the middle term. Both end in +16.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Put the two squares side by side. x plus four, all squared, is x squared plus eight x plus sixteen."
+          },
+          {
+            "id": "s2",
+            "speak": "x minus four, all squared, is x squared minus eight x plus sixteen. Only the sign of the middle term changes."
+          },
+          {
+            "id": "s3",
+            "speak": "The last term is positive sixteen both times, because negative four times negative four is positive sixteen."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "expr",
+                "label": "Square"
+              },
+              {
+                "id": "first",
+                "label": "First term"
+              },
+              {
+                "id": "mid",
+                "label": "Middle term"
+              },
+              {
+                "id": "last",
+                "label": "Last term"
+              }
+            ],
+            "rows": [
+              {
+                "id": "plus",
+                "cells": [
+                  "(x + 4)²",
+                  "x²",
+                  "+8x",
+                  "+16"
+                ]
+              },
+              {
+                "id": "minus",
+                "cells": [
+                  "(x − 4)²",
+                  "x²",
+                  "−8x",
+                  "+16"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "plus",
+            "on_word": "side"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "minus",
+            "on_word": "minus"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "mid",
+            "on_word": "sign"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "last",
+            "on_word": "both"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.binomial_expansion_freshman",
+      "description": "Expanding (a + b)² as a² + b² instead of a² + 2ab + b².",
+      "status": "accepted",
+      "source": "GLM_Math_CDG_v0.6 misconception, targets kc.algebraic_expressions and kc.completing_the_square"
+    },
+    {
+      "id": "misc.join_unlike_terms",
+      "description": "Combining unlike terms into one term, for example 5a + 3b written as 8ab.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.negative_square_sign",
+      "description": "Taking the square of a negative number as negative when substituting, for example (−3)² as −9.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.bracket_first_term_only",
+      "description": "Multiplying only the first term inside a bracket by the number outside it.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.substitution_concatenation",
+      "description": "Reading a number next to a letter as digits side by side after substitution, for example 2y with y = 5 as 25.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-16"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, sympy equivalence of every expression key, distractor and step, exact values for every substitution answer and error_expression",
+        "result": "pass",
+        "date": "2026-12-16"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-16"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-16"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Not taught here (factorisation): common factors, difference of two squares and trinomials belong to kc.factorisation_patterns and kc.factorisation_quadratic_trinomial.",
+      "Not taught here (harder products): brackets with a coefficient on x in both, such as (2x + 3)(3x − 1), and (a + b)³. Proposed: a second lesson for this KC; (a + b)³ belongs to kc.cubes_and_expansion_factorisation.",
+      "Not taught here (indices): multiplying terms with higher powers such as 3x² × 4x⁵ needs kc.indices_laws, which the CDG does not list as a prerequisite of this KC. Possible missing CDG edge.",
+      "Not taught here: algebraic fractions and polynomial division (separate KCs), and forming expressions from word statements (kc.formulating_equations).",
+      "Four misconceptions are author candidates (join_unlike_terms, negative_square_sign, bracket_first_term_only, substitution_concatenation) and need human review. Only misc.binomial_expansion_freshman comes from the CDG.",
+      "step_error_spotting has no options, so the hypotheses for picking the wrong line (kept in plan.md, slot D) cannot be logged per answer.",
+      "q_r3 is a typed numeric_answer, so its likely slips (2280, 190, 1840) have no possible_interpretations; they are named only in the walkthrough.",
+      "sc_two_brackets uses the table template as an area grid. Cues can target only rows and columns, so the two middle terms 3x and 2x cannot be highlighted on their own. A grid template with cell ids would show this properly.",
+      "The predictions on sc_collect and sc_square have no evidence block; the app logs them as productive_challenge.",
+      "Only one prereq_detour fits the schema (kc.integer_arithmetic for either probe), which is correct here because it is the only prerequisite.",
+      "No dependency_application retention item yet: it needs a linked downstream lesson (for example kc.linear_equations_one_var).",
+      "Probe and substitution questions use choose_value with no unit. The validator proves the values, but the app must show plain numbers without a unit.",
+      "TTS: single letters (a, b, k, m, n, p, q, x, y) need lexicon entries so that a is read as the letter, and two a b as letters. 'x squared' and 'all squared' phrasing needs a listening check.",
+      "Diagram templates (table, symbolic_steps, text_card, comparison_pair) must be implemented and reviewed in the app; symbolic_steps must render x² and the ✓ and ✗ marks.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}

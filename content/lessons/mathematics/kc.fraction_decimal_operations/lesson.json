@@ -1,0 +1,4347 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Operations on fractions and decimals",
+ "lesson_id": "lesson.fraction_decimal_operations",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.fraction_decimal_operations",
+ "prerequisite_kcs": [
+  "kc.integer_arithmetic"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM Maths CDG (a7057cfc): kc.fraction_decimal_operations, task model tm.fraction_decimal_operations, methods method.lcd_fraction_ops and method.decimal_place_alignment",
+   "GLM Maths CDG syllabus coverage matrix: Number & Numeration, Fractions & decimals, J and W, covered"
+  ],
+  "note": "Third-party and internal sources only. The official JAMB and WAEC syllabus documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Add and subtract fractions, including mixed numbers, by first writing them with a common denominator.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O2",
+   "text": "Multiply and divide fractions and mixed numbers, and explain why dividing by a fraction is multiplying by its reciprocal.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O3",
+   "text": "Add, subtract, multiply and divide decimals, placing the decimal point correctly.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "There is no separate hook scene. The prediction about Bola's sum is a predict prompt on sc_common_den, shown when both warm-up probes are correct.",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and slices",
+    "scene_ids": [
+     "sc_probe",
+     "sc_anchor",
+     "sc_equivalent",
+     "sc_common_den"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Mixed numbers, multiplying and dividing",
+    "scene_ids": [
+     "sc_mixed",
+     "sc_multiply",
+     "sc_divide",
+     "sc_deanchor"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Decimals and a worked example",
+    "scene_ids": [
+     "sc_dec_add",
+     "sc_dec_multiply",
+     "sc_dec_divide",
+     "sc_worked"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Practise and check",
+    "scene_ids": [
+     "sc_worked_dec",
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.integer_arithmetic",
+   "trigger": "any warm-up probe incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Quick warm-up: two questions on positive and negative numbers.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions on positive and negative numbers. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two questions on signed numbers."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Cut a loaf of bread into 4 equal slices. Each slice is 1/4 of the loaf. Three slices are 3/4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Think of a loaf of bread from the bakery. Cut it into four equal slices. Each slice is one quarter of the loaf."
+    },
+    {
+     "id": "s2",
+     "speak": "Now take three slices. You have three quarters of the loaf."
+    },
+    {
+     "id": "s3",
+     "speak": "The bottom number says how many equal slices make the whole loaf. The top number says how many of those slices you have."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "part1",
+       "label": "1/4"
+      },
+      {
+       "id": "part2",
+       "label": "1/4"
+      },
+      {
+       "id": "part3",
+       "label": "1/4"
+      },
+      {
+       "id": "part4",
+       "label": "1/4"
+      }
+     ],
+     "rows": [
+      {
+       "id": "loaf",
+       "label": "one loaf",
+       "cells": [
+        "1/4",
+        "1/4",
+        "1/4",
+        "1/4"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "loaf",
+     "on_word": "loaf"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "fill",
+     "target": "part1",
+     "on_word": "three"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "fill",
+     "target": "part2",
+     "on_word": "three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "fill",
+     "target": "part3",
+     "on_word": "quarters"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "loaf",
+     "on_word": "bottom"
+    }
+   ]
+  },
+  {
+   "id": "sc_equivalent",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Multiply or divide the top and bottom by the same number. The value stays the same: 1/2 = 2/4 = 3/6.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Cut a loaf into two equal parts and take one. That is one half. Cut the same loaf into four parts and take two. Two quarters is the same amount of bread as one half."
+    },
+    {
+     "id": "s2",
+     "speak": "So one half equals two quarters, and it also equals three sixths. Multiply the top and the bottom by the same number, and the value does not change."
+    },
+    {
+     "id": "s3",
+     "speak": "Dividing works too. In six eighths, divide the top and the bottom by two. You get three quarters. This is called simplifying."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "e0",
+       "display": "1/2 = 2/4 = 3/6",
+       "note": "× 2 and × 3, top and bottom"
+      },
+      {
+       "id": "e1",
+       "display": "6/8 = 3/4",
+       "note": "÷ 2, top and bottom"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "e0",
+     "on_word": "half"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "pulse",
+     "target": "e0",
+     "on_word": "Multiply"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "e1",
+     "on_word": "Dividing"
+    }
+   ]
+  },
+  {
+   "id": "sc_common_den",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Add only slices of the same size: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Never add the bottom numbers.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Bola says one half plus one third equals two fifths. Before we go on, decide: is two fifths bigger or smaller than one half?"
+    },
+    {
+     "id": "s2",
+     "speak": "Two fifths is smaller than one half. But adding one third to one half must give more than one half. So two fifths cannot be right."
+    },
+    {
+     "id": "s3",
+     "speak": "Halves and thirds are slices of different sizes. Cut each half into three and each third into two. Now every slice is one sixth."
+    },
+    {
+     "id": "s4",
+     "speak": "One half is three sixths and one third is two sixths. Three sixths plus two sixths is five sixths. Add the top numbers; the bottom number stays six."
+    },
+    {
+     "id": "s5",
+     "speak": "Subtracting works the same way. First give both fractions the same bottom number, then subtract the top numbers."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "fraction",
+       "label": "Fraction"
+      },
+      {
+       "id": "cut",
+       "label": "Cut into sixths"
+      },
+      {
+       "id": "sixths",
+       "label": "In sixths"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_half",
+       "cells": [
+        "1/2",
+        "each half into 3",
+        "3/6"
+       ]
+      },
+      {
+       "id": "r_third",
+       "cells": [
+        "1/3",
+        "each third into 2",
+        "2/6"
+       ]
+      },
+      {
+       "id": "r_total",
+       "cells": [
+        "1/2 + 1/3",
+        "",
+        "5/6"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "fraction",
+     "on_word": "Bola"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "r_half",
+     "on_word": "smaller"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "cut",
+     "on_word": "Cut"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "sixths",
+     "on_word": "three"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "r_total",
+     "on_word": "five"
+    }
+   ],
+   "predict": {
+    "prompt": {
+     "display": "Bola says 1/2 + 1/3 = 2/5. Is 2/5 bigger or smaller than 1/2?",
+     "speak": "Bola says one half plus one third equals two fifths. Is two fifths bigger or smaller than one half?"
+    },
+    "reveal_cue": "c2"
+   }
+  },
+  {
+   "id": "sc_mixed",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Change a mixed number to an improper fraction first: 2 1/3 = 6/3 + 1/3 = 7/3.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Two and one third means two whole loaves and one third of a loaf. Before you multiply or divide, write it as one fraction."
+    },
+    {
+     "id": "s2",
+     "speak": "Each whole loaf is three thirds, so two loaves are six thirds. Add the one third: seven thirds. A quick way: two times three, plus one, is seven."
+    },
+    {
+     "id": "s3",
+     "speak": "Seven thirds has a top number bigger than its bottom number. It is called an improper fraction."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "m0",
+       "display": "2 1/3 = 2 + 1/3"
+      },
+      {
+       "id": "m1",
+       "display": "= 6/3 + 1/3",
+       "note": "2 = 6/3"
+      },
+      {
+       "id": "m2",
+       "display": "= 7/3",
+       "note": "2 × 3 + 1 = 7"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "m0",
+     "on_word": "means"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "m1",
+     "on_word": "six"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "m2",
+     "on_word": "seven"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "pulse",
+     "target": "m2",
+     "on_word": "improper"
+    }
+   ]
+  },
+  {
+   "id": "sc_multiply",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Multiply the tops, then multiply the bottoms: 1/2 × 3/4 = 3/8. 'Of' means ×, so half of 3/4 is 3/8.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Take three quarters of a loaf. Now take half of that piece. How much of the whole loaf is it?"
+    },
+    {
+     "id": "s2",
+     "speak": "Cut the loaf into eighths. Three quarters is six eighths. Half of six eighths is three eighths."
+    },
+    {
+     "id": "s3",
+     "speak": "The word of means multiply. Half of three quarters is one half times three quarters. Multiply the tops: one times three is three. Multiply the bottoms: two times four is eight. Three eighths."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "part1",
+       "label": "1/8"
+      },
+      {
+       "id": "part2",
+       "label": "1/8"
+      },
+      {
+       "id": "part3",
+       "label": "1/8"
+      },
+      {
+       "id": "part4",
+       "label": "1/8"
+      },
+      {
+       "id": "part5",
+       "label": "1/8"
+      },
+      {
+       "id": "part6",
+       "label": "1/8"
+      },
+      {
+       "id": "part7",
+       "label": "1/8"
+      },
+      {
+       "id": "part8",
+       "label": "1/8"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r34",
+       "label": "3/4 of the loaf",
+       "cells": [
+        "■",
+        "■",
+        "■",
+        "■",
+        "■",
+        "■",
+        "",
+        ""
+       ]
+      },
+      {
+       "id": "rhalf",
+       "label": "half of that",
+       "cells": [
+        "■",
+        "■",
+        "■",
+        "",
+        "",
+        "",
+        "",
+        ""
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r34",
+     "on_word": "quarters"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "rhalf",
+     "on_word": "Half"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "rhalf",
+     "on_word": "Multiply"
+    }
+   ]
+  },
+  {
+   "id": "sc_divide",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "How many quarters are in 3? 3 ÷ 1/4 = 3 × 4 = 12. To divide by a fraction, multiply by its reciprocal.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "You have three loaves, and you cut every loaf into quarters. How many quarter pieces do you get? This is three divided by one quarter."
+    },
+    {
+     "id": "s2",
+     "speak": "Each loaf gives four quarters, so three loaves give three times four, which is twelve. Dividing by one quarter gave the same answer as multiplying by four."
+    },
+    {
+     "id": "s3",
+     "speak": "Four over one is one quarter turned upside down. It is called the reciprocal. To divide by a fraction, multiply by its reciprocal. Turn over only the fraction you divide by."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "d0",
+       "display": "3 ÷ 1/4 = ?",
+       "note": "how many quarters in 3 loaves?"
+      },
+      {
+       "id": "d1",
+       "display": "3 × 4 = 12",
+       "note": "4 quarters in each loaf"
+      },
+      {
+       "id": "d2",
+       "display": "a/b ÷ c/d = a/b × d/c",
+       "note": "turn over the fraction you divide by"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "d0",
+     "on_word": "divided"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "twelve"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "reciprocal"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Bread shows parts of one loaf. Fractions can be bigger than 1, like 7/3, or negative, like −1/2. Signs follow integer rules.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The bread picture helped with slices of one loaf. But a fraction is a number, and it has a place on the number line."
+    },
+    {
+     "id": "s2",
+     "speak": "Seven thirds is bigger than two. Negative one half is below zero. Bread cannot show a negative amount."
+    },
+    {
+     "id": "s3",
+     "speak": "Signs on fractions follow the rules for negative numbers from the warm-up. So keep the rules, not the bread: same size slices to add, tops times tops and bottoms times bottoms, and the reciprocal to divide."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -2,
+      3
+     ],
+     "elements": [
+      {
+       "id": "p_neg_half",
+       "kind": "point",
+       "at": "-1/2",
+       "label": "−1/2"
+      },
+      {
+       "id": "p_three_quarters",
+       "kind": "point",
+       "at": "3/4",
+       "label": "3/4"
+      },
+      {
+       "id": "p_seven_thirds",
+       "kind": "point",
+       "at": "7/3",
+       "label": "7/3"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "p_three_quarters",
+     "on_word": "number"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "p_seven_thirds",
+     "on_word": "Seven"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "p_neg_half",
+     "on_word": "Negative"
+    }
+   ]
+  },
+  {
+   "id": "sc_dec_add",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Line up the decimal points, then add or subtract: 4.5 + 0.38 = 4.50 + 0.38 = 4.88.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now decimals. To add four point five and zero point three eight, write one under the other with the decimal points in a straight line."
+    },
+    {
+     "id": "s2",
+     "speak": "Fill the empty place with a zero: four point five is the same as four point five zero. Then add as usual: hundredths, then tenths, then ones."
+    },
+    {
+     "id": "s3",
+     "speak": "The answer is four point eight eight. Subtracting works the same way: line up the points first."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "a0",
+       "display": "  4.50"
+      },
+      {
+       "id": "a1",
+       "display": "+ 0.38"
+      },
+      {
+       "id": "a2",
+       "display": "  4.88",
+       "note": "points in one line"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "a0",
+     "on_word": "four"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "a1",
+     "on_word": "zero"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "pulse",
+     "target": "a0",
+     "on_word": "Fill"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "a2",
+     "on_word": "answer"
+    }
+   ]
+  },
+  {
+   "id": "sc_dec_multiply",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Multiply without the points, then count places: 3 × 4 = 12, and 1 + 2 = 3 places, so 0.3 × 0.04 = 0.012.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "To multiply zero point three by zero point zero four, first leave out the points. Three times four is twelve."
+    },
+    {
+     "id": "s2",
+     "speak": "Now count the decimal places in the question. Zero point three has one place. Zero point zero four has two places. One plus two is three places."
+    },
+    {
+     "id": "s3",
+     "speak": "The answer needs three digits after the point. Twelve has only two digits, so put a zero in front: zero point zero one two."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "m0",
+       "display": "0.3 × 0.04"
+      },
+      {
+       "id": "m1",
+       "display": "3 × 4 = 12",
+       "note": "leave out the points"
+      },
+      {
+       "id": "m2",
+       "display": "1 + 2 = 3 decimal places"
+      },
+      {
+       "id": "m3",
+       "display": "0.012"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "m0",
+     "on_word": "multiply"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "m1",
+     "on_word": "twelve"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "m2",
+     "on_word": "count"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "m3",
+     "on_word": "zero"
+    }
+   ]
+  },
+  {
+   "id": "sc_dec_divide",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Move the point equally in both numbers until you divide by a whole number: 1.2 ÷ 0.03 = 120 ÷ 3 = 40.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "To divide one point two by zero point zero three, first make the number you divide by a whole number."
+    },
+    {
+     "id": "s2",
+     "speak": "Move its point two places to the right: zero point zero three becomes three. Move the point in one point two the same two places: it becomes one hundred and twenty."
+    },
+    {
+     "id": "s3",
+     "speak": "Moving both points the same way multiplies both numbers by one hundred, so the answer does not change. One hundred and twenty divided by three is forty."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "d0",
+       "display": "1.2 ÷ 0.03"
+      },
+      {
+       "id": "d1",
+       "display": "= 120 ÷ 3",
+       "note": "both points 2 places right (× 100)"
+      },
+      {
+       "id": "d2",
+       "display": "= 40"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "d0",
+     "on_word": "divide"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "Move"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "forty"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Work out −1 1/3 ÷ 2/9. Write −4/3, then multiply by the reciprocal: −4/3 × 9/2 = −36/6 = −6.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Let us work out negative one and one third, divided by two ninths. Step one: change the mixed number. One and one third is four thirds, so we have negative four thirds."
+    },
+    {
+     "id": "s2",
+     "speak": "Step two: dividing by two ninths means multiplying by its reciprocal, nine over two."
+    },
+    {
+     "id": "s3",
+     "speak": "Step three: multiply the tops and the bottoms. Four times nine is thirty six. Three times two is six. Thirty six sixths is six."
+    },
+    {
+     "id": "s4",
+     "speak": "Step four: the sign. Remember the warm-up: a negative times a positive gives a negative. The answer is negative six."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "−1 1/3 ÷ 2/9"
+      },
+      {
+       "id": "w1",
+       "display": "= −4/3 ÷ 2/9",
+       "note": "1 1/3 = 4/3"
+      },
+      {
+       "id": "w2",
+       "display": "= −4/3 × 9/2",
+       "note": "multiply by the reciprocal"
+      },
+      {
+       "id": "w3",
+       "display": "= −36/6",
+       "note": "4 × 9 = 36, 3 × 2 = 6"
+      },
+      {
+       "id": "w4",
+       "display": "= −6",
+       "note": "negative × positive = negative"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "work"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "w1",
+     "on_word": "four"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "w2",
+     "on_word": "reciprocal"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "multiply"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "w4",
+     "on_word": "sign"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked_dec",
+   "kind": "worked",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Work out 0.24 ÷ 0.4 + 1.5: divide first, then add.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now a decimal example: zero point two four divided by zero point four, plus one point five. Divide first, then add, as with whole numbers."
+    },
+    {
+     "id": "s2",
+     "speak": "Make the number you divide by whole: move both points one place right. Zero point four becomes four, and zero point two four becomes two point four. Two point four divided by four is zero point six."
+    },
+    {
+     "id": "s3",
+     "speak": "Now add with the points lined up: zero point six plus one point five is two point one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "v0",
+       "display": "0.24 ÷ 0.4 + 1.5"
+      },
+      {
+       "id": "v1",
+       "display": "= 2.4 ÷ 4 + 1.5",
+       "note": "both points 1 place right"
+      },
+      {
+       "id": "v2",
+       "display": "= 0.6 + 1.5"
+      },
+      {
+       "id": "v3",
+       "display": "= 2.1",
+       "note": "points lined up"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "v0",
+     "on_word": "example"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "v1",
+     "on_word": "move"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "v2",
+     "on_word": "six"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "v3",
+     "on_word": "add"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O1",
+    "O3"
+   ],
+   "caption": "Your turn: choose the last line.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. I have done the first steps. You choose the last line."
+    },
+    {
+     "id": "s2",
+     "speak": "If you are unsure, look back at the rules: the same size parts to subtract, and count decimal places to multiply."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "3/4 − 1/6"
+      },
+      {
+       "id": "f1",
+       "display": "= 9/12 − 2/12",
+       "note": "same bottom number"
+      },
+      {
+       "id": "f2",
+       "display": "= ?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f1",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "f2",
+     "on_word": "choose"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Checked today. Same-size parts to add, the reciprocal to divide, and watch the decimal point.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: give fractions the same bottom number before you add or subtract. Two: change mixed numbers to improper fractions first. Three: multiply tops and bottoms, and to divide, multiply by the reciprocal."
+    },
+    {
+     "id": "s2",
+     "speak": "Four: with decimals, line up the points to add, count the places to multiply, and make the number you divide by whole. I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Same bottom number to add or subtract",
+      "Mixed numbers become improper fractions",
+      "× tops and bottoms; ÷ means × the reciprocal",
+      "Decimals: line up points, count places, make the number you divide by whole"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s1",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out −7 + 3.",
+    "speak": "Work out negative seven plus three."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "−7 + 3",
+    "expression": "-7+3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−4",
+     "speak": "negative four",
+     "correct": true,
+     "expression": "-4"
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: right size, wrong sign."
+     ],
+     "expression": "4"
+    },
+    {
+     "id": "o3",
+     "display": "−10",
+     "speak": "negative ten",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the sizes and kept the minus sign."
+     ],
+     "expression": "-10"
+    },
+    {
+     "id": "o4",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the sizes and left out the signs."
+     ],
+     "expression": "10"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds a positive number to a negative number with the right sign."
+   },
+   "hints": [
+    {
+     "display": "Start at −7 on a number line.",
+     "speak": "Start at negative seven on a number line."
+    },
+    {
+     "display": "Adding 3 moves you 3 steps to the right.",
+     "speak": "Adding three moves you three steps to the right."
+    },
+    {
+     "display": "From −7, three steps right does not reach 0.",
+     "speak": "From negative seven, three steps right does not reach zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Start at −7 and move 3 steps right.",
+     "speak": "Start at negative seven and move three steps right."
+    },
+    {
+     "display": "−7 + 3 = −4",
+     "speak": "Negative seven plus three is negative four."
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out (−3) × (−5).",
+    "speak": "Work out negative three times negative five."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(−3) × (−5)",
+    "expression": "(-3)*(-5)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": true,
+     "expression": "15"
+    },
+    {
+     "id": "o2",
+     "display": "−15",
+     "speak": "negative fifteen",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks two negatives give a negative answer."
+     ],
+     "expression": "-15"
+    },
+    {
+     "id": "o3",
+     "display": "−8",
+     "speak": "negative eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the numbers instead of multiplying."
+     ],
+     "expression": "-8"
+    },
+    {
+     "id": "o4",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted, negative three minus negative five."
+     ],
+     "expression": "2"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the sign rule for multiplying two negative numbers."
+   },
+   "hints": [
+    {
+     "display": "Count the negative signs.",
+     "speak": "Count the negative signs."
+    },
+    {
+     "display": "Two negative signs give a positive answer.",
+     "speak": "Two negative signs give a positive answer."
+    },
+    {
+     "display": "3 × 5 = 15. Now choose the sign.",
+     "speak": "Three times five is fifteen. Now choose the sign."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3 × 5 = 15",
+     "speak": "Three times five is fifteen."
+    },
+    {
+     "display": "negative × negative = positive, so (−3) × (−5) = 15",
+     "speak": "A negative times a negative is positive, so the answer is fifteen."
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 3/4 − 1/6.\nLine 1: = 9/12 − 2/12\nWhich is line 2?",
+    "speak": "Work out three quarters minus one sixth. Line one is nine twelfths minus two twelfths. Which is line two?"
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "3/4 − 1/6",
+    "expression": "3/4-1/6"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7/12",
+     "speak": "seven twelfths",
+     "correct": true,
+     "expression": "7/12"
+    },
+    {
+     "id": "o2",
+     "display": "11/12",
+     "speak": "eleven twelfths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the top numbers instead of subtracting."
+     ],
+     "expression": "11/12"
+    },
+    {
+     "id": "o3",
+     "display": "7/24",
+     "speak": "seven over twenty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the bottom numbers as well."
+     ],
+     "expression": "7/24"
+    },
+    {
+     "id": "o4",
+     "display": "7/144",
+     "speak": "seven over one hundred and forty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the bottom numbers."
+     ],
+     "expression": "7/144"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Finishes a fraction subtraction once the common denominator is shown."
+   },
+   "hints": [
+    {
+     "display": "The slices are now the same size.",
+     "speak": "The slices are now the same size."
+    },
+    {
+     "display": "The bottom number stays 12.",
+     "speak": "The bottom number stays twelve."
+    },
+    {
+     "display": "Take 2 twelfths away from 9 twelfths.",
+     "speak": "Take two twelfths away from nine twelfths."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3/4 = 9/12 and 1/6 = 2/12",
+     "speak": "Three quarters is nine twelfths and one sixth is two twelfths."
+    },
+    {
+     "display": "9/12 − 2/12 = 7/12",
+     "speak": "Nine twelfths minus two twelfths is seven twelfths."
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out 0.6 × 0.07.\nLine 1: 6 × 7 = 42\nLine 2: 1 + 2 = 3 decimal places\nWhich is line 3?",
+    "speak": "Work out zero point six times zero point zero seven. Line one: six times seven is forty two. Line two: one plus two is three decimal places. Which is line three?"
+   },
+   "calculation": {
+    "expression": "a*b",
+    "quantities": {
+     "a": {
+      "value": "0.6"
+     },
+     "b": {
+      "value": "0.07"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.042"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0.042",
+     "speak": "zero point zero four two",
+     "correct": true,
+     "value": "0.042"
+    },
+    {
+     "id": "o2",
+     "display": "0.42",
+     "speak": "zero point four two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 2 decimal places, from the longer number only."
+     ],
+     "value": "0.42",
+     "error_expression": "a*b*10"
+    },
+    {
+     "id": "o3",
+     "display": "4.2",
+     "speak": "four point two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 1 decimal place, from the first number only."
+     ],
+     "value": "4.2",
+     "error_expression": "a*b*100"
+    },
+    {
+     "id": "o4",
+     "display": "0.0042",
+     "speak": "zero point zero zero four two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used one decimal place too many."
+     ],
+     "value": "0.0042",
+     "error_expression": "a*b/10"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Places the decimal point in a product once the digits and places are counted."
+   },
+   "hints": [
+    {
+     "display": "The answer needs 3 digits after the point.",
+     "speak": "The answer needs three digits after the point."
+    },
+    {
+     "display": "Write 42 with 3 decimal places.",
+     "speak": "Write forty two with three decimal places."
+    },
+    {
+     "display": "42 has two digits, so put one 0 in front of it.",
+     "speak": "Forty two has two digits, so put one zero in front of it."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 × 7 = 42 and 1 + 2 = 3 places",
+     "speak": "Six times seven is forty two, and there are three decimal places."
+    },
+    {
+     "display": "0.6 × 0.07 = 0.042",
+     "speak": "So the answer is zero point zero four two."
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 2/3 + 1/4.",
+    "speak": "Work out two thirds plus one quarter."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "2/3 + 1/4",
+    "expression": "2/3+1/4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "11/12",
+     "speak": "eleven twelfths",
+     "correct": true,
+     "expression": "11/12"
+    },
+    {
+     "id": "o2",
+     "display": "3/7",
+     "speak": "three sevenths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked on the top numbers and on the bottom numbers separately."
+     ],
+     "expression": "3/7"
+    },
+    {
+     "id": "o3",
+     "display": "3/12",
+     "speak": "three twelfths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed the bottom numbers to the same number but did not change the top numbers."
+     ],
+     "expression": "3/12"
+    },
+    {
+     "id": "o4",
+     "display": "2/12",
+     "speak": "two twelfths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the fractions instead of adding them."
+     ],
+     "expression": "2/12"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two fractions with different denominators."
+   },
+   "hints": [
+    {
+     "display": "Find a bottom number that 3 and 4 both go into.",
+     "speak": "Find a bottom number that three and four both go into."
+    },
+    {
+     "display": "Use 12: 2/3 = 8/12 and 1/4 = 3/12.",
+     "speak": "Use twelve. Two thirds is eight twelfths, and one quarter is three twelfths."
+    },
+    {
+     "display": "Now add the top numbers. The bottom stays 12.",
+     "speak": "Now add the top numbers. The bottom stays twelve."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2/3 = 8/12 and 1/4 = 3/12",
+     "speak": "Two thirds is eight twelfths, and one quarter is three twelfths."
+    },
+    {
+     "display": "8/12 + 3/12 = 11/12",
+     "speak": "Eight twelfths plus three twelfths is eleven twelfths."
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 5/6 − 1/4.",
+    "speak": "Work out five sixths minus one quarter."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "5/6 − 1/4",
+    "expression": "5/6-1/4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7/12",
+     "speak": "seven twelfths",
+     "correct": true,
+     "expression": "7/12"
+    },
+    {
+     "id": "o2",
+     "display": "4/2",
+     "speak": "four halves",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked on the top numbers and on the bottom numbers separately."
+     ],
+     "expression": "4/2"
+    },
+    {
+     "id": "o3",
+     "display": "4/12",
+     "speak": "four twelfths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed the bottom numbers to the same number but did not change the top numbers."
+     ],
+     "expression": "4/12"
+    },
+    {
+     "id": "o4",
+     "display": "13/12",
+     "speak": "thirteen twelfths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added instead of subtracting."
+     ],
+     "expression": "13/12"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two fractions with different denominators."
+   },
+   "hints": [
+    {
+     "display": "Find a bottom number that 6 and 4 both go into.",
+     "speak": "Find a bottom number that six and four both go into."
+    },
+    {
+     "display": "Use 12: 5/6 = 10/12 and 1/4 = 3/12.",
+     "speak": "Use twelve. Five sixths is ten twelfths, and one quarter is three twelfths."
+    },
+    {
+     "display": "Now subtract the top numbers. The bottom stays 12.",
+     "speak": "Now subtract the top numbers. The bottom stays twelve."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "5/6 = 10/12 and 1/4 = 3/12",
+     "speak": "Five sixths is ten twelfths, and one quarter is three twelfths."
+    },
+    {
+     "display": "10/12 − 3/12 = 7/12",
+     "speak": "Ten twelfths minus three twelfths is seven twelfths."
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 3/5 + 1/3.",
+    "speak": "Work out three fifths plus one third."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "3/5 + 1/3",
+    "expression": "3/5+1/3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "14/15",
+     "speak": "fourteen fifteenths",
+     "correct": true,
+     "expression": "14/15"
+    },
+    {
+     "id": "o2",
+     "display": "4/8",
+     "speak": "four eighths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked on the top numbers and on the bottom numbers separately."
+     ],
+     "expression": "4/8"
+    },
+    {
+     "id": "o3",
+     "display": "4/15",
+     "speak": "four fifteenths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed the bottom numbers to the same number but did not change the top numbers."
+     ],
+     "expression": "4/15"
+    },
+    {
+     "id": "o4",
+     "display": "3/15",
+     "speak": "three fifteenths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the fractions instead of adding them."
+     ],
+     "expression": "3/15"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two fractions with different denominators."
+   },
+   "hints": [
+    {
+     "display": "Find a bottom number that 5 and 3 both go into.",
+     "speak": "Find a bottom number that five and three both go into."
+    },
+    {
+     "display": "Use 15: 3/5 = 9/15 and 1/3 = 5/15.",
+     "speak": "Use fifteen. Three fifths is nine fifteenths, and one third is five fifteenths."
+    },
+    {
+     "display": "Now add the top numbers. The bottom stays 15.",
+     "speak": "Now add the top numbers. The bottom stays fifteen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3/5 = 9/15 and 1/3 = 5/15",
+     "speak": "Three fifths is nine fifteenths, and one third is five fifteenths."
+    },
+    {
+     "display": "9/15 + 5/15 = 14/15",
+     "speak": "Nine fifteenths plus five fifteenths is fourteen fifteenths."
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 7/8 − 1/2.",
+    "speak": "Work out seven eighths minus one half."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "7/8 − 1/2",
+    "expression": "7/8-1/2"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3/8",
+     "speak": "three eighths",
+     "correct": true,
+     "expression": "3/8"
+    },
+    {
+     "id": "o2",
+     "display": "6/6",
+     "speak": "six sixths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked on the top numbers and on the bottom numbers separately."
+     ],
+     "expression": "6/6"
+    },
+    {
+     "id": "o3",
+     "display": "6/8",
+     "speak": "six eighths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed the bottom numbers to the same number but did not change the top numbers."
+     ],
+     "expression": "6/8"
+    },
+    {
+     "id": "o4",
+     "display": "11/8",
+     "speak": "eleven eighths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added instead of subtracting."
+     ],
+     "expression": "11/8"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds or subtracts two fractions with different denominators."
+   },
+   "hints": [
+    {
+     "display": "Find a bottom number that 8 and 2 both go into.",
+     "speak": "Find a bottom number that eight and two both go into."
+    },
+    {
+     "display": "Use 8: 7/8 = 7/8 and 1/2 = 4/8.",
+     "speak": "Use eight. Seven eighths is seven eighths, and one half is four eighths."
+    },
+    {
+     "display": "Now subtract the top numbers. The bottom stays 8.",
+     "speak": "Now subtract the top numbers. The bottom stays eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "7/8 = 7/8 and 1/2 = 4/8",
+     "speak": "Seven eighths is seven eighths, and one half is four eighths."
+    },
+    {
+     "display": "7/8 − 4/8 = 3/8",
+     "speak": "Seven eighths minus four eighths is three eighths."
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 1 1/2 ÷ 3/4.\nIn brackets: (1 + 1/2) ÷ (3/4)",
+    "speak": "Work out one and a half, divided by three quarters."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(1 + 1/2) ÷ (3/4)",
+    "expression": "(1+1/2)/(3/4)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": true,
+     "expression": "2"
+    },
+    {
+     "id": "o2",
+     "display": "9/8",
+     "speak": "nine eighths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied without turning 3/4 upside down."
+     ],
+     "expression": "9/8"
+    },
+    {
+     "id": "o3",
+     "display": "1/2",
+     "speak": "one half",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: turned the first fraction upside down instead of the second."
+     ],
+     "expression": "1/2"
+    },
+    {
+     "id": "o4",
+     "display": "2/3",
+     "speak": "two thirds",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read 1 1/2 as 1 × 1/2 instead of 1 + 1/2."
+     ],
+     "expression": "2/3"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Divides a mixed number by a fraction: improper fraction, then reciprocal."
+   },
+   "hints": [
+    {
+     "display": "Change 1 1/2 to an improper fraction first.",
+     "speak": "Change one and a half to an improper fraction first."
+    },
+    {
+     "display": "1 1/2 = 3/2. Dividing by 3/4 means multiplying by 4/3.",
+     "speak": "One and a half is three halves. Dividing by three quarters means multiplying by four thirds."
+    },
+    {
+     "display": "Work out 3/2 × 4/3.",
+     "speak": "Work out three halves times four thirds."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "1 1/2 = 3/2",
+     "speak": "One and a half is three halves."
+    },
+    {
+     "display": "3/2 ÷ 3/4 = 3/2 × 4/3 = 12/6 = 2",
+     "speak": "Three halves times four thirds is twelve sixths, which is two."
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 2 1/3 × 3/7.\nIn brackets: (2 + 1/3) × (3/7)",
+    "speak": "Work out two and one third, times three sevenths."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(2 + 1/3) × (3/7)",
+    "expression": "(2+1/3)*(3/7)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1",
+     "speak": "one",
+     "correct": true,
+     "expression": "1"
+    },
+    {
+     "id": "o2",
+     "display": "49/9",
+     "speak": "forty nine ninths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: turned 3/7 upside down as if dividing."
+     ],
+     "expression": "49/9"
+    },
+    {
+     "id": "o3",
+     "display": "1/7",
+     "speak": "one seventh",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the whole number 2."
+     ],
+     "expression": "1/7"
+    },
+    {
+     "id": "o4",
+     "display": "2/7",
+     "speak": "two sevenths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read 2 1/3 as 2 × 1/3 instead of 2 + 1/3."
+     ],
+     "expression": "2/7"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies a mixed number by a fraction after changing it to an improper fraction."
+   },
+   "hints": [
+    {
+     "display": "Change 2 1/3 to an improper fraction first.",
+     "speak": "Change two and one third to an improper fraction first."
+    },
+    {
+     "display": "2 1/3 = 7/3.",
+     "speak": "Two and one third is seven thirds."
+    },
+    {
+     "display": "Multiply the tops and the bottoms: 7/3 × 3/7.",
+     "speak": "Multiply the tops and the bottoms: seven thirds times three sevenths."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2 1/3 = 7/3",
+     "speak": "Two and one third is seven thirds."
+    },
+    {
+     "display": "7/3 × 3/7 = 21/21 = 1",
+     "speak": "Seven thirds times three sevenths is twenty one over twenty one, which is one."
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 3/5 ÷ 2 1/4.\nIn brackets: (3/5) ÷ (2 + 1/4)",
+    "speak": "Work out three fifths, divided by two and one quarter."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(3/5) ÷ (2 + 1/4)",
+    "expression": "(3/5)/(2+1/4)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4/15",
+     "speak": "four fifteenths",
+     "correct": true,
+     "expression": "4/15"
+    },
+    {
+     "id": "o2",
+     "display": "27/20",
+     "speak": "twenty seven twentieths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied without turning 9/4 upside down."
+     ],
+     "expression": "27/20"
+    },
+    {
+     "id": "o3",
+     "display": "15/4",
+     "speak": "fifteen quarters",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: turned the first fraction upside down instead of the second."
+     ],
+     "expression": "15/4"
+    },
+    {
+     "id": "o4",
+     "display": "3/10",
+     "speak": "three tenths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by 2 only and left out the 1/4."
+     ],
+     "expression": "3/10"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Divides a fraction by a mixed number: improper fraction, then reciprocal."
+   },
+   "hints": [
+    {
+     "display": "Change 2 1/4 to an improper fraction first.",
+     "speak": "Change two and one quarter to an improper fraction first."
+    },
+    {
+     "display": "2 1/4 = 9/4, so multiply 3/5 by 4/9.",
+     "speak": "Two and one quarter is nine quarters, so multiply three fifths by four ninths."
+    },
+    {
+     "display": "3/5 × 4/9 = 12/45. Now simplify.",
+     "speak": "Three fifths times four ninths is twelve over forty five. Now simplify."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2 1/4 = 9/4",
+     "speak": "Two and one quarter is nine quarters."
+    },
+    {
+     "display": "3/5 ÷ 9/4 = 3/5 × 4/9 = 12/45",
+     "speak": "Three fifths times four ninths is twelve over forty five."
+    },
+    {
+     "display": "12/45 = 4/15",
+     "speak": "Divide the top and the bottom by three: four fifteenths."
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 1 1/3 × 2 1/4.\nIn brackets: (1 + 1/3) × (2 + 1/4)",
+    "speak": "Work out one and one third, times two and one quarter."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(1 + 1/3) × (2 + 1/4)",
+    "expression": "(1+1/3)*(2+1/4)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "expression": "3"
+    },
+    {
+     "id": "o2",
+     "display": "16/27",
+     "speak": "sixteen over twenty seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: turned 9/4 upside down as if dividing."
+     ],
+     "expression": "16/27"
+    },
+    {
+     "id": "o3",
+     "display": "43/12",
+     "speak": "forty three twelfths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the improper fractions instead of multiplying them."
+     ],
+     "expression": "43/12"
+    },
+    {
+     "id": "o4",
+     "display": "1/2",
+     "speak": "one half",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed each mixed number by adding the whole number to the top only, so 1 1/3 became 2/3."
+     ],
+     "expression": "1/2"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies two mixed numbers after changing both to improper fractions."
+   },
+   "hints": [
+    {
+     "display": "Change both mixed numbers to improper fractions.",
+     "speak": "Change both mixed numbers to improper fractions."
+    },
+    {
+     "display": "1 1/3 = 4/3 and 2 1/4 = 9/4.",
+     "speak": "One and one third is four thirds, and two and one quarter is nine quarters."
+    },
+    {
+     "display": "Multiply the tops and the bottoms: 4/3 × 9/4.",
+     "speak": "Multiply the tops and the bottoms: four thirds times nine quarters."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "1 1/3 = 4/3 and 2 1/4 = 9/4",
+     "speak": "One and one third is four thirds, and two and one quarter is nine quarters."
+    },
+    {
+     "display": "4/3 × 9/4 = 36/12 = 3",
+     "speak": "Four thirds times nine quarters is thirty six twelfths, which is three."
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Work out 0.6 × 0.04. Type your answer as a decimal or a whole number.",
+    "speak": "Work out zero point six times zero point zero four. Type your answer as a decimal or a whole number."
+   },
+   "calculation": {
+    "expression": "a*b",
+    "quantities": {
+     "a": {
+      "value": "0.6"
+     },
+     "b": {
+      "value": "0.04"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.024"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Carries out one decimal operation and places the decimal point correctly."
+   },
+   "hints": [
+    {
+     "display": "Leave out the points: 6 × 4 = 24.",
+     "speak": "Leave out the points. Six times four is twenty four."
+    },
+    {
+     "display": "Count the decimal places: 1 + 2 = 3.",
+     "speak": "Count the decimal places: one plus two is three."
+    },
+    {
+     "display": "Write 24 with 3 decimal places.",
+     "speak": "Write twenty four with three decimal places."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 × 4 = 24, and 0.6 and 0.04 have 1 + 2 = 3 decimal places.",
+     "speak": "Six times four is twenty four. The numbers have one plus two, which is three, decimal places."
+    },
+    {
+     "display": "0.6 × 0.04 = 0.024",
+     "speak": "So the answer is zero point zero two four."
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Work out 1.5 ÷ 0.05. Type your answer as a decimal or a whole number.",
+    "speak": "Work out one point five divided by zero point zero five. Type your answer as a decimal or a whole number."
+   },
+   "calculation": {
+    "expression": "a/b",
+    "quantities": {
+     "a": {
+      "value": "1.5"
+     },
+     "b": {
+      "value": "0.05"
+     }
+    }
+   },
+   "answer": {
+    "value": "30"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Carries out one decimal operation and places the decimal point correctly."
+   },
+   "hints": [
+    {
+     "display": "Make 0.05 a whole number.",
+     "speak": "Make zero point zero five a whole number."
+    },
+    {
+     "display": "Move both points 2 places right: 150 ÷ 5.",
+     "speak": "Move both points two places right. You get one hundred and fifty divided by five."
+    },
+    {
+     "display": "150 ÷ 5 = ?",
+     "speak": "What is one hundred and fifty divided by five?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "1.5 ÷ 0.05 = 150 ÷ 5",
+     "speak": "Move both points two places right. One point five divided by zero point zero five becomes one hundred and fifty divided by five."
+    },
+    {
+     "display": "150 ÷ 5 = 30",
+     "speak": "One hundred and fifty divided by five is thirty."
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Work out 3.7 + 0.45. Type your answer as a decimal or a whole number.",
+    "speak": "Work out three point seven plus zero point four five. Type your answer as a decimal or a whole number."
+   },
+   "calculation": {
+    "expression": "a+b",
+    "quantities": {
+     "a": {
+      "value": "3.7"
+     },
+     "b": {
+      "value": "0.45"
+     }
+    }
+   },
+   "answer": {
+    "value": "4.15"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Carries out one decimal operation and places the decimal point correctly."
+   },
+   "hints": [
+    {
+     "display": "Line up the decimal points.",
+     "speak": "Line up the decimal points."
+    },
+    {
+     "display": "Write 3.7 as 3.70.",
+     "speak": "Write three point seven as three point seven zero."
+    },
+    {
+     "display": "Add 3.70 + 0.45.",
+     "speak": "Add three point seven zero and zero point four five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3.70 + 0.45 with the points lined up",
+     "speak": "Write three point seven zero above zero point four five, with the points lined up."
+    },
+    {
+     "display": "3.70 + 0.45 = 4.15",
+     "speak": "The sum is four point one five."
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Work out 2.4 ÷ 0.6. Type your answer as a decimal or a whole number.",
+    "speak": "Work out two point four divided by zero point six. Type your answer as a decimal or a whole number."
+   },
+   "calculation": {
+    "expression": "a/b",
+    "quantities": {
+     "a": {
+      "value": "2.4"
+     },
+     "b": {
+      "value": "0.6"
+     }
+    }
+   },
+   "answer": {
+    "value": "4"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Carries out one decimal operation and places the decimal point correctly."
+   },
+   "hints": [
+    {
+     "display": "Make 0.6 a whole number.",
+     "speak": "Make zero point six a whole number."
+    },
+    {
+     "display": "Move both points 1 place right: 24 ÷ 6.",
+     "speak": "Move both points one place right. You get twenty four divided by six."
+    },
+    {
+     "display": "24 ÷ 6 = ?",
+     "speak": "What is twenty four divided by six?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2.4 ÷ 0.6 = 24 ÷ 6",
+     "speak": "Move both points one place right. Two point four divided by zero point six becomes twenty four divided by six."
+    },
+    {
+     "display": "24 ÷ 6 = 4",
+     "speak": "Twenty four divided by six is four."
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Chioma worked out 1 1/4 ÷ 5/8. She first wrote 1 1/4 as 5/4. Which line has the first error?",
+    "speak": "Chioma worked out one and one quarter, divided by five eighths. She first wrote one and one quarter as five quarters. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "(5/4) ÷ (5/8)",
+     "speak": "five quarters, divided by five eighths",
+     "expr": "(5/4)/(5/8)"
+    },
+    {
+     "display": "= 4/5 × 5/8",
+     "speak": "equals four fifths times five eighths",
+     "expr": "4/5*5/8"
+    },
+    {
+     "display": "= 20/40",
+     "speak": "equals twenty fortieths",
+     "expr": "20/40"
+    },
+    {
+     "display": "= 1/2",
+     "speak": "equals one half",
+     "expr": "1/2"
+    }
+   ],
+   "first_wrong_step": 2,
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where the wrong fraction was turned upside down."
+   },
+   "hints": [
+    {
+     "display": "Which fraction should be turned upside down?",
+     "speak": "Which fraction should be turned upside down?"
+    },
+    {
+     "display": "Only the fraction you divide by is turned over.",
+     "speak": "Only the fraction you divide by is turned over."
+    },
+    {
+     "display": "5/8 should become 8/5, and 5/4 should stay as it is.",
+     "speak": "Five eighths should become eight fifths, and five quarters should stay as it is."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 turned over 5/4 instead of 5/8.",
+     "speak": "Line two turned over five quarters instead of five eighths."
+    },
+    {
+     "display": "Right: 5/4 × 8/5 = 40/20 = 2",
+     "speak": "The right working is five quarters times eight fifths, which is forty twentieths, or two."
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Chioma worked out 1 1/2 + 2/3. She first wrote 1 1/2 as 3/2. Which line has the first error?",
+    "speak": "Chioma worked out one and a half plus two thirds. She first wrote one and a half as three halves. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "3/2 + 2/3",
+     "speak": "three halves plus two thirds",
+     "expr": "3/2+2/3"
+    },
+    {
+     "display": "= 9/6 + 4/6",
+     "speak": "equals nine sixths plus four sixths",
+     "expr": "9/6+4/6"
+    },
+    {
+     "display": "= 13/12",
+     "speak": "equals thirteen twelfths",
+     "expr": "13/12"
+    }
+   ],
+   "first_wrong_step": 3,
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where the denominators were added."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the line before it.",
+     "speak": "Check each line against the line before it."
+    },
+    {
+     "display": "When the bottom numbers match, which numbers do you add?",
+     "speak": "When the bottom numbers match, which numbers do you add?"
+    },
+    {
+     "display": "Add only the tops. The bottom stays 6.",
+     "speak": "Add only the tops. The bottom stays six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is right: 3/2 = 9/6 and 2/3 = 4/6.",
+     "speak": "Line two is right. Three halves is nine sixths and two thirds is four sixths."
+    },
+    {
+     "display": "Line 3 added the bottoms. Right: 9/6 + 4/6 = 13/6.",
+     "speak": "Line three added the bottom numbers. The right answer is thirteen sixths."
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Chioma worked out 0.4 × 0.06 + 1.2. Which line has the first error?",
+    "speak": "Chioma worked out zero point four times zero point zero six, plus one point two. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "0.4 × 0.06 + 1.2",
+     "speak": "zero point four times zero point zero six, plus one point two",
+     "expr": "0.4*0.06+1.2"
+    },
+    {
+     "display": "= 0.24 + 1.2",
+     "speak": "equals zero point two four plus one point two",
+     "expr": "0.24+1.2"
+    },
+    {
+     "display": "= 0.24 + 1.20",
+     "speak": "equals zero point two four plus one point two zero",
+     "expr": "0.24+1.20"
+    },
+    {
+     "display": "= 1.44",
+     "speak": "equals one point four four",
+     "expr": "1.44"
+    }
+   ],
+   "first_wrong_step": 2,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where the decimal places in a product were miscounted."
+   },
+   "hints": [
+    {
+     "display": "Count the decimal places in 0.4 × 0.06.",
+     "speak": "Count the decimal places in zero point four times zero point zero six."
+    },
+    {
+     "display": "1 + 2 = 3 places.",
+     "speak": "One plus two is three places."
+    },
+    {
+     "display": "4 × 6 = 24, written with 3 decimal places.",
+     "speak": "Four times six is twenty four, written with three decimal places."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "0.4 × 0.06 = 0.024, not 0.24. So line 2 is wrong.",
+     "speak": "Zero point four times zero point zero six is zero point zero two four, not zero point two four. So line two is wrong."
+    },
+    {
+     "display": "Right: 0.024 + 1.2 = 1.224",
+     "speak": "The right answer is zero point zero two four plus one point two, which is one point two two four."
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Chioma worked out 2/3 × 1 1/2 + 1/4. She first wrote 1 1/2 as 3/2. Which line has the first error?",
+    "speak": "Chioma worked out two thirds times one and a half, plus one quarter. She first wrote one and a half as three halves. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "2/3 × 3/2 + 1/4",
+     "speak": "two thirds times three halves, plus one quarter",
+     "expr": "2/3*3/2+1/4"
+    },
+    {
+     "display": "= 6/6 + 1/4",
+     "speak": "equals six sixths plus one quarter",
+     "expr": "6/6+1/4"
+    },
+    {
+     "display": "= 1 + 1/4",
+     "speak": "equals one plus one quarter",
+     "expr": "1+1/4"
+    },
+    {
+     "display": "= 2/5",
+     "speak": "equals two fifths",
+     "expr": "2/5"
+    }
+   ],
+   "first_wrong_step": 4,
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where a whole number and a fraction were added top to top and bottom to bottom."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the line before it.",
+     "speak": "Check each line against the line before it."
+    },
+    {
+     "display": "What is 1 + 1/4?",
+     "speak": "What is one plus one quarter?"
+    },
+    {
+     "display": "One whole and one quarter is 5/4. It is more than 1.",
+     "speak": "One whole and one quarter is five quarters. It is more than one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Lines 2 and 3 are right: 2/3 × 3/2 = 6/6 = 1.",
+     "speak": "Lines two and three are right. Two thirds times three halves is six sixths, which is one."
+    },
+    {
+     "display": "Line 4 is wrong: 1 + 1/4 = 5/4, not 2/5.",
+     "speak": "Line four is wrong. One plus one quarter is five quarters, not two fifths."
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 3/4 + 2/5.",
+    "speak": "Work out three quarters plus two fifths."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "3/4 + 2/5",
+    "expression": "3/4+2/5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "23/20",
+     "speak": "twenty three twentieths",
+     "correct": true,
+     "expression": "23/20"
+    },
+    {
+     "id": "o2",
+     "display": "5/9",
+     "speak": "five ninths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the top numbers and added the bottom numbers."
+     ],
+     "expression": "5/9"
+    },
+    {
+     "id": "o3",
+     "display": "5/20",
+     "speak": "five twentieths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed the bottom numbers to 20 but did not change the top numbers."
+     ],
+     "expression": "5/20"
+    },
+    {
+     "id": "o4",
+     "display": "6/20",
+     "speak": "six twentieths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the fractions instead of adding them."
+     ],
+     "expression": "6/20"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Still adds fractions with different denominators after a delay."
+   },
+   "hints": [
+    {
+     "display": "Find a bottom number that 4 and 5 both go into.",
+     "speak": "Find a bottom number that four and five both go into."
+    },
+    {
+     "display": "Use 20: 3/4 = 15/20 and 2/5 = 8/20.",
+     "speak": "Use twenty. Three quarters is fifteen twentieths, and two fifths is eight twentieths."
+    },
+    {
+     "display": "Add the top numbers. The bottom stays 20.",
+     "speak": "Add the top numbers. The bottom stays twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3/4 = 15/20 and 2/5 = 8/20",
+     "speak": "Three quarters is fifteen twentieths, and two fifths is eight twentieths."
+    },
+    {
+     "display": "15/20 + 8/20 = 23/20 = 1 3/20",
+     "speak": "Fifteen twentieths plus eight twentieths is twenty three twentieths, which is one and three twentieths."
+    }
+   ]
+  },
+  {
+   "id": "q_r2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "A bar has 4 equal parts and 3 are shaded. Half of the shaded part is red, so the red part is 1/2 × 3/4 of the bar. What fraction of the bar is red?",
+    "speak": "A bar has four equal parts and three are shaded. Half of the shaded part is red, so the red part is one half of three quarters of the bar. What fraction of the bar is red?"
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "1/2 × 3/4",
+    "expression": "1/2*3/4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3/8",
+     "speak": "three eighths",
+     "correct": true,
+     "expression": "3/8"
+    },
+    {
+     "id": "o2",
+     "display": "1/4",
+     "speak": "one quarter",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 1/2 away from 3/4 instead of taking half of it."
+     ],
+     "expression": "1/4"
+    },
+    {
+     "id": "o3",
+     "display": "6/4",
+     "speak": "six quarters",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: doubled instead of halving."
+     ],
+     "expression": "6/4"
+    },
+    {
+     "id": "o4",
+     "display": "4/6",
+     "speak": "four sixths",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the tops and added the bottoms of 1/2 and 3/4."
+     ],
+     "expression": "4/6"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Multiplies fractions when the question is given as a picture of a bar."
+   },
+   "hints": [
+    {
+     "display": "The shaded part is 3/4 of the bar.",
+     "speak": "The shaded part is three quarters of the bar."
+    },
+    {
+     "display": "'Half of' means × 1/2.",
+     "speak": "Half of means times one half."
+    },
+    {
+     "display": "Multiply the tops, then multiply the bottoms.",
+     "speak": "Multiply the tops, then multiply the bottoms."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Shaded part = 3/4 of the bar",
+     "speak": "The shaded part is three quarters of the bar."
+    },
+    {
+     "display": "Red = 1/2 × 3/4 = 3/8",
+     "speak": "Red is one half times three quarters, which is three eighths."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "part1",
+       "label": "1/4"
+      },
+      {
+       "id": "part2",
+       "label": "1/4"
+      },
+      {
+       "id": "part3",
+       "label": "1/4"
+      },
+      {
+       "id": "part4",
+       "label": "1/4"
+      }
+     ],
+     "rows": [
+      {
+       "id": "bar",
+       "label": "bar",
+       "cells": [
+        "shaded",
+        "shaded",
+        "shaded",
+        ""
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Mama Tolu has 7 1/2 kg of garri. She packs it into bags that hold 3/4 kg each. How many bags does she fill? Type a whole number.",
+    "speak": "Mama Tolu has seven and a half kilograms of garri. She packs it into bags that hold three quarters of a kilogram each. How many bags does she fill? Type a whole number."
+   },
+   "calculation": {
+    "expression": "(w+f)/b",
+    "quantities": {
+     "w": {
+      "value": "7"
+     },
+     "f": {
+      "value": "1/2"
+     },
+     "b": {
+      "value": "3/4"
+     }
+    }
+   },
+   "answer": {
+    "value": "10"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Recognises 'how many bags' as a division by a fraction in a market context."
+   },
+   "hints": [
+    {
+     "display": "How many 3/4 kg bags are in 7 1/2 kg? This is a division.",
+     "speak": "How many three quarter kilogram bags are in seven and a half kilograms? This is a division."
+    },
+    {
+     "display": "Write 7 1/2 as 15/2, then divide by 3/4.",
+     "speak": "Write seven and a half as fifteen halves, then divide by three quarters."
+    },
+    {
+     "display": "15/2 × 4/3 = ?",
+     "speak": "Work out fifteen halves times four thirds."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "7 1/2 ÷ 3/4 = 15/2 ÷ 3/4",
+     "speak": "Seven and a half divided by three quarters is fifteen halves divided by three quarters."
+    },
+    {
+     "display": "15/2 × 4/3 = 60/6 = 10 bags",
+     "speak": "Fifteen halves times four thirds is sixty sixths, which is ten bags."
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Petrol costs ₦950.50 per litre. Emeka buys 2.4 litres. How much does he pay?",
+    "speak": "Petrol costs nine hundred and fifty naira, fifty kobo, per litre. Emeka buys two point four litres. How much does he pay?"
+   },
+   "calculation": {
+    "expression": "p*v",
+    "quantities": {
+     "p": {
+      "value": "950.50"
+     },
+     "v": {
+      "value": "2.4"
+     }
+    }
+   },
+   "answer": {
+    "value": "2281.2"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦2281.20",
+     "speak": "two thousand, two hundred and eighty one naira, twenty kobo",
+     "correct": true,
+     "value": "2281.20"
+    },
+    {
+     "id": "o2",
+     "display": "₦22812.00",
+     "speak": "twenty two thousand, eight hundred and twelve naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted one decimal place too few."
+     ],
+     "value": "22812.00",
+     "error_expression": "p*v*10"
+    },
+    {
+     "id": "o3",
+     "display": "₦228.12",
+     "speak": "two hundred and twenty eight naira, twelve kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted one decimal place too many."
+     ],
+     "value": "228.12",
+     "error_expression": "p*v/10"
+    },
+    {
+     "id": "o4",
+     "display": "₦952.90",
+     "speak": "nine hundred and fifty two naira, ninety kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added instead of multiplying."
+     ],
+     "value": "952.90",
+     "error_expression": "p+v"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Multiplies decimals in a money context and places the point correctly."
+   },
+   "hints": [
+    {
+     "display": "This is a multiplication: price × litres.",
+     "speak": "This is a multiplication: price times litres."
+    },
+    {
+     "display": "Leave out the points: 95050 × 24 = 2281200.",
+     "speak": "Leave out the points. Nine five zero five zero times twenty four is two two eight one two zero zero."
+    },
+    {
+     "display": "Count the places: 2 + 1 = 3, so 2281.200.",
+     "speak": "Count the places: two plus one is three. So the answer is two two eight one point two zero zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "950.50 × 2.4: 95050 × 24 = 2281200, with 3 decimal places",
+     "speak": "Leave out the points and multiply: two million, two hundred and eighty one thousand, two hundred. There are three decimal places."
+    },
+    {
+     "display": "950.50 × 2.4 = 2281.200, so Emeka pays ₦2281.20",
+     "speak": "So Emeka pays two thousand, two hundred and eighty one naira, twenty kobo."
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Add or subtract fractions",
+   "stage": 4,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Multiply or divide with mixed numbers",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Decimal operations",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_line_equivalent",
+   "representation": "number_line",
+   "targets_scene": "sc_equivalent",
+   "scene": {
+    "id": "sc_rp_line_equivalent",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "On a number line, 1/2, 2/4 and 3/6 land on the same point.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Draw a line from zero to one. Split it into two equal parts. One half sits in the middle."
+     },
+     {
+      "id": "s2",
+      "speak": "Now split the same line into four equal parts. Two quarters lands on exactly the same point. Split it into six parts: three sixths lands there too."
+     },
+     {
+      "id": "s3",
+      "speak": "The same point on the line means the same number. That is why one half, two quarters and three sixths are equal."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       0,
+       1
+      ],
+      "elements": [
+       {
+        "id": "p_half",
+        "kind": "point",
+        "at": "1/2",
+        "label": "1/2"
+       },
+       {
+        "id": "p_two_quarters",
+        "kind": "point",
+        "at": "2/4",
+        "label": "2/4",
+        "hidden": true
+       },
+       {
+        "id": "p_three_sixths",
+        "kind": "point",
+        "at": "3/6",
+        "label": "3/6",
+        "hidden": true
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "p_half",
+      "on_word": "middle"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "p_two_quarters",
+      "on_word": "quarters"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "p_three_sixths",
+      "on_word": "sixths"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "pulse",
+      "target": "p_half",
+      "on_word": "same"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_common_den",
+   "representation": "concrete_case",
+   "targets_scene": "sc_common_den",
+   "scene": {
+    "id": "sc_rp_concrete_common_den",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Use money: 1/2 of ₦600 is ₦300 and 1/3 is ₦200. Together ₦500, which is 5/6 of ₦600.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Mama Ngozi has six hundred naira. She gives one half of it to Ada and one third of it to Emeka."
+     },
+     {
+      "id": "s2",
+      "speak": "One half of six hundred naira is three hundred naira. One third is two hundred naira. Together they get five hundred naira."
+     },
+     {
+      "id": "s3",
+      "speak": "Five hundred out of six hundred is five sixths. Two fifths of six hundred naira is only two hundred and forty naira, so two fifths cannot be the answer."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "share",
+        "label": "Share"
+       },
+       {
+        "id": "amount",
+        "label": "Amount"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_ada",
+        "cells": [
+         "1/2 of ₦600",
+         "₦300"
+        ]
+       },
+       {
+        "id": "r_emeka",
+        "cells": [
+         "1/3 of ₦600",
+         "₦200"
+        ]
+       },
+       {
+        "id": "r_total",
+        "cells": [
+         "together",
+         "₦500 = 5/6 of ₦600"
+        ]
+       },
+       {
+        "id": "r_wrong",
+        "cells": [
+         "2/5 of ₦600",
+         "₦240"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "share",
+      "on_word": "naira"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_ada",
+      "on_word": "half"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_emeka",
+      "on_word": "third"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_total",
+      "on_word": "Together"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "r_wrong",
+      "on_word": "fifths"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_mixed",
+   "representation": "concrete_case",
+   "targets_scene": "sc_mixed",
+   "scene": {
+    "id": "sc_rp_concrete_mixed",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Two loaves and one third: cut every loaf into thirds and count them. That makes 7 thirds.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You have two whole loaves and one third of a loaf. Cut every whole loaf into thirds."
+     },
+     {
+      "id": "s2",
+      "speak": "Each loaf gives three thirds, so two loaves give six thirds. Add the extra third: seven thirds."
+     },
+     {
+      "id": "s3",
+      "speak": "Going back: seven divided by three is two, remainder one. So seven thirds is two and one third."
+     }
+    ],
+    "visual": {
+     "template": "text_card",
+     "params": {
+      "title": "Count the thirds",
+      "lines": [
+       "2 loaves = 6 thirds",
+       "+ 1 third",
+       "= 7 thirds = 7/3",
+       "7 ÷ 3 = 2 remainder 1, so 7/3 = 2 1/3"
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "line1",
+      "on_word": "loaves"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "line2",
+      "on_word": "extra"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "line3",
+      "on_word": "seven"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "line4",
+      "on_word": "back"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_multiply",
+   "representation": "concrete_case",
+   "targets_scene": "sc_multiply",
+   "scene": {
+    "id": "sc_rp_concrete_multiply",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "With money: 3/4 of ₦800 is ₦600, and half of that is ₦300. 3/8 of ₦800 is also ₦300.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Uche has eight hundred naira and spends three quarters of it on books. Three quarters of eight hundred naira is six hundred naira."
+     },
+     {
+      "id": "s2",
+      "speak": "Half of the book money goes on a dictionary. Half of six hundred naira is three hundred naira."
+     },
+     {
+      "id": "s3",
+      "speak": "Now work out three eighths of eight hundred naira. One eighth is one hundred naira, so three eighths is three hundred naira. The same amount, so half of three quarters is three eighths."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "step",
+        "label": "Step"
+       },
+       {
+        "id": "amount",
+        "label": "Amount"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r1",
+        "cells": [
+         "3/4 of ₦800",
+         "₦600"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "1/2 of ₦600",
+         "₦300"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3/8 of ₦800",
+         "₦300"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r1",
+      "on_word": "spends"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r2",
+      "on_word": "Half"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "r3",
+      "on_word": "eighths"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_numbers_divide",
+   "representation": "numbers_first",
+   "targets_scene": "sc_divide",
+   "scene": {
+    "id": "sc_rp_numbers_divide",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Plain numbers first: dividing by 2 is the same as multiplying by 1/2.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start with whole numbers. Six divided by two is three. Six times one half is also three."
+     },
+     {
+      "id": "s2",
+      "speak": "Six divided by three is two. Six times one third is also two. Dividing by a number is the same as multiplying by its reciprocal."
+     },
+     {
+      "id": "s3",
+      "speak": "The same holds for fractions. Dividing by one quarter is the same as multiplying by four over one."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "n1",
+        "display": "6 ÷ 2 = 3 and 6 × 1/2 = 3"
+       },
+       {
+        "id": "n2",
+        "display": "6 ÷ 3 = 2 and 6 × 1/3 = 2"
+       },
+       {
+        "id": "n3",
+        "display": "÷ 1/4 is the same as × 4/1"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "n1",
+      "on_word": "Six"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "n2",
+      "on_word": "three"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "n3",
+      "on_word": "quarter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sub_divide",
+   "representation": "substitution_test",
+   "targets_scene": "sc_divide",
+   "scene": {
+    "id": "sc_rp_sub_divide",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Check a division by multiplying back: 12 × 1/4 = 3, so 3 ÷ 1/4 = 12 is right.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You can always check a division by multiplying back. If three divided by one quarter is twelve, then twelve times one quarter must give three."
+     },
+     {
+      "id": "s2",
+      "speak": "Twelve times one quarter is three. It checks."
+     },
+     {
+      "id": "s3",
+      "speak": "Try the wrong answer three quarters: three quarters times one quarter is three sixteenths, not three. So three quarters is wrong."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "t1",
+        "display": "3 ÷ 1/4 = 12 ?"
+       },
+       {
+        "id": "t2",
+        "display": "12 × 1/4 = 3 ✓"
+       },
+       {
+        "id": "t3",
+        "display": "3/4 × 1/4 = 3/16, not 3 ✗"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "t1",
+      "on_word": "check"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "t2",
+      "on_word": "checks"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "t3",
+      "on_word": "wrong"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "strike",
+      "target": "t3",
+      "on_word": "sixteenths"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_dec_add",
+   "representation": "concrete_case",
+   "targets_scene": "sc_dec_add",
+   "scene": {
+    "id": "sc_rp_concrete_dec_add",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Metres with metres, centimetres with centimetres: 4.5 m + 0.38 m = 450 cm + 38 cm = 4.88 m.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A tailor has a piece of cloth four point five metres long and another piece zero point three eight metres long."
+     },
+     {
+      "id": "s2",
+      "speak": "In centimetres, the first piece is four hundred and fifty centimetres and the second is thirty eight centimetres."
+     },
+     {
+      "id": "s3",
+      "speak": "Together that is four hundred and eighty eight centimetres, which is four point eight eight metres. Lining up the points keeps metres with metres and centimetres with centimetres."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "k1",
+        "display": "4.5 m = 450 cm"
+       },
+       {
+        "id": "k2",
+        "display": "0.38 m = 38 cm"
+       },
+       {
+        "id": "k3",
+        "display": "450 + 38 = 488 cm = 4.88 m"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "k1",
+      "on_word": "first"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "k2",
+      "on_word": "second"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "k3",
+      "on_word": "Together"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_walk_dec_mult",
+   "representation": "symbolic_walkthrough",
+   "targets_scene": "sc_dec_multiply",
+   "scene": {
+    "id": "sc_rp_walk_dec_mult",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Write the decimals as fractions: 0.3 × 0.04 = 3/10 × 4/100 = 12/1000 = 0.012.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Zero point three is three tenths. Zero point zero four is four hundredths."
+     },
+     {
+      "id": "s2",
+      "speak": "Multiply the fractions: three times four is twelve on top, and ten times one hundred is one thousand at the bottom."
+     },
+     {
+      "id": "s3",
+      "speak": "Twelve thousandths is zero point zero one two. The three zeros in one thousand are the three decimal places you counted."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "r1",
+        "display": "0.3 = 3/10 and 0.04 = 4/100"
+       },
+       {
+        "id": "r2",
+        "display": "3/10 × 4/100 = 12/1000"
+       },
+       {
+        "id": "r3",
+        "display": "12/1000 = 0.012"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r1",
+      "on_word": "tenths"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r2",
+      "on_word": "Multiply"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "r3",
+      "on_word": "thousandths"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_concrete_dec_div",
+   "representation": "concrete_case",
+   "targets_scene": "sc_dec_divide",
+   "scene": {
+    "id": "sc_rp_concrete_dec_div",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Ribbon: 1.2 m is 120 cm and 0.03 m is 3 cm. 120 cm ÷ 3 cm = 40 pieces.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A ribbon is one point two metres long. You cut it into pieces zero point zero three metres long. How many pieces do you get?"
+     },
+     {
+      "id": "s2",
+      "speak": "Change both to centimetres. One point two metres is one hundred and twenty centimetres. Zero point zero three metres is three centimetres."
+     },
+     {
+      "id": "s3",
+      "speak": "One hundred and twenty divided by three is forty pieces. Changing to centimetres moved both points two places."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "g1",
+        "display": "1.2 m = 120 cm"
+       },
+       {
+        "id": "g2",
+        "display": "0.03 m = 3 cm"
+       },
+       {
+        "id": "g3",
+        "display": "120 ÷ 3 = 40 pieces"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "g1",
+      "on_word": "twenty"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "g2",
+      "on_word": "three"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "g3",
+      "on_word": "forty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sub_worked",
+   "representation": "substitution_test",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_sub_worked",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Check by multiplying back: −6 × 2/9 = −12/9 = −4/3 = −1 1/3. It matches.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Check the worked example by multiplying back. If negative one and one third divided by two ninths is negative six, then negative six times two ninths must give negative one and one third."
+     },
+     {
+      "id": "s2",
+      "speak": "Negative six times two ninths is negative twelve ninths. Simplify by dividing top and bottom by three: negative four thirds."
+     },
+     {
+      "id": "s3",
+      "speak": "Negative four thirds is negative one and one third. It matches, so negative six is right."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "u1",
+        "display": "−6 × 2/9 = −12/9"
+       },
+       {
+        "id": "u2",
+        "display": "= −4/3",
+        "note": "÷ 3 top and bottom"
+       },
+       {
+        "id": "u3",
+        "display": "= −1 1/3 ✓"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "u1",
+      "on_word": "multiplying"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "u2",
+      "on_word": "Simplify"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "u3",
+      "on_word": "matches"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.add_tops_and_bottoms",
+   "description": "Adds the numerators and adds the denominators, for example 1/2 + 1/3 = 2/5.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG (the CDG lists no misconception for this KC)"
+  },
+  {
+   "id": "misc.decimal_places_from_one_factor",
+   "description": "Places the decimal point in a product using the places of one number only, for example 0.6 × 0.04 = 0.24.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG"
+  },
+  {
+   "id": "misc.reciprocal_of_wrong_fraction",
+   "description": "When dividing, turns the first fraction upside down, or neither fraction.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG"
+  },
+  {
+   "id": "misc.mixed_number_conversion",
+   "description": "Changes a mixed number wrongly, for example reads 1 1/2 as 1 × 1/2, or leaves out the whole number.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-16"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, speak text, exact re-derivation of every key, distractor, error expression and step (sympy)",
+    "result": "pass",
+    "date": "2026-12-16"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-16"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-16"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional (internal CDG and third-party sources only).",
+   "Scope: not taught here, recorded under guideline section 24: converting between fractions and decimals as a skill of its own (3/8 = 0.375); recurring decimals (kc.recurring_decimals_fractions); rounding to decimal places or significant figures (kc.approximation_errors); percentages (kc.percentage_concept); comparing and ordering fractions; long order-of-operations expressions mixing fractions and decimals. Proposed: a second lesson for this KC.",
+   "LCM as a method: the lesson finds a common denominator by looking for a number both denominators go into. The CDG has no KC for LCM and HCF; a human should decide where it lives.",
+   "Length: 16 scenes in 4 batches, above the gold lessons (12), because the KC holds two skill families (fractions and decimals). A human may prefer to split it into two lessons.",
+   "No fraction_bar visual template exists. The table template stands in for a fraction bar (one column per equal part, cues fill columns) in sc_anchor, sc_multiply and q_r2. A fraction_bar template should be requested.",
+   "Contract gap: the validator's maths parser reads a mixed number such as 1 1/2 as 1 × 1/2, and reads a/b ÷ c/d left to right. So mixed numbers cannot be shown in expression_equivalence or step_error_spotting displays. Slot B uses choose_value with the whole part and the fraction part as separate quantities; the slot D lines start after the mixed number is changed (the change is stated in the stem); q_d1 line 1 is written (5/4) ÷ (5/8) with brackets. A mixed-number token in the parser would remove this workaround.",
+   "Contract gap: choose_value option displays must show the option's value as written, so mixed-number distractors (for example 2 1/12 from multiplying wholes and parts separately) cannot be offered. The plan's mixed-number distractors were replaced by computable errors; the 'wholes and parts separately' error is not probed by any option. Human to decide.",
+   "expression_equivalence is used for plain arithmetic (probes, slot A, q_f1, q_r1). The format requires a variables list, so ['x'] is given although no x appears.",
+   "Slot C uses typed numeric answers (numeric_answer, exact, input_tolerance 0). The format has no field for common wrong typed values, so the plan's hypotheses for slot C (0.24 for 0.6 × 0.04, and so on) are not attached to the items. The app must accept 30 and 30.0, and 4 and 4.0, as the same typed answer.",
+   "step_error_spotting has no 'No line is wrong' option; every slot D item has exactly one wrong line.",
+   "Money display: q_r4 shows ₦2281.20 without a thousands comma because the validator matches the option value as written. Prices are illustrative.",
+   "Misconceptions: the CDG lists none for this KC. All four are authoring candidates and need human review.",
+   "Exams: the CDG counts 5 JAMB items and 0 WAEC items in its sample, but its coverage matrix lists the topic for both J and W. Both exams are tagged.",
+   "No dependency_application retention item yet: it needs a downstream KC lesson (for example kc.percentage_concept or kc.ratio_proportion_rate).",
+   "Hook: there is no separate hook scene; the prediction (is 2/5 bigger or smaller than 1/2?) is a predict prompt on sc_common_den, logged as productive_challenge and not scored.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+   "Diagram templates (table as fraction bar, number_line with fraction points, symbolic_steps with column layout for sc_dec_add, text_card) must be implemented and reviewed in the app.",
+   "Scope check by a human: are a loaf of bread, garri bags, petrol price and a tailor's cloth familiar contexts for the target learners?"
+  ]
+ }
+}
