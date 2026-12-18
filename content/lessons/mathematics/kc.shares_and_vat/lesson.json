@@ -1,0 +1,4351 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Shares and VAT",
+ "lesson_id": "lesson.shares_and_vat",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.shares_and_vat",
+ "prerequisite_kcs": [
+  "kc.percentage_concept",
+  "kc.ratio_proportion_rate"
+ ],
+ "exams": [
+  "JAMB"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM Maths CDG (a7057cfc): kc.shares_and_vat, task model tm.shares_vat_problems, method method.dividend_tax_rate_calc, prerequisites kc.percentage_concept and kc.ratio_proportion_rate; coverage line 'Shares & VAT' marked J (JAMB)",
+   "GLM exam-frequency count: 0 JAMB items of 176 and 0 WAEC sub-part items of 32 in the sample (priority low)"
+  ],
+  "note": "Third-party and internal sources only. The official JAMB and WAEC syllabus documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain that a percentage is taken of a stated base: VAT is a per cent of the price before VAT, and a dividend is a per cent of the nominal value of a share.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Calculate the VAT and the price including VAT at a given rate, and find the price before VAT (or the VAT part) from a VAT-inclusive price.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Calculate how many shares an amount of money buys at a market price, and the total dividend at a given rate on the nominal value.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a receipt",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor",
+     "sc_vat_base"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "VAT both ways, then shares",
+    "scene_ids": [
+     "sc_vat_total",
+     "sc_vat_reverse",
+     "sc_share_parts",
+     "sc_share_count"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Dividends and worked examples",
+    "scene_ids": [
+     "sc_dividend",
+     "sc_deanchor",
+     "sc_worked_vat",
+     "sc_worked_shares"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Your turn and check",
+    "scene_ids": [
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.percentage_concept",
+   "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.ratio_proportion_rate; see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Quick warm-up: one percentage question and one rate question.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. One is on percentages and one is on rates. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two questions: a percentage and a rate."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Predict first: a total of ₦8600 includes VAT at 7.5%. Take 7.5% of ₦8600 away. Do you get back ₦8000?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A receipt shows a total of eight thousand, six hundred naira. This total includes value added tax at seven point five per cent."
+    },
+    {
+     "id": "s2",
+     "speak": "If you take seven point five per cent of eight thousand, six hundred naira away, do you get back eight thousand naira? Make your choice now."
+    },
+    {
+     "id": "s3",
+     "speak": "Keep your answer in mind. The next pages show what happens."
+    }
+   ],
+   "visual": {
+    "template": "comparison_pair",
+    "params": {
+     "left": "Total with VAT: ₦8600",
+     "operation": "take away 7.5% of ₦8600",
+     "right": "₦8000?",
+     "reveal": "Yes or no?"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "left",
+     "on_word": "total"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "right",
+     "on_word": "back"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "reveal",
+     "on_word": "choice"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "pulse",
+     "target": "reveal",
+     "on_word": "answer"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "A total of ₦8600 includes VAT at 7.5%. Take 7.5% of ₦8600 away. Do you get back ₦8000?",
+     "speak": "A total of eight thousand, six hundred naira includes value added tax at seven point five per cent. Take seven point five per cent of eight thousand, six hundred naira away. Do you get back eight thousand naira?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "A receipt from a supermarket in Enugu: goods ₦8000, VAT at 7.5% ₦600, total ₦8600.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is a receipt from a supermarket in Enugu. The goods cost eight thousand naira."
+    },
+    {
+     "id": "s2",
+     "speak": "Under that, the shop adds value added tax, called V A T, at seven point five per cent. The V A T line says six hundred naira."
+    },
+    {
+     "id": "s3",
+     "speak": "The total you pay is eight thousand, six hundred naira. The shop started from the price before V A T, then added a part of that price."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "item",
+       "label": "Item"
+      },
+      {
+       "id": "amount",
+       "label": "Amount"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_goods",
+       "cells": [
+        "Goods",
+        "₦8000"
+       ]
+      },
+      {
+       "id": "r_vat",
+       "cells": [
+        "VAT (7.5%)",
+        "₦600"
+       ]
+      },
+      {
+       "id": "r_total",
+       "cells": [
+        "Total",
+        "₦8600"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_goods",
+     "on_word": "goods"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_vat",
+     "on_word": "says"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r_total",
+     "on_word": "total"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "r_goods",
+     "on_word": "started"
+    }
+   ]
+  },
+  {
+   "id": "sc_vat_base",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "VAT is a per cent of the price before VAT: 7.5% of ₦8000 = ₦600. Taking 7.5% of ₦8600 uses the wrong base.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "V A T is always a percentage of the price before V A T. Seven point five per cent of eight thousand naira is six hundred naira, as on the receipt."
+    },
+    {
+     "id": "s2",
+     "speak": "Now the prediction. Seven point five per cent of eight thousand, six hundred naira is six hundred and forty five naira. That is more than the V A T on the receipt."
+    },
+    {
+     "id": "s3",
+     "speak": "Take it away and you get seven thousand, nine hundred and fifty five naira, not eight thousand. The base was wrong, so the answer to the prediction is no."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "v1",
+       "display": "VAT = 7.5% of the price before VAT"
+      },
+      {
+       "id": "v2",
+       "display": "7.5% of ₦8000 = 0.075 × 8000 = ₦600 ✓"
+      },
+      {
+       "id": "v3",
+       "display": "7.5% of ₦8600 = ₦645",
+       "note": "wrong base"
+      },
+      {
+       "id": "v4",
+       "display": "8600 − 645 = ₦7955, not ₦8000 ✗"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "v1",
+     "on_word": "always"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "v2",
+     "on_word": "receipt"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "v3",
+     "on_word": "prediction"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "v4",
+     "on_word": "away"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "strike",
+     "target": "v4",
+     "on_word": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "sc_vat_total",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Price plus 7.5% of the price is 107.5% of the price. So the price including VAT = price × 1.075.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The price before V A T is one hundred per cent. The V A T adds seven point five per cent on top."
+    },
+    {
+     "id": "s2",
+     "speak": "So the price including V A T is one hundred and seven point five per cent of the price before V A T. As a decimal, that is one point zero seven five."
+    },
+    {
+     "id": "s3",
+     "speak": "Eight thousand times one point zero seven five is eight thousand, six hundred naira. One multiplication gives the same total as the receipt."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "t1",
+       "display": "100% + 7.5% = 107.5%"
+      },
+      {
+       "id": "t2",
+       "display": "107.5% = 1.075"
+      },
+      {
+       "id": "t3",
+       "display": "₦8000 × 1.075 = ₦8600",
+       "note": "same total as the receipt"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "t1",
+     "on_word": "adds"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "t2",
+     "on_word": "decimal"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "t3",
+     "on_word": "times"
+    }
+   ]
+  },
+  {
+   "id": "sc_vat_reverse",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "To go back, divide by 1.075: ₦8600 ÷ 1.075 = ₦8000. The VAT part is ₦8600 − ₦8000 = ₦600.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now go the other way. You know the total, eight thousand, six hundred naira, and you want the price before V A T."
+    },
+    {
+     "id": "s2",
+     "speak": "The total is the price times one point zero seven five. So undo the multiplication: divide eight thousand, six hundred by one point zero seven five. You get eight thousand naira."
+    },
+    {
+     "id": "s3",
+     "speak": "The V A T part is the total minus the price, which is six hundred naira. Do not take seven point five per cent of the total. That uses the wrong base, as the prediction showed."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "r1",
+       "display": "Price × 1.075 = ₦8600"
+      },
+      {
+       "id": "r2",
+       "display": "Price = 8600 ÷ 1.075 = ₦8000"
+      },
+      {
+       "id": "r3",
+       "display": "VAT part = 8600 − 8000 = ₦600"
+      },
+      {
+       "id": "r4",
+       "display": "8600 − 7.5% of 8600 = ₦7955 ✗",
+       "note": "wrong base"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r1",
+     "on_word": "total"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r2",
+     "on_word": "divide"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r3",
+     "on_word": "minus"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "r4",
+     "on_word": "Do"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "strike",
+     "target": "r4",
+     "on_word": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "sc_share_parts",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "A share has a nominal value, fixed by the company, and a market price: what buyers pay for one share today.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A company can divide its ownership into many equal parts called shares. Each share has a nominal value, also called its face value or par value. The company fixed it when it issued the shares."
+    },
+    {
+     "id": "s2",
+     "speak": "Shares are bought and sold, for example on the stock exchange in Lagos. The price a buyer pays for one share today is its market price. The market price goes up and down."
+    },
+    {
+     "id": "s3",
+     "speak": "So a share with a nominal value of one naira may sell today for one naira, fifty kobo. The two values do different jobs, as the next pages show."
+    }
+   ],
+   "visual": {
+    "template": "comparison_pair",
+    "params": {
+     "left": "Nominal value: ₦1.00 (fixed by the company)",
+     "operation": "is not the same as",
+     "right": "Market price: ₦1.50 (changes)",
+     "reveal": "Two different values"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "left",
+     "on_word": "nominal"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "right",
+     "on_word": "market"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "reveal",
+     "on_word": "different"
+    }
+   ]
+  },
+  {
+   "id": "sc_share_count",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "You pay the market price for each share. Number of shares = money ÷ market price: ₦15000 ÷ ₦1.50 = 10000.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "When you buy shares, you pay the market price for each one, not the nominal value."
+    },
+    {
+     "id": "s2",
+     "speak": "So to find how many shares your money buys, divide the money by the market price. It works like finding how many items you can buy at a price for one item."
+    },
+    {
+     "id": "s3",
+     "speak": "Fifteen thousand naira at one naira, fifty kobo a share buys ten thousand shares. Check: ten thousand times one naira, fifty kobo is fifteen thousand naira."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "n1",
+       "display": "You pay the market price for each share"
+      },
+      {
+       "id": "n2",
+       "display": "Number of shares = money ÷ market price"
+      },
+      {
+       "id": "n3",
+       "display": "15000 ÷ 1.50 = 10000 shares"
+      },
+      {
+       "id": "n4",
+       "display": "Check: 10000 × ₦1.50 = ₦15000 ✓"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "n1",
+     "on_word": "market"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "n2",
+     "on_word": "divide"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "n3",
+     "on_word": "buys"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "n4",
+     "on_word": "Check"
+    }
+   ]
+  },
+  {
+   "id": "sc_dividend",
+   "kind": "concept",
+   "objective_ids": [
+    "O1",
+    "O3"
+   ],
+   "caption": "A dividend is a per cent of the nominal value. 8% of ₦1.00 = ₦0.08 a share; 10000 shares earn ₦800.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "When a company makes a profit, it may pay part of it to the people who hold its shares. This payment is called a dividend."
+    },
+    {
+     "id": "s2",
+     "speak": "A dividend is given as a percentage of the nominal value, not of the market price. An eight per cent dividend on a one naira share pays eight kobo on each share."
+    },
+    {
+     "id": "s3",
+     "speak": "Ten thousand shares earn ten thousand times eight kobo, which is eight hundred naira."
+    },
+    {
+     "id": "s4",
+     "speak": "Eight per cent of the market price, one naira, fifty kobo, would be twelve kobo a share. That uses the wrong base."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "d1",
+       "display": "Dividend per share = rate × nominal value"
+      },
+      {
+       "id": "d2",
+       "display": "8% of ₦1.00 = ₦0.08"
+      },
+      {
+       "id": "d3",
+       "display": "Total = 10000 × ₦0.08 = ₦800"
+      },
+      {
+       "id": "d4",
+       "display": "8% of ₦1.50 = ₦0.12 ✗",
+       "note": "wrong base"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "d1",
+     "on_word": "dividend"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "d2",
+     "on_word": "eight"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "d3",
+     "on_word": "earn"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "d4",
+     "on_word": "market"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "strike",
+     "target": "d4",
+     "on_word": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "A receipt shows one shop on one day. VAT rates are set by law and can change. Use the rate the question gives.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The receipt helped, but it has limits. It shows one shop on one day."
+    },
+    {
+     "id": "s2",
+     "speak": "The V A T rate is set by law, and it can change. Some goods and services carry no V A T at all. In a question, always use the rate the question gives."
+    },
+    {
+     "id": "s3",
+     "speak": "Shares are not like a receipt either. Their market price changes from day to day, but the dividend still follows the nominal value. Keep the question, not the picture: a per cent of what?"
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the picture stops",
+     "lines": [
+      "A receipt shows one shop on one day",
+      "VAT rates are set by law and can change; use the rate given",
+      "Market prices change; dividends follow the nominal value"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "receipt"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "law"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Shares"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "pulse",
+     "target": "title",
+     "on_word": "question"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked_vat",
+   "kind": "worked",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Worked example: a television costs ₦86000 including 7.5% VAT. Price before VAT = 86000 ÷ 1.075 = ₦80000. VAT = ₦6000.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A television costs eighty six thousand naira, including V A T at seven point five per cent. Find the price before V A T, and the V A T."
+    },
+    {
+     "id": "s2",
+     "speak": "Step one: the total is one hundred and seven point five per cent of the price. Divide eighty six thousand by one point zero seven five. The price before V A T is eighty thousand naira."
+    },
+    {
+     "id": "s3",
+     "speak": "Step two: the V A T is eighty six thousand minus eighty thousand, which is six thousand naira."
+    },
+    {
+     "id": "s4",
+     "speak": "Step three: check, as in the warm-up. Seven point five per cent of eighty thousand is six thousand naira. The answer fits."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w1",
+       "display": "Price × 1.075 = ₦86000"
+      },
+      {
+       "id": "w2",
+       "display": "Price = 86000 ÷ 1.075 = ₦80000"
+      },
+      {
+       "id": "w3",
+       "display": "VAT = 86000 − 80000 = ₦6000"
+      },
+      {
+       "id": "w4",
+       "display": "Check: 7.5% of 80000 = 6000 ✓"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w1",
+     "on_word": "television"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w2",
+     "on_word": "Divide"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "minus"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w4",
+     "on_word": "check"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked_shares",
+   "kind": "worked",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Worked example: ₦40000 buys shares at ₦1.60. Nominal value ₦1.00, dividend 6%. 25000 shares × ₦0.06 = ₦1500.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Chidi invests forty thousand naira in shares with a nominal value of one naira. The market price is one naira, sixty kobo. The dividend is six per cent. Find Chidi's total dividend."
+    },
+    {
+     "id": "s2",
+     "speak": "Step one: count the shares, as you found the cost of one litre first in the warm-up. Divide the money by the market price. Forty thousand divided by one naira, sixty kobo is twenty five thousand shares."
+    },
+    {
+     "id": "s3",
+     "speak": "Step two: the dividend on one share is six per cent of the nominal value, one naira. That is six kobo."
+    },
+    {
+     "id": "s4",
+     "speak": "Step three: twenty five thousand shares times six kobo is one thousand, five hundred naira."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "k1",
+       "display": "Shares = 40000 ÷ 1.60 = 25000"
+      },
+      {
+       "id": "k2",
+       "display": "Dividend per share = 6% of ₦1.00 = ₦0.06"
+      },
+      {
+       "id": "k3",
+       "display": "Total = 25000 × ₦0.06 = ₦1500"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "k1",
+     "on_word": "Divide"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "k2",
+     "on_word": "dividend"
+    },
+    {
+     "id": "c3",
+     "segment": "s4",
+     "action": "show",
+     "target": "k3",
+     "on_word": "times"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Your turn: the first lines are done. Choose the last line.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. I have done the first lines. You choose the last line."
+    },
+    {
+     "id": "s2",
+     "speak": "If you are unsure, look back. To remove V A T, divide by one point zero seven five. A dividend is a per cent of the nominal value."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "Radio: ₦17200 including 7.5% VAT"
+      },
+      {
+       "id": "f1",
+       "display": "Price before VAT × 1.075 = 17200"
+      },
+      {
+       "id": "f2",
+       "display": "Price before VAT = 17200 ÷ 1.075 = ?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f1",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "f2",
+     "on_word": "choose"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Checked today. VAT is a per cent of the price before VAT. Shares cost the market price. Dividends use the nominal value.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: V A T is a percentage of the price before V A T. Two: at seven point five per cent, the price including V A T is the price times one point zero seven five. To go back, divide by it."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: you pay the market price for shares, so the number of shares is the money divided by the market price."
+    },
+    {
+     "id": "s3",
+     "speak": "Four: a dividend is a percentage of the nominal value. Always ask, a per cent of what? I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "VAT = a per cent of the price before VAT",
+      "At 7.5%: with VAT = price × 1.075; before VAT = total ÷ 1.075",
+      "Number of shares = money ÷ market price",
+      "Total dividend = number of shares × rate × nominal value"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find 7.5% of ₦4000.",
+    "speak": "Find seven point five per cent of four thousand naira."
+   },
+   "calculation": {
+    "expression": "p*a",
+    "quantities": {
+     "p": {
+      "value": "7.5",
+      "unit": "%"
+     },
+     "a": {
+      "value": "4000"
+     }
+    }
+   },
+   "answer": {
+    "value": "300"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦300",
+     "speak": "three hundred naira",
+     "correct": true,
+     "value": "300"
+    },
+    {
+     "id": "o2",
+     "display": "₦30",
+     "speak": "thirty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 7.5% as 0.0075, one place too far."
+     ],
+     "value": "30",
+     "error_expression": "p*a/10"
+    },
+    {
+     "id": "o3",
+     "display": "₦3000",
+     "speak": "three thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 7.5% as 0.75."
+     ],
+     "value": "3000",
+     "error_expression": "p*a*10"
+    },
+    {
+     "id": "o4",
+     "display": "₦4300",
+     "speak": "four thousand, three hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 7.5% to ₦4000 instead of finding 7.5% of it."
+     ],
+     "value": "4300",
+     "error_expression": "a+p*a"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds a given percentage of an amount of money."
+   },
+   "hints": [
+    {
+     "display": "Per cent means out of 100.",
+     "speak": "Per cent means out of one hundred."
+    },
+    {
+     "display": "7.5% = 7.5 ÷ 100 = 0.075",
+     "speak": "Seven point five per cent is seven point five divided by one hundred, which is zero point zero seven five."
+    },
+    {
+     "display": "Work out 0.075 × 4000.",
+     "speak": "Work out zero point zero seven five times four thousand."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "7.5 ÷ 100 × 4000 = 300",
+     "speak": "Seven point five divided by one hundred, times four thousand, is three hundred."
+    },
+    {
+     "display": "So 7.5% of ₦4000 is ₦300.",
+     "speak": "So seven point five per cent of four thousand naira is three hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "3 litres of groundnut oil cost ₦7500. At the same rate, how much do 8 litres cost?",
+    "speak": "Three litres of groundnut oil cost seven thousand, five hundred naira. At the same rate, how much do eight litres cost?"
+   },
+   "calculation": {
+    "expression": "c/m*n",
+    "quantities": {
+     "c": {
+      "value": "7500"
+     },
+     "m": {
+      "value": "3"
+     },
+     "n": {
+      "value": "8"
+     }
+    }
+   },
+   "answer": {
+    "value": "20000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦20000",
+     "speak": "twenty thousand naira",
+     "correct": true,
+     "value": "20000"
+    },
+    {
+     "id": "o2",
+     "display": "₦2500",
+     "speak": "two thousand, five hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the cost of 1 litre and stopped there."
+     ],
+     "value": "2500",
+     "error_expression": "c/m"
+    },
+    {
+     "id": "o3",
+     "display": "₦60000",
+     "speak": "sixty thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied ₦7500 by 8 without first finding the cost of 1 litre."
+     ],
+     "value": "60000",
+     "error_expression": "c*n"
+    },
+    {
+     "id": "o4",
+     "display": "₦2812.50",
+     "speak": "two thousand, eight hundred and twelve naira, fifty kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: set up the ratio upside down, 3 ÷ 8 instead of 8 ÷ 3."
+     ],
+     "value": "2812.50",
+     "error_expression": "c*m/n"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses a unit rate: finds the cost of one, then of many."
+   },
+   "hints": [
+    {
+     "display": "Find the cost of 1 litre first.",
+     "speak": "Find the cost of one litre first."
+    },
+    {
+     "display": "1 litre costs ₦7500 ÷ 3.",
+     "speak": "One litre costs seven thousand, five hundred naira divided by three."
+    },
+    {
+     "display": "Multiply the cost of 1 litre by 8.",
+     "speak": "Multiply the cost of one litre by eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "1 litre: 7500 ÷ 3 = ₦2500",
+     "speak": "One litre costs seven thousand, five hundred divided by three, which is two thousand, five hundred naira."
+    },
+    {
+     "display": "8 litres: 8 × 2500 = ₦20000",
+     "speak": "Eight litres cost eight times two thousand, five hundred, which is twenty thousand naira."
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "A radio costs ₦17200 including VAT at 7.5%. The lines so far: price before VAT × 1.075 = 17200, so the price before VAT = 17200 ÷ 1.075. Choose the value, in naira.",
+    "speak": "A radio costs seventeen thousand, two hundred naira including V A T at seven point five per cent. The lines so far: price before V A T times one point zero seven five equals seventeen thousand, two hundred, so the price before V A T equals seventeen thousand, two hundred divided by one point zero seven five. Choose the value, in naira."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "17200 ÷ 1.075",
+    "expression": "17200 / 1.075"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "16000",
+     "speak": "sixteen thousand",
+     "correct": true,
+     "expression": "16000"
+    },
+    {
+     "id": "o2",
+     "display": "18490",
+     "speak": "eighteen thousand, four hundred and ninety",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 1.075 instead of dividing."
+     ],
+     "expression": "18490"
+    },
+    {
+     "id": "o3",
+     "display": "15910",
+     "speak": "fifteen thousand, nine hundred and ten",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 7.5% of the price including VAT away, using the wrong base."
+     ],
+     "expression": "15910"
+    },
+    {
+     "id": "o4",
+     "display": "1200",
+     "speak": "one thousand, two hundred",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked out the VAT, not the price before VAT."
+     ],
+     "expression": "1200"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of removing VAT from a total."
+   },
+   "hints": [
+    {
+     "display": "The last line already says what to do.",
+     "speak": "The last line already says what to do."
+    },
+    {
+     "display": "Divide 17200 by 1.075.",
+     "speak": "Divide seventeen thousand, two hundred by one point zero seven five."
+    },
+    {
+     "display": "Check: your answer × 1.075 should give 17200.",
+     "speak": "Check: your answer times one point zero seven five should give seventeen thousand, two hundred."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "17200 ÷ 1.075 = 16000, so the price before VAT is ₦16000.",
+     "speak": "Seventeen thousand, two hundred divided by one point zero seven five is sixteen thousand. The price before V A T is sixteen thousand naira."
+    },
+    {
+     "display": "Check: 16000 × 1.075 = 17200 ✓",
+     "speak": "Check: sixteen thousand times one point zero seven five is seventeen thousand, two hundred."
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Kemi invests ₦27000 in shares of nominal value ₦1.00 at a market price of ₦1.35 each. The dividend is 9%. Lines so far: shares = 27000 ÷ 1.35 = 20000; dividend per share = 9% of ₦1.00 = ₦0.09. What is the total dividend?",
+    "speak": "Kemi invests twenty seven thousand naira in shares of nominal value one naira, at a market price of one naira, thirty five kobo each. The dividend is nine per cent. Lines so far: the number of shares is twenty seven thousand divided by one point three five, which is twenty thousand. The dividend per share is nine per cent of one naira, which is nine kobo. What is the total dividend?"
+   },
+   "calculation": {
+    "expression": "m/p*r*v",
+    "quantities": {
+     "m": {
+      "value": "27000"
+     },
+     "v": {
+      "value": "1.00"
+     },
+     "p": {
+      "value": "1.35"
+     },
+     "r": {
+      "value": "9",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "1800"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦1800",
+     "speak": "one thousand, eight hundred naira",
+     "correct": true,
+     "value": "1800"
+    },
+    {
+     "id": "o2",
+     "display": "₦18000",
+     "speak": "eighteen thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read ₦0.09 as ₦0.90, a place-value slip."
+     ],
+     "value": "18000",
+     "error_expression": "m/p*r*v*10"
+    },
+    {
+     "id": "o3",
+     "display": "₦180",
+     "speak": "one hundred and eighty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read ₦0.09 as ₦0.009, a place-value slip."
+     ],
+     "value": "180",
+     "error_expression": "m/p*r*v/10"
+    },
+    {
+     "id": "o4",
+     "display": "₦2430",
+     "speak": "two thousand, four hundred and thirty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 9% of the money invested instead of using the lines."
+     ],
+     "value": "2430",
+     "error_expression": "m*r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step: shares × dividend per share."
+   },
+   "hints": [
+    {
+     "display": "Multiply the number of shares by the dividend on one share.",
+     "speak": "Multiply the number of shares by the dividend on one share."
+    },
+    {
+     "display": "Work out 20000 × 0.09.",
+     "speak": "Work out twenty thousand times zero point zero nine."
+    },
+    {
+     "display": "9 kobo on each of 20000 shares.",
+     "speak": "Nine kobo on each of twenty thousand shares."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total = 20000 × ₦0.09 = ₦1800",
+     "speak": "The total is twenty thousand times nine kobo, which is one thousand, eight hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a standing fan costs ₦36000 before VAT. What does it cost including VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a standing fan costs thirty six thousand naira before V A T. What does it cost including V A T?"
+   },
+   "calculation": {
+    "expression": "b+b*r",
+    "quantities": {
+     "b": {
+      "value": "36000"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "38700"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦38700",
+     "speak": "thirty eight thousand, seven hundred naira",
+     "correct": true,
+     "value": "38700"
+    },
+    {
+     "id": "o2",
+     "display": "₦2700",
+     "speak": "two thousand, seven hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT but did not add it to the price."
+     ],
+     "value": "2700",
+     "error_expression": "b*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦36270",
+     "speak": "thirty six thousand, two hundred and seventy naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 7.5% as 0.0075, so the VAT came out ten times too small."
+     ],
+     "value": "36270",
+     "error_expression": "b+b*r/10"
+    },
+    {
+     "id": "o4",
+     "display": "₦33300",
+     "speak": "thirty three thousand, three hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the VAT instead of adding it."
+     ],
+     "value": "33300",
+     "error_expression": "b-b*r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds VAT at a given rate to a price before VAT."
+   },
+   "hints": [
+    {
+     "display": "VAT is a per cent of the price before VAT.",
+     "speak": "V A T is a per cent of the price before V A T."
+    },
+    {
+     "display": "Find 7.5% of ₦36000, then add it to the price.",
+     "speak": "Find seven point five per cent of thirty six thousand naira, then add it to the price."
+    },
+    {
+     "display": "Or work out 36000 × 1.075 in one step.",
+     "speak": "Or work out thirty six thousand times one point zero seven five in one step."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "VAT = 0.075 × 36000 = ₦2700",
+     "speak": "The V A T is zero point zero seven five times thirty six thousand, which is two thousand, seven hundred naira."
+    },
+    {
+     "display": "Total = 36000 + 2700 = ₦38700",
+     "speak": "The total is thirty six thousand naira plus two thousand, seven hundred naira, which is thirty eight thousand, seven hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a school bag costs ₦6400 before VAT. What does it cost including VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a school bag costs six thousand, four hundred naira before V A T. What does it cost including V A T?"
+   },
+   "calculation": {
+    "expression": "b+b*r",
+    "quantities": {
+     "b": {
+      "value": "6400"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "6880"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦6880",
+     "speak": "six thousand, eight hundred and eighty naira",
+     "correct": true,
+     "value": "6880"
+    },
+    {
+     "id": "o2",
+     "display": "₦480",
+     "speak": "four hundred and eighty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT but did not add it to the price."
+     ],
+     "value": "480",
+     "error_expression": "b*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦6448",
+     "speak": "six thousand, four hundred and forty eight naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 7.5% as 0.0075, so the VAT came out ten times too small."
+     ],
+     "value": "6448",
+     "error_expression": "b+b*r/10"
+    },
+    {
+     "id": "o4",
+     "display": "₦5920",
+     "speak": "five thousand, nine hundred and twenty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the VAT instead of adding it."
+     ],
+     "value": "5920",
+     "error_expression": "b-b*r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds VAT at a given rate to a price before VAT."
+   },
+   "hints": [
+    {
+     "display": "VAT is a per cent of the price before VAT.",
+     "speak": "V A T is a per cent of the price before V A T."
+    },
+    {
+     "display": "Find 7.5% of ₦6400, then add it to the price.",
+     "speak": "Find seven point five per cent of six thousand, four hundred naira, then add it to the price."
+    },
+    {
+     "display": "Or work out 6400 × 1.075 in one step.",
+     "speak": "Or work out six thousand, four hundred times one point zero seven five in one step."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "VAT = 0.075 × 6400 = ₦480",
+     "speak": "The V A T is zero point zero seven five times six thousand, four hundred, which is four hundred and eighty naira."
+    },
+    {
+     "display": "Total = 6400 + 480 = ₦6880",
+     "speak": "The total is six thousand, four hundred naira plus four hundred and eighty naira, which is six thousand, eight hundred and eighty naira."
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a phone charger costs ₦4800 before VAT. What does it cost including VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a phone charger costs four thousand, eight hundred naira before V A T. What does it cost including V A T?"
+   },
+   "calculation": {
+    "expression": "b+b*r",
+    "quantities": {
+     "b": {
+      "value": "4800"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "5160"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦5160",
+     "speak": "five thousand, one hundred and sixty naira",
+     "correct": true,
+     "value": "5160"
+    },
+    {
+     "id": "o2",
+     "display": "₦360",
+     "speak": "three hundred and sixty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT but did not add it to the price."
+     ],
+     "value": "360",
+     "error_expression": "b*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦4836",
+     "speak": "four thousand, eight hundred and thirty six naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 7.5% as 0.0075, so the VAT came out ten times too small."
+     ],
+     "value": "4836",
+     "error_expression": "b+b*r/10"
+    },
+    {
+     "id": "o4",
+     "display": "₦4440",
+     "speak": "four thousand, four hundred and forty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the VAT instead of adding it."
+     ],
+     "value": "4440",
+     "error_expression": "b-b*r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds VAT at a given rate to a price before VAT."
+   },
+   "hints": [
+    {
+     "display": "VAT is a per cent of the price before VAT.",
+     "speak": "V A T is a per cent of the price before V A T."
+    },
+    {
+     "display": "Find 7.5% of ₦4800, then add it to the price.",
+     "speak": "Find seven point five per cent of four thousand, eight hundred naira, then add it to the price."
+    },
+    {
+     "display": "Or work out 4800 × 1.075 in one step.",
+     "speak": "Or work out four thousand, eight hundred times one point zero seven five in one step."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "VAT = 0.075 × 4800 = ₦360",
+     "speak": "The V A T is zero point zero seven five times four thousand, eight hundred, which is three hundred and sixty naira."
+    },
+    {
+     "display": "Total = 4800 + 360 = ₦5160",
+     "speak": "The total is four thousand, eight hundred naira plus three hundred and sixty naira, which is five thousand, one hundred and sixty naira."
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a bag of cement costs ₦9200 before VAT. What does it cost including VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a bag of cement costs nine thousand, two hundred naira before V A T. What does it cost including V A T?"
+   },
+   "calculation": {
+    "expression": "b+b*r",
+    "quantities": {
+     "b": {
+      "value": "9200"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "9890"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦9890",
+     "speak": "nine thousand, eight hundred and ninety naira",
+     "correct": true,
+     "value": "9890"
+    },
+    {
+     "id": "o2",
+     "display": "₦690",
+     "speak": "six hundred and ninety naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT but did not add it to the price."
+     ],
+     "value": "690",
+     "error_expression": "b*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦9269",
+     "speak": "nine thousand, two hundred and sixty nine naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote 7.5% as 0.0075, so the VAT came out ten times too small."
+     ],
+     "value": "9269",
+     "error_expression": "b+b*r/10"
+    },
+    {
+     "id": "o4",
+     "display": "₦8510",
+     "speak": "eight thousand, five hundred and ten naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the VAT instead of adding it."
+     ],
+     "value": "8510",
+     "error_expression": "b-b*r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds VAT at a given rate to a price before VAT."
+   },
+   "hints": [
+    {
+     "display": "VAT is a per cent of the price before VAT.",
+     "speak": "V A T is a per cent of the price before V A T."
+    },
+    {
+     "display": "Find 7.5% of ₦9200, then add it to the price.",
+     "speak": "Find seven point five per cent of nine thousand, two hundred naira, then add it to the price."
+    },
+    {
+     "display": "Or work out 9200 × 1.075 in one step.",
+     "speak": "Or work out nine thousand, two hundred times one point zero seven five in one step."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "VAT = 0.075 × 9200 = ₦690",
+     "speak": "The V A T is zero point zero seven five times nine thousand, two hundred, which is six hundred and ninety naira."
+    },
+    {
+     "display": "Total = 9200 + 690 = ₦9890",
+     "speak": "The total is nine thousand, two hundred naira plus six hundred and ninety naira, which is nine thousand, eight hundred and ninety naira."
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a blender costs ₦43000 including VAT. What was the price before VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a blender costs forty three thousand naira including V A T. What was the price before V A T?"
+   },
+   "calculation": {
+    "expression": "t/(1+r)",
+    "quantities": {
+     "t": {
+      "value": "43000"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "40000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦40000",
+     "speak": "forty thousand naira",
+     "correct": true,
+     "value": "40000"
+    },
+    {
+     "id": "o2",
+     "display": "₦39775",
+     "speak": "thirty nine thousand, seven hundred and seventy five naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 7.5% of the price including VAT and subtracted it, using the wrong base."
+     ],
+     "value": "39775",
+     "error_expression": "t-t*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦46225",
+     "speak": "forty six thousand, two hundred and twenty five naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added VAT again instead of removing it."
+     ],
+     "value": "46225",
+     "error_expression": "t+t*r"
+    },
+    {
+     "id": "o4",
+     "display": "₦3000",
+     "speak": "three thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT and gave it as the answer."
+     ],
+     "value": "3000",
+     "error_expression": "t-t/(1+r)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Removes VAT from a VAT-inclusive price by dividing by 1.075."
+   },
+   "hints": [
+    {
+     "display": "The price including VAT is 107.5% of the price before VAT.",
+     "speak": "The price including V A T is one hundred and seven point five per cent of the price before V A T."
+    },
+    {
+     "display": "So price before VAT × 1.075 = 43000.",
+     "speak": "So the price before V A T, times one point zero seven five, equals forty three thousand."
+    },
+    {
+     "display": "Divide 43000 by 1.075.",
+     "speak": "Divide forty three thousand by one point zero seven five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "43000 ÷ 1.075 = ₦40000",
+     "speak": "Forty three thousand divided by one point zero seven five is forty thousand naira."
+    },
+    {
+     "display": "Check: 7.5% of 40000 is 3000, and 40000 + 3000 = 43000 ✓",
+     "speak": "Check: seven point five per cent of forty thousand is three thousand, and the two add up to forty three thousand."
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a mattress costs ₦53750 including VAT. What was the price before VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a mattress costs fifty three thousand, seven hundred and fifty naira including V A T. What was the price before V A T?"
+   },
+   "calculation": {
+    "expression": "t/(1+r)",
+    "quantities": {
+     "t": {
+      "value": "53750"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "50000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦50000",
+     "speak": "fifty thousand naira",
+     "correct": true,
+     "value": "50000"
+    },
+    {
+     "id": "o2",
+     "display": "₦49718.75",
+     "speak": "forty nine thousand, seven hundred and eighteen naira, seventy five kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 7.5% of the price including VAT and subtracted it, using the wrong base."
+     ],
+     "value": "49718.75",
+     "error_expression": "t-t*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦57781.25",
+     "speak": "fifty seven thousand, seven hundred and eighty one naira, twenty five kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added VAT again instead of removing it."
+     ],
+     "value": "57781.25",
+     "error_expression": "t+t*r"
+    },
+    {
+     "id": "o4",
+     "display": "₦3750",
+     "speak": "three thousand, seven hundred and fifty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT and gave it as the answer."
+     ],
+     "value": "3750",
+     "error_expression": "t-t/(1+r)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Removes VAT from a VAT-inclusive price by dividing by 1.075."
+   },
+   "hints": [
+    {
+     "display": "The price including VAT is 107.5% of the price before VAT.",
+     "speak": "The price including V A T is one hundred and seven point five per cent of the price before V A T."
+    },
+    {
+     "display": "So price before VAT × 1.075 = 53750.",
+     "speak": "So the price before V A T, times one point zero seven five, equals fifty three thousand, seven hundred and fifty."
+    },
+    {
+     "display": "Divide 53750 by 1.075.",
+     "speak": "Divide fifty three thousand, seven hundred and fifty by one point zero seven five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "53750 ÷ 1.075 = ₦50000",
+     "speak": "Fifty three thousand, seven hundred and fifty divided by one point zero seven five is fifty thousand naira."
+    },
+    {
+     "display": "Check: 7.5% of 50000 is 3750, and 50000 + 3750 = 53750 ✓",
+     "speak": "Check: seven point five per cent of fifty thousand is three thousand, seven hundred and fifty, and the two add up to fifty three thousand, seven hundred and fifty."
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a set of textbooks costs ₦34400 including VAT. What was the price before VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a set of textbooks costs thirty four thousand, four hundred naira including V A T. What was the price before V A T?"
+   },
+   "calculation": {
+    "expression": "t/(1+r)",
+    "quantities": {
+     "t": {
+      "value": "34400"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "32000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦32000",
+     "speak": "thirty two thousand naira",
+     "correct": true,
+     "value": "32000"
+    },
+    {
+     "id": "o2",
+     "display": "₦31820",
+     "speak": "thirty one thousand, eight hundred and twenty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 7.5% of the price including VAT and subtracted it, using the wrong base."
+     ],
+     "value": "31820",
+     "error_expression": "t-t*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦36980",
+     "speak": "thirty six thousand, nine hundred and eighty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added VAT again instead of removing it."
+     ],
+     "value": "36980",
+     "error_expression": "t+t*r"
+    },
+    {
+     "id": "o4",
+     "display": "₦2400",
+     "speak": "two thousand, four hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT and gave it as the answer."
+     ],
+     "value": "2400",
+     "error_expression": "t-t/(1+r)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Removes VAT from a VAT-inclusive price by dividing by 1.075."
+   },
+   "hints": [
+    {
+     "display": "The price including VAT is 107.5% of the price before VAT.",
+     "speak": "The price including V A T is one hundred and seven point five per cent of the price before V A T."
+    },
+    {
+     "display": "So price before VAT × 1.075 = 34400.",
+     "speak": "So the price before V A T, times one point zero seven five, equals thirty four thousand, four hundred."
+    },
+    {
+     "display": "Divide 34400 by 1.075.",
+     "speak": "Divide thirty four thousand, four hundred by one point zero seven five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "34400 ÷ 1.075 = ₦32000",
+     "speak": "Thirty four thousand, four hundred divided by one point zero seven five is thirty two thousand naira."
+    },
+    {
+     "display": "Check: 7.5% of 32000 is 2400, and 32000 + 2400 = 34400 ✓",
+     "speak": "Check: seven point five per cent of thirty two thousand is two thousand, four hundred, and the two add up to thirty four thousand, four hundred."
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a gas cooker costs ₦215000 including VAT. What was the price before VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a gas cooker costs two hundred and fifteen thousand naira including V A T. What was the price before V A T?"
+   },
+   "calculation": {
+    "expression": "t/(1+r)",
+    "quantities": {
+     "t": {
+      "value": "215000"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "200000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦200000",
+     "speak": "two hundred thousand naira",
+     "correct": true,
+     "value": "200000"
+    },
+    {
+     "id": "o2",
+     "display": "₦198875",
+     "speak": "one hundred and ninety eight thousand, eight hundred and seventy five naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 7.5% of the price including VAT and subtracted it, using the wrong base."
+     ],
+     "value": "198875",
+     "error_expression": "t-t*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦231125",
+     "speak": "two hundred and thirty one thousand, one hundred and twenty five naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added VAT again instead of removing it."
+     ],
+     "value": "231125",
+     "error_expression": "t+t*r"
+    },
+    {
+     "id": "o4",
+     "display": "₦15000",
+     "speak": "fifteen thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the VAT and gave it as the answer."
+     ],
+     "value": "15000",
+     "error_expression": "t-t/(1+r)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Removes VAT from a VAT-inclusive price by dividing by 1.075."
+   },
+   "hints": [
+    {
+     "display": "The price including VAT is 107.5% of the price before VAT.",
+     "speak": "The price including V A T is one hundred and seven point five per cent of the price before V A T."
+    },
+    {
+     "display": "So price before VAT × 1.075 = 215000.",
+     "speak": "So the price before V A T, times one point zero seven five, equals two hundred and fifteen thousand."
+    },
+    {
+     "display": "Divide 215000 by 1.075.",
+     "speak": "Divide two hundred and fifteen thousand by one point zero seven five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "215000 ÷ 1.075 = ₦200000",
+     "speak": "Two hundred and fifteen thousand divided by one point zero seven five is two hundred thousand naira."
+    },
+    {
+     "display": "Check: 7.5% of 200000 is 15000, and 200000 + 15000 = 215000 ✓",
+     "speak": "Check: seven point five per cent of two hundred thousand is fifteen thousand, and the two add up to two hundred and fifteen thousand."
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Musa invests ₦30000 in shares of nominal value ₦1.00. The market price is ₦1.50 per share. The company pays a dividend of 8%. What is Musa's total dividend?",
+    "speak": "Musa invests thirty thousand naira in shares of nominal value one naira. The market price is one naira, fifty kobo per share. The company pays a dividend of eight per cent. What is Musa's total dividend?"
+   },
+   "calculation": {
+    "expression": "m/p*r*v",
+    "quantities": {
+     "m": {
+      "value": "30000"
+     },
+     "v": {
+      "value": "1.00"
+     },
+     "p": {
+      "value": "1.50"
+     },
+     "r": {
+      "value": "8",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "1600"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦1600",
+     "speak": "one thousand, six hundred naira",
+     "correct": true,
+     "value": "1600"
+    },
+    {
+     "id": "o2",
+     "display": "₦2400",
+     "speak": "two thousand, four hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 8% of the money invested, which is the same as 8% of the market price, instead of the nominal value."
+     ],
+     "value": "2400",
+     "error_expression": "m*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦3600",
+     "speak": "three thousand, six hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the money by the market price to count the shares, instead of dividing."
+     ],
+     "value": "3600",
+     "error_expression": "m*p*r*v"
+    },
+    {
+     "id": "o4",
+     "display": "₦160000",
+     "speak": "one hundred and sixty thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 8 instead of 8%, so did not divide by 100."
+     ],
+     "value": "160000",
+     "error_expression": "m/p*r*v*100"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts shares at the market price and finds the dividend on the nominal value."
+   },
+   "hints": [
+    {
+     "display": "First count the shares: money ÷ market price.",
+     "speak": "First count the shares: the money divided by the market price."
+    },
+    {
+     "display": "The dividend on one share is a per cent of the nominal value.",
+     "speak": "The dividend on one share is a per cent of the nominal value."
+    },
+    {
+     "display": "20000 shares × ₦0.08 per share.",
+     "speak": "Twenty thousand shares, times eight kobo per share."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Shares = 30000 ÷ 1.50 = 20000",
+     "speak": "The number of shares is thirty thousand divided by the market price, which is twenty thousand."
+    },
+    {
+     "display": "Dividend per share = 8% of ₦1.00 = ₦0.08",
+     "speak": "The dividend per share is eight per cent of one naira, which is eight kobo."
+    },
+    {
+     "display": "Total = 20000 × ₦0.08 = ₦1600",
+     "speak": "The total is twenty thousand times eight kobo, which is one thousand, six hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Ada invests ₦45000 in shares of nominal value ₦0.50. The market price is ₦0.75 per share. The company pays a dividend of 12%. What is Ada's total dividend?",
+    "speak": "Ada invests forty five thousand naira in shares of nominal value fifty kobo. The market price is seventy five kobo per share. The company pays a dividend of twelve per cent. What is Ada's total dividend?"
+   },
+   "calculation": {
+    "expression": "m/p*r*v",
+    "quantities": {
+     "m": {
+      "value": "45000"
+     },
+     "v": {
+      "value": "0.50"
+     },
+     "p": {
+      "value": "0.75"
+     },
+     "r": {
+      "value": "12",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "3600"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦3600",
+     "speak": "three thousand, six hundred naira",
+     "correct": true,
+     "value": "3600"
+    },
+    {
+     "id": "o2",
+     "display": "₦5400",
+     "speak": "five thousand, four hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 12% of the money invested, which is the same as 12% of the market price, instead of the nominal value."
+     ],
+     "value": "5400",
+     "error_expression": "m*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦2025",
+     "speak": "two thousand and twenty five naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the money by the market price to count the shares, instead of dividing."
+     ],
+     "value": "2025",
+     "error_expression": "m*p*r*v"
+    },
+    {
+     "id": "o4",
+     "display": "₦360000",
+     "speak": "three hundred and sixty thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 12 instead of 12%, so did not divide by 100."
+     ],
+     "value": "360000",
+     "error_expression": "m/p*r*v*100"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts shares at the market price and finds the dividend on the nominal value."
+   },
+   "hints": [
+    {
+     "display": "First count the shares: money ÷ market price.",
+     "speak": "First count the shares: the money divided by the market price."
+    },
+    {
+     "display": "The dividend on one share is a per cent of the nominal value.",
+     "speak": "The dividend on one share is a per cent of the nominal value."
+    },
+    {
+     "display": "60000 shares × ₦0.06 per share.",
+     "speak": "Sixty thousand shares, times six kobo per share."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Shares = 45000 ÷ 0.75 = 60000",
+     "speak": "The number of shares is forty five thousand divided by the market price, which is sixty thousand."
+    },
+    {
+     "display": "Dividend per share = 12% of ₦0.50 = ₦0.06",
+     "speak": "The dividend per share is twelve per cent of fifty kobo, which is six kobo."
+    },
+    {
+     "display": "Total = 60000 × ₦0.06 = ₦3600",
+     "speak": "The total is sixty thousand times six kobo, which is three thousand, six hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Bello invests ₦80000 in shares of nominal value ₦2.00. The market price is ₦3.20 per share. The company pays a dividend of 5%. What is Bello's total dividend?",
+    "speak": "Bello invests eighty thousand naira in shares of nominal value two naira. The market price is three naira, twenty kobo per share. The company pays a dividend of five per cent. What is Bello's total dividend?"
+   },
+   "calculation": {
+    "expression": "m/p*r*v",
+    "quantities": {
+     "m": {
+      "value": "80000"
+     },
+     "v": {
+      "value": "2.00"
+     },
+     "p": {
+      "value": "3.20"
+     },
+     "r": {
+      "value": "5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "2500"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦2500",
+     "speak": "two thousand, five hundred naira",
+     "correct": true,
+     "value": "2500"
+    },
+    {
+     "id": "o2",
+     "display": "₦4000",
+     "speak": "four thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 5% of the money invested, which is the same as 5% of the market price, instead of the nominal value."
+     ],
+     "value": "4000",
+     "error_expression": "m*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦25600",
+     "speak": "twenty five thousand, six hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the money by the market price to count the shares, instead of dividing."
+     ],
+     "value": "25600",
+     "error_expression": "m*p*r*v"
+    },
+    {
+     "id": "o4",
+     "display": "₦250000",
+     "speak": "two hundred and fifty thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 5 instead of 5%, so did not divide by 100."
+     ],
+     "value": "250000",
+     "error_expression": "m/p*r*v*100"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts shares at the market price and finds the dividend on the nominal value."
+   },
+   "hints": [
+    {
+     "display": "First count the shares: money ÷ market price.",
+     "speak": "First count the shares: the money divided by the market price."
+    },
+    {
+     "display": "The dividend on one share is a per cent of the nominal value.",
+     "speak": "The dividend on one share is a per cent of the nominal value."
+    },
+    {
+     "display": "25000 shares × ₦0.10 per share.",
+     "speak": "Twenty five thousand shares, times ten kobo per share."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Shares = 80000 ÷ 3.20 = 25000",
+     "speak": "The number of shares is eighty thousand divided by the market price, which is twenty five thousand."
+    },
+    {
+     "display": "Dividend per share = 5% of ₦2.00 = ₦0.10",
+     "speak": "The dividend per share is five per cent of two naira, which is ten kobo."
+    },
+    {
+     "display": "Total = 25000 × ₦0.10 = ₦2500",
+     "speak": "The total is twenty five thousand times ten kobo, which is two thousand, five hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Ifeoma invests ₦24000 in shares of nominal value ₦1.00. The market price is ₦1.20 per share. The company pays a dividend of 15%. What is Ifeoma's total dividend?",
+    "speak": "Ifeoma invests twenty four thousand naira in shares of nominal value one naira. The market price is one naira, twenty kobo per share. The company pays a dividend of fifteen per cent. What is Ifeoma's total dividend?"
+   },
+   "calculation": {
+    "expression": "m/p*r*v",
+    "quantities": {
+     "m": {
+      "value": "24000"
+     },
+     "v": {
+      "value": "1.00"
+     },
+     "p": {
+      "value": "1.20"
+     },
+     "r": {
+      "value": "15",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "3000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦3000",
+     "speak": "three thousand naira",
+     "correct": true,
+     "value": "3000"
+    },
+    {
+     "id": "o2",
+     "display": "₦3600",
+     "speak": "three thousand, six hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 15% of the money invested, which is the same as 15% of the market price, instead of the nominal value."
+     ],
+     "value": "3600",
+     "error_expression": "m*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦4320",
+     "speak": "four thousand, three hundred and twenty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the money by the market price to count the shares, instead of dividing."
+     ],
+     "value": "4320",
+     "error_expression": "m*p*r*v"
+    },
+    {
+     "id": "o4",
+     "display": "₦300000",
+     "speak": "three hundred thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 15 instead of 15%, so did not divide by 100."
+     ],
+     "value": "300000",
+     "error_expression": "m/p*r*v*100"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts shares at the market price and finds the dividend on the nominal value."
+   },
+   "hints": [
+    {
+     "display": "First count the shares: money ÷ market price.",
+     "speak": "First count the shares: the money divided by the market price."
+    },
+    {
+     "display": "The dividend on one share is a per cent of the nominal value.",
+     "speak": "The dividend on one share is a per cent of the nominal value."
+    },
+    {
+     "display": "20000 shares × ₦0.15 per share.",
+     "speak": "Twenty thousand shares, times fifteen kobo per share."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Shares = 24000 ÷ 1.20 = 20000",
+     "speak": "The number of shares is twenty four thousand divided by the market price, which is twenty thousand."
+    },
+    {
+     "display": "Dividend per share = 15% of ₦1.00 = ₦0.15",
+     "speak": "The dividend per share is fifteen per cent of one naira, which is fifteen kobo."
+    },
+    {
+     "display": "Total = 20000 × ₦0.15 = ₦3000",
+     "speak": "The total is twenty thousand times fifteen kobo, which is three thousand naira."
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Ngozi invests ₦40000 in shares of nominal value ₦1.00 at a market price of ₦2.00 each. The dividend is 10%. Line 1 is the right set-up for the total dividend: money ÷ market price × rate × nominal value. Which line has the first error?",
+    "speak": "Ngozi invests forty thousand naira in shares of nominal value one naira, at a market price of two naira each. The dividend is ten per cent. Line one is the right set up for the total dividend: the money divided by the market price, times the rate, times the nominal value. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "40000 ÷ 2.00 × 10/100 × 1.00",
+     "speak": "forty thousand divided by two, times ten over one hundred, times one",
+     "expr": "40000 / 2.00 * 10/100 * 1.00"
+    },
+    {
+     "display": "= 20000 × 10/100 × 2.00",
+     "speak": "equals twenty thousand, times ten over one hundred, times two",
+     "expr": "20000 * 10/100 * 2.00"
+    },
+    {
+     "display": "= 20000 × 0.20",
+     "speak": "equals twenty thousand times zero point two zero",
+     "expr": "20000 * 0.20"
+    },
+    {
+     "display": "= 4000",
+     "speak": "equals four thousand",
+     "expr": "4000"
+    }
+   ],
+   "first_wrong_step": 2,
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where the dividend was taken on the market price instead of the nominal value."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the line before it.",
+     "speak": "Check each line against the line before it."
+    },
+    {
+     "display": "Shares are bought at the market price. The dividend is a per cent of the nominal value.",
+     "speak": "Shares are bought at the market price. The dividend is a per cent of the nominal value."
+    },
+    {
+     "display": "The right answer is ₦2000. Find where the working leaves it.",
+     "speak": "The right answer is two thousand naira. Find where the working leaves it."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: it uses the market price, ₦2.00, where the nominal value, ₦1.00, belongs.",
+     "speak": "Line two is wrong. It uses the market price, two naira, where the nominal value, one naira, belongs."
+    },
+    {
+     "display": "Right: 20000 × 10/100 × 1.00 = ₦2000.",
+     "speak": "The right total is twenty thousand times ten kobo, which is two thousand naira."
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Obinna invests ₦60000 in shares of nominal value ₦0.50 at a market price of ₦1.20 each. The dividend is 10%. Line 1 is the right set-up for the total dividend: money ÷ market price × rate × nominal value. Which line has the first error?",
+    "speak": "Obinna invests sixty thousand naira in shares of nominal value fifty kobo, at a market price of one naira, twenty kobo each. The dividend is ten per cent. Line one is the right set up for the total dividend: the money divided by the market price, times the rate, times the nominal value. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "60000 ÷ 1.20 × 10/100 × 0.50",
+     "speak": "sixty thousand divided by one point two zero, times ten over one hundred, times zero point five zero",
+     "expr": "60000 / 1.20 * 10/100 * 0.50"
+    },
+    {
+     "display": "= 50000 × 10/100 × 0.50",
+     "speak": "equals fifty thousand, times ten over one hundred, times zero point five zero",
+     "expr": "50000 * 10/100 * 0.50"
+    },
+    {
+     "display": "= 50000 × 0.5",
+     "speak": "equals fifty thousand times zero point five",
+     "expr": "50000 * 0.5"
+    },
+    {
+     "display": "= 25000",
+     "speak": "equals twenty five thousand",
+     "expr": "25000"
+    }
+   ],
+   "first_wrong_step": 3,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where 10% of ₦0.50 was written as 0.5 instead of 0.05."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the line before it.",
+     "speak": "Check each line against the line before it."
+    },
+    {
+     "display": "Shares are bought at the market price. The dividend is a per cent of the nominal value.",
+     "speak": "Shares are bought at the market price. The dividend is a per cent of the nominal value."
+    },
+    {
+     "display": "The right answer is ₦2500. Find where the working leaves it.",
+     "speak": "The right answer is two thousand, five hundred naira. Find where the working leaves it."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong: 10/100 × 0.50 = 0.05, not 0.5.",
+     "speak": "Line three is wrong. Ten over one hundred, times zero point five zero, is zero point zero five, not zero point five."
+    },
+    {
+     "display": "Right: 50000 × 0.05 = ₦2500.",
+     "speak": "The right total is fifty thousand times five kobo, which is two thousand, five hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Halima invests ₦36000 in shares of nominal value ₦1.00 at a market price of ₦1.80 each. The dividend is 6%. Line 1 is the right set-up for the total dividend: money ÷ market price × rate × nominal value. Which line has the first error?",
+    "speak": "Halima invests thirty six thousand naira in shares of nominal value one naira, at a market price of one naira, eighty kobo each. The dividend is six per cent. Line one is the right set up for the total dividend: the money divided by the market price, times the rate, times the nominal value. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "36000 ÷ 1.80 × 6/100 × 1.00",
+     "speak": "thirty six thousand divided by one point eight zero, times six over one hundred, times one",
+     "expr": "36000 / 1.80 * 6/100 * 1.00"
+    },
+    {
+     "display": "= 20000 × 6/100 × 1.00",
+     "speak": "equals twenty thousand, times six over one hundred, times one",
+     "expr": "20000 * 6/100 * 1.00"
+    },
+    {
+     "display": "= 20000 × 0.06",
+     "speak": "equals twenty thousand times zero point zero six",
+     "expr": "20000 * 0.06"
+    },
+    {
+     "display": "= 12000",
+     "speak": "equals twelve thousand",
+     "expr": "12000"
+    }
+   ],
+   "first_wrong_step": 4,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where 20000 × 0.06 was worked out with a place-value slip."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the line before it.",
+     "speak": "Check each line against the line before it."
+    },
+    {
+     "display": "Shares are bought at the market price. The dividend is a per cent of the nominal value.",
+     "speak": "Shares are bought at the market price. The dividend is a per cent of the nominal value."
+    },
+    {
+     "display": "The right answer is ₦1200. Find where the working leaves it.",
+     "speak": "The right answer is one thousand, two hundred naira. Find where the working leaves it."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong: 20000 × 0.06 = 1200, not 12000.",
+     "speak": "Line four is wrong. Twenty thousand times zero point zero six is one thousand, two hundred, not twelve thousand."
+    },
+    {
+     "display": "Right total: ₦1200.",
+     "speak": "The right total is one thousand, two hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde invests ₦50000 in shares of nominal value ₦0.50 at a market price of ₦1.25 each. The dividend is 8%. Line 1 is the right set-up for the total dividend: money ÷ market price × rate × nominal value. Which line has the first error?",
+    "speak": "Tunde invests fifty thousand naira in shares of nominal value fifty kobo, at a market price of one naira, twenty five kobo each. The dividend is eight per cent. Line one is the right set up for the total dividend: the money divided by the market price, times the rate, times the nominal value. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "50000 ÷ 1.25 × 8/100 × 0.50",
+     "speak": "fifty thousand divided by one point two five, times eight over one hundred, times zero point five zero",
+     "expr": "50000 / 1.25 * 8/100 * 0.50"
+    },
+    {
+     "display": "= 50000 ÷ 0.50 × 8/100 × 0.50",
+     "speak": "equals fifty thousand divided by zero point five zero, times eight over one hundred, times zero point five zero",
+     "expr": "50000 / 0.50 * 8/100 * 0.50"
+    },
+    {
+     "display": "= 100000 × 0.04",
+     "speak": "equals one hundred thousand times zero point zero four",
+     "expr": "100000 * 0.04"
+    },
+    {
+     "display": "= 4000",
+     "speak": "equals four thousand",
+     "expr": "4000"
+    }
+   ],
+   "first_wrong_step": 2,
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the line where the shares were counted with the nominal value instead of the market price."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the line before it.",
+     "speak": "Check each line against the line before it."
+    },
+    {
+     "display": "Shares are bought at the market price. The dividend is a per cent of the nominal value.",
+     "speak": "Shares are bought at the market price. The dividend is a per cent of the nominal value."
+    },
+    {
+     "display": "The right answer is ₦1600. Find where the working leaves it.",
+     "speak": "The right answer is one thousand, six hundred naira. Find where the working leaves it."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: shares are bought at the market price, ₦1.25, not at the nominal value, ₦0.50.",
+     "speak": "Line two is wrong. Shares are bought at the market price, one naira, twenty five kobo, not at the nominal value, fifty kobo."
+    },
+    {
+     "display": "Right: 40000 × 0.04 = ₦1600.",
+     "speak": "The right total is forty thousand times four kobo, which is one thousand, six hundred naira."
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a pair of sandals costs ₦14000 before VAT. How many naira does it cost including VAT? Type the number.",
+    "speak": "At a V A T rate of seven point five per cent, a pair of sandals costs fourteen thousand naira before V A T. How many naira does it cost including V A T? Type the number."
+   },
+   "calculation": {
+    "expression": "b+b*r",
+    "quantities": {
+     "b": {
+      "value": "14000"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "15050"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Adds VAT at a given rate, typed, with no options to lean on."
+   },
+   "hints": [
+    {
+     "display": "VAT is a per cent of the price before VAT.",
+     "speak": "V A T is a per cent of the price before V A T."
+    },
+    {
+     "display": "Work out 14000 × 1.075.",
+     "speak": "Work out fourteen thousand times one point zero seven five."
+    },
+    {
+     "display": "7.5% of 14000 is 1050. Add it to 14000.",
+     "speak": "Seven point five per cent of fourteen thousand is one thousand and fifty. Add it to fourteen thousand."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "14000 × 1.075 = 15050, so it costs ₦15050.",
+     "speak": "Fourteen thousand times one point zero seven five is fifteen thousand and fifty. It costs fifteen thousand and fifty naira."
+    }
+   ]
+  },
+  {
+   "id": "q_r2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a VAT rate of 7.5%, a receipt shows a total of ₦6450 including VAT. How much of this total is VAT?",
+    "speak": "At a V A T rate of seven point five per cent, a receipt shows a total of six thousand, four hundred and fifty naira, including V A T. How much of this total is V A T?"
+   },
+   "calculation": {
+    "expression": "t-t/(1+r)",
+    "quantities": {
+     "t": {
+      "value": "6450"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "450"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦450",
+     "speak": "four hundred and fifty naira",
+     "correct": true,
+     "value": "450"
+    },
+    {
+     "id": "o2",
+     "display": "₦483.75",
+     "speak": "four hundred and eighty three naira, seventy five kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 7.5% of the total, the wrong base."
+     ],
+     "value": "483.75",
+     "error_expression": "t*r"
+    },
+    {
+     "id": "o3",
+     "display": "₦6000",
+     "speak": "six thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the price before VAT and gave that as the VAT."
+     ],
+     "value": "6000",
+     "error_expression": "t/(1+r)"
+    },
+    {
+     "id": "o4",
+     "display": "₦6933.75",
+     "speak": "six thousand, nine hundred and thirty three naira, seventy five kobo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 7.5% to the total again."
+     ],
+     "value": "6933.75",
+     "error_expression": "t+t*r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds the VAT part of a VAT-inclusive total."
+   },
+   "hints": [
+    {
+     "display": "First find the price before VAT.",
+     "speak": "First find the price before V A T."
+    },
+    {
+     "display": "Price before VAT = 6450 ÷ 1.075.",
+     "speak": "The price before V A T is six thousand, four hundred and fifty divided by one point zero seven five."
+    },
+    {
+     "display": "VAT = total − price before VAT.",
+     "speak": "The V A T is the total minus the price before V A T."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6450 ÷ 1.075 = 6000",
+     "speak": "Six thousand, four hundred and fifty divided by one point zero seven five is six thousand."
+    },
+    {
+     "display": "VAT = 6450 − 6000 = ₦450 (and 7.5% of 6000 is 450 ✓)",
+     "speak": "The V A T is six thousand, four hundred and fifty minus six thousand, which is four hundred and fifty naira. Seven point five per cent of six thousand is four hundred and fifty, so it checks."
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A printer quotes ₦150000 for school brochures, plus VAT at 7.5%. The school pays half of the full bill now. How much does it pay now?",
+    "speak": "A printer quotes one hundred and fifty thousand naira for school brochures, plus V A T at seven point five per cent. The school pays half of the full bill now. How much does it pay now?"
+   },
+   "calculation": {
+    "expression": "b*(1+r)/2",
+    "quantities": {
+     "b": {
+      "value": "150000"
+     },
+     "r": {
+      "value": "7.5",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "80625"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦80625",
+     "speak": "eighty thousand, six hundred and twenty five naira",
+     "correct": true,
+     "value": "80625"
+    },
+    {
+     "id": "o2",
+     "display": "₦75000",
+     "speak": "seventy five thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: halved the price before VAT and left VAT out."
+     ],
+     "value": "75000",
+     "error_expression": "b/2"
+    },
+    {
+     "id": "o3",
+     "display": "₦86250",
+     "speak": "eighty six thousand, two hundred and fifty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: halved the price but added all of the VAT."
+     ],
+     "value": "86250",
+     "error_expression": "b/2+b*r"
+    },
+    {
+     "id": "o4",
+     "display": "₦161250",
+     "speak": "one hundred and sixty one thousand, two hundred and fifty naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the full bill and did not halve it."
+     ],
+     "value": "161250",
+     "error_expression": "b*(1+r)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Uses VAT inside a new task: part payment of a bill."
+   },
+   "hints": [
+    {
+     "display": "Find the full bill first, including VAT.",
+     "speak": "Find the full bill first, including V A T."
+    },
+    {
+     "display": "Full bill = 150000 × 1.075.",
+     "speak": "The full bill is one hundred and fifty thousand times one point zero seven five."
+    },
+    {
+     "display": "Then take half of the full bill.",
+     "speak": "Then take half of the full bill."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Full bill = 150000 × 1.075 = ₦161250",
+     "speak": "The full bill is one hundred and sixty one thousand, two hundred and fifty naira."
+    },
+    {
+     "display": "Half = 161250 ÷ 2 = ₦80625",
+     "speak": "Half of it is eighty thousand, six hundred and twenty five naira."
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Amaka's shares have a nominal value of ₦1.00 each. The dividend is 6%. Amaka receives a total dividend of ₦2400. How many shares does Amaka hold? Type the number.",
+    "speak": "Amaka's shares have a nominal value of one naira each. The dividend is six per cent. Amaka receives a total dividend of two thousand, four hundred naira. How many shares does Amaka hold? Type the number."
+   },
+   "calculation": {
+    "expression": "d/(r*v)",
+    "quantities": {
+     "d": {
+      "value": "2400"
+     },
+     "v": {
+      "value": "1.00"
+     },
+     "r": {
+      "value": "6",
+      "unit": "%"
+     }
+    }
+   },
+   "answer": {
+    "value": "40000"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Works backwards from a total dividend to the number of shares."
+   },
+   "hints": [
+    {
+     "display": "The dividend on one share is a per cent of the nominal value.",
+     "speak": "The dividend on one share is a per cent of the nominal value."
+    },
+    {
+     "display": "One share earns 6% of ₦1.00, which is ₦0.06.",
+     "speak": "One share earns six per cent of one naira, which is six kobo."
+    },
+    {
+     "display": "Number of shares = 2400 ÷ 0.06.",
+     "speak": "The number of shares is two thousand, four hundred divided by zero point zero six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Dividend per share = 6% of ₦1.00 = ₦0.06",
+     "speak": "The dividend per share is six kobo."
+    },
+    {
+     "display": "Shares = 2400 ÷ 0.06 = 40000",
+     "speak": "Two thousand, four hundred divided by zero point zero six is forty thousand shares."
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Price including VAT",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Price before VAT",
+   "stage": 6,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Total dividend",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_numbers_vat",
+   "representation": "numbers_first",
+   "targets_scene": "sc_vat_base",
+   "scene": {
+    "id": "sc_rp_numbers_vat",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "7.5% of ₦100 is ₦7.50. Of ₦1000 it is ₦75. Of ₦8000 it is ₦600. The VAT grows with the price before VAT.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start with small prices. Seven point five per cent of one hundred naira is seven naira, fifty kobo."
+     },
+     {
+      "id": "s2",
+      "speak": "Seven point five per cent of one thousand naira is seventy five naira. Of eight thousand naira, it is six hundred naira."
+     },
+     {
+      "id": "s3",
+      "speak": "Each time, the V A T is worked out from the price before V A T. The total is never the base."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "price",
+        "label": "Price before VAT"
+       },
+       {
+        "id": "vat",
+        "label": "VAT at 7.5%"
+       }
+      ],
+      "rows": [
+       {
+        "id": "a1",
+        "cells": [
+         "₦100",
+         "₦7.50"
+        ]
+       },
+       {
+        "id": "a2",
+        "cells": [
+         "₦1000",
+         "₦75"
+        ]
+       },
+       {
+        "id": "a3",
+        "cells": [
+         "₦8000",
+         "₦600"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "a1",
+      "on_word": "hundred"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "a2",
+      "on_word": "thousand"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "a3",
+      "on_word": "eight"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "price",
+      "on_word": "base"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_line_total",
+   "representation": "number_line",
+   "targets_scene": "sc_vat_total",
+   "scene": {
+    "id": "sc_rp_line_total",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "On a line from ₦0, ₦8000 sits at 100% and ₦8600 at 107.5%. The VAT is the short piece between them.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Draw a line that starts at zero naira. Mark eight thousand naira. That is the price before V A T, one hundred per cent."
+     },
+     {
+      "id": "s2",
+      "speak": "Go a little further, to eight thousand, six hundred naira. That point is one hundred and seven point five per cent."
+     },
+     {
+      "id": "s3",
+      "speak": "The short piece between them is the V A T, six hundred naira. The total is the whole length, one point zero seven five times the price."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       0,
+       9000
+      ],
+      "elements": [
+       {
+        "id": "p0",
+        "kind": "point",
+        "at": 0,
+        "label": "₦0 = 0%"
+       },
+       {
+        "id": "p1",
+        "kind": "point",
+        "at": 8000,
+        "label": "₦8000 = 100%"
+       },
+       {
+        "id": "p2",
+        "kind": "point",
+        "at": 8600,
+        "label": "₦8600 = 107.5%"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "p0",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "p1",
+      "on_word": "Mark"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "p2",
+      "on_word": "further"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "pulse",
+      "target": "p2",
+      "on_word": "whole"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sub_reverse",
+   "representation": "substitution_test",
+   "targets_scene": "sc_vat_reverse",
+   "scene": {
+    "id": "sc_rp_sub_reverse",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Test ₦7955: add 7.5% and you get about ₦8551.63, too small. Test ₦8000: add 7.5% and you get ₦8600 exactly.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Test each possible price by adding the V A T back on. Start with seven thousand, nine hundred and fifty five naira, the answer from the wrong base."
+     },
+     {
+      "id": "s2",
+      "speak": "Times one point zero seven five, it gives about eight thousand, five hundred and fifty two naira. That is not the total, so it is wrong."
+     },
+     {
+      "id": "s3",
+      "speak": "Now test eight thousand naira. Times one point zero seven five, it gives eight thousand, six hundred naira exactly. It checks."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "u1",
+        "display": "7955 × 1.075 ≈ 8551.63 ✗",
+        "note": "not ₦8600"
+       },
+       {
+        "id": "u2",
+        "display": "8000 × 1.075 = 8600 ✓"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "u1",
+      "on_word": "gives"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "strike",
+      "target": "u1",
+      "on_word": "wrong"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "u2",
+      "on_word": "exactly"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_unitary_reverse",
+   "representation": "numbers_first",
+   "targets_scene": "sc_vat_reverse",
+   "scene": {
+    "id": "sc_rp_unitary_reverse",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "₦8600 is 107.5% of the price. 1% is 8600 ÷ 107.5 = ₦80. So 100% is ₦8000.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Use the one unit method from the warm-up. Eight thousand, six hundred naira is one hundred and seven point five per cent of the price."
+     },
+     {
+      "id": "s2",
+      "speak": "So one per cent is eight thousand, six hundred divided by one hundred and seven point five, which is eighty naira."
+     },
+     {
+      "id": "s3",
+      "speak": "The price before V A T is one hundred per cent: one hundred times eighty naira, which is eight thousand naira."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "m1",
+        "display": "107.5% → ₦8600"
+       },
+       {
+        "id": "m2",
+        "display": "1% → 8600 ÷ 107.5 = ₦80"
+       },
+       {
+        "id": "m3",
+        "display": "100% → 100 × 80 = ₦8000"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "m1",
+      "on_word": "price"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "m2",
+      "on_word": "eighty"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "m3",
+      "on_word": "hundred"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_card_bonus",
+   "representation": "concrete_case",
+   "targets_scene": "sc_share_parts",
+   "scene": {
+    "id": "sc_rp_card_bonus",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "A ₦1000 recharge card loads ₦1000, whether you paid ₦950 or ₦1100. The printed value is like a nominal value.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Think of a one thousand naira recharge card. One seller sells it for nine hundred and fifty naira. Another sells it for one thousand, one hundred naira."
+     },
+     {
+      "id": "s2",
+      "speak": "Either way, the card loads one thousand naira. A ten per cent bonus on the card is one hundred naira, whatever you paid."
+     },
+     {
+      "id": "s3",
+      "speak": "The printed value is like the nominal value of a share. What you paid is like the market price."
+     }
+    ],
+    "visual": {
+     "template": "comparison_pair",
+     "params": {
+      "left": "Paid ₦950 or ₦1100",
+      "operation": "the card still loads",
+      "right": "₦1000 (printed value)",
+      "reveal": "10% bonus = ₦100 either way"
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "left",
+      "on_word": "seller"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "right",
+      "on_word": "loads"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "reveal",
+      "on_word": "bonus"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "pulse",
+      "target": "right",
+      "on_word": "printed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_numbers_count",
+   "representation": "numbers_first",
+   "targets_scene": "sc_share_count",
+   "scene": {
+    "id": "sc_rp_numbers_count",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "At ₦1.50 a share: ₦3 buys 2 shares, ₦15 buys 10, ₦15000 buys 10000. Each time, divide by ₦1.50.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start small. At one naira, fifty kobo a share, three naira buys two shares."
+     },
+     {
+      "id": "s2",
+      "speak": "Fifteen naira buys ten shares. Fifteen thousand naira buys ten thousand shares."
+     },
+     {
+      "id": "s3",
+      "speak": "Each time, the money is divided by the market price. Multiplying would give a number of naira, not a number of shares."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "money",
+        "label": "Money"
+       },
+       {
+        "id": "shares",
+        "label": "Shares at ₦1.50"
+       }
+      ],
+      "rows": [
+       {
+        "id": "b1",
+        "cells": [
+         "₦3",
+         "2"
+        ]
+       },
+       {
+        "id": "b2",
+        "cells": [
+         "₦15",
+         "10"
+        ]
+       },
+       {
+        "id": "b3",
+        "cells": [
+         "₦15000",
+         "10000"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "b1",
+      "on_word": "three"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "b2",
+      "on_word": "Fifteen"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "b3",
+      "on_word": "thousand"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "money",
+      "on_word": "divided"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_numbers_dividend",
+   "representation": "numbers_first",
+   "targets_scene": "sc_dividend",
+   "scene": {
+    "id": "sc_rp_numbers_dividend",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "One share earns 8% of ₦1.00, which is 8 kobo. 100 shares earn ₦8. 10000 shares earn ₦800.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start with one share. It earns eight per cent of its nominal value, one naira. That is eight kobo."
+     },
+     {
+      "id": "s2",
+      "speak": "One hundred shares earn one hundred times eight kobo, which is eight naira."
+     },
+     {
+      "id": "s3",
+      "speak": "Ten thousand shares earn one hundred times as much again, which is eight hundred naira."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "count",
+        "label": "Shares"
+       },
+       {
+        "id": "div",
+        "label": "Dividend at 8% of ₦1.00"
+       }
+      ],
+      "rows": [
+       {
+        "id": "e1",
+        "cells": [
+         "1",
+         "₦0.08"
+        ]
+       },
+       {
+        "id": "e2",
+        "cells": [
+         "100",
+         "₦8"
+        ]
+       },
+       {
+        "id": "e3",
+        "cells": [
+         "10000",
+         "₦800"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "e1",
+      "on_word": "one"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "e2",
+      "on_word": "hundred"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "e3",
+      "on_word": "Ten"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_walk_dividend",
+   "representation": "symbolic_walkthrough",
+   "targets_scene": "sc_dividend",
+   "scene": {
+    "id": "sc_rp_walk_dividend",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Total dividend = shares × rate × nominal value = 10000 × 8/100 × 1.00 = ₦800. Not 8% of the ₦15000 paid.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Write the rule in one line. Total dividend equals number of shares, times the rate, times the nominal value."
+     },
+     {
+      "id": "s2",
+      "speak": "Put in the numbers: ten thousand, times eight over one hundred, times one naira. That is eight hundred naira."
+     },
+     {
+      "id": "s3",
+      "speak": "Taking eight per cent of the fifteen thousand naira paid gives one thousand, two hundred naira. That uses the market price as the base, so it is wrong."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "g1",
+        "display": "Total dividend = shares × rate × nominal value"
+       },
+       {
+        "id": "g2",
+        "display": "= 10000 × 8/100 × 1.00 = ₦800 ✓"
+       },
+       {
+        "id": "g3",
+        "display": "8% of ₦15000 = ₦1200 ✗",
+        "note": "uses the market price"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "g1",
+      "on_word": "rule"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "g2",
+      "on_word": "Put"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "g3",
+      "on_word": "paid"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "strike",
+      "target": "g3",
+      "on_word": "wrong"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sub_worked",
+   "representation": "substitution_test",
+   "targets_scene": "sc_worked_vat",
+   "scene": {
+    "id": "sc_rp_sub_worked",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Check the worked example: ₦80000 × 1.075 = ₦86000, the price on the tag.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Check the worked example another way. Put the answer back in and add the V A T."
+     },
+     {
+      "id": "s2",
+      "speak": "Eighty thousand naira times one point zero seven five is eighty six thousand naira. That is the price on the tag, so the answer checks."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "h1",
+        "display": "80000 × 1.075 = 86000 ✓"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "h1",
+      "on_word": "times"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.percent_of_wrong_base",
+   "description": "Takes the percentage of the wrong amount: VAT of the VAT-inclusive total, or a dividend on the market price or on the money invested instead of the nominal value.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG (the CDG lists no misconception for this KC)"
+  },
+  {
+   "id": "misc.percent_decimal_slip",
+   "description": "Writes 7.5% as 0.75 or 0.0075, or works out 10% of ₦0.50 as 0.5 instead of 0.05, a place-value slip with percentages of small amounts.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG"
+  },
+  {
+   "id": "misc.shares_count_by_multiplying",
+   "description": "Multiplies the money by the market price (or divides by the nominal value) to count shares.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-18"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, speak text, exact re-derivation of every key, distractor, error expression and step (sympy)",
+    "result": "pass",
+    "date": "2026-12-18"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-18"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-18"
+   }
+  ],
+  "outstanding_issues": [
+   "VAT rate: every VAT item gives its rate (7.5%) in the question, and no text says 7.5% is the current Nigerian rate. The de-anchor says rates are set by law and can change. A human should confirm the current Nigerian VAT rate and decide whether the items keep 7.5% as their given rate.",
+   "Syllabus alignment is provisional (internal CDG and exam-frequency count only). The CDG coverage line marks 'Shares & VAT' as JAMB only, so exams lists JAMB; the frequency sample found 0 items for this KC in JAMB or WAEC. The official syllabus documents were not read. A human should confirm, including whether WAEC should be added.",
+   "Scope, recorded under guideline section 24 (not dropped silently): yield (dividend as a per cent of the money invested), selling shares at a gain or loss, brokerage, stamp duty and tax on dividends, 'stock' wording such as '₦100 stock at ₦95', VAT-exempt goods, and rounding VAT to the kobo are not taught here. Proposed: a second lesson for this KC on yield and selling shares (or a CDG split).",
+   "Misconceptions: the CDG lists none for this KC. All three are authoring candidates and need human review.",
+   "Contract gap: flow.prereq_detour holds one detour only. It points to kc.percentage_concept (q_p1). A wrong q_p2 should detour to kc.ratio_proportion_rate; the app needs a per-probe detour field for this.",
+   "Money is printed without a thousands comma (₦215000, ₦49718.75) because the validator matches each quantity and option value in the text exactly as written. Exam papers usually print ₦215,000.",
+   "Contract gap: the units list has no naira or kobo, so money uses unitless quantities with ₦ in the display only. Counts of shares and litres are unitless too.",
+   "Contract gap: the maths parser cannot read % or ₦, so slot D working lines are pure numbers. Each stem states that line 1 is the right set-up (money ÷ market price × rate × nominal value); the validator compares every line with line 1. This shows learners the correct formula in line 1, so slot D tests spotting a base or place-value error in the working, not choosing the formula.",
+   "step_error_spotting has no 'No line is wrong' option; every slot D item has exactly one wrong line.",
+   "Some error_expressions stand for a slip, not a formula a learner writes, for example b+b*r/10 for 'wrote 7.5% as 0.0075' and m/p*r*v*10 for 'read ₦0.09 as ₦0.90'. The numbers are right; a reviewer should read the hypotheses.",
+   "q_r1 and q_r4 are typed numeric_answer items (exact, input_tolerance 0). The app must accept 15050 and 15050.00 as the same answer.",
+   "q_f1 uses expression_equivalence for plain arithmetic (variables ['x'] is unused); its options are numbers without the ₦ sign because the display must parse as the expression. The stem says the answer is in naira.",
+   "rp_sub_reverse shows 7955 × 1.075 ≈ 8551.63 (exact value 8551.625) and speaks it as 'about eight thousand, five hundred and fifty two naira'. A human may prefer a different rounding in speech.",
+   "Facts to confirm: nominal value is also called face value or par value; shares are traded on the stock exchange in Lagos; dividends are declared as a per cent of the nominal value (exam convention). The recharge-card picture in rp_card_bonus (printed value versus price paid) is an analogy for nominal value versus market price and needs a human read.",
+   "Contexts and prices are illustrative, not current market prices (standing fan, school bag, cement, gas cooker, groundnut oil, share prices between ₦0.75 and ₦3.20).",
+   "No dependency_application retention item: no KC lists kc.shares_and_vat as a prerequisite.",
+   "Hook: the prediction is logged as productive_challenge and not scored; it is resolved in sc_vat_base, the scene straight after the anchor.",
+   "The lesson has 15 main scenes (two worked examples, one for VAT and one for shares), one above the guideline range of 10 to 14, because the KC joins two topics.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS. Speech uses 'V A T' spelled out; the TTS lexicon should confirm this.",
+   "Diagram templates (comparison_pair, symbolic_steps, number_line, table, text_card) must be implemented and reviewed in the app."
+  ]
+ }
+}

@@ -1,0 +1,4442 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Equations involving indices",
+  "lesson_id": "lesson.equations_in_indices",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.equations_in_indices",
+  "prerequisite_kcs": [
+    "kc.indices_laws",
+    "kc.linear_equations_one_var"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 KC record kc.equations_in_indices (task model tm.solve_index_equation, method method.common_base_equating)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 3 primary + 1 secondary of 176 items; WAEC: 0 of 32 sub-part items counted)"
+    ],
+    "note": "CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain why, when two powers of the same base (positive, not 1) are equal, their indices are equal, and why the bases must first be made the same.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Solve equations with one base and a number, such as 2ˣ⁺³ = 64 or 5ˣ⁻² = 1, by writing the number as a power of the base.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Solve equations that need the bases changed to one base, or an index law used first, and check the answer by substitution.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in a written solution of an equation in indices.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_equal_index"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Rewrite, then compare",
+        "scene_ids": [
+          "sc_rewrite",
+          "sc_deanchor",
+          "sc_linear_index",
+          "sc_common_base"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Laws first, and an example",
+        "scene_ids": [
+          "sc_laws_first",
+          "sc_zero_case",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 3,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.indices_laws",
+      "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect should detour to kc.linear_equations_one_var; the contract holds one detour, see qa.outstanding_issues)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Quick warm-up: one index law and one equation.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. One uses a law of indices, and one is an equation. They show me where to begin."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "One index law and one equation."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: if 2ˣ = 32, is x equal to 5, 16 or 30?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a quick guess. Two to the power x equals thirty two. Is x five, sixteen, or thirty?"
+        },
+        {
+          "id": "s2",
+          "speak": "Make your guess now. We will find out in the next pages."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Predict",
+          "lines": [
+            "2ˣ = 32",
+            "x = 5    x = 16    x = 30"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "guess"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "five"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "line2",
+          "on_word": "guess"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "If 2ˣ = 32, is x equal to 5, 16 or 30?",
+          "speak": "If two to the power x equals thirty two, is x five, sixteen, or thirty?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Ada's notice doubles each round: 2, 4, 8, 16, 32, 64 people. In which round do 64 people get it?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Ada sends a school notice on WhatsApp. In round one, two people get it. Each round, the number of new people doubles."
+        },
+        {
+          "id": "s2",
+          "speak": "So the rounds give two, four, eight, sixteen, thirty two, then sixty four people."
+        },
+        {
+          "id": "s3",
+          "speak": "In which round do sixty four people get it? Count the doublings: round six. Each number appears in only one round."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "round",
+              "label": "Round"
+            },
+            {
+              "id": "power",
+              "label": "As a power"
+            },
+            {
+              "id": "people",
+              "label": "People"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "1",
+                "2¹",
+                "2"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "2",
+                "2²",
+                "4"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "3",
+                "2³",
+                "8"
+              ]
+            },
+            {
+              "id": "r4",
+              "cells": [
+                "4",
+                "2⁴",
+                "16"
+              ]
+            },
+            {
+              "id": "r5",
+              "cells": [
+                "5",
+                "2⁵",
+                "32"
+              ]
+            },
+            {
+              "id": "r6",
+              "cells": [
+                "6",
+                "2⁶",
+                "64"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r1",
+          "on_word": "two"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "eight"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r6",
+          "on_word": "sixty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r6",
+          "on_word": "six"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "round",
+          "on_word": "only"
+        }
+      ]
+    },
+    {
+      "id": "sc_equal_index",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Each power of 2 is a different number. So if 2ˣ = 2⁶, then x = 6. And 2ˣ = 32 = 2⁵ gives x = 5.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at the powers of two. Each one is a different number. No number appears twice."
+        },
+        {
+          "id": "s2",
+          "speak": "So if two to the power x equals two to the power six, x must be six. Same base, same value, so the indices are equal."
+        },
+        {
+          "id": "s3",
+          "speak": "Now the guess. Thirty two is two to the power five, so x is five. Not sixteen, and not thirty."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "e0",
+              "display": "2ˣ = 2⁶",
+              "note": "same base on both sides"
+            },
+            {
+              "id": "e1",
+              "display": "x = 6",
+              "note": "so the indices are equal"
+            },
+            {
+              "id": "e2",
+              "display": "2ˣ = 32 = 2⁵",
+              "note": "the guess"
+            },
+            {
+              "id": "e3",
+              "display": "x = 5",
+              "note": "not 16, not 30"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "e0",
+          "on_word": "different"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "e1",
+          "on_word": "six"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "e0",
+          "on_word": "indices"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "e2",
+          "on_word": "Thirty"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "e3",
+          "on_word": "sixteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_rewrite",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "First write the number as a power of the base. 81 = 3⁴, so 3ˣ = 81 gives x = 4.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To use the rule, both sides need the same base. So first, write the number as a power of the base."
+        },
+        {
+          "id": "s2",
+          "speak": "Three to the power x equals eighty one. Three times three times three times three is eighty one. So eighty one is three to the power four."
+        },
+        {
+          "id": "s3",
+          "speak": "Now both sides have base three, so x is four. Do not set x equal to eighty one itself."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "3ˣ = 81"
+            },
+            {
+              "id": "w1",
+              "display": "3 × 3 × 3 × 3 = 81",
+              "note": "four 3s"
+            },
+            {
+              "id": "w2",
+              "display": "3ˣ = 3⁴"
+            },
+            {
+              "id": "w3",
+              "display": "x = 4",
+              "note": "not x = 81"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "number"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "eighty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "four"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "itself"
+        }
+      ],
+      "question_ids": [
+        "q_k1"
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Rounds are whole numbers, but x need not be. The rule needs one base, positive and not 1: 1³ = 1⁷.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The message picture only has whole rounds. In other equations, x can be a fraction or a negative number. You will meet those in a later lesson."
+        },
+        {
+          "id": "s2",
+          "speak": "The rule also needs one base on both sides, and that base must be positive and not one. One to the power three and one to the power seven are both one, but three is not seven."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the picture."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the message picture stops",
+          "lines": [
+            "Rounds are whole numbers; x need not be",
+            "One base on both sides",
+            "The base must be positive and not 1",
+            "1³ = 1⁷ = 1, but 3 ≠ 7"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "whole"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "base"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "positive"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "seven"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "line2",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_linear_index",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "The index can be an expression. 2ˣ⁺¹ = 32 = 2⁵, so x + 1 = 5 and x = 4.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The index can be an expression, such as x plus one. Two to the power x plus one equals thirty two."
+        },
+        {
+          "id": "s2",
+          "speak": "Thirty two is two to the power five. The bases match, so the indices are equal: x plus one equals five."
+        },
+        {
+          "id": "s3",
+          "speak": "That is a linear equation, like the one in the warm-up. Take away one: x equals four."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "l0",
+              "display": "2ˣ⁺¹ = 32"
+            },
+            {
+              "id": "l1",
+              "display": "2ˣ⁺¹ = 2⁵",
+              "note": "32 = 2⁵"
+            },
+            {
+              "id": "l2",
+              "display": "x + 1 = 5",
+              "note": "indices equal"
+            },
+            {
+              "id": "l3",
+              "display": "x = 4"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "l0",
+          "on_word": "expression"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "l1",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "l2",
+          "on_word": "equal"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "l3",
+          "on_word": "four"
+        }
+      ]
+    },
+    {
+      "id": "sc_common_base",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Different bases: write both as powers of 2. 4ˣ = 8ˣ⁻¹ becomes 2²ˣ = 2³ˣ⁻³, so x = 3.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes the bases are different. Four to the power x equals eight to the power x minus one."
+        },
+        {
+          "id": "s2",
+          "speak": "Four is two to the power two, and eight is two to the power three. So both sides can use base two."
+        },
+        {
+          "id": "s3",
+          "speak": "Multiply each whole index. Four to the power x is two to the power two x. Eight to the power x minus one is two to the power three x minus three."
+        },
+        {
+          "id": "s4",
+          "speak": "Now two x equals three x minus three, so x is three. Check: four cubed and eight squared are both sixty four."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "m0",
+              "display": "4ˣ = 8ˣ⁻¹"
+            },
+            {
+              "id": "m1",
+              "display": "(2²)ˣ = (2³)ˣ⁻¹",
+              "note": "4 = 2², 8 = 2³"
+            },
+            {
+              "id": "m2",
+              "display": "2²ˣ = 2³ˣ⁻³",
+              "note": "3(x − 1) = 3x − 3"
+            },
+            {
+              "id": "m3",
+              "display": "2x = 3x − 3"
+            },
+            {
+              "id": "m4",
+              "display": "x = 3"
+            },
+            {
+              "id": "m5",
+              "display": "Check: 4³ = 64 = 8² ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "m0",
+          "on_word": "different"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "m1",
+          "on_word": "base"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "m2",
+          "on_word": "whole"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "m3",
+          "on_word": "equals"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "m4",
+          "on_word": "three"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "m5",
+          "on_word": "Check"
+        }
+      ],
+      "question_ids": [
+        "q_k2"
+      ]
+    },
+    {
+      "id": "sc_laws_first",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Use an index law first. 2ˣ × 2³ = 128 becomes 2ˣ⁺³ = 2⁷, so x = 4.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes one side has two powers. Two to the power x, times two to the power three, equals one hundred and twenty eight."
+        },
+        {
+          "id": "s2",
+          "speak": "Use the product law first: add the indices. The left side becomes two to the power x plus three."
+        },
+        {
+          "id": "s3",
+          "speak": "One hundred and twenty eight is two to the power seven. So x plus three equals seven, and x is four."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "2ˣ × 2³ = 128"
+            },
+            {
+              "id": "f1",
+              "display": "2ˣ⁺³ = 128",
+              "note": "product law: add the indices"
+            },
+            {
+              "id": "f2",
+              "display": "2ˣ⁺³ = 2⁷",
+              "note": "128 = 2⁷"
+            },
+            {
+              "id": "f3",
+              "display": "x + 3 = 7"
+            },
+            {
+              "id": "f4",
+              "display": "x = 4"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f0",
+          "on_word": "two"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f1",
+          "on_word": "product"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "f2",
+          "on_word": "seven"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "f3",
+          "on_word": "plus"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "f4",
+          "on_word": "four"
+        }
+      ]
+    },
+    {
+      "id": "sc_zero_case",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "If a power equals 1, its index is 0. 5ˣ⁻² = 1 = 5⁰, so x − 2 = 0 and x = 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "What if a power equals one? Five to the power x minus two equals one."
+        },
+        {
+          "id": "s2",
+          "speak": "Recall that any base that is not zero, to the power zero, is one. So write one as five to the power zero."
+        },
+        {
+          "id": "s3",
+          "speak": "Now x minus two equals zero, so x is two. Do not write one as five to the power one."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "z0",
+              "display": "5ˣ⁻² = 1"
+            },
+            {
+              "id": "z1",
+              "display": "5ˣ⁻² = 5⁰",
+              "note": "1 = 5⁰"
+            },
+            {
+              "id": "z2",
+              "display": "x − 2 = 0"
+            },
+            {
+              "id": "z3",
+              "display": "x = 2",
+              "note": "not 5¹"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "z0",
+          "on_word": "one"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "z1",
+          "on_word": "zero"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "z2",
+          "on_word": "minus"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "z3",
+          "on_word": "two"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "9ˣ⁺¹ = 27ˣ → 3²ˣ⁺² = 3³ˣ → 2x + 2 = 3x → x = 2. Check: 729 = 729.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us solve nine to the power x plus one equals twenty seven to the power x, step by step."
+        },
+        {
+          "id": "s2",
+          "speak": "Nine is three to the power two, and twenty seven is three to the power three. Multiply each whole index. We get three to the power two x plus two, equals three to the power three x."
+        },
+        {
+          "id": "s3",
+          "speak": "The bases match, so two x plus two equals three x. This is a linear equation, as in the warm-up. Take away two x: x equals two."
+        },
+        {
+          "id": "s4",
+          "speak": "Check. Nine to the power three is seven hundred and twenty nine. Twenty seven to the power two is also seven hundred and twenty nine."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "9ˣ⁺¹ = 27ˣ"
+            },
+            {
+              "id": "k1",
+              "display": "(3²)ˣ⁺¹ = (3³)ˣ",
+              "note": "9 = 3², 27 = 3³"
+            },
+            {
+              "id": "k2",
+              "display": "3²ˣ⁺² = 3³ˣ",
+              "note": "multiply each whole index"
+            },
+            {
+              "id": "k3",
+              "display": "2x + 2 = 3x",
+              "note": "indices equal"
+            },
+            {
+              "id": "k4",
+              "display": "x = 2"
+            },
+            {
+              "id": "k5",
+              "display": "Check: 9³ = 729 = 27² ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "Nine"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "whole"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "match"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "k4",
+          "on_word": "two"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "k5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. The first steps are done. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "The indices are already set equal, so the last step is a linear equation."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "d0",
+              "display": "3²ˣ⁻¹ = 243"
+            },
+            {
+              "id": "d1",
+              "display": "3²ˣ⁻¹ = 3⁵"
+            },
+            {
+              "id": "d2",
+              "display": "2x − 1 = 5"
+            },
+            {
+              "id": "d3",
+              "display": "x = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "d2",
+          "on_word": "steps"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "d3",
+          "on_word": "choose"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Three questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Three questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Three"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Same base on both sides. Then set the indices equal. Solve the linear equation. Check by substitution.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: make the bases the same on both sides. Write numbers as powers, and use a law if one side has two powers."
+        },
+        {
+          "id": "s2",
+          "speak": "Two: set the indices equal. Three: solve the linear equation. Four: check your answer in the first line."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "1. Same base on both sides",
+            "2. Set the indices equal",
+            "3. Solve the linear equation",
+            "4. Check in the first line"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write as a single power: 2⁴ × 2³",
+        "speak": "Write as a single power: two to the power four, times two to the power three."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2⁴ × 2³",
+        "expression": "2**4*2**3"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2⁷",
+          "speak": "two to the power seven",
+          "correct": true,
+          "expression": "2**7"
+        },
+        {
+          "id": "o2",
+          "display": "2¹²",
+          "speak": "two to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices (4 × 3 = 12) instead of adding them."
+          ],
+          "expression": "2**12"
+        },
+        {
+          "id": "o3",
+          "display": "4⁷",
+          "speak": "four to the power seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the bases (2 × 2 = 4) as well as adding the indices."
+          ],
+          "expression": "4**7"
+        },
+        {
+          "id": "o4",
+          "display": "4¹²",
+          "speak": "four to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied both the bases and the indices."
+          ],
+          "expression": "4**12"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the product law of indices with one base (kc.indices_laws)."
+      },
+      "hints": [
+        {
+          "display": "Are the bases the same?",
+          "speak": "Are the bases the same?"
+        },
+        {
+          "display": "Multiplying powers with the same base: add the indices.",
+          "speak": "Multiplying powers with the same base: add the indices."
+        },
+        {
+          "display": "4 + 3 = 7. The base stays 2.",
+          "speak": "Four plus three is seven. The base stays two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base, multiplying: add the indices.",
+          "speak": "Not quite. Same base, multiplying: add the indices."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2⁴ × 2³ = 2⁴⁺³",
+          "speak": "Two to the power four, times two to the power three: the base is the same, so add the indices."
+        },
+        {
+          "display": "= 2⁷",
+          "speak": "Four plus three is seven. The answer is two to the power seven."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 3x − 4 = 11.",
+        "speak": "Solve three x minus four equals eleven."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "3x − 4 = 11",
+          "lhs": "3*x-4",
+          "rhs": "11"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "5"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 7/3",
+          "speak": "x equals seven thirds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 4 across without changing its sign (3x = 11 − 4)."
+          ],
+          "solutions": [
+            {
+              "x": "7/3"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at 3x = 15 and did not divide by 3."
+          ],
+          "solutions": [
+            {
+              "x": "15"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 12",
+          "speak": "x equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 3 away from 15 instead of dividing by 3."
+          ],
+          "solutions": [
+            {
+              "x": "12"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation (kc.linear_equations_one_var)."
+      },
+      "hints": [
+        {
+          "display": "Remove the − 4 first.",
+          "speak": "Remove the minus four first."
+        },
+        {
+          "display": "Add 4 to both sides.",
+          "speak": "Add four to both sides."
+        },
+        {
+          "display": "3x = 15. Now divide both sides by 3.",
+          "speak": "Three x equals fifteen. Now divide both sides by three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Undo the − 4 first, then the × 3.",
+          "speak": "Not quite. Undo the minus four first, then the times three."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3x − 4 = 11",
+          "speak": "Three x minus four equals eleven."
+        },
+        {
+          "display": "3x = 15",
+          "speak": "Add four to both sides: three x equals fifteen."
+        },
+        {
+          "display": "x = 5",
+          "speak": "Divide both sides by three: x equals five."
+        }
+      ]
+    },
+    {
+      "id": "q_k1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Write 81 as a power of 3.",
+        "speak": "Write eighty one as a power of three."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "81",
+        "expression": "81"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3⁴",
+          "speak": "three to the power four",
+          "correct": true,
+          "expression": "3**4"
+        },
+        {
+          "id": "o2",
+          "display": "3³",
+          "speak": "three to the power three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped one multiplication early (3³ = 27)."
+          ],
+          "expression": "3**3"
+        },
+        {
+          "id": "o3",
+          "display": "3⁵",
+          "speak": "three to the power five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted the numbers 3, 9, 27, 81 and the start, instead of the 3s multiplied."
+          ],
+          "expression": "3**5"
+        },
+        {
+          "id": "o4",
+          "display": "4³",
+          "speak": "four to the power three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the base and the index."
+          ],
+          "expression": "4**3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a whole number as a power of a given base."
+      },
+      "hints": [
+        {
+          "display": "How many 3s multiply to give 81?",
+          "speak": "How many threes multiply to give eighty one?"
+        },
+        {
+          "display": "3 × 3 = 9, and 9 × 3 = 27.",
+          "speak": "Three times three is nine, and nine times three is twenty seven."
+        },
+        {
+          "display": "27 × 3 = 81. Count the 3s.",
+          "speak": "Twenty seven times three is eighty one. Count the threes."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply 3 by itself and count the 3s until you reach 81.",
+          "speak": "Not quite. Multiply three by itself and count the threes until you reach eighty one."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 × 3 × 3 × 3 = 81",
+          "speak": "Three times three times three times three is eighty one."
+        },
+        {
+          "display": "Four 3s, so 81 = 3⁴.",
+          "speak": "That is four threes, so eighty one is three to the power four."
+        }
+      ]
+    },
+    {
+      "id": "q_k2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "formulate_relation",
+      "stem": {
+        "display": "Write both sides as powers of 5. Which equation must the indices satisfy?",
+        "speak": "Write both sides as powers of five. Which equation must the indices satisfy?"
+      },
+      "context": {
+        "display": "25ˣ = 125ˣ⁻¹",
+        "speak": "Twenty five to the power x equals one hundred and twenty five to the power x minus one."
+      },
+      "math_spec": {
+        "lhs": {
+          "a": "-1",
+          "b": "3"
+        },
+        "op": "=",
+        "rhs": "0"
+      },
+      "answer": "3",
+      "options": [
+        {
+          "id": "o1",
+          "display": "2x = 3x − 3",
+          "speak": "two x equals three x minus three",
+          "correct": true,
+          "relation": {
+            "lhs": {
+              "a": "-1",
+              "b": "3"
+            },
+            "op": "=",
+            "rhs": "0"
+          }
+        },
+        {
+          "id": "o2",
+          "display": "2x = 3x − 1",
+          "speak": "two x equals three x minus one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the x by 3, not the whole index x − 1."
+          ],
+          "relation": {
+            "lhs": {
+              "a": "-1",
+              "b": "1"
+            },
+            "op": "=",
+            "rhs": "0"
+          }
+        },
+        {
+          "id": "o3",
+          "display": "5x = 25x − 25",
+          "speak": "five x equals twenty five x minus twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 25 as 5⁵ and 125 as 5²⁵, reading a power as base × index (5 × 5, 5 × 25)."
+          ],
+          "relation": {
+            "lhs": {
+              "a": "-20",
+              "b": "25"
+            },
+            "op": "=",
+            "rhs": "0"
+          }
+        },
+        {
+          "id": "o4",
+          "display": "x = x − 1",
+          "speak": "x equals x minus one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set the indices equal before making the bases the same."
+          ],
+          "relation": {
+            "lhs": {
+              "a": "0",
+              "b": "1"
+            },
+            "op": "=",
+            "rhs": "0"
+          }
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Changes two bases to one base, multiplying the whole index, and equates the indices."
+      },
+      "hints": [
+        {
+          "display": "25 = 5² and 125 = 5³.",
+          "speak": "Twenty five is five to the power two, and one hundred and twenty five is five to the power three."
+        },
+        {
+          "display": "(5²)ˣ = 5²ˣ. For (5³)ˣ⁻¹, multiply the whole index x − 1 by 3.",
+          "speak": "Five to the power two, all to the power x, is five to the power two x. For the right side, multiply the whole index, x minus one, by three."
+        },
+        {
+          "display": "3(x − 1) = 3x − 3.",
+          "speak": "Three times the bracket x minus one is three x minus three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write 25 and 125 as powers of 5, and multiply the whole index.",
+          "speak": "Not quite. Write twenty five and one hundred and twenty five as powers of five, and multiply the whole index."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "25ˣ = (5²)ˣ = 5²ˣ",
+          "speak": "Twenty five to the power x is five to the power two x."
+        },
+        {
+          "display": "125ˣ⁻¹ = (5³)ˣ⁻¹ = 5³ˣ⁻³",
+          "speak": "One hundred and twenty five to the power x minus one is five to the power three x minus three."
+        },
+        {
+          "display": "Same base, so 2x = 3x − 3. (This gives x = 3.)",
+          "speak": "The bases are the same, so two x equals three x minus three. This gives x equals three."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Complete the working.\n3²ˣ⁻¹ = 243\n3²ˣ⁻¹ = 3⁵\n2x − 1 = 5\n?\nChoose the last line.",
+        "speak": "Complete the working. Three to the power two x minus one equals two hundred and forty three. Then three to the power two x minus one equals three to the power five. Then two x minus one equals five. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "2x − 1 = 5",
+          "lhs": "2*x-1",
+          "rhs": "5"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 1 across without changing its sign (2x = 5 − 1)."
+          ],
+          "solutions": [
+            {
+              "x": "2"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 6",
+          "speak": "x equals six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at 2x = 6 and did not divide by 2."
+          ],
+          "solutions": [
+            {
+              "x": "6"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 2 away from 6 instead of dividing by 2."
+          ],
+          "solutions": [
+            {
+              "x": "4"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes an equation in indices after the rewrite and the equal-index step are modelled."
+      },
+      "hints": [
+        {
+          "display": "The indices are already equal. A linear equation is left.",
+          "speak": "The indices are already equal. A linear equation is left."
+        },
+        {
+          "display": "Add 1 to both sides.",
+          "speak": "Add one to both sides."
+        },
+        {
+          "display": "2x = 6. Now divide by 2.",
+          "speak": "Two x equals six. Now divide by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The last line is a linear equation. Solve it as usual.",
+          "speak": "Not quite. The last line is a linear equation. Solve it as usual."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2x − 1 = 5, so 2x = 6",
+          "speak": "Two x minus one equals five. Add one: two x equals six."
+        },
+        {
+          "display": "x = 3",
+          "speak": "Divide by two: x equals three."
+        },
+        {
+          "display": "Check: 3²ˣ⁻¹ = 3⁵ = 243 ✓",
+          "speak": "Check: with x equals three, the index is five, and three to the power five is two hundred and forty three."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Complete the working.\n4ˣ = 2ˣ⁺³\n2²ˣ = 2ˣ⁺³\n2x = x + 3\n?\nChoose the last line.",
+        "speak": "Complete the working. Four to the power x equals two to the power x plus three. Then two to the power two x equals two to the power x plus three. Then two x equals x plus three. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "2x = x + 3",
+          "lhs": "2*x",
+          "rhs": "x+3"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 1",
+          "speak": "x equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added x to both sides instead of taking it away (3x = 3)."
+          ],
+          "solutions": [
+            {
+              "x": "1"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = −3",
+          "speak": "x equals negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of 3 when moving x across (x = −3)."
+          ],
+          "solutions": [
+            {
+              "x": "-3"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 3/2",
+          "speak": "x equals three halfs",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 3 by 2 and ignored the x on the right."
+          ],
+          "solutions": [
+            {
+              "x": "3/2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a two-base equation in indices after the change of base is modelled."
+      },
+      "hints": [
+        {
+          "display": "There is an x on both sides.",
+          "speak": "There is an x on both sides."
+        },
+        {
+          "display": "Take x away from both sides.",
+          "speak": "Take x away from both sides."
+        },
+        {
+          "display": "2x − x = 3.",
+          "speak": "Two x minus x equals three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The last line is a linear equation. Solve it as usual.",
+          "speak": "Not quite. The last line is a linear equation. Solve it as usual."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2x = x + 3, so 2x − x = 3",
+          "speak": "Two x equals x plus three. Take x away from both sides."
+        },
+        {
+          "display": "x = 3",
+          "speak": "So x equals three."
+        },
+        {
+          "display": "Check: 4³ = 64 and 2³⁺³ = 2⁶ = 64 ✓",
+          "speak": "Check: four to the power three is sixty four, and two to the power six is sixty four."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 2ˣ⁺³ = 64.",
+        "speak": "Solve two to the power x plus three equals sixty four."
+      },
+      "calculation": {
+        "expression": "(6-3)/1",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o2",
+          "display": "x = 61",
+          "speak": "x equals sixty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set the index x + 3 equal to 64 itself, without writing 64 as a power of 2."
+          ],
+          "value": "61",
+          "error_expression": "(64-3)/1"
+        },
+        {
+          "id": "o3",
+          "display": "x = 29",
+          "speak": "x equals twenty nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 64 ÷ 2 = 32 as the index."
+          ],
+          "value": "29",
+          "error_expression": "(64/2-3)/1"
+        },
+        {
+          "id": "o4",
+          "display": "x = 9",
+          "speak": "x equals nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the + 3 across without changing its sign."
+          ],
+          "value": "9",
+          "error_expression": "(6+3)/1"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes the number as a power of the base, equates the indices and solves the linear equation."
+      },
+      "hints": [
+        {
+          "display": "Write 64 as a power of 2.",
+          "speak": "Write sixty four as a power of two."
+        },
+        {
+          "display": "64 = 2⁶. Now the bases are the same.",
+          "speak": "Sixty four is two to the power six. Now the bases are the same."
+        },
+        {
+          "display": "Set the indices equal: x + 3 = 6.",
+          "speak": "Set the indices equal: x plus three equals six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2ˣ⁺³ = 2⁶",
+          "speak": "Two to the power x plus three equals two to the power six."
+        },
+        {
+          "display": "x + 3 = 6",
+          "speak": "The bases are the same, so x plus three equals six."
+        },
+        {
+          "display": "x = 3",
+          "speak": "Solve: x equals three."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 3ˣ⁻¹ = 81.",
+        "speak": "Solve three to the power x minus one equals eighty one."
+      },
+      "calculation": {
+        "expression": "(4+1)/1",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "5",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": true,
+          "value": "5"
+        },
+        {
+          "id": "o2",
+          "display": "x = 82",
+          "speak": "x equals eighty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set the index x − 1 equal to 81 itself, without writing 81 as a power of 3."
+          ],
+          "value": "82",
+          "error_expression": "(81+1)/1"
+        },
+        {
+          "id": "o3",
+          "display": "x = 28",
+          "speak": "x equals twenty eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 81 ÷ 3 = 27 as the index."
+          ],
+          "value": "28",
+          "error_expression": "(81/3+1)/1"
+        },
+        {
+          "id": "o4",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 1 across without changing its sign."
+          ],
+          "value": "3",
+          "error_expression": "(4-1)/1"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes the number as a power of the base, equates the indices and solves the linear equation."
+      },
+      "hints": [
+        {
+          "display": "Write 81 as a power of 3.",
+          "speak": "Write eighty one as a power of three."
+        },
+        {
+          "display": "81 = 3⁴. Now the bases are the same.",
+          "speak": "Eighty one is three to the power four. Now the bases are the same."
+        },
+        {
+          "display": "Set the indices equal: x − 1 = 4.",
+          "speak": "Set the indices equal: x minus one equals four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3ˣ⁻¹ = 3⁴",
+          "speak": "Three to the power x minus one equals three to the power four."
+        },
+        {
+          "display": "x − 1 = 4",
+          "speak": "The bases are the same, so x minus one equals four."
+        },
+        {
+          "display": "x = 5",
+          "speak": "Solve: x equals five."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 5²ˣ⁺¹ = 125.",
+        "speak": "Solve five to the power two x plus one equals one hundred and twenty five."
+      },
+      "calculation": {
+        "expression": "(3-1)/2",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "1",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 1",
+          "speak": "x equals one",
+          "correct": true,
+          "value": "1"
+        },
+        {
+          "id": "o2",
+          "display": "x = 62",
+          "speak": "x equals sixty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set the index 2x + 1 equal to 125 itself, without writing 125 as a power of 5."
+          ],
+          "value": "62",
+          "error_expression": "(125-1)/2"
+        },
+        {
+          "id": "o3",
+          "display": "x = 12",
+          "speak": "x equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 125 ÷ 5 = 25 as the index."
+          ],
+          "value": "12",
+          "error_expression": "(125/5-1)/2"
+        },
+        {
+          "id": "o4",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the + 1 across without changing its sign."
+          ],
+          "value": "2",
+          "error_expression": "(3+1)/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes the number as a power of the base, equates the indices and solves the linear equation."
+      },
+      "hints": [
+        {
+          "display": "Write 125 as a power of 5.",
+          "speak": "Write one hundred and twenty five as a power of five."
+        },
+        {
+          "display": "125 = 5³. Now the bases are the same.",
+          "speak": "One hundred and twenty five is five to the power three. Now the bases are the same."
+        },
+        {
+          "display": "Set the indices equal: 2x + 1 = 3.",
+          "speak": "Set the indices equal: two x plus one equals three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5²ˣ⁺¹ = 5³",
+          "speak": "Five to the power two x plus one equals five to the power three."
+        },
+        {
+          "display": "2x + 1 = 3",
+          "speak": "The bases are the same, so two x plus one equals three."
+        },
+        {
+          "display": "x = 1",
+          "speak": "Solve: x equals one."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 3²ˣ⁻¹ = 27.",
+        "speak": "Solve three to the power two x minus one equals twenty seven."
+      },
+      "calculation": {
+        "expression": "(3+1)/2",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": true,
+          "value": "2"
+        },
+        {
+          "id": "o2",
+          "display": "x = 14",
+          "speak": "x equals fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set the index 2x − 1 equal to 27 itself, without writing 27 as a power of 3."
+          ],
+          "value": "14",
+          "error_expression": "(27+1)/2"
+        },
+        {
+          "id": "o3",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 27 ÷ 3 = 9 as the index."
+          ],
+          "value": "5",
+          "error_expression": "(27/3+1)/2"
+        },
+        {
+          "id": "o4",
+          "display": "x = 1",
+          "speak": "x equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the − 1 across without changing its sign."
+          ],
+          "value": "1",
+          "error_expression": "(3-1)/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes the number as a power of the base, equates the indices and solves the linear equation."
+      },
+      "hints": [
+        {
+          "display": "Write 27 as a power of 3.",
+          "speak": "Write twenty seven as a power of three."
+        },
+        {
+          "display": "27 = 3³. Now the bases are the same.",
+          "speak": "Twenty seven is three to the power three. Now the bases are the same."
+        },
+        {
+          "display": "Set the indices equal: 2x − 1 = 3.",
+          "speak": "Set the indices equal: two x minus one equals three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3²ˣ⁻¹ = 3³",
+          "speak": "Three to the power two x minus one equals three to the power three."
+        },
+        {
+          "display": "2x − 1 = 3",
+          "speak": "The bases are the same, so two x minus one equals three."
+        },
+        {
+          "display": "x = 2",
+          "speak": "Solve: x equals two."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 9ˣ = 3ˣ⁺⁴.",
+        "speak": "Solve nine to the power x equals three to the power x plus four."
+      },
+      "calculation": {
+        "expression": "4/(2-1)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": true,
+          "value": "4"
+        },
+        {
+          "id": "o2",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 9 as 3³, reading a power as base × index (3 × 3 = 9)."
+          ],
+          "value": "2",
+          "error_expression": "4/(3-1)"
+        },
+        {
+          "id": "o3",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: made a sign slip in the last step, writing x = −4."
+          ],
+          "value": "-4",
+          "error_expression": "-4/(2-1)"
+        },
+        {
+          "id": "o4",
+          "display": "x = 8",
+          "speak": "x equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the shared index 2x = 8 and gave it as x."
+          ],
+          "value": "8",
+          "error_expression": "2*4/(2-1)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rewrites one base as a power of the other, equates the indices and solves."
+      },
+      "hints": [
+        {
+          "display": "Write 9 as a power of 3.",
+          "speak": "Write nine as a power of three."
+        },
+        {
+          "display": "9 = 3², so 9ˣ = 3²ˣ.",
+          "speak": "Nine is three to the power two, so nine to the power x is three to the power two x."
+        },
+        {
+          "display": "Set the indices equal: 2x = x + 4.",
+          "speak": "Set the indices equal: two x equals x plus four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9ˣ = (3²)ˣ = 3²ˣ",
+          "speak": "Nine to the power x is three to the power two, all to the power x, which is three to the power two x."
+        },
+        {
+          "display": "2x = x + 4, so x = 4",
+          "speak": "Two x equals x plus four. Take x away from both sides: x equals four."
+        },
+        {
+          "display": "x = 4. Check: 9⁴ = 6561 = 3⁸ ✓",
+          "speak": "So x equals four. Check: both sides equal six thousand five hundred and sixty one."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 8ˣ = 2ˣ⁺⁶.",
+        "speak": "Solve eight to the power x equals two to the power x plus six."
+      },
+      "calculation": {
+        "expression": "6/(3-1)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o2",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 8 as 2⁴, reading a power as base × index (2 × 4 = 8)."
+          ],
+          "value": "2",
+          "error_expression": "6/(4-1)"
+        },
+        {
+          "id": "o3",
+          "display": "x = −3",
+          "speak": "x equals negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: made a sign slip in the last step, writing 2x = −6."
+          ],
+          "value": "-3",
+          "error_expression": "-6/(3-1)"
+        },
+        {
+          "id": "o4",
+          "display": "x = 9",
+          "speak": "x equals nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the shared index 3x = 9 and gave it as x."
+          ],
+          "value": "9",
+          "error_expression": "3*6/(3-1)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rewrites one base as a power of the other, equates the indices and solves."
+      },
+      "hints": [
+        {
+          "display": "Write 8 as a power of 2.",
+          "speak": "Write eight as a power of two."
+        },
+        {
+          "display": "8 = 2³, so 8ˣ = 2³ˣ.",
+          "speak": "Eight is two to the power three, so eight to the power x is two to the power three x."
+        },
+        {
+          "display": "Set the indices equal: 3x = x + 6.",
+          "speak": "Set the indices equal: three x equals x plus six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "8ˣ = (2³)ˣ = 2³ˣ",
+          "speak": "Eight to the power x is two to the power three, all to the power x, which is two to the power three x."
+        },
+        {
+          "display": "3x = x + 6, so 2x = 6",
+          "speak": "Three x equals x plus six. Take x away from both sides: two x equals six."
+        },
+        {
+          "display": "x = 3. Check: 8³ = 512 = 2⁹ ✓",
+          "speak": "So x equals three. Check: both sides equal five hundred and twelve."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 27ˣ = 3ˣ⁺⁸.",
+        "speak": "Solve twenty seven to the power x equals three to the power x plus eight."
+      },
+      "calculation": {
+        "expression": "8/(3-1)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": true,
+          "value": "4"
+        },
+        {
+          "id": "o2",
+          "display": "x = 1",
+          "speak": "x equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 27 as 3⁹, reading a power as base × index (3 × 9 = 27)."
+          ],
+          "value": "1",
+          "error_expression": "8/(9-1)"
+        },
+        {
+          "id": "o3",
+          "display": "x = −4",
+          "speak": "x equals negative four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: made a sign slip in the last step, writing 2x = −8."
+          ],
+          "value": "-4",
+          "error_expression": "-8/(3-1)"
+        },
+        {
+          "id": "o4",
+          "display": "x = 12",
+          "speak": "x equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the shared index 3x = 12 and gave it as x."
+          ],
+          "value": "12",
+          "error_expression": "3*8/(3-1)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rewrites one base as a power of the other, equates the indices and solves."
+      },
+      "hints": [
+        {
+          "display": "Write 27 as a power of 3.",
+          "speak": "Write twenty seven as a power of three."
+        },
+        {
+          "display": "27 = 3³, so 27ˣ = 3³ˣ.",
+          "speak": "Twenty seven is three to the power three, so twenty seven to the power x is three to the power three x."
+        },
+        {
+          "display": "Set the indices equal: 3x = x + 8.",
+          "speak": "Set the indices equal: three x equals x plus eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "27ˣ = (3³)ˣ = 3³ˣ",
+          "speak": "Twenty seven to the power x is three to the power three, all to the power x, which is three to the power three x."
+        },
+        {
+          "display": "3x = x + 8, so 2x = 8",
+          "speak": "Three x equals x plus eight. Take x away from both sides: two x equals eight."
+        },
+        {
+          "display": "x = 4. Check: 27⁴ = 531441 = 3¹² ✓",
+          "speak": "So x equals four. Check: both sides equal five hundred and thirty one thousand four hundred and forty one."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 4ˣ⁺¹ = 2ˣ⁺⁵.",
+        "speak": "Solve four to the power x plus one equals two to the power x plus five."
+      },
+      "calculation": {
+        "expression": "(5-2)/(2-1)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o2",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied only the x by 2, giving 2x + 1 instead of 2x + 2."
+          ],
+          "value": "4",
+          "error_expression": "(5-1)/(2-1)"
+        },
+        {
+          "id": "o3",
+          "display": "x = −3",
+          "speak": "x equals negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of a number term when moving it across."
+          ],
+          "value": "-3",
+          "error_expression": "-(5-2)/(2-1)"
+        },
+        {
+          "id": "o4",
+          "display": "x = 8",
+          "speak": "x equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the shared index 2x + 2 = 8 and gave it as x."
+          ],
+          "value": "8",
+          "error_expression": "2*3+2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Rewrites one base as a power of the other, multiplying the whole index, then solves."
+      },
+      "hints": [
+        {
+          "display": "Write 4 as a power of 2.",
+          "speak": "Write four as a power of two."
+        },
+        {
+          "display": "4ˣ⁺¹ = (2²)ˣ⁺¹. Multiply the whole index x + 1 by 2.",
+          "speak": "Four to the power x plus one is two to the power two, all to the power x plus one. Multiply the whole index by two."
+        },
+        {
+          "display": "Set the indices equal: 2x + 2 = x + 5.",
+          "speak": "Set the indices equal: two x plus two equals x plus five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4ˣ⁺¹ = (2²)ˣ⁺¹ = 2²ˣ⁺²",
+          "speak": "Four to the power x plus one is two to the power two x plus two."
+        },
+        {
+          "display": "2x + 2 = x + 5, so x = 3",
+          "speak": "Two x plus two equals x plus five. Take away x and take away two: x equals three."
+        },
+        {
+          "display": "Check: 4⁴ = 256 and 2⁸ = 256 ✓",
+          "speak": "Check: four to the power four is two hundred and fifty six, and two to the power eight is two hundred and fifty six."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which line is the first wrong one?\nLine 1: 2ˣ⁺¹ = 16\nLine 2: 2ˣ⁺¹ = 2⁴\nLine 3: x + 1 = 4\nLine 4: x = 5",
+        "speak": "Which line is the first wrong one? Line one: two to the power x plus one equals sixteen. Line two: two to the power x plus one equals two to the power four. Line three: x plus one equals four. Line four: x equals five."
+      },
+      "rationale": {
+        "display": "Line 4 is the first wrong line: x + 1 = 4 gives x = 3. The + 1 was moved without changing its sign.",
+        "speak": "Line four is the first wrong line. x plus one equals four gives x equals three. The plus one was moved without changing its sign."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "Line 2",
+          "speak": "Line two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thought 16 is not 2⁴ (for example took 16 as 2⁸)."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "Line 3",
+          "speak": "Line three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thought the indices cannot be set equal once the bases match."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "Line 4",
+          "speak": "Line four",
+          "correct": true
+        },
+        {
+          "id": "o4",
+          "display": "No line is wrong",
+          "speak": "No line is wrong",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not test x = 5 in line 1 (2⁶ = 64, not 16)."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a solution where the method breaks."
+      },
+      "hints": [
+        {
+          "display": "Find the true answer of line 1 first.",
+          "speak": "Find the true answer of line one first."
+        },
+        {
+          "display": "The true answer is x = 3. Test it in every line.",
+          "speak": "The true answer is x equals three. Test it in every line."
+        },
+        {
+          "display": "The first line that is false for that x is the wrong one.",
+          "speak": "The first line that is false for that x is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Test the true answer in each line, from the top.",
+          "speak": "Not quite. Test the true answer in each line, from the top."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is true only for x = 3.",
+          "speak": "Line one is true only for x equals three."
+        },
+        {
+          "display": "Line 4 is the first wrong line: x + 1 = 4 gives x = 3. The + 1 was moved without changing its sign.",
+          "speak": "Line four is the first wrong line. x plus one equals four gives x equals three. The plus one was moved without changing its sign."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which line is the first wrong one?\nLine 1: 8ˣ = 4ˣ⁺¹\nLine 2: 2³ˣ = 2²ˣ⁺¹\nLine 3: 3x = 2x + 1\nLine 4: x = 1",
+        "speak": "Which line is the first wrong one? Line one: eight to the power x equals four to the power x plus one. Line two: two to the power three x equals two to the power two x plus one. Line three: three x equals two x plus one. Line four: x equals one."
+      },
+      "rationale": {
+        "display": "Line 2 is the first wrong line: 4ˣ⁺¹ = (2²)ˣ⁺¹ = 2²ˣ⁺². Only the x was multiplied by 2.",
+        "speak": "Line two is the first wrong line. Four to the power x plus one is two to the power two x plus two. Only the x was multiplied by two."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "Line 2",
+          "speak": "Line two",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "Line 3",
+          "speak": "Line three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thought the indices cannot be set equal once the bases match."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "Line 4",
+          "speak": "Line four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw that x = 1 fails but did not look for where the error started."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "No line is wrong",
+          "speak": "No line is wrong",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took (2²)ˣ⁺¹ to be 2²ˣ⁺¹, multiplying only the x by 2."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a solution where the method breaks."
+      },
+      "hints": [
+        {
+          "display": "Find the true answer of line 1 first.",
+          "speak": "Find the true answer of line one first."
+        },
+        {
+          "display": "The true answer is x = 2. Test it in every line.",
+          "speak": "The true answer is x equals two. Test it in every line."
+        },
+        {
+          "display": "The first line that is false for that x is the wrong one.",
+          "speak": "The first line that is false for that x is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Test the true answer in each line, from the top.",
+          "speak": "Not quite. Test the true answer in each line, from the top."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is true only for x = 2.",
+          "speak": "Line one is true only for x equals two."
+        },
+        {
+          "display": "Line 2 is the first wrong line: 4ˣ⁺¹ = (2²)ˣ⁺¹ = 2²ˣ⁺². Only the x was multiplied by 2.",
+          "speak": "Line two is the first wrong line. Four to the power x plus one is two to the power two x plus two. Only the x was multiplied by two."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which line is the first wrong one?\nLine 1: 5ˣ × 5² = 625\nLine 2: 5ˣ⁺² = 625\nLine 3: 5ˣ⁺² = 5⁵\nLine 4: x = 3",
+        "speak": "Which line is the first wrong one? Line one: five to the power x, times five to the power two, equals six hundred and twenty five. Line two: five to the power x plus two equals six hundred and twenty five. Line three: five to the power x plus two equals five to the power five. Line four: x equals three."
+      },
+      "rationale": {
+        "display": "Line 3 is the first wrong line: 625 = 5⁴, not 5⁵.",
+        "speak": "Line three is the first wrong line. Six hundred and twenty five is five to the power four, not five to the power five."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "Line 2",
+          "speak": "Line two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thought the indices should be multiplied, giving 5²ˣ."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "Line 3",
+          "speak": "Line three",
+          "correct": true
+        },
+        {
+          "id": "o3",
+          "display": "Line 4",
+          "speak": "Line four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw that x = 3 fails but did not look for where the error started."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "No line is wrong",
+          "speak": "No line is wrong",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not check that 5⁵ = 3125, not 625."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a solution where the method breaks."
+      },
+      "hints": [
+        {
+          "display": "Find the true answer of line 1 first.",
+          "speak": "Find the true answer of line one first."
+        },
+        {
+          "display": "The true answer is x = 2. Test it in every line.",
+          "speak": "The true answer is x equals two. Test it in every line."
+        },
+        {
+          "display": "The first line that is false for that x is the wrong one.",
+          "speak": "The first line that is false for that x is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Test the true answer in each line, from the top.",
+          "speak": "Not quite. Test the true answer in each line, from the top."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is true only for x = 2.",
+          "speak": "Line one is true only for x equals two."
+        },
+        {
+          "display": "Line 3 is the first wrong line: 625 = 5⁴, not 5⁵.",
+          "speak": "Line three is the first wrong line. Six hundred and twenty five is five to the power four, not five to the power five."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which line is the first wrong one?\nLine 1: 7ˣ⁻³ = 1\nLine 2: 7ˣ⁻³ = 7¹\nLine 3: x − 3 = 1\nLine 4: x = 4",
+        "speak": "Which line is the first wrong one? Line one: seven to the power x minus three equals one. Line two: seven to the power x minus three equals seven to the power one. Line three: x minus three equals one. Line four: x equals four."
+      },
+      "rationale": {
+        "display": "Line 2 is the first wrong line: 1 = 7⁰, not 7¹. So x − 3 = 0 and x = 3.",
+        "speak": "Line two is the first wrong line. One is seven to the power zero, not seven to the power one. So x minus three is zero, and x is three."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "Line 2",
+          "speak": "Line two",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "Line 3",
+          "speak": "Line three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thought the indices cannot be set equal once the bases match."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "Line 4",
+          "speak": "Line four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: saw that x = 4 fails but did not look for where the error started."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "No line is wrong",
+          "speak": "No line is wrong",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took 7¹ to be 1."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line of a solution where the method breaks."
+      },
+      "hints": [
+        {
+          "display": "Find the true answer of line 1 first.",
+          "speak": "Find the true answer of line one first."
+        },
+        {
+          "display": "The true answer is x = 3. Test it in every line.",
+          "speak": "The true answer is x equals three. Test it in every line."
+        },
+        {
+          "display": "The first line that is false for that x is the wrong one.",
+          "speak": "The first line that is false for that x is the wrong one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Test the true answer in each line, from the top.",
+          "speak": "Not quite. Test the true answer in each line, from the top."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1 is true only for x = 3.",
+          "speak": "Line one is true only for x equals three."
+        },
+        {
+          "display": "Line 2 is the first wrong line: 1 = 7⁰, not 7¹. So x − 3 = 0 and x = 3.",
+          "speak": "Line two is the first wrong line. One is seven to the power zero, not seven to the power one. So x minus three is zero, and x is three."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Solve 2²ˣ⁻³ = 32. Type the value of x.",
+        "speak": "Solve two to the power two x minus three equals thirty two. Type the value of x."
+      },
+      "calculation": {
+        "expression": "(5+3)/2",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls the method on new numbers with no options to choose from."
+      },
+      "hints": [
+        {
+          "display": "Write 32 as a power of 2.",
+          "speak": "Write thirty two as a power of two."
+        },
+        {
+          "display": "32 = 2⁵, so 2x − 3 = 5.",
+          "speak": "Thirty two is two to the power five, so two x minus three equals five."
+        },
+        {
+          "display": "Add 3, then divide by 2.",
+          "speak": "Add three, then divide by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2²ˣ⁻³ = 2⁵",
+          "speak": "Two to the power two x minus three equals two to the power five."
+        },
+        {
+          "display": "2x − 3 = 5, so 2x = 8",
+          "speak": "Two x minus three equals five, so two x equals eight."
+        },
+        {
+          "display": "x = 4",
+          "speak": "So x equals four."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Solve 3ˣ × 3³ = 729.",
+        "speak": "Solve three to the power x, times three to the power three, equals seven hundred and twenty nine."
+      },
+      "calculation": {
+        "expression": "6-3",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o2",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices (3x = 6) instead of adding them."
+          ],
+          "value": "2",
+          "error_expression": "6/3"
+        },
+        {
+          "id": "o3",
+          "display": "x = 9",
+          "speak": "x equals nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the + 3 across without changing its sign."
+          ],
+          "value": "9",
+          "error_expression": "6+3"
+        },
+        {
+          "id": "o4",
+          "display": "x = 726",
+          "speak": "x equals seven hundred and twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set the index x + 3 equal to 729 itself."
+          ],
+          "value": "726",
+          "error_expression": "729-3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Uses the product law to make one power, then solves the equation in indices."
+      },
+      "hints": [
+        {
+          "display": "Use a law first: make the left side one power.",
+          "speak": "Use a law first: make the left side one power."
+        },
+        {
+          "display": "3ˣ × 3³ = 3ˣ⁺³, and 729 = 3⁶.",
+          "speak": "Three to the power x, times three to the power three, is three to the power x plus three. Seven hundred and twenty nine is three to the power six."
+        },
+        {
+          "display": "x + 3 = 6.",
+          "speak": "x plus three equals six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the bases the same, then set the indices equal.",
+          "speak": "Not quite. Make the bases the same, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3ˣ × 3³ = 3ˣ⁺³",
+          "speak": "Multiplying with the same base adds the indices: three to the power x plus three."
+        },
+        {
+          "display": "3ˣ⁺³ = 3⁶, so x + 3 = 6",
+          "speak": "Seven hundred and twenty nine is three to the power six, so x plus three equals six."
+        },
+        {
+          "display": "x = 3",
+          "speak": "So x equals three."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Bisi keeps money in a cooperative scheme in Enugu. The amount doubles every year. After n years it is ₦5,000 × 2ⁿ. After how many years is it ₦80,000?",
+        "speak": "Bisi keeps money in a cooperative scheme in Enugu. The amount doubles every year. After n years it is five thousand naira times two to the power n. After how many years is it eighty thousand naira?"
+      },
+      "calculation": {
+        "expression": "4",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "n = 4",
+          "speak": "n equals four",
+          "correct": true,
+          "value": "4"
+        },
+        {
+          "id": "o2",
+          "display": "n = 16",
+          "speak": "n equals sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found 2ⁿ = 16 and gave 16 as n."
+          ],
+          "value": "16",
+          "error_expression": "80000/5000"
+        },
+        {
+          "id": "o3",
+          "display": "n = 8",
+          "speak": "n equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 16 by 2 to find n, as if 2ⁿ meant 2 × n."
+          ],
+          "value": "8",
+          "error_expression": "80000/5000/2"
+        },
+        {
+          "id": "o4",
+          "display": "n = 5",
+          "speak": "n equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted the starting amount as one extra year."
+          ],
+          "value": "5",
+          "error_expression": "4+1"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Sets up and solves an equation in indices from a doubling story."
+      },
+      "hints": [
+        {
+          "display": "Write the equation: 5000 × 2ⁿ = 80000.",
+          "speak": "Write the equation: five thousand times two to the power n equals eighty thousand."
+        },
+        {
+          "display": "Divide both sides by 5000: 2ⁿ = 16.",
+          "speak": "Divide both sides by five thousand: two to the power n equals sixteen."
+        },
+        {
+          "display": "Write 16 as a power of 2.",
+          "speak": "Write sixteen as a power of two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Get 2ⁿ alone first, then write the number as a power of 2.",
+          "speak": "Not quite. Get two to the power n alone first, then write the number as a power of two."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5000 × 2ⁿ = 80000",
+          "speak": "Five thousand times two to the power n equals eighty thousand."
+        },
+        {
+          "display": "2ⁿ = 16 = 2⁴",
+          "speak": "Divide by five thousand: two to the power n equals sixteen, which is two to the power four."
+        },
+        {
+          "display": "n = 4 years",
+          "speak": "So n equals four. After four years the amount is eighty thousand naira."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "In a school fair game, stall A's prize on day n is 9ⁿ naira. Stall B's prize on day n is 27ⁿ⁻¹ naira. On which day are the two prizes equal?",
+        "speak": "In a school fair game, stall A's prize on day n is nine to the power n naira. Stall B's prize on day n is twenty seven to the power n minus one naira. On which day are the two prizes equal?"
+      },
+      "calculation": {
+        "expression": "3/(3-2)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "n = 3",
+          "speak": "n equals three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o2",
+          "display": "n = −3",
+          "speak": "n equals negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the sign of the number term when moving it across."
+          ],
+          "value": "-3",
+          "error_expression": "-3/(3-2)"
+        },
+        {
+          "id": "o3",
+          "display": "n = 1",
+          "speak": "n equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 27ⁿ⁻¹ as 3³ⁿ⁻¹, multiplying only the n by 3."
+          ],
+          "value": "1",
+          "error_expression": "1/(3-2)"
+        },
+        {
+          "id": "o4",
+          "display": "n = 6",
+          "speak": "n equals six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the shared index 2n = 6 and gave it as the day."
+          ],
+          "value": "6",
+          "error_expression": "2*3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Models two prize rules as an equation in indices with two bases and solves it."
+      },
+      "hints": [
+        {
+          "display": "Write the equation 9ⁿ = 27ⁿ⁻¹, then use base 3.",
+          "speak": "Write the equation nine to the power n equals twenty seven to the power n minus one, then use base three."
+        },
+        {
+          "display": "9 = 3² and 27 = 3³. Multiply each whole index.",
+          "speak": "Nine is three to the power two and twenty seven is three to the power three. Multiply each whole index."
+        },
+        {
+          "display": "2n = 3n − 3.",
+          "speak": "Two n equals three n minus three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write both bases as powers of 3, then set the indices equal.",
+          "speak": "Not quite. Write both bases as powers of three, then set the indices equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "9ⁿ = 3²ⁿ and 27ⁿ⁻¹ = 3³ⁿ⁻³",
+          "speak": "Nine to the power n is three to the power two n. Twenty seven to the power n minus one is three to the power three n minus three."
+        },
+        {
+          "display": "2n = 3n − 3, so n = 3",
+          "speak": "Two n equals three n minus three, so n equals three."
+        },
+        {
+          "display": "Day 3: 9³ = 729 and 27² = 729 ✓",
+          "speak": "On day three, both prizes are seven hundred and twenty nine naira."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "One base: the index contains x",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Two bases from one family",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_sub_equal",
+      "representation": "substitution_test",
+      "targets_scene": "sc_equal_index",
+      "scene": {
+        "id": "sc_rp_sub_equal",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Try values: x = 5 gives 32, x = 6 gives 64, x = 7 gives 128. Only x = 6 makes 2ˣ = 64.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test some values of x in two to the power x. x equals five gives thirty two."
+          },
+          {
+            "id": "s2",
+            "speak": "x equals six gives sixty four. x equals seven gives one hundred and twenty eight."
+          },
+          {
+            "id": "s3",
+            "speak": "Only x equals six gives sixty four. So two to the power x equals two to the power six has one answer: six."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "val",
+                "label": "2ˣ"
+              },
+              {
+                "id": "ok",
+                "label": "Equal to 64?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t5",
+                "cells": [
+                  "5",
+                  "32",
+                  "no"
+                ]
+              },
+              {
+                "id": "t6",
+                "cells": [
+                  "6",
+                  "64",
+                  "yes"
+                ]
+              },
+              {
+                "id": "t7",
+                "cells": [
+                  "7",
+                  "128",
+                  "no"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "t5",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t6",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t7",
+            "on_word": "hundred"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "t6",
+            "on_word": "Only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_rewrite",
+      "representation": "numbers_first",
+      "targets_scene": "sc_rewrite",
+      "scene": {
+        "id": "sc_rp_numbers_rewrite",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Divide 81 by 3 until you reach 1: 27, 9, 3, 1. Four divisions, so 81 = 3⁴.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with eighty one and keep dividing by three. Eighty one divided by three is twenty seven."
+          },
+          {
+            "id": "s2",
+            "speak": "Then nine, then three, then one. That is four divisions."
+          },
+          {
+            "id": "s3",
+            "speak": "Four divisions by three means four threes were multiplied. So eighty one is three to the power four."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "step",
+                "label": "Division"
+              },
+              {
+                "id": "res",
+                "label": "Result"
+              }
+            ],
+            "rows": [
+              {
+                "id": "d1",
+                "cells": [
+                  "81 ÷ 3",
+                  "27"
+                ]
+              },
+              {
+                "id": "d2",
+                "cells": [
+                  "27 ÷ 3",
+                  "9"
+                ]
+              },
+              {
+                "id": "d3",
+                "cells": [
+                  "9 ÷ 3",
+                  "3"
+                ]
+              },
+              {
+                "id": "d4",
+                "cells": [
+                  "3 ÷ 3",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "d1",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "d2",
+            "on_word": "nine"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "d4",
+            "on_word": "four"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "step",
+            "on_word": "multiplied"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_linear",
+      "representation": "substitution_test",
+      "targets_scene": "sc_linear_index",
+      "scene": {
+        "id": "sc_rp_sub_linear",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test x = 4 in 2ˣ⁺¹: 2⁵ = 32, it works. Test x = 5: 2⁶ = 64, it fails. The index is x + 1, not x.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test x equals four. The index is four plus one, which is five. Two to the power five is thirty two. It works."
+          },
+          {
+            "id": "s2",
+            "speak": "Now test x equals five. The index is six. Two to the power six is sixty four. It fails."
+          },
+          {
+            "id": "s3",
+            "speak": "So x plus one is five, and x is one less: four."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "idx",
+                "label": "Index x + 1"
+              },
+              {
+                "id": "val",
+                "label": "2ˣ⁺¹"
+              }
+            ],
+            "rows": [
+              {
+                "id": "a4",
+                "cells": [
+                  "4",
+                  "5",
+                  "32 ✓"
+                ]
+              },
+              {
+                "id": "a5",
+                "cells": [
+                  "5",
+                  "6",
+                  "64 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "a4",
+            "on_word": "works"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "a5",
+            "on_word": "fails"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "idx",
+            "on_word": "less"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_common",
+      "representation": "numbers_first",
+      "targets_scene": "sc_common_base",
+      "scene": {
+        "id": "sc_rp_numbers_common",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Work out both sides for x = 1, 2, 3. 4ˣ: 4, 16, 64. 8ˣ⁻¹: 1, 8, 64. They meet at x = 3.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work out both sides with plain numbers. For x equals one, four to the power x is four, and eight to the power x minus one is one."
+          },
+          {
+            "id": "s2",
+            "speak": "For x equals two, they are sixteen and eight. For x equals three, both are sixty four."
+          },
+          {
+            "id": "s3",
+            "speak": "The sides meet at x equals three. That is the answer the base two method gave."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "left",
+                "label": "4ˣ"
+              },
+              {
+                "id": "right",
+                "label": "8ˣ⁻¹"
+              }
+            ],
+            "rows": [
+              {
+                "id": "b1",
+                "cells": [
+                  "1",
+                  "4",
+                  "1"
+                ]
+              },
+              {
+                "id": "b2",
+                "cells": [
+                  "2",
+                  "16",
+                  "8"
+                ]
+              },
+              {
+                "id": "b3",
+                "cells": [
+                  "3",
+                  "64",
+                  "64"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "b1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "b2",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "b3",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "b3",
+            "on_word": "meet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_common",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_common_base",
+      "scene": {
+        "id": "sc_rp_contrast_common",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "(2³)ˣ⁻¹ is 2³ˣ⁻³, not 2³ˣ⁻¹. At x = 3: 8² = 64 = 2⁶, but 2⁸ = 256.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two ways to rewrite eight to the power x minus one. The right way multiplies the whole index by three: two to the power three x minus three."
+          },
+          {
+            "id": "s2",
+            "speak": "The wrong way multiplies only the x: two to the power three x minus one."
+          },
+          {
+            "id": "s3",
+            "speak": "Test x equals three. Eight squared is sixty four, and two to the power six is sixty four. But two to the power eight is two hundred and fifty six."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "way",
+                "label": "Rewrite of 8ˣ⁻¹"
+              },
+              {
+                "id": "at3",
+                "label": "Value at x = 3"
+              }
+            ],
+            "rows": [
+              {
+                "id": "good",
+                "cells": [
+                  "2³ˣ⁻³",
+                  "2⁶ = 64 ✓"
+                ]
+              },
+              {
+                "id": "bad",
+                "cells": [
+                  "2³ˣ⁻¹",
+                  "2⁸ = 256 ✗"
+                ]
+              },
+              {
+                "id": "orig",
+                "cells": [
+                  "8ˣ⁻¹",
+                  "8² = 64"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "good",
+            "on_word": "right"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "bad",
+            "on_word": "wrong"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "orig",
+            "on_word": "Eight"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "strike",
+            "target": "bad",
+            "on_word": "hundred"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_laws",
+      "representation": "substitution_test",
+      "targets_scene": "sc_laws_first",
+      "scene": {
+        "id": "sc_rp_sub_laws",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Test x = 4: 2⁴ × 2³ = 16 × 8 = 128, it works. Test x = 7: 2⁷ × 2³ = 1024, it fails.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test x equals four. Two to the power four is sixteen, and two to the power three is eight. Sixteen times eight is one hundred and twenty eight. It works."
+          },
+          {
+            "id": "s2",
+            "speak": "Some people forget the two to the power three and say x is seven. Test it: one hundred and twenty eight times eight is one thousand and twenty four. It fails."
+          },
+          {
+            "id": "s3",
+            "speak": "So the two to the power three must be joined to the x first, using the product law."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "calc",
+                "label": "2ˣ × 2³"
+              },
+              {
+                "id": "val",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "c4",
+                "cells": [
+                  "4",
+                  "16 × 8",
+                  "128 ✓"
+                ]
+              },
+              {
+                "id": "c7",
+                "cells": [
+                  "7",
+                  "128 × 8",
+                  "1024 ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "c4",
+            "on_word": "works"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "c7",
+            "on_word": "forget"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "strike",
+            "target": "c7",
+            "on_word": "fails"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "calc",
+            "on_word": "joined"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_zero",
+      "representation": "numbers_first",
+      "targets_scene": "sc_zero_case",
+      "scene": {
+        "id": "sc_rp_numbers_zero",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "5² = 25, 5¹ = 5, 5⁰ = 1. Each step down divides by 5. So 1 = 5⁰, and the index must be 0.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at a pattern. Five to the power two is twenty five. Five to the power one is five."
+          },
+          {
+            "id": "s2",
+            "speak": "Each time the index goes down by one, the value is divided by five. Five divided by five is one."
+          },
+          {
+            "id": "s3",
+            "speak": "So five to the power zero is one. If a power of five equals one, its index is zero."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "pw",
+                "label": "Power"
+              },
+              {
+                "id": "val",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "p2",
+                "cells": [
+                  "5²",
+                  "25"
+                ]
+              },
+              {
+                "id": "p1",
+                "cells": [
+                  "5¹",
+                  "5"
+                ]
+              },
+              {
+                "id": "p0",
+                "cells": [
+                  "5⁰",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "p2",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "p1",
+            "on_word": "one"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "val",
+            "on_word": "divided"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "p0",
+            "on_word": "zero"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_zero",
+      "representation": "concrete_case",
+      "targets_scene": "sc_zero_case",
+      "scene": {
+        "id": "sc_rp_concrete_zero",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Before round 1, only Ada has the notice: 1 person, after 0 doublings. So 2⁰ = 1.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Go back to Ada's notice. Before anyone forwards it, there have been zero rounds of doubling."
+          },
+          {
+            "id": "s2",
+            "speak": "At that moment one person has it: Ada alone."
+          },
+          {
+            "id": "s3",
+            "speak": "So zero doublings gives one. A power equal to one has index zero."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "rounds",
+                "label": "Doublings"
+              },
+              {
+                "id": "people",
+                "label": "People with the newest copy"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "0",
+                  "1 (only Ada)"
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2",
+                  "4"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r0",
+            "on_word": "zero"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "people",
+            "on_word": "Ada"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r1",
+            "on_word": "doublings"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r2",
+            "on_word": "index"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_worked",
+      "representation": "numbers_first",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_numbers_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Work out both sides: x = 1 gives 81 and 27; x = 2 gives 729 and 729; x = 3 gives 6561 and 19683.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work out both sides with plain numbers. For x equals one, nine to the power two is eighty one, and twenty seven to the power one is twenty seven."
+          },
+          {
+            "id": "s2",
+            "speak": "For x equals two, both sides are seven hundred and twenty nine."
+          },
+          {
+            "id": "s3",
+            "speak": "For x equals three, the sides are far apart again. So x equals two is the answer, as the steps showed."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "left",
+                "label": "9ˣ⁺¹"
+              },
+              {
+                "id": "right",
+                "label": "27ˣ"
+              }
+            ],
+            "rows": [
+              {
+                "id": "w1",
+                "cells": [
+                  "1",
+                  "81",
+                  "27"
+                ]
+              },
+              {
+                "id": "w2",
+                "cells": [
+                  "2",
+                  "729",
+                  "729"
+                ]
+              },
+              {
+                "id": "w3",
+                "cells": [
+                  "3",
+                  "6561",
+                  "19683"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "w1",
+            "on_word": "eighty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "w2",
+            "on_word": "seven"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "w3",
+            "on_word": "apart"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "w2",
+            "on_word": "answer"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.index_equals_number",
+      "description": "Setting the index equal to the number itself (2ˣ⁺³ = 64 taken as x + 3 = 64) instead of first writing the number as a power of the base.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review"
+    },
+    {
+      "id": "misc.power_as_product",
+      "description": "Reading a power as base × index when rewriting a number, for example 8 written as 2⁴ because 2 × 4 = 8.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.partial_index_multiply",
+      "description": "In (a²)ˣ⁺¹, multiplying only the x by 2 and writing a²ˣ⁺¹ instead of a²ˣ⁺².",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak words-only rule, linear equations (solve_equation, formulate_relation), numeric rewrites (expression_equivalence), arithmetic of every choose_value and numeric_answer key and error_expression. It cannot read an index that contains x; those equations are proved in build_lesson.py.",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every indicial key and slot C line",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG KC record and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Contract gap: the v1.1 validator refuses an index that is not a number, so no question format can carry an equation with x in the index (2ˣ⁺³ = 64). Slots A and B, q_r2, q_r3, q_r4 are choose_value whose calculation is the arithmetic of the linear index equation (for example (6−3)/1); q_r1 is numeric_answer the same way. The validator proves that arithmetic and each error_expression; build_lesson.py proves with sympy that each key solves the shown indicial equation and each distractor does not. A human must confirm each stem matches its calculation.",
+      "Contract gap: slot C (first wrong line) cannot use step_error_spotting because its lines contain x in an index, so it uses choose_option with a rationale (4 REVIEW lines). build_lesson.py proves the keyed line by substitution. Proposed: let step_error_spotting and solve_equation accept a linear expression in x as an index.",
+      "Contract gap: faded items q_f1, q_f2 are solve_equation on the last (linear) line only; the indicial lines shown above it are proved in build_lesson.py, not by the validator.",
+      "Contract gap: one prereq_detour per lesson. q_p1 detours to kc.indices_laws; a wrong q_p2 should detour to kc.linear_equations_one_var, which the contract cannot express.",
+      "Not taught here (needs kc.negative_fractional_indices, not a CDG prerequisite): answers that are negative or fractions, and right sides that are fractions (2ˣ = 1/8, 4ˣ = 8, 9ˣ = 1/27). Every key in this lesson is a whole number 0 or more. Proposed: a second lesson for this KC, or a CDG edge.",
+      "Not taught here: the unknown as the base (x³ = 64, x^(2/3) = 4), which needs roots and fractional indices; equations that become quadratics (2²ˣ − 6 × 2ˣ + 8 = 0), which need kc.quadratic_by_factorisation; and equations needing logarithms (2ˣ = 5), kc.logarithm_applications. A human should decide which belong to this KC.",
+      "All three misconceptions are author candidates (the CDG lists none for this KC) and need human review.",
+      "choose_value cannot hold a fraction as an option value, so some Dec 15 plan distractors (17/3, 4/3, 4/3, 9/7, 9/5, 1/2, 35/2, 3/2) were replaced by whole-number errors (taking away instead of dividing, giving the shared index as x) and q_a4, q_b3, q_b4 got new numbers. q_f2 (solve_equation) keeps the 3/2 distractor.",
+      "q_r1 is a typed numeric_answer, so its likely slips (1 from a sign slip, 8 from not dividing, 35/2 from x − 3 = 32) carry no possible_interpretations.",
+      "q_k2 (formulate_relation) option x = x − 1 has no solution; it stands for equating the indices before changing the bases. A human should confirm it reads as a believable choice.",
+      "Superscript display: indices with x use the characters ˣ, ⁿ, ⁺, ⁻ (for example 2ˣ⁺³, 3²ˣ⁻¹, 27ⁿ⁻¹). The app font and symbolic_steps renderer must support them, or the app must render a raised index from the text.",
+      "TTS: compound indices are read 'two to the power x plus three'; where an operation follows, a comma marks the end of the index. Needs a listening check for ambiguity.",
+      "The hook prediction on sc_hook has no evidence block; the app logs it as productive_challenge.",
+      "No dependency_application retention item yet: it needs a linked downstream lesson (kc.logarithm_applications or kc.exponential_functions_graphs).",
+      "Diagram templates (table, symbolic_steps, text_card) must be implemented and reviewed in the app; symbolic_steps must render the ✓ and ✗ marks.",
+      "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+      "Audio not generated. Cue timestamps are resolved from on_word anchors after TTS."
+    ]
+  }
+}

@@ -1,0 +1,5086 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Binary operations: rules, identity and inverse",
+  "lesson_id": "lesson.binary_operations",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.binary_operations",
+  "prerequisite_kcs": [
+    "kc.integer_arithmetic",
+    "kc.algebraic_expressions"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG v0.6 syllabus coverage matrix (topic: Binary operations, J,W, Covered)",
+      "GLM_Math_CDG KC record kc.binary_operations (tm.binary_operations_problems, method.closure_identity_inverse_check)"
+    ],
+    "note": "Only the CDG and its coverage matrix were used. No official WAEC or JAMB syllabus document was read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "bloom": "apply",
+      "text": "Evaluate a ∗ b from a stated rule, putting the first number in place of a and the second in place of b, including negative numbers and bracketed expressions such as (p ∗ q) ∗ r."
+    },
+    {
+      "id": "O2",
+      "bloom": "apply",
+      "text": "Find an unknown such as x when an equation like x ∗ k = m or k ∗ x = m is given, and check the answer."
+    },
+    {
+      "id": "O3",
+      "bloom": "analyze",
+      "text": "Decide whether an operation is commutative (a ∗ b = b ∗ a for every pair) and whether a set is closed under it, using one counterexample to show that a property fails."
+    },
+    {
+      "id": "O4",
+      "bloom": "apply",
+      "text": "Find the identity element e of an operation (a ∗ e = a = e ∗ a for every a) and the inverse of a given element (a ∗ y = e), from a rule or from an operation table."
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "never: this lesson has no hook scene",
+      "skip_when": "always: there is no hook scene to show"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and the rule",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_define",
+          "sc_order"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Brackets, unknowns and closure",
+        "scene_ids": [
+          "sc_brackets",
+          "sc_solve",
+          "sc_closure",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Identity and inverse",
+        "scene_ids": [
+          "sc_identity",
+          "sc_inverse",
+          "sc_worked",
+          "sc_worked2"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Practice and check",
+        "scene_ids": [
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.integer_arithmetic",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Quick warm-up: two questions on signs and substitution.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A calculator key takes two numbers and gives back one: 3 + 5 = 8.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of the plus key on a calculator. You enter three, press plus, enter five, and the calculator gives back one number: eight."
+        },
+        {
+          "id": "s2",
+          "speak": "The times key works the same way. Two numbers go in, and one number comes out."
+        },
+        {
+          "id": "s3",
+          "speak": "In this lesson you will meet new keys. Each one has its own rule, written down for you."
+        }
+      ],
+      "visual": {
+        "template": "process_flow",
+        "params": {
+          "nodes": [
+            {
+              "id": "n_a",
+              "label": "3"
+            },
+            {
+              "id": "n_b",
+              "label": "5"
+            },
+            {
+              "id": "n_op",
+              "label": "+"
+            },
+            {
+              "id": "n_out",
+              "label": "8"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "from": "n_a",
+              "to": "n_op"
+            },
+            {
+              "id": "e2",
+              "from": "n_b",
+              "to": "n_op"
+            },
+            {
+              "id": "e3",
+              "from": "n_op",
+              "to": "n_out"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n_a",
+          "on_word": "three"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "n_b",
+          "on_word": "five"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "n_out",
+          "on_word": "eight"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "n_op",
+          "on_word": "times"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "n_op",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_define",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A binary operation combines two members of a set to give one result. a ∗ b = 2a − b, so 5 ∗ 3 = 2(5) − 3 = 7.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A binary operation is a rule that combines two members of a set to give one result. Binary means two."
+        },
+        {
+          "id": "s2",
+          "speak": "We often write it with a star. a star b equals two a minus b. The rule tells you what to do with a and b."
+        },
+        {
+          "id": "s3",
+          "speak": "To find five star three, put the first number, five, in place of a. Put the second number, three, in place of b."
+        },
+        {
+          "id": "s4",
+          "speak": "Two times five, minus three, is seven. So five star three equals seven."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "a ∗ b = 2a − b"
+            },
+            {
+              "id": "t1",
+              "display": "5 ∗ 3:  a = 5, b = 3",
+              "note": "first number → a, second → b"
+            },
+            {
+              "id": "t2",
+              "display": "= 2(5) − 3"
+            },
+            {
+              "id": "t3",
+              "display": "= 7"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t0",
+          "on_word": "rule"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "t0",
+          "on_word": "star"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t1",
+          "on_word": "first"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "t2",
+          "on_word": "minus"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "t3",
+          "on_word": "seven"
+        }
+      ]
+    },
+    {
+      "id": "sc_order",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Order can matter: 5 ∗ 3 = 7 but 3 ∗ 5 = 1. If a ∗ b = b ∗ a for every pair, ∗ is commutative.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now swap the numbers. Three star five means a is three and b is five. Two times three, minus five, is one."
+        },
+        {
+          "id": "s2",
+          "speak": "So five star three is seven, but three star five is one. The order of the two numbers changed the answer."
+        },
+        {
+          "id": "s3",
+          "speak": "An operation is called commutative when a star b equals b star a for every pair. Plus and times are commutative."
+        },
+        {
+          "id": "s4",
+          "speak": "One pair that gives different answers is enough to show an operation is not commutative. So this star is not commutative."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "5 ∗ 3 = 2(5) − 3 = 7",
+          "right": "3 ∗ 5 = 2(3) − 5 = 1",
+          "operation": "swap the two numbers",
+          "reveal": "7 ≠ 1, so ∗ is not commutative"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "right",
+          "on_word": "swap"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "left",
+          "on_word": "seven"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "commutative"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "enough"
+        }
+      ]
+    },
+    {
+      "id": "sc_brackets",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Work out the bracket first. a ∗ b = 2a + b: (2 ∗ 3) ∗ 4 = 7 ∗ 4 = 18.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Some questions use the operation twice. Let a star b equal two a plus b, and find the bracket two star three, then star four."
+        },
+        {
+          "id": "s2",
+          "speak": "Work out the bracket first. Two star three is two times two, plus three, which is seven."
+        },
+        {
+          "id": "s3",
+          "speak": "Now the question is seven star four. Two times seven, plus four, is eighteen."
+        },
+        {
+          "id": "s4",
+          "speak": "Starting from the other end gives fourteen, which is a different answer. So the brackets decide the order."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "a ∗ b = 2a + b"
+            },
+            {
+              "id": "t1",
+              "display": "(2 ∗ 3) ∗ 4"
+            },
+            {
+              "id": "t2",
+              "display": "2 ∗ 3 = 2(2) + 3 = 7",
+              "note": "bracket first"
+            },
+            {
+              "id": "t3",
+              "display": "7 ∗ 4 = 2(7) + 4 = 18"
+            },
+            {
+              "id": "t4",
+              "display": "2 ∗ (3 ∗ 4) = 2 ∗ 10 = 14",
+              "note": "a different question"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t1",
+          "on_word": "twice"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "bracket"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "eighteen"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "t4",
+          "on_word": "fourteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_solve",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "a ∗ b = a + b + 2ab and x ∗ 3 = 17. Substitute, then solve: x + 3 + 6x = 17, so x = 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes the answer is given and one number is missing. Let a star b equal a plus b plus two a b. Find x if x star three equals seventeen."
+        },
+        {
+          "id": "s2",
+          "speak": "Put x in place of a and three in place of b. That gives x plus three plus six x equals seventeen."
+        },
+        {
+          "id": "s3",
+          "speak": "Collect terms: seven x plus three equals seventeen. So seven x equals fourteen, and x equals two."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: two star three is two plus three plus twelve, which is seventeen."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "a ∗ b = a + b + 2ab,  x ∗ 3 = 17"
+            },
+            {
+              "id": "t1",
+              "display": "x + 3 + 2(x)(3) = 17",
+              "note": "a = x, b = 3"
+            },
+            {
+              "id": "t2",
+              "display": "7x + 3 = 17"
+            },
+            {
+              "id": "t3",
+              "display": "7x = 14,  x = 2"
+            },
+            {
+              "id": "t4",
+              "display": "check: 2 ∗ 3 = 2 + 3 + 12 = 17  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t0",
+          "on_word": "missing"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t1",
+          "on_word": "place"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t2",
+          "on_word": "Collect"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "fourteen"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "t4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_closure",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "A set is closed under ∗ if every result stays in the set. On {1, 2, 3, ...}, 2 − 5 = −3 leaves the set.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Take the set of positive whole numbers: one, two, three, and so on. A set is closed under an operation if every result is also in the set."
+        },
+        {
+          "id": "s2",
+          "speak": "Subtraction is not closed on this set. Two minus five is negative three, and negative three is not a positive whole number. One such pair is enough."
+        },
+        {
+          "id": "s3",
+          "speak": "Now try a star b equals a plus b plus a b. Sums and products of positive whole numbers are positive whole numbers, so every result stays in. It is closed."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "rule",
+              "label": "Rule on {1, 2, 3, ...}"
+            },
+            {
+              "id": "eg",
+              "label": "Example"
+            },
+            {
+              "id": "closed",
+              "label": "Closed?"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "a − b",
+                "2 − 5 = −3, not in the set",
+                "No"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "a + b + ab",
+                "always a positive whole number",
+                "Yes"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "rule",
+          "on_word": "closed"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "r1",
+          "on_word": "Subtraction"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "closed",
+          "on_word": "enough"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r2",
+          "on_word": "products"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O3",
+        "O4"
+      ],
+      "caption": "Where the calculator picture stops: order can matter, results can leave the set, and the identity is not always 0 or 1.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The calculator keys helped us see two numbers going in and one coming out. But plus and times are special."
+        },
+        {
+          "id": "s2",
+          "speak": "With a new operation, the order of the two numbers can change the answer, and a result can leave the set."
+        },
+        {
+          "id": "s3",
+          "speak": "Also, for plus, adding zero changes nothing, and for times, multiplying by one changes nothing. A new operation has its own such number, or none at all. You must work it out from the rule."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "Order can matter: 5 ∗ 3 ≠ 3 ∗ 5",
+            "A result can leave the set",
+            "The 'no change' number must be found from the rule"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "special"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "order"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "leave"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "own"
+        }
+      ]
+    },
+    {
+      "id": "sc_identity",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Identity e: a ∗ e = a for every a. For a ∗ b = a + b − 3: a + e − 3 = a, so e = 3.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The identity element is the number e that changes nothing: a star e equals a, and e star a equals a, for every a."
+        },
+        {
+          "id": "s2",
+          "speak": "Let a star b equal a plus b minus three. Write a star e equals a. That gives a plus e minus three equals a."
+        },
+        {
+          "id": "s3",
+          "speak": "Take a from both sides: e minus three equals zero, so e equals three. Check the other side: three star a is three plus a minus three, which is a."
+        },
+        {
+          "id": "s4",
+          "speak": "The identity is one number that works for every a. Here it is three, not zero."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "a ∗ b = a + b − 3"
+            },
+            {
+              "id": "t1",
+              "display": "a ∗ e = a"
+            },
+            {
+              "id": "t2",
+              "display": "a + e − 3 = a"
+            },
+            {
+              "id": "t3",
+              "display": "e − 3 = 0,  e = 3",
+              "note": "take a from both sides"
+            },
+            {
+              "id": "t4",
+              "display": "check: 3 ∗ a = 3 + a − 3 = a  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t1",
+          "on_word": "identity"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "gives"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "zero"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "t4",
+          "on_word": "Check"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "highlight",
+          "target": "t3",
+          "on_word": "three"
+        }
+      ]
+    },
+    {
+      "id": "sc_inverse",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Inverse of a: the y with a ∗ y = e. Same rule, e = 3: 4 ∗ y = 3 gives 4 + y − 3 = 3, so y = 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The inverse of a number is the number that combines with it to give the identity. Find the identity first."
+        },
+        {
+          "id": "s2",
+          "speak": "Keep a star b equals a plus b minus three. Its identity is three. To find the inverse of four, write four star y equals three."
+        },
+        {
+          "id": "s3",
+          "speak": "That gives four plus y minus three equals three. So y plus one equals three, and y equals two."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: four star two is four plus two minus three, which is three, the identity. The inverse of four is two."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t0",
+              "display": "a ∗ b = a + b − 3,  e = 3"
+            },
+            {
+              "id": "t1",
+              "display": "4 ∗ y = e = 3",
+              "note": "identity first"
+            },
+            {
+              "id": "t2",
+              "display": "4 + y − 3 = 3"
+            },
+            {
+              "id": "t3",
+              "display": "y + 1 = 3,  y = 2"
+            },
+            {
+              "id": "t4",
+              "display": "check: 4 ∗ 2 = 4 + 2 − 3 = 3  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "t0",
+          "on_word": "identity"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t1",
+          "on_word": "inverse"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t2",
+          "on_word": "gives"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "two"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "t4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "a ∗ b = 2a − 3b. Find 4 ∗ (−2). Then find x when x ∗ 2 = 10. Check the answer.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let a star b equal two a minus three b. Part one: find four star negative two. You worked this out in the warm-up."
+        },
+        {
+          "id": "s2",
+          "speak": "Put four for a and negative two, in brackets, for b. Eight minus negative six is eight plus six, which is fourteen."
+        },
+        {
+          "id": "s3",
+          "speak": "Part two: find x when x star two equals ten. Put x for a and two for b: two x minus six equals ten. So two x equals sixteen, and x equals eight."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: eight star two is sixteen minus six, which is ten."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "a ∗ b = 2a − 3b"
+            },
+            {
+              "id": "w1",
+              "display": "4 ∗ (−2) = 2(4) − 3(−2) = 8 + 6 = 14",
+              "note": "a = 4, b = −2"
+            },
+            {
+              "id": "w2",
+              "display": "x ∗ 2 = 10:  2x − 3(2) = 10",
+              "note": "a = x, b = 2"
+            },
+            {
+              "id": "w3",
+              "display": "2x − 6 = 10,  2x = 16"
+            },
+            {
+              "id": "w4",
+              "display": "x = 8"
+            },
+            {
+              "id": "w5",
+              "display": "check: 8 ∗ 2 = 16 − 6 = 10  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "equal"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "fourteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Part"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "eight"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "w5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked2",
+      "kind": "worked",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "a ∗ b = ab/2 on non-zero real numbers. Identity: ae/2 = a, so e = 2. Inverse of 4: 4y/2 = 2, so y = 1.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let a star b equal a b over two, on the non-zero real numbers. First find the identity."
+        },
+        {
+          "id": "s2",
+          "speak": "a star e equals a gives a e over two equals a. Divide both sides by a, which is not zero: e over two equals one, so e equals two."
+        },
+        {
+          "id": "s3",
+          "speak": "Now the inverse of four. Write four star y equals two. Four y over two is two y, so two y equals two, and y equals one."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: four star one is four over two, which is two, the identity."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "a ∗ b = ab/2"
+            },
+            {
+              "id": "w1",
+              "display": "a ∗ e = a:  ae/2 = a"
+            },
+            {
+              "id": "w2",
+              "display": "e/2 = 1,  e = 2",
+              "note": "divide by a ≠ 0"
+            },
+            {
+              "id": "w3",
+              "display": "4 ∗ y = 2:  4y/2 = 2"
+            },
+            {
+              "id": "w4",
+              "display": "2y = 2,  y = 1"
+            },
+            {
+              "id": "w5",
+              "display": "check: 4 ∗ 1 = 4/2 = 2  ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "identity"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "gives"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "inverse"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "one"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "w5",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O1",
+        "O4"
+      ],
+      "caption": "Your turn: the first lines are done. Choose the last line each time.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first lines of two questions. You choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "If you are unsure, check your answer by putting it back into the rule."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "a ∗ b = 2a + b"
+            },
+            {
+              "id": "f1",
+              "display": "(1 ∗ 2) ∗ 3 = 4 ∗ 3"
+            },
+            {
+              "id": "f2",
+              "display": "?"
+            },
+            {
+              "id": "f3",
+              "display": "a ∗ b = a + b − 5"
+            },
+            {
+              "id": "f4",
+              "display": "a + e − 5 = a,  so e − 5 = 0"
+            },
+            {
+              "id": "f5",
+              "display": "?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "choose"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "f4",
+          "on_word": "check"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: first number for a; bracket first; identity changes nothing; inverse gives the identity.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: in a star b, the first number takes the place of a. Two: work out brackets first. Three: one pair that fails is enough to show a property fails."
+        },
+        {
+          "id": "s2",
+          "speak": "Four: solve a star e equals a for the identity. Five: solve a star y equals the identity for the inverse."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "a ∗ b: first number → a, second → b",
+            "(p ∗ q) ∗ r: bracket first",
+            "One counterexample shows a property fails",
+            "Identity: solve a ∗ e = a",
+            "Inverse: solve a ∗ y = e"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "line5",
+          "on_word": "Five"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out (−3) × 4 − (−5).",
+        "speak": "Work out negative three times four, minus negative five."
+      },
+      "calculation": {
+        "expression": "a*b-c",
+        "quantities": {
+          "a": {
+            "value": "-3",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          },
+          "c": {
+            "value": "-5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-7",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−7",
+          "speak": "negative seven",
+          "correct": true,
+          "value": "-7"
+        },
+        {
+          "id": "o2",
+          "display": "−17",
+          "speak": "negative seventeen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took minus negative five as minus five."
+          ],
+          "value": "-17",
+          "error_expression": "a*b+c"
+        },
+        {
+          "id": "o3",
+          "display": "17",
+          "speak": "seventeen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took negative three times four as positive twelve."
+          ],
+          "value": "17",
+          "error_expression": "-(a*b)-c"
+        },
+        {
+          "id": "o4",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: sign slips in both parts."
+          ],
+          "value": "7",
+          "error_expression": "-(a*b)+c"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies with a negative number and subtracts a negative number."
+      },
+      "hints": [
+        {
+          "display": "Multiply first, then subtract.",
+          "speak": "Multiply first, then subtract."
+        },
+        {
+          "display": "(−3) × 4 = −12.",
+          "speak": "Negative three times four is negative twelve."
+        },
+        {
+          "display": "Taking away −5 is the same as adding 5.",
+          "speak": "Taking away negative five is the same as adding five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work through the signs one step at a time.",
+          "speak": "Not quite. Work through the signs one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(−3) × 4 = −12",
+          "speak": "Negative three times four is negative twelve."
+        },
+        {
+          "display": "−12 − (−5) = −12 + 5",
+          "speak": "Taking away negative five is adding five."
+        },
+        {
+          "display": "= −7",
+          "speak": "Negative twelve plus five is negative seven."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Find the value of 2a − 3b when a = 4 and b = −2.",
+        "speak": "Find the value of two a minus three b when a is four and b is negative two."
+      },
+      "calculation": {
+        "expression": "2*a-3*b",
+        "quantities": {
+          "a": {
+            "value": "4",
+            "unit": ""
+          },
+          "b": {
+            "value": "-2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "14",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": true,
+          "value": "14"
+        },
+        {
+          "id": "o2",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took minus three times negative two as minus six."
+          ],
+          "value": "2",
+          "error_expression": "2*a+3*b"
+        },
+        {
+          "id": "o3",
+          "display": "−16",
+          "speak": "negative sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put the numbers the other way round, four for b and negative two for a."
+          ],
+          "value": "-16",
+          "error_expression": "2*b-3*a"
+        },
+        {
+          "id": "o4",
+          "display": "12",
+          "speak": "twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read two a as two plus a."
+          ],
+          "value": "12",
+          "error_expression": "2+a-3*b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes two values, one negative, into a two-letter expression."
+      },
+      "hints": [
+        {
+          "display": "2a means 2 × a and 3b means 3 × b.",
+          "speak": "Two a means two times a, and three b means three times b."
+        },
+        {
+          "display": "Put a = 4 and b = (−2): 2(4) − 3(−2).",
+          "speak": "Put four for a and negative two, in brackets, for b."
+        },
+        {
+          "display": "2(4) = 8 and 3(−2) = −6. Now work out 8 − (−6).",
+          "speak": "Two times four is eight, and three times negative two is negative six. Now work out eight minus negative six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work through the signs one step at a time.",
+          "speak": "Not quite. Work through the signs one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2(4) − 3(−2)",
+          "speak": "Two times four, minus three times negative two."
+        },
+        {
+          "display": "= 8 − (−6) = 8 + 6",
+          "speak": "That is eight minus negative six, which is eight plus six."
+        },
+        {
+          "display": "= 14",
+          "speak": "The answer is fourteen."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = 2a + b. The bracket is done: (1 ∗ 2) ∗ 3 = 4 ∗ 3. Finish: what is 4 ∗ 3?",
+        "speak": "a star b equals two a plus b. The bracket is done: one star two, then star three, is four star three. Finish: what is four star three?"
+      },
+      "calculation": {
+        "expression": "2*(2*p+q)+r",
+        "quantities": {
+          "p": {
+            "value": "1",
+            "unit": ""
+          },
+          "q": {
+            "value": "2",
+            "unit": ""
+          },
+          "r": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "11",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "11",
+          "speak": "eleven",
+          "correct": true,
+          "value": "11"
+        },
+        {
+          "id": "o2",
+          "display": "10",
+          "speak": "ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the order, working out three star four instead of four star three."
+          ],
+          "value": "10",
+          "error_expression": "2*r+(2*p+q)"
+        },
+        {
+          "id": "o3",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added four and three without doubling the first number."
+          ],
+          "value": "7",
+          "error_expression": "(2*p+q)+r"
+        },
+        {
+          "id": "o4",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled the sum of both numbers instead of only the first."
+          ],
+          "value": "14",
+          "error_expression": "2*((2*p+q)+r)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes a bracketed evaluation by applying the rule to the inner result."
+      },
+      "hints": [
+        {
+          "display": "In 4 ∗ 3, a = 4 and b = 3.",
+          "speak": "In four star three, a is four and b is three."
+        },
+        {
+          "display": "The rule is 2a + b.",
+          "speak": "The rule is two a plus b."
+        },
+        {
+          "display": "2(4) + 3 = ?",
+          "speak": "Two times four, plus three. What is it?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1 ∗ 2 = 2(1) + 2 = 4",
+          "speak": "The bracket: one star two is two plus two, which is four."
+        },
+        {
+          "display": "4 ∗ 3 = 2(4) + 3",
+          "speak": "Now four star three is two times four, plus three."
+        },
+        {
+          "display": "= 11",
+          "speak": "That is eleven."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "a ∗ b = a + b − 5. To find the identity e, write a ∗ e = a: a + e − 5 = a, so e − 5 = 0. Choose the last line.",
+        "speak": "a star b equals a plus b minus five. To find the identity e, write a star e equals a. That gives a plus e minus five equals a, so e minus five equals zero. Choose the last line."
+      },
+      "variables": [
+        "e"
+      ],
+      "equations": [
+        {
+          "display": "e − 5 = 0",
+          "lhs": "e-5",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "e = 5",
+          "speak": "e equals five",
+          "correct": true,
+          "solutions": [
+            {
+              "e": "5"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "e = −5",
+          "speak": "e equals negative five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: moved the five across without changing its sign."
+          ],
+          "solutions": [
+            {
+              "e": "-5"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "e = 0",
+          "speak": "e equals zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumed the identity is zero, as it is for addition."
+          ],
+          "solutions": [
+            {
+              "e": "0"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "e = 1",
+          "speak": "e equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumed the identity is one, as it is for multiplication."
+          ],
+          "solutions": [
+            {
+              "e": "1"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes an identity calculation and does not fall back on 0 or 1."
+      },
+      "hints": [
+        {
+          "display": "e − 5 = 0. What number take away 5 gives 0?",
+          "speak": "e minus five equals zero. What number take away five gives zero?"
+        },
+        {
+          "display": "Add 5 to both sides.",
+          "speak": "Add five to both sides."
+        },
+        {
+          "display": "e = 0 + 5.",
+          "speak": "e equals zero plus five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Solve e − 5 = 0, then check that a ∗ e gives back a.",
+          "speak": "Not quite. Solve e minus five equals zero, then check that a star e gives back a."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e − 5 = 0, so e = 5",
+          "speak": "e minus five equals zero, so e equals five."
+        },
+        {
+          "display": "check: a ∗ 5 = a + 5 − 5 = a  ✓",
+          "speak": "Check: a star five is a plus five minus five, which is a."
+        },
+        {
+          "display": "The identity is 5.",
+          "speak": "The identity is five."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = a + b − ab. Find 3 ∗ 4.",
+        "speak": "a star b equals a plus b minus a b. Find three star four."
+      },
+      "calculation": {
+        "expression": "a+b-a*b",
+        "quantities": {
+          "a": {
+            "value": "3",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-5",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−5",
+          "speak": "negative five",
+          "correct": true,
+          "value": "-5"
+        },
+        {
+          "id": "o2",
+          "display": "19",
+          "speak": "nineteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the product instead of taking it away."
+          ],
+          "value": "19",
+          "error_expression": "a+b+a*b"
+        },
+        {
+          "id": "o3",
+          "display": "5",
+          "speak": "five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the whole expression the wrong way round, product minus the sum."
+          ],
+          "value": "5",
+          "error_expression": "a*b-a-b"
+        },
+        {
+          "id": "o4",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the a b term."
+          ],
+          "value": "7",
+          "error_expression": "a+b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a rule with three terms for two positive numbers."
+      },
+      "hints": [
+        {
+          "display": "a = 3 and b = 4.",
+          "speak": "a is three and b is four."
+        },
+        {
+          "display": "3 + 4 − 3 × 4.",
+          "speak": "Three plus four, minus three times four."
+        },
+        {
+          "display": "7 − 12 = ?",
+          "speak": "Seven minus twelve. What is it?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 ∗ 4 = 3 + 4 − 3(4)",
+          "speak": "Three star four is three plus four, minus three times four."
+        },
+        {
+          "display": "= 7 − 12",
+          "speak": "That is seven minus twelve."
+        },
+        {
+          "display": "= −5",
+          "speak": "The answer is negative five."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = a² − 2b. Find 3 ∗ 5.",
+        "speak": "a star b equals a squared minus two b. Find three star five."
+      },
+      "calculation": {
+        "expression": "a**2-2*b",
+        "quantities": {
+          "a": {
+            "value": "3",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-1",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−1",
+          "speak": "negative one",
+          "correct": true,
+          "value": "-1"
+        },
+        {
+          "id": "o2",
+          "display": "19",
+          "speak": "nineteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the order, putting five for a and three for b."
+          ],
+          "value": "19",
+          "error_expression": "b**2-2*a"
+        },
+        {
+          "id": "o3",
+          "display": "−4",
+          "speak": "negative four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled three instead of squaring it."
+          ],
+          "value": "-4",
+          "error_expression": "2*a-2*b"
+        },
+        {
+          "id": "o4",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the two in two b."
+          ],
+          "value": "4",
+          "error_expression": "a**2-b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a non-commutative rule with a square, keeping the order of a and b."
+      },
+      "hints": [
+        {
+          "display": "The first number is a. The second is b.",
+          "speak": "The first number is a. The second is b."
+        },
+        {
+          "display": "a = 3, b = 5: 3² − 2(5).",
+          "speak": "a is three and b is five. Three squared, minus two times five."
+        },
+        {
+          "display": "9 − 10 = ?",
+          "speak": "Nine minus ten. What is it?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 ∗ 5 = 3² − 2(5)",
+          "speak": "Three star five is three squared, minus two times five."
+        },
+        {
+          "display": "= 9 − 10",
+          "speak": "That is nine minus ten."
+        },
+        {
+          "display": "= −1",
+          "speak": "The answer is negative one."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "p Δ q = 3p − pq. Find (−2) Δ 5.",
+        "speak": "p delta q equals three p minus p q. Find negative two delta five."
+      },
+      "calculation": {
+        "expression": "3*p-p*q",
+        "quantities": {
+          "p": {
+            "value": "-2",
+            "unit": ""
+          },
+          "q": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4",
+          "speak": "four",
+          "correct": true,
+          "value": "4"
+        },
+        {
+          "id": "o2",
+          "display": "−16",
+          "speak": "negative sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took minus negative two times five as minus ten."
+          ],
+          "value": "-16",
+          "error_expression": "3*p+p*q"
+        },
+        {
+          "id": "o3",
+          "display": "25",
+          "speak": "twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the order, putting five for p and negative two for q."
+          ],
+          "value": "25",
+          "error_expression": "3*q-q*p"
+        },
+        {
+          "id": "o4",
+          "display": "16",
+          "speak": "sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: lost the negative sign in three times negative two."
+          ],
+          "value": "16",
+          "error_expression": "-3*p-p*q"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a rule with a negative first number and a different symbol."
+      },
+      "hints": [
+        {
+          "display": "p = −2 and q = 5. Use brackets for −2.",
+          "speak": "p is negative two and q is five. Use brackets for negative two."
+        },
+        {
+          "display": "3(−2) − (−2)(5).",
+          "speak": "Three times negative two, minus negative two times five."
+        },
+        {
+          "display": "−6 − (−10) = −6 + 10.",
+          "speak": "Negative six minus negative ten is negative six plus ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(−2) Δ 5 = 3(−2) − (−2)(5)",
+          "speak": "Negative two delta five is three times negative two, minus negative two times five."
+        },
+        {
+          "display": "= −6 − (−10) = −6 + 10",
+          "speak": "That is negative six minus negative ten, which is negative six plus ten."
+        },
+        {
+          "display": "= 4",
+          "speak": "The answer is four."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = ab/(a + b). Find 6 ∗ 3.",
+        "speak": "a star b equals a b over a plus b. Find six star three."
+      },
+      "calculation": {
+        "expression": "a*b/(a+b)",
+        "quantities": {
+          "a": {
+            "value": "6",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2",
+          "speak": "two",
+          "correct": true,
+          "value": "2"
+        },
+        {
+          "id": "o2",
+          "display": "0.5",
+          "speak": "zero point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the fraction upside down."
+          ],
+          "value": "0.5",
+          "error_expression": "(a+b)/(a*b)"
+        },
+        {
+          "id": "o3",
+          "display": "18",
+          "speak": "eighteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the top only and did not divide."
+          ],
+          "value": "18",
+          "error_expression": "a*b"
+        },
+        {
+          "id": "o4",
+          "display": "9",
+          "speak": "nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out the bottom only."
+          ],
+          "value": "9",
+          "error_expression": "a+b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a rule written as a fraction."
+      },
+      "hints": [
+        {
+          "display": "a = 6 and b = 3.",
+          "speak": "a is six and b is three."
+        },
+        {
+          "display": "Top: 6 × 3. Bottom: 6 + 3.",
+          "speak": "The top is six times three. The bottom is six plus three."
+        },
+        {
+          "display": "18 ÷ 9 = ?",
+          "speak": "Eighteen divided by nine. What is it?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6 ∗ 3 = (6 × 3)/(6 + 3)",
+          "speak": "Six star three is six times three, over six plus three."
+        },
+        {
+          "display": "= 18/9",
+          "speak": "That is eighteen over nine."
+        },
+        {
+          "display": "= 2",
+          "speak": "The answer is two."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = a + b + 2ab. Find x if x ∗ 3 = 17.",
+        "speak": "a star b equals a plus b plus two a b. Find x if x star three equals seventeen."
+      },
+      "calculation": {
+        "expression": "(m-q)/(1+2*q)",
+        "quantities": {
+          "q": {
+            "value": "3",
+            "unit": ""
+          },
+          "m": {
+            "value": "17",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2",
+          "speak": "two",
+          "correct": true,
+          "value": "2"
+        },
+        {
+          "id": "o2",
+          "display": "3.5",
+          "speak": "three point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the two in two a b, so wrote x plus three plus three x."
+          ],
+          "value": "3.5",
+          "error_expression": "(m-q)/(1+q)"
+        },
+        {
+          "id": "o3",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took three away from seventeen but did not divide by seven."
+          ],
+          "value": "14",
+          "error_expression": "m-q"
+        },
+        {
+          "id": "o4",
+          "display": "122",
+          "speak": "one hundred and twenty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out seventeen star three instead of solving for x."
+          ],
+          "value": "122",
+          "error_expression": "m+q+2*m*q"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes x and a number into a three-term rule and solves the linear equation."
+      },
+      "hints": [
+        {
+          "display": "Put x for a and 3 for b.",
+          "speak": "Put x for a and three for b."
+        },
+        {
+          "display": "x + 3 + 6x = 17.",
+          "speak": "x plus three plus six x equals seventeen."
+        },
+        {
+          "display": "7x = 14. Now divide.",
+          "speak": "Seven x equals fourteen. Now divide."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check.",
+          "speak": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x + 3 + 2(x)(3) = 17",
+          "speak": "Put x for a and three for b: x plus three plus six x equals seventeen."
+        },
+        {
+          "display": "7x = 14",
+          "speak": "Collect terms and take away three: seven x equals fourteen."
+        },
+        {
+          "display": "x = 2. Check: 2 + 3 + 12 = 17 ✓",
+          "speak": "So x equals two. Check: two plus three plus twelve is seventeen."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = 3a − 2b. Find x if 4 ∗ x = 2.",
+        "speak": "a star b equals three a minus two b. Find x if four star x equals two."
+      },
+      "calculation": {
+        "expression": "(3*p-m)/2",
+        "quantities": {
+          "p": {
+            "value": "4",
+            "unit": ""
+          },
+          "m": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "5",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5",
+          "speak": "five",
+          "correct": true,
+          "value": "5"
+        },
+        {
+          "id": "o2",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: sign slip when moving twelve: wrote negative two x equals negative fourteen."
+          ],
+          "value": "7",
+          "error_expression": "(3*p+m)/2"
+        },
+        {
+          "id": "o3",
+          "display": "10",
+          "speak": "ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not divide by two at the end."
+          ],
+          "value": "10",
+          "error_expression": "3*p-m"
+        },
+        {
+          "id": "o4",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out four star two instead of solving for x."
+          ],
+          "value": "8",
+          "error_expression": "3*p-2*m"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves for an unknown in the second place, keeping the order of a and b."
+      },
+      "hints": [
+        {
+          "display": "Here x is the second number, so x takes the place of b.",
+          "speak": "Here x is the second number, so x takes the place of b."
+        },
+        {
+          "display": "3(4) − 2x = 2.",
+          "speak": "Three times four, minus two x, equals two."
+        },
+        {
+          "display": "12 − 2x = 2, so 2x = 10.",
+          "speak": "Twelve minus two x equals two, so two x equals ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check.",
+          "speak": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4 ∗ x = 3(4) − 2x = 2",
+          "speak": "Four star x is three times four, minus two x. Set it equal to two."
+        },
+        {
+          "display": "12 − 2x = 2, so 2x = 10",
+          "speak": "Twelve minus two x equals two, so two x equals ten."
+        },
+        {
+          "display": "x = 5. Check: 12 − 10 = 2 ✓",
+          "speak": "So x equals five. Check: twelve minus ten is two."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = ab + a. Find x if x ∗ 5 = 18.",
+        "speak": "a star b equals a b plus a. Find x if x star five equals eighteen."
+      },
+      "calculation": {
+        "expression": "m/(q+1)",
+        "quantities": {
+          "q": {
+            "value": "5",
+            "unit": ""
+          },
+          "m": {
+            "value": "18",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3",
+          "speak": "three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o2",
+          "display": "3.6",
+          "speak": "three point six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the plus a term, so solved five x equals eighteen."
+          ],
+          "value": "3.6",
+          "error_expression": "m/q"
+        },
+        {
+          "id": "o3",
+          "display": "108",
+          "speak": "one hundred and eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out eighteen star five instead of solving for x."
+          ],
+          "value": "108",
+          "error_expression": "m*q+m"
+        },
+        {
+          "id": "o4",
+          "display": "2.6",
+          "speak": "two point six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added b instead of a, so wrote five x plus five equals eighteen."
+          ],
+          "value": "2.6",
+          "error_expression": "(m-q)/q"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Substitutes x into a rule where x appears twice, collects terms and solves."
+      },
+      "hints": [
+        {
+          "display": "Put x for a and 5 for b.",
+          "speak": "Put x for a and five for b."
+        },
+        {
+          "display": "x(5) + x = 18.",
+          "speak": "x times five, plus x, equals eighteen."
+        },
+        {
+          "display": "6x = 18.",
+          "speak": "Six x equals eighteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check.",
+          "speak": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x ∗ 5 = 5x + x = 18",
+          "speak": "x star five is five x plus x. Set it equal to eighteen."
+        },
+        {
+          "display": "6x = 18",
+          "speak": "Collect terms: six x equals eighteen."
+        },
+        {
+          "display": "x = 3. Check: 15 + 3 = 18 ✓",
+          "speak": "So x equals three. Check: fifteen plus three is eighteen."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = (a + b)/2. Find x if x ∗ 6 = 10.",
+        "speak": "a star b equals a plus b, over two. Find x if x star six equals ten."
+      },
+      "calculation": {
+        "expression": "2*m-q",
+        "quantities": {
+          "q": {
+            "value": "6",
+            "unit": ""
+          },
+          "m": {
+            "value": "10",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "14",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": true,
+          "value": "14"
+        },
+        {
+          "id": "o2",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: ignored the division by two."
+          ],
+          "value": "4",
+          "error_expression": "m-q"
+        },
+        {
+          "id": "o3",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out ten star six instead of solving for x."
+          ],
+          "value": "8",
+          "error_expression": "(m+q)/2"
+        },
+        {
+          "id": "o4",
+          "display": "26",
+          "speak": "twenty six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added six instead of taking it away."
+          ],
+          "value": "26",
+          "error_expression": "2*m+q"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves for an unknown in a rule that divides by two."
+      },
+      "hints": [
+        {
+          "display": "Put x for a and 6 for b.",
+          "speak": "Put x for a and six for b."
+        },
+        {
+          "display": "(x + 6)/2 = 10, so x + 6 = 20.",
+          "speak": "x plus six, over two, equals ten. So x plus six equals twenty."
+        },
+        {
+          "display": "x = 20 − 6.",
+          "speak": "x equals twenty minus six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check.",
+          "speak": "Not quite. Put x in its place in the rule, set it equal to the given result, and solve. Then check."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x + 6)/2 = 10",
+          "speak": "x star six is x plus six, over two. Set it equal to ten."
+        },
+        {
+          "display": "x + 6 = 20",
+          "speak": "Multiply both sides by two: x plus six equals twenty."
+        },
+        {
+          "display": "x = 14. Check: (14 + 6)/2 = 10 ✓",
+          "speak": "So x equals fourteen. Check: twenty over two is ten."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "a ∗ b = a² − b. Ada works out (3 ∗ 2) ∗ 4 as shown. Line 1 is the rule used twice. Which line has the first error?",
+        "speak": "a star b equals a squared minus b. Ada works out three star two, then star four, as shown. Line one is the rule used twice. Which line has the first error?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "(3² − 2)² − 4",
+          "speak": "three squared minus two, all squared, minus four",
+          "expr": "(3**2-2)**2-4"
+        },
+        {
+          "display": "= 7² − 4",
+          "speak": "equals seven squared minus four",
+          "expr": "7**2-4"
+        },
+        {
+          "display": "= 14 − 4",
+          "speak": "equals fourteen minus four",
+          "expr": "14-4"
+        },
+        {
+          "display": "= 10",
+          "speak": "equals ten",
+          "expr": "10"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Checks a bracketed evaluation and finds that seven squared was taken as fourteen."
+      },
+      "hints": [
+        {
+          "display": "Check line 2: is 3² − 2 = 7?",
+          "speak": "Check line two. Is three squared minus two equal to seven?"
+        },
+        {
+          "display": "Line 2 is right. What is 7²?",
+          "speak": "Line two is right. What is seven squared?"
+        },
+        {
+          "display": "7² = 7 × 7, not 7 × 2.",
+          "speak": "Seven squared is seven times seven, not seven times two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one at a time.",
+          "speak": "Not quite. Check each line against the line before it, one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 ∗ 2 = 9 − 2 = 7, so line 2 is right",
+          "speak": "Three star two is nine minus two, which is seven. Line two is right."
+        },
+        {
+          "display": "7² = 49, not 14",
+          "speak": "Seven squared is forty nine, not fourteen. Line three has the first error."
+        },
+        {
+          "display": "(3 ∗ 2) ∗ 4 = 49 − 4 = 45",
+          "speak": "So the answer is forty nine minus four, which is forty five."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "a ∗ b = ab + b. Bayo works out (2 ∗ 3) ∗ (−1) as shown. Line 1 is the rule used twice. Which line has the first error?",
+        "speak": "a star b equals a b plus b. Bayo works out two star three, then star negative one, as shown. Line one is the rule used twice. Which line has the first error?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "(2 × 3 + 3) × (−1) + (−1)",
+          "speak": "two times three plus three, all times negative one, plus negative one",
+          "expr": "(2*3+3)*(-1)+(-1)"
+        },
+        {
+          "display": "= 2 × 3 + 3 × (−1) + (−1)",
+          "speak": "equals two times three, plus three times negative one, plus negative one",
+          "expr": "2*3+3*(-1)+(-1)"
+        },
+        {
+          "display": "= 6 − 3 − 1",
+          "speak": "equals six minus three minus one",
+          "expr": "6-3-1"
+        },
+        {
+          "display": "= 2",
+          "speak": "equals two",
+          "expr": "2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Spots that the bracket holding the first result was dropped, so only part of it was multiplied."
+      },
+      "hints": [
+        {
+          "display": "Line 1 multiplies the whole bracket by (−1).",
+          "speak": "Line one multiplies the whole bracket by negative one."
+        },
+        {
+          "display": "In line 2, is the whole of 2 × 3 + 3 still multiplied by (−1)?",
+          "speak": "In line two, is the whole of two times three plus three still multiplied by negative one?"
+        },
+        {
+          "display": "The bracket is 9. It should be 9 × (−1).",
+          "speak": "The bracket is nine. It should be nine times negative one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one at a time.",
+          "speak": "Not quite. Check each line against the line before it, one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 ∗ 3 = 6 + 3 = 9",
+          "speak": "The bracket: two star three is six plus three, which is nine."
+        },
+        {
+          "display": "Line 2 drops the bracket. It should be 9 × (−1) + (−1)",
+          "speak": "Line two drops the bracket. It should be nine times negative one, plus negative one. Line two has the first error."
+        },
+        {
+          "display": "= −9 − 1 = −10",
+          "speak": "So the answer is negative nine minus one, which is negative ten."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "a ∗ b = a + b + 2ab. Chika solves x ∗ 3 = 17 as shown. Line 1 is the rule with a = x and b = 3. Which line has the first error?",
+        "speak": "a star b equals a plus b plus two a b. Chika solves x star three equals seventeen as shown. Line one is the rule with x for a and three for b. Which line has the first error?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "x + 3 + 2(x)(3) = 17",
+          "speak": "x plus three plus two times x times three equals seventeen",
+          "lhs": "x+3+2*x*3",
+          "rhs": "17"
+        },
+        {
+          "display": "x + 3 + 5x = 17",
+          "speak": "x plus three plus five x equals seventeen",
+          "lhs": "x+3+5*x",
+          "rhs": "17"
+        },
+        {
+          "display": "6x = 14",
+          "speak": "six x equals fourteen",
+          "lhs": "6*x",
+          "rhs": "14"
+        },
+        {
+          "display": "x = 7/3",
+          "speak": "x equals seven over three",
+          "lhs": "x",
+          "rhs": "7/3"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds that two times x times three was written as five x instead of six x."
+      },
+      "hints": [
+        {
+          "display": "Look at the term 2(x)(3) in line 1.",
+          "speak": "Look at the term two times x times three in line one."
+        },
+        {
+          "display": "2 × 3 = ?",
+          "speak": "What is two times three?"
+        },
+        {
+          "display": "2(x)(3) = 6x, not 5x.",
+          "speak": "Two times x times three is six x, not five x."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one at a time.",
+          "speak": "Not quite. Check each line against the line before it, one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2(x)(3) = 6x",
+          "speak": "Two times x times three is six x. Line two wrote five x, so line two has the first error."
+        },
+        {
+          "display": "x + 3 + 6x = 17, so 7x = 14",
+          "speak": "The right line is x plus three plus six x equals seventeen, so seven x equals fourteen."
+        },
+        {
+          "display": "x = 2. Check: 2 + 3 + 12 = 17 ✓",
+          "speak": "So x equals two. Check: two plus three plus twelve is seventeen."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "a ∗ b = a + b − 3. Emeka finds the identity e as shown. Line 1 is a ∗ e = a. Which line has the first error?",
+        "speak": "a star b equals a plus b minus three. Emeka finds the identity e as shown. Line one is a star e equals a. Which line has the first error?"
+      },
+      "variables": [
+        "a",
+        "e"
+      ],
+      "step_kind": "equation",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "a + e − 3 = a",
+          "speak": "a plus e minus three equals a",
+          "lhs": "a+e-3",
+          "rhs": "a"
+        },
+        {
+          "display": "e − 3 = 0",
+          "speak": "e minus three equals zero",
+          "lhs": "e-3",
+          "rhs": "0"
+        },
+        {
+          "display": "e = −3",
+          "speak": "e equals negative three",
+          "lhs": "e",
+          "rhs": "-3"
+        }
+      ],
+      "pivot": "e",
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Checks an identity calculation and finds a sign slip in the last line."
+      },
+      "hints": [
+        {
+          "display": "Line 2 takes a from both sides of line 1. Is it right?",
+          "speak": "Line two takes a from both sides of line one. Is it right?"
+        },
+        {
+          "display": "Line 2 is right. From e − 3 = 0, what is e?",
+          "speak": "Line two is right. From e minus three equals zero, what is e?"
+        },
+        {
+          "display": "Add 3 to both sides.",
+          "speak": "Add three to both sides."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the line before it, one at a time.",
+          "speak": "Not quite. Check each line against the line before it, one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a + e − 3 = a, so e − 3 = 0",
+          "speak": "From a plus e minus three equals a, take a from both sides: e minus three equals zero. Line two is right."
+        },
+        {
+          "display": "e = 3, not −3",
+          "speak": "Add three: e equals three, not negative three. Line three has the first error."
+        },
+        {
+          "display": "check: a ∗ 3 = a + 3 − 3 = a ✓",
+          "speak": "Check: a star three is a plus three minus three, which is a."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = a + b − 3 on the real numbers. Find the inverse of 4.",
+        "speak": "a star b equals a plus b minus three, on the real numbers. Find the inverse of four."
+      },
+      "calculation": {
+        "expression": "2*k-a",
+        "quantities": {
+          "k": {
+            "value": "3",
+            "unit": ""
+          },
+          "a": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2",
+          "speak": "two",
+          "correct": true,
+          "value": "2"
+        },
+        {
+          "id": "o2",
+          "display": "−1",
+          "speak": "negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set four star y equal to zero, taking the identity as zero."
+          ],
+          "value": "-1",
+          "error_expression": "k-a"
+        },
+        {
+          "id": "o3",
+          "display": "−4",
+          "speak": "negative four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the ordinary negative of four, as for addition."
+          ],
+          "value": "-4",
+          "error_expression": "-a"
+        },
+        {
+          "id": "o4",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the identity itself instead of the inverse."
+          ],
+          "value": "3",
+          "error_expression": "k"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the identity of an operation, then the inverse of a number."
+      },
+      "hints": [
+        {
+          "display": "First find e: a + e − 3 = a.",
+          "speak": "First find e. a plus e minus three equals a."
+        },
+        {
+          "display": "e = 3. Now solve 4 ∗ y = 3.",
+          "speak": "e equals three. Now solve four star y equals three."
+        },
+        {
+          "display": "4 + y − 3 = 3.",
+          "speak": "Four plus y minus three equals three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the identity from a ∗ e = a first. Then solve a ∗ y = e for the inverse.",
+          "speak": "Not quite. Find the identity first, from a star e equals a. Then solve a star y equals e for the inverse."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a + e − 3 = a, so e = 3",
+          "speak": "The identity: a plus e minus three equals a, so e equals three."
+        },
+        {
+          "display": "4 ∗ y = 3: 4 + y − 3 = 3",
+          "speak": "The inverse: four star y equals three, so four plus y minus three equals three."
+        },
+        {
+          "display": "y = 2. Check: 4 + 2 − 3 = 3 ✓",
+          "speak": "So y equals two. Check: four plus two minus three is three."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = ab/4 on the non-zero real numbers. Find the inverse of 2.",
+        "speak": "a star b equals a b over four, on the non-zero real numbers. Find the inverse of two."
+      },
+      "calculation": {
+        "expression": "k**2/a",
+        "quantities": {
+          "k": {
+            "value": "4",
+            "unit": ""
+          },
+          "a": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "8",
+          "speak": "eight",
+          "correct": true,
+          "value": "8"
+        },
+        {
+          "id": "o2",
+          "display": "0.5",
+          "speak": "zero point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the ordinary reciprocal of two, as for multiplication."
+          ],
+          "value": "0.5",
+          "error_expression": "1/a"
+        },
+        {
+          "id": "o3",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set two star y equal to one, taking the identity as one."
+          ],
+          "value": "2",
+          "error_expression": "k/a"
+        },
+        {
+          "id": "o4",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the identity itself instead of the inverse."
+          ],
+          "value": "4",
+          "error_expression": "k"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds an identity that is not 1 for a product rule, then the inverse."
+      },
+      "hints": [
+        {
+          "display": "First find e: ae/4 = a.",
+          "speak": "First find e. a e over four equals a."
+        },
+        {
+          "display": "e = 4. Now solve 2 ∗ y = 4.",
+          "speak": "e equals four. Now solve two star y equals four."
+        },
+        {
+          "display": "2y/4 = 4, so 2y = 16.",
+          "speak": "Two y over four equals four, so two y equals sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the identity from a ∗ e = a first. Then solve a ∗ y = e for the inverse.",
+          "speak": "Not quite. Find the identity first, from a star e equals a. Then solve a star y equals e for the inverse."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ae/4 = a, so e = 4",
+          "speak": "The identity: a e over four equals a. Divide by a: e equals four."
+        },
+        {
+          "display": "2 ∗ y = 4: 2y/4 = 4, so 2y = 16",
+          "speak": "The inverse: two y over four equals four, so two y equals sixteen."
+        },
+        {
+          "display": "y = 8. Check: 2 × 8/4 = 4 ✓",
+          "speak": "So y equals eight. Check: two times eight over four is four."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = a + b + 5 on the real numbers. Find the inverse of 3.",
+        "speak": "a star b equals a plus b plus five, on the real numbers. Find the inverse of three."
+      },
+      "calculation": {
+        "expression": "-2*k-a",
+        "quantities": {
+          "k": {
+            "value": "5",
+            "unit": ""
+          },
+          "a": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-13",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−13",
+          "speak": "negative thirteen",
+          "correct": true,
+          "value": "-13"
+        },
+        {
+          "id": "o2",
+          "display": "−8",
+          "speak": "negative eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: set three star y equal to zero, taking the identity as zero."
+          ],
+          "value": "-8",
+          "error_expression": "-k-a"
+        },
+        {
+          "id": "o3",
+          "display": "−3",
+          "speak": "negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the ordinary negative of three, as for addition."
+          ],
+          "value": "-3",
+          "error_expression": "-a"
+        },
+        {
+          "id": "o4",
+          "display": "−5",
+          "speak": "negative five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the identity itself instead of the inverse."
+          ],
+          "value": "-5",
+          "error_expression": "-k"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a negative identity, then the inverse."
+      },
+      "hints": [
+        {
+          "display": "First find e: a + e + 5 = a.",
+          "speak": "First find e. a plus e plus five equals a."
+        },
+        {
+          "display": "e = −5. Now solve 3 ∗ y = −5.",
+          "speak": "e equals negative five. Now solve three star y equals negative five."
+        },
+        {
+          "display": "3 + y + 5 = −5, so y + 8 = −5.",
+          "speak": "Three plus y plus five equals negative five, so y plus eight equals negative five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the identity from a ∗ e = a first. Then solve a ∗ y = e for the inverse.",
+          "speak": "Not quite. Find the identity first, from a star e equals a. Then solve a star y equals e for the inverse."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a + e + 5 = a, so e = −5",
+          "speak": "The identity: a plus e plus five equals a, so e equals negative five."
+        },
+        {
+          "display": "3 ∗ y = −5: 3 + y + 5 = −5",
+          "speak": "The inverse: three plus y plus five equals negative five."
+        },
+        {
+          "display": "y = −13. Check: 3 − 13 + 5 = −5 ✓",
+          "speak": "So y equals negative thirteen. Check: three minus thirteen plus five is negative five."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "a ∗ b = a + b − ab on the real numbers. Find the inverse of 3.",
+        "speak": "a star b equals a plus b minus a b, on the real numbers. Find the inverse of three."
+      },
+      "calculation": {
+        "expression": "a/(a-1)",
+        "quantities": {
+          "a": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "1.5",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "1.5",
+          "speak": "one point five",
+          "correct": true,
+          "value": "1.5"
+        },
+        {
+          "id": "o2",
+          "display": "−3",
+          "speak": "negative three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the ordinary negative of three, as for addition."
+          ],
+          "value": "-3",
+          "error_expression": "-a"
+        },
+        {
+          "id": "o3",
+          "display": "−1.5",
+          "speak": "negative one point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: sign slip at the end: wrote negative two y equals three."
+          ],
+          "value": "-1.5",
+          "error_expression": "-a/(a-1)"
+        },
+        {
+          "id": "o4",
+          "display": "−0.75",
+          "speak": "negative zero point seven five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote minus three y as plus three y."
+          ],
+          "value": "-0.75",
+          "error_expression": "-a/(a+1)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the identity zero, then solves an inverse equation with two y terms."
+      },
+      "hints": [
+        {
+          "display": "First find e: a + e − ae = a, so e(1 − a) = 0 for every a.",
+          "speak": "First find e. a plus e minus a e equals a, so e times one minus a equals zero for every a."
+        },
+        {
+          "display": "e = 0. Now solve 3 ∗ y = 0.",
+          "speak": "e equals zero. Now solve three star y equals zero."
+        },
+        {
+          "display": "3 + y − 3y = 0, so 3 − 2y = 0.",
+          "speak": "Three plus y minus three y equals zero, so three minus two y equals zero."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the identity from a ∗ e = a first. Then solve a ∗ y = e for the inverse.",
+          "speak": "Not quite. Find the identity first, from a star e equals a. Then solve a star y equals e for the inverse."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = 0",
+          "speak": "The identity: a plus e minus a e equals a for every a only when e equals zero."
+        },
+        {
+          "display": "3 ∗ y = 0: 3 + y − 3y = 0, so 2y = 3",
+          "speak": "The inverse: three plus y minus three y equals zero, so two y equals three."
+        },
+        {
+          "display": "y = 1.5. Check: 3 + 1.5 − 4.5 = 0 ✓",
+          "speak": "So y equals one point five. Check: three plus one point five minus four point five is zero."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "a ∗ b = 3a − b². Find 2 ∗ (−3). Type the number.",
+        "speak": "a star b equals three a minus b squared. Find two star negative three. Type the number."
+      },
+      "calculation": {
+        "expression": "3*a-b**2",
+        "quantities": {
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "-3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-3",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Evaluates a rule with a square of a negative second number, typed, without options to recognise."
+      },
+      "hints": [
+        {
+          "display": "a = 2 and b = −3.",
+          "speak": "a is two and b is negative three."
+        },
+        {
+          "display": "(−3)² = 9.",
+          "speak": "The square of negative three is nine."
+        },
+        {
+          "display": "3(2) − 9 = ?",
+          "speak": "Three times two, minus nine. What is it?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 ∗ (−3) = 3(2) − (−3)²",
+          "speak": "Two star negative three is three times two, minus the square of negative three."
+        },
+        {
+          "display": "= 6 − 9",
+          "speak": "That is six minus nine."
+        },
+        {
+          "display": "= −3. Common slips: 15 (squared to −9), −13 (swapped a and b).",
+          "speak": "The answer is negative three. Common slips give fifteen or negative thirteen."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "The table defines ∗ on the set {1, 2, 3, 4}. The identity element is 1. What is the inverse of 2?",
+        "speak": "The table defines star on the set one, two, three, four. The identity element is one. What is the inverse of two?"
+      },
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "op",
+              "label": "∗"
+            },
+            {
+              "id": "c1",
+              "label": "1"
+            },
+            {
+              "id": "c2",
+              "label": "2"
+            },
+            {
+              "id": "c3",
+              "label": "3"
+            },
+            {
+              "id": "c4",
+              "label": "4"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "1",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "2",
+                "2",
+                "4",
+                "1",
+                "3"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "3",
+                "3",
+                "1",
+                "4",
+                "2"
+              ]
+            },
+            {
+              "id": "r4",
+              "cells": [
+                "4",
+                "4",
+                "3",
+                "2",
+                "1"
+              ]
+            }
+          ]
+        }
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3",
+          "speak": "three",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "1",
+          "speak": "one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the identity itself instead of the inverse."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the entry for two star two."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumed every element is its own inverse."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "In row 2, the identity 1 is in column 3, so 2 ∗ 3 = 1 (and 3 ∗ 2 = 1). The inverse of 2 is 3.",
+        "speak": "In row two, the identity one is in column three, so two star three is one, and three star two is one. The inverse of two is three."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Reads an operation table to find the inverse of an element from the identity."
+      },
+      "hints": [
+        {
+          "display": "The inverse of 2 is the y with 2 ∗ y = 1.",
+          "speak": "The inverse of two is the number y with two star y equal to one."
+        },
+        {
+          "display": "Look along row 2.",
+          "speak": "Look along row two."
+        },
+        {
+          "display": "Find the 1 in row 2. Which column is it in?",
+          "speak": "Find the one in row two. Which column is it in?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the identity in the row of the number, then read the column.",
+          "speak": "Not quite. Find the identity in the row of the number, then read the column."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Identity = 1, so solve 2 ∗ y = 1",
+          "speak": "The identity is one, so we need two star y equal to one."
+        },
+        {
+          "display": "Row 2: 2, 4, 1, 3",
+          "speak": "Row two reads two, four, one, three."
+        },
+        {
+          "display": "The 1 is under 3, so the inverse of 2 is 3",
+          "speak": "The one is in column three, so the inverse of two is three."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which operation is closed on the set of positive whole numbers {1, 2, 3, ...}?",
+        "speak": "Which operation is closed on the set of positive whole numbers, one, two, three, and so on?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "a ∗ b = a + b + ab",
+          "speak": "a star b equals a plus b plus a b",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "a ∗ b = a − b",
+          "speak": "a star b equals a minus b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: tried only pairs where the first number is larger, such as five minus two."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "a ∗ b = a ÷ b",
+          "speak": "a star b equals a divided by b",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: tried only pairs that divide exactly, such as six divided by three."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "a ∗ b = ab − 2",
+          "speak": "a star b equals a b minus two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not try small numbers: one star one is negative one."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "a + b + ab: sums and products of positive whole numbers are positive whole numbers. The others fail: 2 − 5 = −3, 1 ÷ 2 = ½, 1 × 1 − 2 = −1.",
+        "speak": "For a plus b plus a b, sums and products of positive whole numbers are positive whole numbers. The others fail: two minus five is negative three, one divided by two is a half, and one times one minus two is negative one."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses counterexamples to rule out operations that are not closed."
+      },
+      "hints": [
+        {
+          "display": "Closed means every result is in {1, 2, 3, ...}.",
+          "speak": "Closed means every result is a positive whole number."
+        },
+        {
+          "display": "Try small numbers such as 1 and 2 in each rule.",
+          "speak": "Try small numbers such as one and two in each rule."
+        },
+        {
+          "display": "One result outside the set is enough to say not closed.",
+          "speak": "One result outside the set is enough to say not closed."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Try small numbers in each rule and look for a result outside the set.",
+          "speak": "Not quite. Try small numbers in each rule and look for a result outside the set."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a − b: 2 − 5 = −3, not closed",
+          "speak": "a minus b: two minus five is negative three, so it is not closed."
+        },
+        {
+          "display": "a ÷ b: 1 ÷ 2 = ½; ab − 2: 1 × 1 − 2 = −1",
+          "speak": "a divided by b gives a half for one and two. a b minus two gives negative one for one and one."
+        },
+        {
+          "display": "a + b + ab always stays in the set: closed",
+          "speak": "a plus b plus a b always gives a positive whole number, so it is closed."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Chika combines test scores with a ∗ b = (a + b)/2. Her scores are 64, 80 and 70. Find (64 ∗ 80) ∗ 70.",
+        "speak": "Chika combines test scores with a star b equals a plus b, over two. Her scores are sixty four, eighty and seventy. Find sixty four star eighty, then star seventy."
+      },
+      "calculation": {
+        "expression": "((p+q)/2+r)/2",
+        "quantities": {
+          "p": {
+            "value": "64",
+            "unit": ""
+          },
+          "q": {
+            "value": "80",
+            "unit": ""
+          },
+          "r": {
+            "value": "70",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "71",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "71",
+          "speak": "seventy one",
+          "correct": true,
+          "value": "71"
+        },
+        {
+          "id": "o2",
+          "display": "69.5",
+          "speak": "sixty nine point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out eighty star seventy first, ignoring the bracket."
+          ],
+          "value": "69.5",
+          "error_expression": "(p+(q+r)/2)/2"
+        },
+        {
+          "id": "o3",
+          "display": "72",
+          "speak": "seventy two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped after the bracket."
+          ],
+          "value": "72",
+          "error_expression": "(p+q)/2"
+        },
+        {
+          "id": "o4",
+          "display": "107",
+          "speak": "one hundred and seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added all three scores and halved once."
+          ],
+          "value": "107",
+          "error_expression": "(p+q+r)/2"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Applies a bracketed binary operation to a school context."
+      },
+      "hints": [
+        {
+          "display": "Bracket first: 64 ∗ 80.",
+          "speak": "Bracket first: sixty four star eighty."
+        },
+        {
+          "display": "64 ∗ 80 = (64 + 80)/2 = 72.",
+          "speak": "Sixty four star eighty is one hundred and forty four over two, which is seventy two."
+        },
+        {
+          "display": "Now 72 ∗ 70 = (72 + 70)/2.",
+          "speak": "Now seventy two star seventy is seventy two plus seventy, over two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put the first number in place of a and the second in place of b, then work it through again.",
+          "speak": "Not quite. Put the first number in place of a and the second in place of b, then work it through again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "64 ∗ 80 = 144/2 = 72",
+          "speak": "The bracket: sixty four star eighty is one hundred and forty four over two, which is seventy two."
+        },
+        {
+          "display": "72 ∗ 70 = 142/2",
+          "speak": "Then seventy two star seventy is one hundred and forty two over two."
+        },
+        {
+          "display": "= 71",
+          "speak": "That is seventy one."
+        }
+      ]
+    },
+    {
+      "id": "q_r5",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A phone game combines two scores with a ∗ b = a + b − 20. Which score s leaves every score a unchanged, so that a ∗ s = a?",
+        "speak": "A phone game combines two scores with a star b equals a plus b minus twenty. Which score s leaves every score a unchanged, so that a star s equals a?"
+      },
+      "calculation": {
+        "expression": "k",
+        "quantities": {
+          "k": {
+            "value": "20",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "20",
+          "speak": "twenty",
+          "correct": true,
+          "value": "20"
+        },
+        {
+          "id": "o2",
+          "display": "0",
+          "speak": "zero",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumed the score that changes nothing is zero, as for addition."
+          ],
+          "value": "0",
+          "error_expression": "k-k"
+        },
+        {
+          "id": "o3",
+          "display": "−20",
+          "speak": "negative twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: sign slip: wrote s equals negative twenty."
+          ],
+          "value": "-20",
+          "error_expression": "-k"
+        },
+        {
+          "id": "o4",
+          "display": "1",
+          "speak": "one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumed the score that changes nothing is one, as for multiplication."
+          ],
+          "value": "1",
+          "error_expression": "k/k"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Recognises the identity element in a game context and finds it from the rule."
+      },
+      "hints": [
+        {
+          "display": "You want a ∗ s = a.",
+          "speak": "You want a star s equal to a."
+        },
+        {
+          "display": "a + s − 20 = a.",
+          "speak": "a plus s minus twenty equals a."
+        },
+        {
+          "display": "Take a from both sides.",
+          "speak": "Take a from both sides."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Solve a ∗ s = a for s, then check with any score.",
+          "speak": "Not quite. Solve a star s equals a for s, then check with any score."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a + s − 20 = a",
+          "speak": "a star s equals a gives a plus s minus twenty equals a."
+        },
+        {
+          "display": "s − 20 = 0, so s = 20",
+          "speak": "Take a from both sides: s minus twenty equals zero, so s equals twenty."
+        },
+        {
+          "display": "check: a + 20 − 20 = a ✓",
+          "speak": "Check: a plus twenty minus twenty is a. The score twenty is the identity."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Evaluate a ∗ b",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find the unknown",
+      "stage": 6,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Identity, then inverse",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_define",
+      "representation": "analogy",
+      "targets_scene": "sc_define",
+      "scene": {
+        "id": "sc_rp_define",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "A machine with two slots: first slot a, second slot b. 5 and 3 go in, 2(5) − 3 = 7 comes out.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture a machine with two slots. The first slot is marked a, and the second slot is marked b. Its rule is two a minus b."
+          },
+          {
+            "id": "s2",
+            "speak": "Drop five into the first slot and three into the second. The machine doubles five to get ten, then takes away three. Seven comes out."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_a",
+                "label": "first slot a: 5"
+              },
+              {
+                "id": "n_b",
+                "label": "second slot b: 3"
+              },
+              {
+                "id": "n_rule",
+                "label": "2a − b"
+              },
+              {
+                "id": "n_out",
+                "label": "out: 7"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n_a",
+                "to": "n_rule"
+              },
+              {
+                "id": "e2",
+                "from": "n_b",
+                "to": "n_rule"
+              },
+              {
+                "id": "e3",
+                "from": "n_rule",
+                "to": "n_out"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_a",
+            "on_word": "first"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_b",
+            "on_word": "second"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_rule",
+            "on_word": "rule"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_out",
+            "on_word": "Seven"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_order",
+      "representation": "numbers_first",
+      "targets_scene": "sc_order",
+      "scene": {
+        "id": "sc_rp_order",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "a ∗ b = 2a − b, both ways round. One pair that differs shows ∗ is not commutative.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here are three pairs, worked both ways with two a minus b. Five and three give seven one way and one the other way."
+          },
+          {
+            "id": "s2",
+            "speak": "Two and two give two both ways. That pair agrees, but it does not prove anything."
+          },
+          {
+            "id": "s3",
+            "speak": "Four and one give seven and negative two. Any pair that differs is enough: this star is not commutative."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "pair",
+                "label": "Pair"
+              },
+              {
+                "id": "ab",
+                "label": "a ∗ b"
+              },
+              {
+                "id": "ba",
+                "label": "b ∗ a"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "5, 3",
+                  "7",
+                  "1"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2, 2",
+                  "2",
+                  "2"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "4, 1",
+                  "7",
+                  "−2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "r1",
+            "on_word": "Five"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r2",
+            "on_word": "agrees"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "r3",
+            "on_word": "Four"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "ba",
+            "on_word": "differs"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_brackets",
+      "representation": "process_flow",
+      "targets_scene": "sc_brackets",
+      "scene": {
+        "id": "sc_rp_brackets",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Two machines in a row: 2 and 3 give 7, then 7 and 4 give 18.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of two machines in a row, each with the rule two a plus b. The bracket is the first machine."
+          },
+          {
+            "id": "s2",
+            "speak": "Two and three go into the first machine, and seven comes out. That seven goes into the first slot of the second machine, with four in the second slot."
+          },
+          {
+            "id": "s3",
+            "speak": "Two times seven, plus four, is eighteen."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_in1",
+                "label": "2 and 3"
+              },
+              {
+                "id": "n_m1",
+                "label": "2a + b → 7"
+              },
+              {
+                "id": "n_in2",
+                "label": "7 and 4"
+              },
+              {
+                "id": "n_m2",
+                "label": "2a + b → 18"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n_in1",
+                "to": "n_m1"
+              },
+              {
+                "id": "e2",
+                "from": "n_m1",
+                "to": "n_in2"
+              },
+              {
+                "id": "e3",
+                "from": "n_in2",
+                "to": "n_m2"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_m1",
+            "on_word": "first"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "trace",
+            "target": "e2",
+            "on_word": "seven"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_in2",
+            "on_word": "four"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "n_m2",
+            "on_word": "eighteen"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_solve",
+      "representation": "substitution_test",
+      "targets_scene": "sc_solve",
+      "scene": {
+        "id": "sc_rp_solve",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Try values: x ∗ 3 = 7x + 3 for a ∗ b = a + b + 2ab. x = 2 gives 17.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "With a star b equal to a plus b plus two a b, x star three is x plus three plus six x, which is seven x plus three."
+          },
+          {
+            "id": "s2",
+            "speak": "Try some values. Zero gives three. One gives ten. Two gives seventeen. So x equals two."
+          },
+          {
+            "id": "s3",
+            "speak": "Solving seven x plus three equals seventeen finds the same answer without guessing."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "x",
+                "label": "x"
+              },
+              {
+                "id": "val",
+                "label": "x ∗ 3 = 7x + 3"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "0",
+                  "3"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "1",
+                  "10"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "2",
+                  "17 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "val",
+            "on_word": "seven"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r1",
+            "on_word": "Zero"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r2",
+            "on_word": "One"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r3",
+            "on_word": "seventeen"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "x",
+            "on_word": "Solving"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_closure",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_closure",
+      "scene": {
+        "id": "sc_rp_closure",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "On {1, 2, 3, ...}: 2 + 5 = 7 stays in the set. 2 − 5 = −3 does not.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Imagine you may only use the counting numbers: one, two, three, and so on."
+          },
+          {
+            "id": "s2",
+            "speak": "Adding two of them always gives another counting number. Two plus five is seven. Addition is closed."
+          },
+          {
+            "id": "s3",
+            "speak": "Subtracting can take you out. Two minus five is negative three, which is not a counting number. Subtraction is not closed."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "2 + 5 = 7: in the set",
+            "right": "2 − 5 = −3: not in the set",
+            "operation": "does the result stay in {1, 2, 3, ...}?",
+            "reveal": "+ is closed; − is not"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "counting"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "left",
+            "on_word": "seven"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "right",
+            "on_word": "negative"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "closed"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_identity_numbers",
+      "representation": "numbers_first",
+      "targets_scene": "sc_identity",
+      "scene": {
+        "id": "sc_rp_identity_numbers",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "a ∗ b = a + b − 3. Combine 1, 5 and 10 with 3: each comes back unchanged.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take a star b equals a plus b minus three. Combine some numbers with three."
+          },
+          {
+            "id": "s2",
+            "speak": "One star three is one. Five star three is five. Ten star three is ten."
+          },
+          {
+            "id": "s3",
+            "speak": "Three gives back every number unchanged. That is what makes three the identity for this operation."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "a",
+                "label": "a"
+              },
+              {
+                "id": "res",
+                "label": "a ∗ 3 = a + 3 − 3"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "1",
+                  "1"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "5",
+                  "5"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "10",
+                  "10"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "res",
+            "on_word": "three"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r1",
+            "on_word": "One"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r2",
+            "on_word": "Five"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r3",
+            "on_word": "Ten"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "a",
+            "on_word": "unchanged"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_identity_known",
+      "representation": "analogy",
+      "targets_scene": "sc_identity",
+      "scene": {
+        "id": "sc_rp_identity_known",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "7 + 0 = 7 and 7 × 1 = 7. Each operation has its own 'no change' number. Find it by solving a ∗ e = a.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You already know two identities. Seven plus zero is seven, so zero is the identity for addition."
+          },
+          {
+            "id": "s2",
+            "speak": "Seven times one is seven, so one is the identity for multiplication."
+          },
+          {
+            "id": "s3",
+            "speak": "A new operation has its own number that changes nothing. To find it, solve a star e equals a. Do not assume it is zero or one."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "No-change numbers",
+            "lines": [
+              "7 + 0 = 7: identity 0 for +",
+              "7 × 1 = 7: identity 1 for ×",
+              "New rule: solve a ∗ e = a"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "zero"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "one"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "line3",
+            "on_word": "solve"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_inverse_table",
+      "representation": "concrete_case",
+      "targets_scene": "sc_inverse",
+      "scene": {
+        "id": "sc_rp_inverse_table",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Row 1 copies the top row, so 1 is the identity. Row 2 has 1 under 3, so the inverse of 2 is 3.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here an operation on one, two, three and four is given by a table. Row one copies the top row, and column one copies the side, so one is the identity."
+          },
+          {
+            "id": "s2",
+            "speak": "To find the inverse of two, look along row two for the identity, one. It is in column three."
+          },
+          {
+            "id": "s3",
+            "speak": "So two star three is one, and the inverse of two is three."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "op",
+                "label": "∗"
+              },
+              {
+                "id": "c1",
+                "label": "1"
+              },
+              {
+                "id": "c2",
+                "label": "2"
+              },
+              {
+                "id": "c3",
+                "label": "3"
+              },
+              {
+                "id": "c4",
+                "label": "4"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "1",
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2",
+                  "2",
+                  "4",
+                  "1",
+                  "3"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "3",
+                  "3",
+                  "1",
+                  "4",
+                  "2"
+                ]
+              },
+              {
+                "id": "r4",
+                "cells": [
+                  "4",
+                  "4",
+                  "3",
+                  "2",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "r1",
+            "on_word": "copies"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r2",
+            "on_word": "row"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "c3",
+            "on_word": "column"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c3",
+            "on_word": "inverse"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_inverse_try",
+      "representation": "substitution_test",
+      "targets_scene": "sc_inverse",
+      "scene": {
+        "id": "sc_rp_inverse_try",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "a ∗ b = a + b − 3, identity 3. Try 4 ∗ y for y = 0, 1, 2 until the result is 3.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The identity for a plus b minus three is three. We want the number y that takes four to three."
+          },
+          {
+            "id": "s2",
+            "speak": "Four star zero is one. Four star one is two. Four star two is three."
+          },
+          {
+            "id": "s3",
+            "speak": "So the inverse of four is two."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "y",
+                "label": "y"
+              },
+              {
+                "id": "res",
+                "label": "4 ∗ y = 4 + y − 3"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "0",
+                  "1"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "2",
+                  "3 ✓"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "res",
+            "on_word": "takes"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r1",
+            "on_word": "zero"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r2",
+            "on_word": "one"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r3",
+            "on_word": "three"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "y",
+            "on_word": "inverse"
+          }
+        ],
+        "kind": "repair"
+      }
+    },
+    {
+      "id": "rp_worked",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Another example, with a and b labelled: a ∗ b = 3a − b.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another one. a star b equals three a minus b. First, find two star negative one. a is two and b is negative one."
+          },
+          {
+            "id": "s2",
+            "speak": "Three times two is six. Six minus negative one is seven. So two star negative one is seven."
+          },
+          {
+            "id": "s3",
+            "speak": "Second, find x if x star four equals eleven. a is x and b is four: three x minus four equals eleven, so three x equals fifteen, and x equals five."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "r0",
+                "display": "a ∗ b = 3a − b"
+              },
+              {
+                "id": "r1",
+                "display": "2 ∗ (−1) = 3(2) − (−1) = 7",
+                "note": "a = 2, b = −1"
+              },
+              {
+                "id": "r2",
+                "display": "x ∗ 4 = 11:  3x − 4 = 11",
+                "note": "a = x, b = 4"
+              },
+              {
+                "id": "r3",
+                "display": "3x = 15,  x = 5"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r0",
+            "on_word": "another"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r1",
+            "on_word": "seven"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r2",
+            "on_word": "Second"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r3",
+            "on_word": "five"
+          }
+        ],
+        "kind": "repair"
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.binop_order_swapped",
+      "description": "Puts the numbers into the rule the wrong way round (second number for a), as if every operation were commutative.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconception for kc.binary_operations"
+    },
+    {
+      "id": "misc.binop_identity_zero_or_one",
+      "description": "Assumes the identity is always 0 or 1, or that the inverse is always the ordinary negative −a or reciprocal 1/a, instead of solving from the rule.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconception for kc.binary_operations"
+    },
+    {
+      "id": "misc.binop_bracket_order",
+      "description": "In (p ∗ q) ∗ r, works from the wrong end, stops after the bracket, or loses the bracket round the inner result.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconception for kc.binary_operations"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, display-versus-structure, recomputation of every value answer, error_expression, solution set and error-spotting line",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation, identities, inverses, closure claims, alignment claims",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: only the CDG v0.6 and its coverage matrix were used; no official WAEC or JAMB document was read.",
+      "Exam-frequency sample: JAMB 4 of 176 items, WAEC 0 of 32 sampled sub-parts. The WAEC tag follows the CDG coverage matrix (J,W); a human should confirm binary operations is examined in WAEC Core.",
+      "Not taught here (deferred, never dropped): associativity ((a ∗ b) ∗ c = a ∗ (b ∗ c) for all a, b, c) as a named property, distributivity of one operation over another, operations defined on sets or matrices, and showing that an operation has no identity or that an element has no inverse. sc_brackets and sc_deanchor only mention these. Proposed: a follow-up lesson (Binary operations II).",
+      "All three misconceptions are author candidates (order swapped, identity assumed 0 or 1, bracket order); the CDG lists none for this KC. Human review needed.",
+      "Symbols: the lesson uses ∗ (spoken 'star') and Δ (spoken 'delta'); JAMB papers also use ⊕, ∘ and others. The app font must render ∗ and Δ; the TTS lexicon must read 'star' and 'delta' as plain words.",
+      "Operation tables (q_r2, rp_inverse_table) use the table template with '∗' as the first column label and the row element as the first cell. The table is multiplication remainders mod 5 on {1, 2, 3, 4}; the build script checks closure, identity 1 and every inverse, but the validator lists q_r2 as REVIEW. A dedicated operation-table template could be added later.",
+      "q_r2 and q_r3 are choose_option items (REVIEW): the inverse from the table and the closure counterexamples are checked by the build script only.",
+      "step_error_spotting items (slot C) have no options, so hypotheses for picking a wrong line are kept in plan.md only and cannot be logged per answer. In q_c1 to q_c4, line 1 (the substitution) is taken as correct by the validator; the build script checks each line 1 against the rule.",
+      "q_r1 is a typed numeric_answer, so its likely slips (15, −13) have no possible_interpretations; they are named in the walkthrough only.",
+      "Domains are stated in the slot D stems (real numbers or non-zero real numbers) so that the identity and inverse exist; for a ∗ b = a + b − ab the element 1 has no inverse, which the lesson does not discuss.",
+      "No hook scene: hook_policy fields are filled only because the schema requires them.",
+      "prereq_detour names one KC (kc.integer_arithmetic, tested by q_p1). q_p2 tests substitution from kc.algebraic_expressions; the app should route a q_p2 miss to that KC if the detour can name more than one.",
+      "Five retention items (three retention_check, two transfer_check), one more than the usual four, so closure (q_r3) and table reading (q_r2) are both revisited.",
+      "No dependency_application retention item yet: no downstream KC lesson depends on this KC in the current CDG edges listed in the KC record."
+    ]
+  }
+}

@@ -1,0 +1,4123 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Simultaneous linear and quadratic equations",
+  "lesson_id": "lesson.simultaneous_linear_quadratic",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.simultaneous_linear_quadratic",
+  "prerequisite_kcs": [
+    "kc.quadratic_roots",
+    "kc.simultaneous_linear_equations"
+  ],
+  "exams": [
+    "JAMB"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 (row kc.simultaneous_linear_quadratic, prerequisite edges, syllabus coverage matrix: tagged J)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (no items for this KC in the 176 JAMB and 32 WAEC sample items)"
+    ],
+    "note": "CDG sources only. The official JAMB and WAEC syllabus documents have not been read. The CDG matrix tags this topic JAMB only. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain that a solution is a pair (x, y) that makes both equations true, that each value of x has its own partner y, and that a line and a curve can meet in two, one or no points.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Solve a linear and a quadratic equation by substitution when both give y in terms of x, and write the answer as pairs.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Solve when the linear equation must be rearranged first (for example x + y = 5 with xy = 6, or x − y = 1 with x² + y² = 13), finding each partner from the linear equation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the first wrong line in someone else's substitution working for a linear and a quadratic equation.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_pair_meaning"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Substitute, solve, pair up",
+        "scene_ids": [
+          "sc_substitute",
+          "sc_solve_x",
+          "sc_partner",
+          "sc_how_many"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Rearrange first, and an example",
+        "scene_ids": [
+          "sc_deanchor",
+          "sc_rearrange_first",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 3,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.quadratic_roots",
+      "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.simultaneous_linear_equations; see qa.outstanding_issues)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: how many pairs (x, y) make both y = x + 2 and y = x² true?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here are two equations. y equals x plus two, and y equals x squared."
+        },
+        {
+          "id": "s2",
+          "speak": "How many pairs of values, an x and a y, make both of them true? One, two, or none? Make a guess before we work it out."
+        },
+        {
+          "id": "s3",
+          "speak": "Here is the answer: two pairs. Over the next pages you will see why, and how to find them."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Predict",
+          "lines": [
+            "y = x + 2",
+            "y = x²",
+            "How many pairs (x, y) fit both?",
+            "Two pairs: (2, 4) and (−1, 1)"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "plus"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "squared"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "guess"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "answer"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "How many pairs (x, y) make both equations true?",
+          "speak": "How many pairs, x and y, make both equations true?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A straight road can cross a bending river twice, so it needs two bridges. Two straight roads cross at most once.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of a straight road and a river that bends. In many towns, a straight road crosses a bending river twice, so it needs two bridges."
+        },
+        {
+          "id": "s2",
+          "speak": "A road could also touch the bend at one point, or pass the bend and never meet it."
+        },
+        {
+          "id": "s3",
+          "speak": "Two different straight roads cross at most once. That is why the pair of linear equations in the warm-up had one answer pair. Today a line meets a curve, so there can be two."
+        }
+      ],
+      "visual": {
+        "template": "coordinate_grid",
+        "params": {
+          "x_axis": {
+            "min": -3,
+            "max": 3
+          },
+          "y_axis": {
+            "min": -1,
+            "max": 9
+          },
+          "series": [
+            {
+              "id": "road",
+              "points": [
+                [
+                  -3.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  5.0
+                ]
+              ]
+            },
+            {
+              "id": "river",
+              "points": [
+                [
+                  -3.0,
+                  9.0
+                ],
+                [
+                  -2.5,
+                  6.25
+                ],
+                [
+                  -2.0,
+                  4.0
+                ],
+                [
+                  -1.5,
+                  2.25
+                ],
+                [
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -0.5,
+                  0.25
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  0.25
+                ],
+                [
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.5,
+                  2.25
+                ],
+                [
+                  2.0,
+                  4.0
+                ],
+                [
+                  2.5,
+                  6.25
+                ],
+                [
+                  3.0,
+                  9.0
+                ]
+              ]
+            }
+          ],
+          "markers": [
+            {
+              "id": "bridge1",
+              "x": -1,
+              "y": 1,
+              "label": "bridge"
+            },
+            {
+              "id": "bridge2",
+              "x": 2,
+              "y": 4,
+              "label": "bridge"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "road",
+          "on_word": "road"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "trace",
+          "target": "river",
+          "on_word": "river"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "bridge1",
+          "on_word": "bridges"
+        },
+        {
+          "id": "c4",
+          "segment": "s1",
+          "action": "show",
+          "target": "bridge2",
+          "on_word": "bridges"
+        }
+      ]
+    },
+    {
+      "id": "sc_pair_meaning",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A solution is a pair (x, y) that makes both equations true. (2, 4) and (−1, 1) fit both. (3, 9) fits one.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A solution is a pair, an x and a y, that makes both equations true at the same time."
+        },
+        {
+          "id": "s2",
+          "speak": "Try x equals two, y equals four. Two plus two is four, and two squared is four. Both are true."
+        },
+        {
+          "id": "s3",
+          "speak": "Try x equals negative one, y equals one. Negative one plus two is one, and negative one squared is one. Both are true."
+        },
+        {
+          "id": "s4",
+          "speak": "Now try x equals three, y equals nine. Three squared is nine, but three plus two is five, not nine. It fits only one equation, so it is not a solution."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "pair",
+              "label": "Pair (x, y)"
+            },
+            {
+              "id": "e1",
+              "label": "y = x + 2?"
+            },
+            {
+              "id": "e2",
+              "label": "y = x²?"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r24",
+              "cells": [
+                "(2, 4)",
+                "2 + 2 = 4 ✓",
+                "2² = 4 ✓"
+              ]
+            },
+            {
+              "id": "rm11",
+              "cells": [
+                "(−1, 1)",
+                "−1 + 2 = 1 ✓",
+                "(−1)² = 1 ✓"
+              ]
+            },
+            {
+              "id": "r39",
+              "cells": [
+                "(3, 9)",
+                "3 + 2 = 5 ✗",
+                "3² = 9 ✓"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "e1",
+          "on_word": "both"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "e2",
+          "on_word": "both"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r24",
+          "on_word": "Try"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "rm11",
+          "on_word": "Try"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "r39",
+          "on_word": "nine"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "strike",
+          "target": "r39",
+          "on_word": "only"
+        }
+      ]
+    },
+    {
+      "id": "sc_substitute",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Both equations give y. Two things equal to the same y are equal to each other: x² = x + 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at the two equations again. Each one tells us what y is. y is x plus two, and y is also x squared."
+        },
+        {
+          "id": "s2",
+          "speak": "Where the two equations meet, the two values of y are the same. Two things equal to the same y are equal to each other."
+        },
+        {
+          "id": "s3",
+          "speak": "So x squared equals x plus two. The letter y is gone. We now have one equation in x only."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "st0",
+              "display": "y = x + 2   and   y = x²"
+            },
+            {
+              "id": "st1",
+              "display": "x² and x + 2 are both equal to y"
+            },
+            {
+              "id": "st2",
+              "display": "x² = x + 2",
+              "note": "y is gone"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "st0",
+          "on_word": "Each"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "st1",
+          "on_word": "same"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "st2",
+          "on_word": "squared"
+        }
+      ]
+    },
+    {
+      "id": "sc_solve_x",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "This is a quadratic in x. Make one side zero, factorise, then solve: x = 2 or x = −1.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "x squared equals x plus two is a quadratic equation, like the one in the warm-up. Take x and two from both sides to make the right side zero."
+        },
+        {
+          "id": "s2",
+          "speak": "x squared minus x minus two equals zero. Two numbers that multiply to give negative two and add to give negative one are negative two and one."
+        },
+        {
+          "id": "s3",
+          "speak": "So x minus two, times x plus one, equals zero. One bracket must be zero, so x equals two or x equals negative one."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "q0",
+              "display": "x² = x + 2"
+            },
+            {
+              "id": "q1",
+              "display": "x² − x − 2 = 0",
+              "note": "take x and 2 from both sides"
+            },
+            {
+              "id": "q2",
+              "display": "(x − 2)(x + 1) = 0",
+              "note": "factorise"
+            },
+            {
+              "id": "q3",
+              "display": "x = 2  or  x = −1"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "q0",
+          "on_word": "quadratic"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "q1",
+          "on_word": "zero"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "q2",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "q3",
+          "on_word": "bracket"
+        }
+      ]
+    },
+    {
+      "id": "sc_partner",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Each x has its own y. Put each x into the linear equation y = x + 2: (2, 4) and (−1, 1).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "We have two values of x, but we are not done. Each x has its own partner y."
+        },
+        {
+          "id": "s2",
+          "speak": "Use the linear equation, y equals x plus two. It gives exactly one y for each x. When x is two, y is four. When x is negative one, y is one."
+        },
+        {
+          "id": "s3",
+          "speak": "So the solutions are two pairs: two, four and negative one, one. Keep each x with its own y. Do not write the two x values as one pair."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "p1",
+              "display": "x = 2:   y = 2 + 2 = 4   →   (2, 4)"
+            },
+            {
+              "id": "p2",
+              "display": "x = −1:   y = −1 + 2 = 1   →   (−1, 1)"
+            },
+            {
+              "id": "p3",
+              "display": "Solutions: (2, 4) and (−1, 1)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "p1",
+          "on_word": "four"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "p2",
+          "on_word": "negative"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "p3",
+          "on_word": "pairs"
+        }
+      ]
+    },
+    {
+      "id": "sc_how_many",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Two roots: two pairs. One repeated root: one pair, the line touches. No real roots: no pair, the line misses.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "How many pairs can there be? The quadratic you get tells you. For y equals x plus two, it had two roots, so there are two pairs. The line crosses the curve twice."
+        },
+        {
+          "id": "s2",
+          "speak": "For y equals two x minus one, you get x squared minus two x plus one equals zero, which is x minus one, all squared. One repeated root gives one pair, one, one. The line touches the curve."
+        },
+        {
+          "id": "s3",
+          "speak": "For y equals x minus one, you get x squared minus x plus one equals zero. It has no real roots, so there is no pair. The line misses the curve."
+        }
+      ],
+      "visual": {
+        "template": "coordinate_grid",
+        "params": {
+          "x_axis": {
+            "min": -3,
+            "max": 3
+          },
+          "y_axis": {
+            "min": -4,
+            "max": 9
+          },
+          "series": [
+            {
+              "id": "curve",
+              "points": [
+                [
+                  -3.0,
+                  9.0
+                ],
+                [
+                  -2.5,
+                  6.25
+                ],
+                [
+                  -2.0,
+                  4.0
+                ],
+                [
+                  -1.5,
+                  2.25
+                ],
+                [
+                  -1.0,
+                  1.0
+                ],
+                [
+                  -0.5,
+                  0.25
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  0.25
+                ],
+                [
+                  1.0,
+                  1.0
+                ],
+                [
+                  1.5,
+                  2.25
+                ],
+                [
+                  2.0,
+                  4.0
+                ],
+                [
+                  2.5,
+                  6.25
+                ],
+                [
+                  3.0,
+                  9.0
+                ]
+              ]
+            },
+            {
+              "id": "l_two",
+              "points": [
+                [
+                  -3.0,
+                  -1.0
+                ],
+                [
+                  3.0,
+                  5.0
+                ]
+              ]
+            },
+            {
+              "id": "l_touch",
+              "points": [
+                [
+                  -1.5,
+                  -4.0
+                ],
+                [
+                  3.0,
+                  5.0
+                ]
+              ]
+            },
+            {
+              "id": "l_miss",
+              "points": [
+                [
+                  -3.0,
+                  -4.0
+                ],
+                [
+                  3.0,
+                  2.0
+                ]
+              ]
+            }
+          ],
+          "markers": [
+            {
+              "id": "m24",
+              "x": 2,
+              "y": 4,
+              "label": "(2, 4)"
+            },
+            {
+              "id": "mm11",
+              "x": -1,
+              "y": 1,
+              "label": "(−1, 1)"
+            },
+            {
+              "id": "m11",
+              "x": 1,
+              "y": 1,
+              "label": "(1, 1)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "l_two",
+          "on_word": "crosses"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "m24",
+          "on_word": "twice"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "mm11",
+          "on_word": "twice"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "trace",
+          "target": "l_touch",
+          "on_word": "touches"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "m11",
+          "on_word": "touches"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "trace",
+          "target": "l_miss",
+          "on_word": "misses"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The road picture shows how many meeting points. Algebra finds them exactly, and they can be negative or fractions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The road and river picture helps with one thing only: how many meeting points there can be."
+        },
+        {
+          "id": "s2",
+          "speak": "It cannot give exact answers. Real pairs are found by calculation, not by looking, and they can be negative numbers or fractions. A curve in algebra is an equation, not a river."
+        },
+        {
+          "id": "s3",
+          "speak": "So keep the rule, not the road. Substitute, solve the quadratic, then pair each x with its own y."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the road picture stops",
+          "lines": [
+            "It shows how many meeting points there can be.",
+            "Algebra finds the pairs exactly.",
+            "Values can be negative or fractions.",
+            "Keep the rule: substitute, solve, pair up."
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "how"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "calculation"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "fractions"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_rearrange_first",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "When the linear equation does not give y, make y its subject first: y = 5 − x. Then substitute.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now the linear equation is x plus y equals five, and the other is x y equals six. Neither equation starts with y equals."
+        },
+        {
+          "id": "s2",
+          "speak": "Make y the subject of the linear equation first. Take x from both sides: y equals five minus x."
+        },
+        {
+          "id": "s3",
+          "speak": "Put five minus x in place of y, inside a bracket: x times the bracket five minus x equals six. This gives x squared minus five x plus six equals zero, so x is two or three."
+        },
+        {
+          "id": "s4",
+          "speak": "Then y equals five minus x gives the partners. The pairs are two, three and three, two."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "r0",
+              "display": "x + y = 5   and   xy = 6"
+            },
+            {
+              "id": "r1",
+              "display": "y = 5 − x",
+              "note": "make y the subject"
+            },
+            {
+              "id": "r2",
+              "display": "x(5 − x) = 6",
+              "note": "substitute"
+            },
+            {
+              "id": "r3",
+              "display": "x² − 5x + 6 = 0  →  x = 2 or x = 3"
+            },
+            {
+              "id": "r4",
+              "display": "Pairs: (2, 3) and (3, 2)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r0",
+          "on_word": "linear"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r1",
+          "on_word": "subject"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "r2",
+          "on_word": "bracket"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "r3",
+          "on_word": "gives"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "r4",
+          "on_word": "pairs"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Worked: put y = x − 1 into x² + y² = 13. Then x = 3 or x = −2. Pairs: (3, 2) and (−2, −3).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Worked example. Solve x minus y equals one, and x squared plus y squared equals thirteen. Make y the subject of the linear equation: y equals x minus one."
+        },
+        {
+          "id": "s2",
+          "speak": "Put it into the second equation. Careful: x minus one, all squared, is x squared minus two x plus one. It is not x squared minus one."
+        },
+        {
+          "id": "s3",
+          "speak": "Collect terms and divide by two: x squared minus x minus six equals zero, a quadratic like the warm-up question. So x equals three or x equals negative two."
+        },
+        {
+          "id": "s4",
+          "speak": "From y equals x minus one, the partners are two and negative three. Check in the curve: nine plus four is thirteen, and four plus nine is thirteen."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "x − y = 1   and   x² + y² = 13"
+            },
+            {
+              "id": "w1",
+              "display": "y = x − 1",
+              "note": "make y the subject"
+            },
+            {
+              "id": "w2",
+              "display": "x² + (x − 1)² = 13",
+              "note": "substitute"
+            },
+            {
+              "id": "w3",
+              "display": "x² + x² − 2x + 1 = 13",
+              "note": "(x − 1)² = x² − 2x + 1"
+            },
+            {
+              "id": "w4",
+              "display": "2x² − 2x − 12 = 0  →  x² − x − 6 = 0",
+              "note": "divide by 2"
+            },
+            {
+              "id": "w5",
+              "display": "(x − 3)(x + 2) = 0  →  x = 3 or x = −2"
+            },
+            {
+              "id": "w6",
+              "display": "x = 3: y = 2.   x = −2: y = −3"
+            },
+            {
+              "id": "w7",
+              "display": "Check: 9 + 4 = 13 ✓   4 + 9 = 13 ✓"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "Solve"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "subject"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Put"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "w3",
+          "on_word": "Careful"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "divide"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "show",
+          "target": "w5",
+          "on_word": "negative"
+        },
+        {
+          "id": "c7",
+          "segment": "s4",
+          "action": "show",
+          "target": "w6",
+          "on_word": "partners"
+        },
+        {
+          "id": "c8",
+          "segment": "s4",
+          "action": "show",
+          "target": "w7",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: the first steps are done. Finish each one.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps. You finish: find each partner y and choose the answer."
+        },
+        {
+          "id": "s2",
+          "speak": "Use the linear equation for each value of x. Then check your answer in both equations."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f0",
+              "display": "y = x + 3   and   y = x² + 1"
+            },
+            {
+              "id": "f1",
+              "display": "x² + 1 = x + 3  →  x² − x − 2 = 0"
+            },
+            {
+              "id": "f2",
+              "display": "(x − 2)(x + 1) = 0  →  x = 2 or x = −1"
+            },
+            {
+              "id": "f3",
+              "display": "Pairs: ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "f2",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "f3",
+          "on_word": "finish"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Three questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Three questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Three questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Three"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "A pair fits both equations. Make a letter the subject, substitute, solve, then find each partner. Two pairs, one or none.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: a solution is a pair, x and y, that makes both equations true. Two: make one letter the subject of the linear equation and put it into the other equation."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: solve the quadratic, then use the linear equation to find each partner. Four: there can be two pairs, one pair, or none."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "A solution is a pair that fits both equations",
+            "Make a letter the subject, then substitute",
+            "Solve the quadratic, then find each partner y",
+            "Two pairs, one pair or none"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve x² − 7x + 12 = 0.",
+        "speak": "Solve x squared minus seven x plus twelve equals zero."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "x² − 7x + 12 = 0",
+          "lhs": "x**2-7*x+12",
+          "rhs": "0"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3 or x = 4",
+          "speak": "x equals three or x equals four",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3"
+            },
+            {
+              "x": "4"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = −3 or x = −4",
+          "speak": "x equals negative three or x equals negative four",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "-3"
+            },
+            {
+              "x": "-4"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: read the roots from (x − 3)(x − 4) = 0 with the wrong signs."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 1 or x = 12",
+          "speak": "x equals one or x equals twelve",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "1"
+            },
+            {
+              "x": "12"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: chose a factor pair of 12 without checking that it adds up to 7."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "3"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: stopped after the first bracket and gave only one root."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a quadratic equation by factorising and gives both roots (kc.quadratic_roots)."
+      },
+      "hints": [
+        {
+          "display": "Find two numbers that multiply to 12 and add up to 7.",
+          "speak": "Find two numbers that multiply to twelve and add up to seven."
+        },
+        {
+          "display": "3 × 4 = 12 and 3 + 4 = 7, so x² − 7x + 12 = (x − 3)(x − 4).",
+          "speak": "Three times four is twelve and three plus four is seven, so the left side is x minus three, times x minus four."
+        },
+        {
+          "display": "(x − 3)(x − 4) = 0, so one of the brackets is zero.",
+          "speak": "x minus three, times x minus four, equals zero, so one of the brackets is zero."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. A quadratic usually has two roots. Check each one in the equation.",
+          "speak": "Not quite. A quadratic usually has two roots. Check each one in the equation."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(x − 3)(x − 4) = 0, so x = 3 or x = 4.",
+          "speak": "x minus three, times x minus four, equals zero, so x equals three or x equals four."
+        },
+        {
+          "display": "Check: 9 − 21 + 12 = 0 and 16 − 28 + 12 = 0.",
+          "speak": "Check: nine minus twenty one plus twelve is zero, and sixteen minus twenty eight plus twelve is zero."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the simultaneous equations x + y = 9 and x − y = 3.",
+        "speak": "Solve the simultaneous equations x plus y equals nine, and x minus y equals three."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "x + y = 9",
+          "lhs": "x+y",
+          "rhs": "9"
+        },
+        {
+          "display": "x − y = 3",
+          "lhs": "x-y",
+          "rhs": "3"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 3, y = 6",
+          "speak": "x equals three, y equals six",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "6"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: found the right numbers but swapped the x and y values."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 12, y = −3",
+          "speak": "x equals twelve, y equals negative three",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "12",
+              "y": "-3"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: added the equations to get 2x = 12, then did not divide by 2."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 6, y = −3",
+          "speak": "x equals six, y equals negative three",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "6",
+              "y": "-3"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: a sign slip when finding y, working out y = 6 − 9."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 6, y = 3",
+          "speak": "x equals six, y equals three",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "6",
+              "y": "3"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a pair of linear equations and gives the answer as one pair (kc.simultaneous_linear_equations)."
+      },
+      "hints": [
+        {
+          "display": "Add the two equations. The y terms cancel.",
+          "speak": "Add the two equations. The y terms cancel."
+        },
+        {
+          "display": "2x = 12, so x = 6.",
+          "speak": "Two x equals twelve, so x equals six."
+        },
+        {
+          "display": "Put x = 6 into x + y = 9.",
+          "speak": "Put x equals six into x plus y equals nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Adding: 2x = 12, so x = 6.",
+          "speak": "Adding the equations gives two x equals twelve, so x equals six."
+        },
+        {
+          "display": "6 + y = 9, so y = 3. Check: 6 − 3 = 3.",
+          "speak": "Six plus y equals nine, so y equals three. Check: six minus three is three."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve y = x + 3 and y = x² + 1. The first steps are done: x² + 1 = x + 3, so x² − x − 2 = 0, so (x − 2)(x + 1) = 0 and x = 2 or x = −1. Choose the pairs.",
+        "speak": "Solve y equals x plus three, and y equals x squared plus one. The first steps are done. x squared plus one equals x plus three, so x squared minus x minus two equals zero, so x equals two or x equals negative one. Choose the pairs."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(2, 2) and (−1, 5)",
+          "speak": "x equals two, y equals two, and x equals negative one, y equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(2, 5)",
+          "speak": "x equals two, y equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped after the first value of x."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(2, 5) and (−1, 2)",
+          "speak": "x equals two, y equals five, and x equals negative one, y equals two",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "(2, −1)",
+          "speak": "x equals two, y equals negative one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Each x has its own partner y, found from y = x + 3: (2, 5) and (−1, 2).",
+        "speak": "Each x has its own partner y, found from y equals x plus three. The pairs are two, five and negative one, two."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the partner y for each value of x from the linear equation and keeps each x with its own y."
+      },
+      "hints": [
+        {
+          "display": "Each value of x gives its own value of y.",
+          "speak": "Each value of x gives its own value of y."
+        },
+        {
+          "display": "Use y = x + 3 for each x.",
+          "speak": "Use y equals x plus three for each x."
+        },
+        {
+          "display": "x = 2 gives y = 5. x = −1 gives y = 2.",
+          "speak": "x equals two gives y equals five. x equals negative one gives y equals two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put each pair into both equations and test it.",
+          "speak": "Not quite. Put each pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 2: y = 2 + 3 = 5. x = −1: y = −1 + 3 = 2.",
+          "speak": "When x is two, y is two plus three, which is five. When x is negative one, y is negative one plus three, which is two."
+        },
+        {
+          "display": "The pairs are (2, 5) and (−1, 2). Check (−1, 2): (−1)² + 1 = 2.",
+          "speak": "The pairs are two, five and negative one, two. Check the second pair in the curve: negative one squared, plus one, is two."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve x + y = 4 and xy = 4. The first steps are done: y = 4 − x, so x(4 − x) = 4, so x² − 4x + 4 = 0, which is (x − 2)² = 0, so x = 2 only. Choose the solution.",
+        "speak": "Solve x plus y equals four, and x y equals four. The first steps are done. y equals four minus x, so x times the bracket four minus x equals four. So x squared minus four x plus four equals zero, which is x minus two, all squared, equals zero. So x equals two only. Choose the solution."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "x + y = 4",
+          "lhs": "x+y",
+          "rhs": "4"
+        },
+        {
+          "display": "xy = 4",
+          "lhs": "x*y",
+          "rhs": "4"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = −2, y = 6",
+          "speak": "x equals negative two, y equals six",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "-2",
+              "y": "6"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: read the root of (x − 2)² = 0 as −2."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 2, y = 2",
+          "speak": "x equals two, y equals two",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "2"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 2, y = 6",
+          "speak": "x equals two, y equals six",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "6"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: used y = 4 + x for the partner, without changing the sign of x."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 2, y = −2",
+          "speak": "x equals two, y equals negative two",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "2",
+              "y": "-2"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: rearranged x + y = 4 as y = x − 4."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the rearranged linear equation to find the partner of a repeated root and gives one pair."
+      },
+      "hints": [
+        {
+          "display": "Use the rearranged equation y = 4 − x.",
+          "speak": "Use the rearranged equation, y equals four minus x."
+        },
+        {
+          "display": "Put x = 2 into y = 4 − x.",
+          "speak": "Put x equals two into y equals four minus x."
+        },
+        {
+          "display": "y = 4 − 2.",
+          "speak": "y equals four minus two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use y = 4 − x, then test your pair in both equations.",
+          "speak": "Not quite. Use y equals four minus x, then test your pair in both equations."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 2, so y = 4 − 2 = 2.",
+          "speak": "x equals two, so y equals four minus two, which is two."
+        },
+        {
+          "display": "Check: 2 + 2 = 4 and 2 × 2 = 4. There is one pair, because the quadratic has one repeated root.",
+          "speak": "Check: two plus two is four, and two times two is four. There is one pair, because the quadratic has one repeated root."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations y = x + 6 and y = x².",
+        "speak": "Solve the simultaneous equations y equals x plus six, and y equals x squared."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(3, 9) and (−2, 4)",
+          "speak": "x equals three, y equals nine, and x equals negative two, y equals four",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "(3, −2)",
+          "speak": "x equals three, y equals negative two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(−3, 3) and (2, 8)",
+          "speak": "x equals negative three, y equals three, and x equals two, y equals eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the roots from the factors with the wrong signs."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(3, 4) and (−2, 9)",
+          "speak": "x equals three, y equals four, and x equals negative two, y equals nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(3, 9) and (−2, 4) are the only pairs that make both equations true.",
+        "speak": "Three, nine and negative two, four are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets the two expressions for y equal, solves the quadratic and gives both pairs, each x with its own y."
+      },
+      "hints": [
+        {
+          "display": "Both equations give y. Set x² equal to x + 6.",
+          "speak": "Both equations give y. Set x squared equal to x plus six."
+        },
+        {
+          "display": "x² − x − 6 = 0, which is (x − 3)(x + 2) = 0.",
+          "speak": "x squared minus x minus six equals zero, which is x minus three, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 3 or x = −2. Find y for each one.",
+          "speak": "x equals three or x equals negative two. Find y for each one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Set the two expressions for y equal, solve, then find each partner y.",
+          "speak": "Not quite. Set the two expressions for y equal, solve, then find each partner y."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² = x + 6, so x² − x − 6 = 0 and (x − 3)(x + 2) = 0.",
+          "speak": "x squared equals x plus six, so x squared minus x minus six equals zero, and x minus three, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 3 gives y = 9. x = −2 gives y = 4. Pairs: (3, 9) and (−2, 4).",
+          "speak": "x equals three gives y equals nine. x equals negative two gives y equals four. The pairs are three, nine and negative two, four."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations y = 2x + 8 and y = x².",
+        "speak": "Solve the simultaneous equations y equals two x plus eight, and y equals x squared."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(4, −2)",
+          "speak": "x equals four, y equals negative two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(−4, 0) and (2, 12)",
+          "speak": "x equals negative four, y equals zero, and x equals two, y equals twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the roots from the factors with the wrong signs."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(4, 4) and (−2, 16)",
+          "speak": "x equals four, y equals four, and x equals negative two, y equals sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(4, 16) and (−2, 4)",
+          "speak": "x equals four, y equals sixteen, and x equals negative two, y equals four",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "(4, 16) and (−2, 4) are the only pairs that make both equations true.",
+        "speak": "Four, sixteen and negative two, four are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets the two expressions for y equal, solves the quadratic and gives both pairs, each x with its own y."
+      },
+      "hints": [
+        {
+          "display": "Both equations give y. Set x² equal to 2x + 8.",
+          "speak": "Both equations give y. Set x squared equal to two x plus eight."
+        },
+        {
+          "display": "x² − 2x − 8 = 0, which is (x − 4)(x + 2) = 0.",
+          "speak": "x squared minus two x minus eight equals zero, which is x minus four, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 4 or x = −2. Find y for each one.",
+          "speak": "x equals four or x equals negative two. Find y for each one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Set the two expressions for y equal, solve, then find each partner y.",
+          "speak": "Not quite. Set the two expressions for y equal, solve, then find each partner y."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² = 2x + 8, so x² − 2x − 8 = 0 and (x − 4)(x + 2) = 0.",
+          "speak": "x squared equals two x plus eight, so x squared minus two x minus eight equals zero, and x minus four, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 4 gives y = 16. x = −2 gives y = 4. Pairs: (4, 16) and (−2, 4).",
+          "speak": "x equals four gives y equals sixteen. x equals negative two gives y equals four. The pairs are four, sixteen and negative two, four."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations y = x + 1 and y = x² − 5.",
+        "speak": "Solve the simultaneous equations y equals x plus one, and y equals x squared minus five."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(−3, −2) and (2, 3)",
+          "speak": "x equals negative three, y equals negative two, and x equals two, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the roots from the factors with the wrong signs."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(3, −1) and (−2, 4)",
+          "speak": "x equals three, y equals negative one, and x equals negative two, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(3, 4) and (−2, −1)",
+          "speak": "x equals three, y equals four, and x equals negative two, y equals negative one",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "(3, −2)",
+          "speak": "x equals three, y equals negative two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(3, 4) and (−2, −1) are the only pairs that make both equations true.",
+        "speak": "Three, four and negative two, negative one are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets the two expressions for y equal, solves the quadratic and gives both pairs, each x with its own y."
+      },
+      "hints": [
+        {
+          "display": "Both equations give y. Set x² − 5 equal to x + 1.",
+          "speak": "Both equations give y. Set x squared minus five equal to x plus one."
+        },
+        {
+          "display": "x² − x − 6 = 0, which is (x − 3)(x + 2) = 0.",
+          "speak": "x squared minus x minus six equals zero, which is x minus three, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 3 or x = −2. Find y for each one.",
+          "speak": "x equals three or x equals negative two. Find y for each one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Set the two expressions for y equal, solve, then find each partner y.",
+          "speak": "Not quite. Set the two expressions for y equal, solve, then find each partner y."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 5 = x + 1, so x² − x − 6 = 0 and (x − 3)(x + 2) = 0.",
+          "speak": "x squared minus five equals x plus one, so x squared minus x minus six equals zero, and x minus three, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 3 gives y = 4. x = −2 gives y = −1. Pairs: (3, 4) and (−2, −1).",
+          "speak": "x equals three gives y equals four. x equals negative two gives y equals negative one. The pairs are three, four and negative two, negative one."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations y = 3x − 2 and y = x² − 2x + 4.",
+        "speak": "Solve the simultaneous equations y equals three x minus two, and y equals x squared minus two x plus four."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(2, 7) and (3, 4)",
+          "speak": "x equals two, y equals seven, and x equals three, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(2, 4) and (3, 7)",
+          "speak": "x equals two, y equals four, and x equals three, y equals seven",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "(2, 3)",
+          "speak": "x equals two, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(−2, −8) and (−3, −11)",
+          "speak": "x equals negative two, y equals negative eight, and x equals negative three, y equals negative eleven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the roots from the factors with the wrong signs."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(2, 4) and (3, 7) are the only pairs that make both equations true.",
+        "speak": "Two, four and three, seven are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets the two expressions for y equal, solves the quadratic and gives both pairs, each x with its own y."
+      },
+      "hints": [
+        {
+          "display": "Both equations give y. Set x² − 2x + 4 equal to 3x − 2.",
+          "speak": "Both equations give y. Set x squared minus two x plus four equal to three x minus two."
+        },
+        {
+          "display": "x² − 5x + 6 = 0, which is (x − 2)(x − 3) = 0.",
+          "speak": "x squared minus five x plus six equals zero, which is x minus two, times x minus three, equals zero."
+        },
+        {
+          "display": "x = 2 or x = 3. Find y for each one.",
+          "speak": "x equals two or x equals three. Find y for each one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Set the two expressions for y equal, solve, then find each partner y.",
+          "speak": "Not quite. Set the two expressions for y equal, solve, then find each partner y."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 2x + 4 = 3x − 2, so x² − 5x + 6 = 0 and (x − 2)(x − 3) = 0.",
+          "speak": "x squared minus two x plus four equals three x minus two, so x squared minus five x plus six equals zero, and x minus two, times x minus three, equals zero."
+        },
+        {
+          "display": "x = 2 gives y = 4. x = 3 gives y = 7. Pairs: (2, 4) and (3, 7).",
+          "speak": "x equals two gives y equals four. x equals three gives y equals seven. The pairs are two, four and three, seven."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations 2x + y = 7 and xy = 6.",
+        "speak": "Solve the simultaneous equations two x plus y equals seven, and x y equals six."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(2, 3) and (3/2, 4)",
+          "speak": "x equals two, y equals three, and x equals three halves, y equals four",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "(2, 3/2)",
+          "speak": "x equals two, y equals three halves",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(2, 4) and (3/2, 3)",
+          "speak": "x equals two, y equals four, and x equals three halves, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(2, 11) and (3/2, 10)",
+          "speak": "x equals two, y equals eleven, and x equals three halves, y equals ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = 7 + 2x when finding each partner, without changing the sign of 2x."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(2, 3) and (3/2, 4) are the only pairs that make both equations true.",
+        "speak": "Two, three and three halves, four are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of the linear equation, substitutes into the quadratic one, solves, and gives both pairs."
+      },
+      "hints": [
+        {
+          "display": "Make y the subject of the linear equation first.",
+          "speak": "Make y the subject of the linear equation first."
+        },
+        {
+          "display": "y = 7 − 2x, so x(7 − 2x) = 6, which gives 2x² − 7x + 6 = 0.",
+          "speak": "y equals seven minus two x, so x times the bracket seven minus two x equals six. This gives two x squared minus seven x plus six equals zero."
+        },
+        {
+          "display": "(2x − 3)(x − 2) = 0, so x = 3/2 or x = 2. Use y = 7 − 2x for each.",
+          "speak": "Two x minus three, times x minus two, equals zero, so x equals three halves or x equals two. Use y equals seven minus two x for each."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner.",
+          "speak": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 7 − 2x, so x(7 − 2x) = 6 and 2x² − 7x + 6 = 0.",
+          "speak": "y equals seven minus two x, so x times the bracket seven minus two x equals six, and two x squared minus seven x plus six equals zero."
+        },
+        {
+          "display": "(2x − 3)(x − 2) = 0. x = 2 gives y = 3. x = 3/2 gives y = 4.",
+          "speak": "Two x minus three, times x minus two, equals zero. x equals two gives y equals three. x equals three halves gives y equals four."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations x − y = 3 and xy = 10.",
+        "speak": "Solve the simultaneous equations x minus y equals three, and x y equals ten."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(5, −2)",
+          "speak": "x equals five, y equals negative two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(5, −5) and (−2, 2)",
+          "speak": "x equals five, y equals negative five, and x equals negative two, y equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(5, 8) and (−2, 1)",
+          "speak": "x equals five, y equals eight, and x equals negative two, y equals one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = x + 3 when finding each partner, without changing the sign."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(5, 2) and (−2, −5)",
+          "speak": "x equals five, y equals two, and x equals negative two, y equals negative five",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "(5, 2) and (−2, −5) are the only pairs that make both equations true.",
+        "speak": "Five, two and negative two, negative five are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of the linear equation, substitutes into the quadratic one, solves, and gives both pairs."
+      },
+      "hints": [
+        {
+          "display": "Make y the subject of the linear equation first.",
+          "speak": "Make y the subject of the linear equation first."
+        },
+        {
+          "display": "y = x − 3, so x(x − 3) = 10, which gives x² − 3x − 10 = 0.",
+          "speak": "y equals x minus three, so x times the bracket x minus three equals ten. This gives x squared minus three x minus ten equals zero."
+        },
+        {
+          "display": "(x − 5)(x + 2) = 0, so x = 5 or x = −2. Use y = x − 3 for each.",
+          "speak": "x minus five, times x plus two, equals zero, so x equals five or x equals negative two. Use y equals x minus three for each."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner.",
+          "speak": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = x − 3, so x(x − 3) = 10 and x² − 3x − 10 = 0.",
+          "speak": "y equals x minus three, so x times the bracket x minus three equals ten, and x squared minus three x minus ten equals zero."
+        },
+        {
+          "display": "(x − 5)(x + 2) = 0. x = 5 gives y = 2. x = −2 gives y = −5.",
+          "speak": "x minus five, times x plus two, equals zero. x equals five gives y equals two. x equals negative two gives y equals negative five."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations x + 2y = 5 and x² + y² = 10.",
+        "speak": "Solve the simultaneous equations x plus two y equals five, and x squared plus y squared equals ten."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(−1, 1) and (3, 3)",
+          "speak": "x equals negative one, y equals one, and x equals three, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each y with the x that belongs to the other y."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(7, 1) and (11, 3)",
+          "speak": "x equals seven, y equals one, and x equals eleven, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used x = 5 + 2y when finding each partner, without changing the sign of 2y."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(3, 1) and (−1, 3)",
+          "speak": "x equals three, y equals one, and x equals negative one, y equals three",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "(1, 3)",
+          "speak": "x equals one, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of y as one pair (x, y)."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(3, 1) and (−1, 3) are the only pairs that make both equations true.",
+        "speak": "Three, one and negative one, three are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of the linear equation, substitutes into the quadratic one, solves, and gives both pairs."
+      },
+      "hints": [
+        {
+          "display": "Here it is simpler to make x the subject: x = 5 − 2y.",
+          "speak": "Here it is simpler to make x the subject: x equals five minus two y."
+        },
+        {
+          "display": "(5 − 2y)² + y² = 10 gives 5y² − 20y + 15 = 0, so y² − 4y + 3 = 0.",
+          "speak": "Five minus two y, all squared, plus y squared equals ten. This gives five y squared minus twenty y plus fifteen equals zero, so y squared minus four y plus three equals zero."
+        },
+        {
+          "display": "(y − 1)(y − 3) = 0, so y = 1 or y = 3. Use x = 5 − 2y for each.",
+          "speak": "y minus one, times y minus three, equals zero, so y equals one or y equals three. Use x equals five minus two y for each."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner.",
+          "speak": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x = 5 − 2y, so 25 − 20y + 4y² + y² = 10 and y² − 4y + 3 = 0.",
+          "speak": "x equals five minus two y, so twenty five minus twenty y plus four y squared plus y squared equals ten, and y squared minus four y plus three equals zero."
+        },
+        {
+          "display": "y = 1 gives x = 3. y = 3 gives x = −1. Pairs: (3, 1) and (−1, 3).",
+          "speak": "y equals one gives x equals three. y equals three gives x equals negative one. The pairs are three, one and negative one, three."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations y − 2x = 1 and xy = 3.",
+        "speak": "Solve the simultaneous equations y minus two x equals one, and x y equals three."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(1, −1) and (−3/2, 4)",
+          "speak": "x equals one, y equals negative one, and x equals negative three halves, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used y = 1 − 2x when finding each partner, without changing the sign of 2x."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "(1, 3) and (−3/2, −2)",
+          "speak": "x equals one, y equals three, and x equals negative three halves, y equals negative two",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "(1, −3/2)",
+          "speak": "x equals one, y equals negative three halves",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(1, −2) and (−3/2, 3)",
+          "speak": "x equals one, y equals negative two, and x equals negative three halves, y equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(1, 3) and (−3/2, −2) are the only pairs that make both equations true.",
+        "speak": "One, three and negative three halves, negative two are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Makes a letter the subject of the linear equation, substitutes into the quadratic one, solves, and gives both pairs."
+      },
+      "hints": [
+        {
+          "display": "Make y the subject of the linear equation first.",
+          "speak": "Make y the subject of the linear equation first."
+        },
+        {
+          "display": "y = 2x + 1, so x(2x + 1) = 3, which gives 2x² + x − 3 = 0.",
+          "speak": "y equals two x plus one, so x times the bracket two x plus one equals three. This gives two x squared plus x minus three equals zero."
+        },
+        {
+          "display": "(2x + 3)(x − 1) = 0, so x = 1 or x = −3/2. Use y = 2x + 1 for each.",
+          "speak": "Two x plus three, times x minus one, equals zero, so x equals one or x equals negative three halves. Use y equals two x plus one for each."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner.",
+          "speak": "Not quite. Make one letter the subject of the linear equation, substitute, solve, then find each partner."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 2x + 1, so x(2x + 1) = 3 and 2x² + x − 3 = 0.",
+          "speak": "y equals two x plus one, so x times the bracket two x plus one equals three, and two x squared plus x minus three equals zero."
+        },
+        {
+          "display": "(2x + 3)(x − 1) = 0. x = 1 gives y = 3. x = −3/2 gives y = −2.",
+          "speak": "Two x plus three, times x minus one, equals zero. x equals one gives y equals three. x equals negative three halves gives y equals negative two."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Bola solves x − y = 1 and x² + y² = 13 by putting y = x − 1 into x² + y² = 13. Which line is the first wrong line?",
+        "speak": "Bola solves x minus y equals one, and x squared plus y squared equals thirteen, by putting y equals x minus one into the second equation. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x² + (x − 1)² = 13",
+          "speak": "Line one: x squared plus the bracket x minus one, squared, equals thirteen",
+          "lhs": "x**2+(x-1)**2",
+          "rhs": "13"
+        },
+        {
+          "display": "x² + x² − 1 = 13",
+          "speak": "Line two: x squared plus x squared minus one equals thirteen",
+          "lhs": "x**2+x**2-1",
+          "rhs": "13"
+        },
+        {
+          "display": "2x² = 14",
+          "speak": "Line three: two x squared equals fourteen",
+          "lhs": "2*x**2",
+          "rhs": "14"
+        },
+        {
+          "display": "x² = 7",
+          "speak": "Line four: x squared equals seven",
+          "lhs": "x**2",
+          "rhs": "7"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where substitution working for a linear and a quadratic equation stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "Squaring a bracket is not the same as squaring each term.",
+          "speak": "Squaring a bracket is not the same as squaring each term."
+        },
+        {
+          "display": "(x − 1)² = (x − 1)(x − 1). Multiply it out.",
+          "speak": "x minus one, all squared, is x minus one times x minus one. Multiply it out."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. (x − 1)² = x² − 2x + 1, not x² − 1.",
+          "speak": "Line two is the first wrong line. x minus one, all squared, is x squared minus two x plus one, not x squared minus one."
+        },
+        {
+          "display": "Then 2x² − 2x − 12 = 0, so x² − x − 6 = 0, x = 3 or x = −2, and the pairs are (3, 2) and (−2, −3).",
+          "speak": "Then two x squared minus two x minus twelve equals zero, so x squared minus x minus six equals zero. x equals three or x equals negative two, and the pairs are three, two and negative two, negative three."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Musa solves y = x + 12 and y = x² by setting the two expressions for y equal. Which line is the first wrong line?",
+        "speak": "Musa solves y equals x plus twelve, and y equals x squared, by setting the two expressions for y equal. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x² = x + 12",
+          "speak": "Line one: x squared equals x plus twelve",
+          "lhs": "x**2",
+          "rhs": "x+12"
+        },
+        {
+          "display": "x² − x = 12",
+          "speak": "Line two: x squared minus x equals twelve",
+          "lhs": "x**2-x",
+          "rhs": "12"
+        },
+        {
+          "display": "x² + x − 12 = 0",
+          "speak": "Line three: x squared plus x minus twelve equals zero",
+          "lhs": "x**2+x-12",
+          "rhs": "0"
+        },
+        {
+          "display": "(x + 4)(x − 3) = 0",
+          "speak": "Line four: x plus four, times x minus three, equals zero",
+          "lhs": "(x+4)*(x-3)",
+          "rhs": "0"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where substitution working for a linear and a quadratic equation stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "Taking a term from both sides keeps its sign on the side where it stays.",
+          "speak": "Taking a term from both sides keeps its sign on the side where it stays."
+        },
+        {
+          "display": "Take 12 from both sides of x² − x = 12.",
+          "speak": "Take twelve from both sides of x squared minus x equals twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is the first wrong line. x² − x = 12 gives x² − x − 12 = 0, not x² + x − 12 = 0.",
+          "speak": "Line three is the first wrong line. x squared minus x equals twelve gives x squared minus x minus twelve equals zero, not x squared plus x minus twelve."
+        },
+        {
+          "display": "Then (x − 4)(x + 3) = 0, x = 4 or x = −3, and the pairs are (4, 16) and (−3, 9).",
+          "speak": "Then x minus four, times x plus three, equals zero. x equals four or x equals negative three, and the pairs are four, sixteen and negative three, nine."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Ada solves x − y = 1 and xy = 12 by putting y = x − 1 into xy = 12. Which line is the first wrong line?",
+        "speak": "Ada solves x minus y equals one, and x y equals twelve, by putting y equals x minus one into x y equals twelve. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x(x − 1) = 12",
+          "speak": "Line one: x times the bracket x minus one equals twelve",
+          "lhs": "x*(x-1)",
+          "rhs": "12"
+        },
+        {
+          "display": "x² − x = 12",
+          "speak": "Line two: x squared minus x equals twelve",
+          "lhs": "x**2-x",
+          "rhs": "12"
+        },
+        {
+          "display": "x² − x − 12 = 0",
+          "speak": "Line three: x squared minus x minus twelve equals zero",
+          "lhs": "x**2-x-12",
+          "rhs": "0"
+        },
+        {
+          "display": "(x + 4)(x − 3) = 0",
+          "speak": "Line four: x plus four, times x minus three, equals zero",
+          "lhs": "(x+4)*(x-3)",
+          "rhs": "0"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where substitution working for a linear and a quadratic equation stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "Multiply out the brackets in Line 4 and compare with Line 3.",
+          "speak": "Multiply out the brackets in line four and compare with line three."
+        },
+        {
+          "display": "(x + 4)(x − 3) = x² + x − 12. Is that x² − x − 12?",
+          "speak": "x plus four, times x minus three, is x squared plus x minus twelve. Is that the same as line three?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 4 is the first wrong line. x² − x − 12 = (x − 4)(x + 3), not (x + 4)(x − 3).",
+          "speak": "Line four is the first wrong line. x squared minus x minus twelve is x minus four, times x plus three."
+        },
+        {
+          "display": "So x = 4 or x = −3, and the pairs are (4, 3) and (−3, −4).",
+          "speak": "So x equals four or x equals negative three, and the pairs are four, three and negative three, negative four."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Tunde solves x + y = 5 and xy = 6 by putting y = 5 − x into xy = 6. Which line is the first wrong line?",
+        "speak": "Tunde solves x plus y equals five, and x y equals six, by putting y equals five minus x into x y equals six. Which line is the first wrong line?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "x(5 − x) = 6",
+          "speak": "Line one: x times the bracket five minus x equals six",
+          "lhs": "x*(5-x)",
+          "rhs": "6"
+        },
+        {
+          "display": "5x + x² = 6",
+          "speak": "Line two: five x plus x squared equals six",
+          "lhs": "5*x+x**2",
+          "rhs": "6"
+        },
+        {
+          "display": "x² + 5x − 6 = 0",
+          "speak": "Line three: x squared plus five x minus six equals zero",
+          "lhs": "x**2+5*x-6",
+          "rhs": "0"
+        },
+        {
+          "display": "(x + 6)(x − 1) = 0",
+          "speak": "Line four: x plus six, times x minus one, equals zero",
+          "lhs": "(x+6)*(x-1)",
+          "rhs": "0"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where substitution working for a linear and a quadratic equation stops being true."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the line before it.",
+          "speak": "Compare each line with the line before it."
+        },
+        {
+          "display": "Multiply each term in the bracket by x, and keep the signs.",
+          "speak": "Multiply each term in the bracket by x, and keep the signs."
+        },
+        {
+          "display": "x × (−x) = −x².",
+          "speak": "x times negative x is negative x squared."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each line against the one before it, one step at a time.",
+          "speak": "Not quite. Check each line against the one before it, one step at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is the first wrong line. x(5 − x) = 5x − x², not 5x + x².",
+          "speak": "Line two is the first wrong line. x times the bracket five minus x is five x minus x squared, not five x plus x squared."
+        },
+        {
+          "display": "Then x² − 5x + 6 = 0, x = 2 or x = 3, and the pairs are (2, 3) and (3, 2).",
+          "speak": "Then x squared minus five x plus six equals zero. x equals two or x equals three, and the pairs are two, three and three, two."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Solve the simultaneous equations y = x + 2 and y = x² − 4.",
+        "speak": "Solve the simultaneous equations y equals x plus two, and y equals x squared minus four."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "(3, 5) and (−2, 0)",
+          "speak": "x equals three, y equals five, and x equals negative two, y equals zero",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "(3, −2)",
+          "speak": "x equals three, y equals negative two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: took the two values of x as one pair (x, y)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "(3, 0) and (−2, 5)",
+          "speak": "x equals three, y equals zero, and x equals negative two, y equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: paired each x with the y that belongs to the other x."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "(−3, −1) and (2, 4)",
+          "speak": "x equals negative three, y equals negative one, and x equals two, y equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the roots from the factors with the wrong signs."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "(3, 5) and (−2, 0) are the only pairs that make both equations true.",
+        "speak": "Three, five and negative two, zero are the only pairs that make both equations true."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Later, without the lesson, solves a line and a curve by substitution and gives both pairs."
+      },
+      "hints": [
+        {
+          "display": "Set x² − 4 equal to x + 2.",
+          "speak": "Set x squared minus four equal to x plus two."
+        },
+        {
+          "display": "x² − x − 6 = 0, which is (x − 3)(x + 2) = 0.",
+          "speak": "x squared minus x minus six equals zero, which is x minus three, times x plus two, equals zero."
+        },
+        {
+          "display": "x = 3 or x = −2. Find y for each one.",
+          "speak": "x equals three or x equals negative two. Find y for each one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Set the two expressions for y equal, solve, then find each partner y.",
+          "speak": "Not quite. Set the two expressions for y equal, solve, then find each partner y."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² − 4 = x + 2, so x² − x − 6 = 0 and x = 3 or x = −2.",
+          "speak": "x squared minus four equals x plus two, so x squared minus x minus six equals zero, and x equals three or x equals negative two."
+        },
+        {
+          "display": "x = 3 gives y = 5. x = −2 gives y = 0. Pairs: (3, 5) and (−2, 0).",
+          "speak": "x equals three gives y equals five. x equals negative two gives y equals zero. The pairs are three, five and negative two, zero."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve the simultaneous equations y = x² and y = 6x − 9.",
+        "speak": "Solve the simultaneous equations y equals x squared, and y equals six x minus nine."
+      },
+      "variables": [
+        "x",
+        "y"
+      ],
+      "equations": [
+        {
+          "display": "y = x²",
+          "lhs": "y",
+          "rhs": "x**2"
+        },
+        {
+          "display": "y = 6x − 9",
+          "lhs": "y",
+          "rhs": "6*x-9"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = −3, y = 9",
+          "speak": "x equals negative three, y equals nine",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "-3",
+              "y": "9"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: read the root of (x − 3)² = 0 as −3; this pair fits y = x² only."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = 3, y = 3",
+          "speak": "x equals three, y equals three",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "3"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: found x = 3 and wrote y with the same value, without using an equation."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 9, y = 81",
+          "speak": "x equals nine, y equals eighty one",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "9",
+              "y": "81"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: took the number 9 in x² − 6x + 9 = 0 as the root."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 3, y = 9",
+          "speak": "x equals three, y equals nine",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "3",
+              "y": "9"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Later, recognises a repeated root as one meeting point and gives the single pair."
+      },
+      "hints": [
+        {
+          "display": "Set x² equal to 6x − 9.",
+          "speak": "Set x squared equal to six x minus nine."
+        },
+        {
+          "display": "x² − 6x + 9 = 0, which is (x − 3)² = 0.",
+          "speak": "x squared minus six x plus nine equals zero, which is x minus three, all squared, equals zero."
+        },
+        {
+          "display": "x = 3 is a repeated root. Find its y.",
+          "speak": "x equals three is a repeated root. Find its y."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Put your pair into both equations and test it.",
+          "speak": "Not quite. Put your pair into both equations and test it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "x² = 6x − 9, so x² − 6x + 9 = 0 and (x − 3)² = 0. So x = 3 only.",
+          "speak": "x squared equals six x minus nine, so x squared minus six x plus nine equals zero, and x minus three, all squared, equals zero. So x equals three only."
+        },
+        {
+          "display": "y = 6 × 3 − 9 = 9. One pair: (3, 9). The line touches the curve.",
+          "speak": "y equals six times three, minus nine, which is nine. There is one pair, three, nine. The line touches the curve."
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Chika fences a rectangular garden in Enugu. Its perimeter is 26 m and its area is 40 m². So 2(l + w) = 26 and lw = 40. Find the length l, the longer side.",
+        "speak": "Chika fences a rectangular garden in Enugu. Its perimeter is twenty six metres and its area is forty square metres. So two times the bracket l plus w equals twenty six, and l w equals forty. Find the length l, the longer side."
+      },
+      "calculation": {
+        "expression": "(P/2 + sqrt((P/2)**2 - 4*A))/2",
+        "quantities": {
+          "P": {
+            "value": "26",
+            "unit": "m"
+          },
+          "A": {
+            "value": "40",
+            "unit": "m²"
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "13 m",
+          "speak": "thirteen metres",
+          "correct": false,
+          "value": "13",
+          "unit": "m",
+          "error_expression": "P/2",
+          "possible_interpretations": [
+            "Possible: gave l + w, half the perimeter, instead of solving the pair."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "16 m",
+          "speak": "sixteen metres",
+          "correct": false,
+          "value": "16",
+          "unit": "m",
+          "error_expression": "P/2 + sqrt((P/2)**2 - 4*A)",
+          "possible_interpretations": [
+            "Possible: did not divide by 2 at the end of the quadratic formula."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "8 m",
+          "speak": "eight metres",
+          "correct": true,
+          "value": "8",
+          "unit": "m"
+        },
+        {
+          "id": "d",
+          "display": "5 m",
+          "speak": "five metres",
+          "correct": false,
+          "value": "5",
+          "unit": "m",
+          "error_expression": "(P/2 - sqrt((P/2)**2 - 4*A))/2",
+          "possible_interpretations": [
+            "Possible: gave the width, the shorter side, instead of the length."
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Solves a linear and a quadratic equation set in a fencing story and picks the root that answers the question."
+      },
+      "hints": [
+        {
+          "display": "Halve the perimeter equation: l + w = 13, so w = 13 − l.",
+          "speak": "Halve the first equation: l plus w equals thirteen, so w equals thirteen minus l."
+        },
+        {
+          "display": "l(13 − l) = 40 gives l² − 13l + 40 = 0.",
+          "speak": "l times the bracket thirteen minus l equals forty. This gives l squared minus thirteen l plus forty equals zero."
+        },
+        {
+          "display": "(l − 5)(l − 8) = 0. Which root is the longer side?",
+          "speak": "l minus five, times l minus eight, equals zero. Which root is the longer side?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write w in terms of l, substitute into lw = 40, then choose the longer side.",
+          "speak": "Not quite. Write w in terms of l, put it into l w equals forty, then choose the longer side."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "l + w = 13, so w = 13 − l and l(13 − l) = 40.",
+          "speak": "l plus w equals thirteen, so w equals thirteen minus l, and l times the bracket thirteen minus l equals forty."
+        },
+        {
+          "display": "l² − 13l + 40 = 0, so (l − 5)(l − 8) = 0 and l = 5 or l = 8.",
+          "speak": "l squared minus thirteen l plus forty equals zero, so l equals five or l equals eight."
+        },
+        {
+          "display": "The sides are 8 m and 5 m. The length is the longer side: 8 m. Check: 2(8 + 5) = 26 and 8 × 5 = 40.",
+          "speak": "The sides are eight metres and five metres. The length is the longer side, eight metres. Check: two times thirteen is twenty six, and eight times five is forty."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "For prize-giving day, a school hall in Ibadan has n rows of chairs with p chairs in each row, 600 chairs in all. Each row has 10 more chairs than twice the number of rows. So p = 2n + 10 and np = 600. How many rows are there?",
+        "speak": "For prize-giving day, a school hall in Ibadan has n rows of chairs with p chairs in each row, six hundred chairs in all. Each row has ten more chairs than twice the number of rows. So p equals two n plus ten, and n p equals six hundred. How many rows are there?"
+      },
+      "calculation": {
+        "expression": "(sqrt(c**2 + 4*k*T) - c)/(2*k)",
+        "quantities": {
+          "T": {
+            "value": "600",
+            "unit": ""
+          },
+          "k": {
+            "value": "2",
+            "unit": ""
+          },
+          "c": {
+            "value": "10",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Substitutes a linear rule into a product equation in a seating story and rejects the negative root."
+      },
+      "hints": [
+        {
+          "display": "Put p = 2n + 10 into np = 600.",
+          "speak": "Put p equals two n plus ten into n p equals six hundred."
+        },
+        {
+          "display": "n(2n + 10) = 600 gives n² + 5n − 300 = 0, which is (n − 15)(n + 20) = 0.",
+          "speak": "n times the bracket two n plus ten equals six hundred. This gives n squared plus five n minus three hundred equals zero, which is n minus fifteen, times n plus twenty, equals zero."
+        },
+        {
+          "display": "n = 15 or n = −20. Which one can be a number of rows?",
+          "speak": "n equals fifteen or n equals negative twenty. Which one can be a number of rows?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Substitute, solve the quadratic, and keep the root that makes sense.",
+          "speak": "Not quite. Substitute, solve the quadratic, and keep the root that makes sense."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "n(2n + 10) = 600, so 2n² + 10n − 600 = 0 and n² + 5n − 300 = 0.",
+          "speak": "n times the bracket two n plus ten equals six hundred, so n squared plus five n minus three hundred equals zero."
+        },
+        {
+          "display": "(n − 15)(n + 20) = 0, so n = 15 or n = −20.",
+          "speak": "n minus fifteen, times n plus twenty, equals zero, so n equals fifteen or n equals negative twenty."
+        },
+        {
+          "display": "A number of rows cannot be negative, so n = 15 rows of p = 40 chairs. Check: 15 × 40 = 600.",
+          "speak": "A number of rows cannot be negative, so there are fifteen rows of forty chairs. Check: fifteen times forty is six hundred."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Line and curve, both give y",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Rearrange the linear equation first",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_graph_pair",
+      "representation": "graph",
+      "targets_scene": "sc_pair_meaning",
+      "scene": {
+        "id": "sc_rp_graph_pair",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "A solution is a point on both graphs. (3, 9) is on the curve only. (2, 4) and (−1, 1) are on both.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is the same pair of equations as a picture. The straight line is y equals x plus two. The curve is y equals x squared."
+          },
+          {
+            "id": "s2",
+            "speak": "A pair that fits an equation is a point on its graph. The point three, nine is on the curve, but it is not on the line."
+          },
+          {
+            "id": "s3",
+            "speak": "The points two, four and negative one, one are on both. They are where the line meets the curve. Those meeting points are the solutions."
+          }
+        ],
+        "visual": {
+          "template": "coordinate_grid",
+          "params": {
+            "x_axis": {
+              "min": -3,
+              "max": 3
+            },
+            "y_axis": {
+              "min": -1,
+              "max": 9
+            },
+            "series": [
+              {
+                "id": "line",
+                "points": [
+                  [
+                    -3.0,
+                    -1.0
+                  ],
+                  [
+                    3.0,
+                    5.0
+                  ]
+                ]
+              },
+              {
+                "id": "curve",
+                "points": [
+                  [
+                    -3.0,
+                    9.0
+                  ],
+                  [
+                    -2.5,
+                    6.25
+                  ],
+                  [
+                    -2.0,
+                    4.0
+                  ],
+                  [
+                    -1.5,
+                    2.25
+                  ],
+                  [
+                    -1.0,
+                    1.0
+                  ],
+                  [
+                    -0.5,
+                    0.25
+                  ],
+                  [
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.5,
+                    0.25
+                  ],
+                  [
+                    1.0,
+                    1.0
+                  ],
+                  [
+                    1.5,
+                    2.25
+                  ],
+                  [
+                    2.0,
+                    4.0
+                  ],
+                  [
+                    2.5,
+                    6.25
+                  ],
+                  [
+                    3.0,
+                    9.0
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "id": "p39",
+                "x": 3,
+                "y": 9,
+                "label": "(3, 9)"
+              },
+              {
+                "id": "p24",
+                "x": 2,
+                "y": 4,
+                "label": "(2, 4)"
+              },
+              {
+                "id": "pm11",
+                "x": -1,
+                "y": 1,
+                "label": "(−1, 1)"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "trace",
+            "target": "line",
+            "on_word": "straight"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "trace",
+            "target": "curve",
+            "on_word": "curve"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "p39",
+            "on_word": "nine"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "p24",
+            "on_word": "both"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "pm11",
+            "on_word": "both"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_sub",
+      "representation": "concrete_case",
+      "targets_scene": "sc_substitute",
+      "scene": {
+        "id": "sc_rp_concrete_sub",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Two traders describe the same yam price. So their descriptions are equal: tomatoes + ₦500 = ₦1,200.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "At a market, two traders tell you about the same tuber of yam. Trader A says the yam costs the price of a tin of tomatoes plus five hundred naira."
+          },
+          {
+            "id": "s2",
+            "speak": "Trader B says the yam costs one thousand two hundred naira. Both traders are talking about the same yam price."
+          },
+          {
+            "id": "s3",
+            "speak": "So the two descriptions are equal: tomatoes plus five hundred equals one thousand two hundred. In the lesson, x squared and x plus two both describe the same y, so they are equal."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Trader A: yam = tomatoes + ₦500",
+            "right": "Trader B: yam = ₦1,200",
+            "operation": "same yam, same price",
+            "reveal": "tomatoes + ₦500 = ₦1,200"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "A"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "B"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "same"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "equal"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_sub_roots",
+      "representation": "substitution_test",
+      "targets_scene": "sc_solve_x",
+      "scene": {
+        "id": "sc_rp_sub_roots",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Test each value in x² − x − 2. Two and negative one give zero. One gives −2, so it is not a root.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a way to see that the values of x are right. Put each one into x squared minus x minus two and see if you get zero."
+          },
+          {
+            "id": "s2",
+            "speak": "x equals two gives four minus two minus two, which is zero. x equals negative one gives one plus one minus two, which is zero."
+          },
+          {
+            "id": "s3",
+            "speak": "x equals one gives one minus one minus two, which is negative two, not zero. So one is not a root. Only two and negative one work."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "val",
+                "label": "x² − x − 2"
+              },
+              {
+                "id": "root",
+                "label": "Root?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t2",
+                "cells": [
+                  "2",
+                  "4 − 2 − 2 = 0",
+                  "✓"
+                ]
+              },
+              {
+                "id": "tm1",
+                "cells": [
+                  "−1",
+                  "1 + 1 − 2 = 0",
+                  "✓"
+                ]
+              },
+              {
+                "id": "t1",
+                "cells": [
+                  "1",
+                  "1 − 1 − 2 = −2",
+                  "✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "val",
+            "on_word": "zero"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t2",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "tm1",
+            "on_word": "negative"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "t1",
+            "on_word": "one"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "strike",
+            "target": "t1",
+            "on_word": "not"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_partner",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_partner",
+      "scene": {
+        "id": "sc_rp_contrast_partner",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Three answers to y = x + 2 and y = x². Only the first keeps each x with its own y.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Three learners wrote answers. Learner one wrote two, four and negative one, one. Learner two wrote two, negative one. Learner three wrote two, one and negative one, four."
+          },
+          {
+            "id": "s2",
+            "speak": "Test learner two's answer. With x equals two, the line gives y equals four, not negative one. The two x values do not make a pair."
+          },
+          {
+            "id": "s3",
+            "speak": "Test learner three's answer. With x equals two, y must be four, not one. The y values were swapped between the two x values. Only learner one kept each x with its own y."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "ans",
+                "label": "Answer"
+              },
+              {
+                "id": "line",
+                "label": "y = x + 2?"
+              },
+              {
+                "id": "curve",
+                "label": "y = x²?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "ok",
+                "cells": [
+                  "(2, 4) and (−1, 1)",
+                  "✓ ✓",
+                  "✓ ✓"
+                ]
+              },
+              {
+                "id": "roots",
+                "cells": [
+                  "(2, −1)",
+                  "✗",
+                  "✗"
+                ]
+              },
+              {
+                "id": "cross",
+                "cells": [
+                  "(2, 1) and (−1, 4)",
+                  "✗ ✗",
+                  "✗ ✗"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "ok",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "roots",
+            "on_word": "two"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "cross",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "strike",
+            "target": "roots",
+            "on_word": "not"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "strike",
+            "target": "cross",
+            "on_word": "swapped"
+          },
+          {
+            "id": "c6",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "ok",
+            "on_word": "Only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_count",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_how_many",
+      "scene": {
+        "id": "sc_rp_walk_count",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Count the pairs without a graph: b² − 4ac positive gives two, zero gives one, negative gives none.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can count the pairs without a graph. Work out b squared minus four a c for the quadratic you get."
+          },
+          {
+            "id": "s2",
+            "speak": "For x squared minus x minus two, it is one plus eight, which is nine. It is positive, so there are two roots and two pairs."
+          },
+          {
+            "id": "s3",
+            "speak": "For x squared minus two x plus one, it is four minus four, which is zero. One repeated root, one pair. For x squared minus x plus one, it is negative three. No real roots, no pair."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "k1",
+                "display": "x² − x − 2 = 0:   b² − 4ac = 1 + 8 = 9 > 0   →   two pairs"
+              },
+              {
+                "id": "k2",
+                "display": "x² − 2x + 1 = 0:   b² − 4ac = 4 − 4 = 0   →   one pair"
+              },
+              {
+                "id": "k3",
+                "display": "x² − x + 1 = 0:   b² − 4ac = 1 − 4 = −3 < 0   →   no pair"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "k1",
+            "on_word": "quadratic"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "k1",
+            "on_word": "positive"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "k2",
+            "on_word": "zero"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "k3",
+            "on_word": "negative"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_walk_rearrange",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_rearrange_first",
+      "scene": {
+        "id": "sc_rp_walk_rearrange",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Small steps: y = 5 − x. Write xy = 6 as x × (y) = 6. Put 5 − x inside the bracket.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Do it in small steps. From x plus y equals five, take x from both sides. y equals five minus x."
+          },
+          {
+            "id": "s2",
+            "speak": "Now write x y equals six as x times y equals six. Cover the y with a bracket, and write five minus x inside it."
+          },
+          {
+            "id": "s3",
+            "speak": "Multiply out: five x minus x squared equals six. Move everything to one side: x squared minus five x plus six equals zero. Now solve it as before."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "m1",
+                "display": "x + y = 5   →   y = 5 − x"
+              },
+              {
+                "id": "m2",
+                "display": "xy = 6   →   x × (y) = 6"
+              },
+              {
+                "id": "m3",
+                "display": "x × (5 − x) = 6"
+              },
+              {
+                "id": "m4",
+                "display": "5x − x² = 6   →   x² − 5x + 6 = 0"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m1",
+            "on_word": "steps"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "m2",
+            "on_word": "Cover"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "m3",
+            "on_word": "inside"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "m4",
+            "on_word": "Multiply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_square",
+      "representation": "numbers_first",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_numbers_square",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Test with numbers: when x = 3, (x − 1)² = 4 but x² − 1 = 8. Use x² − 2x + 1.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A common slip is to write x minus one, all squared, as x squared minus one. Test it with numbers."
+          },
+          {
+            "id": "s2",
+            "speak": "When x is three, three minus one is two, and two squared is four. But three squared minus one is eight. They do not match."
+          },
+          {
+            "id": "s3",
+            "speak": "Now try x squared minus two x plus one. When x is three, nine minus six plus one is four. It matches every time. Use that one."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "xv",
+                "label": "x"
+              },
+              {
+                "id": "sq",
+                "label": "(x − 1)²"
+              },
+              {
+                "id": "wrong",
+                "label": "x² − 1"
+              },
+              {
+                "id": "right",
+                "label": "x² − 2x + 1"
+              }
+            ],
+            "rows": [
+              {
+                "id": "x3",
+                "cells": [
+                  "3",
+                  "4",
+                  "8",
+                  "4"
+                ]
+              },
+              {
+                "id": "x5",
+                "cells": [
+                  "5",
+                  "16",
+                  "24",
+                  "16"
+                ]
+              },
+              {
+                "id": "x0",
+                "cells": [
+                  "0",
+                  "1",
+                  "−1",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "sq",
+            "on_word": "squared"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "x3",
+            "on_word": "three"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "wrong",
+            "on_word": "eight"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "right",
+            "on_word": "matches"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "x5",
+            "on_word": "every"
+          },
+          {
+            "id": "c6",
+            "segment": "s3",
+            "action": "show",
+            "target": "x0",
+            "on_word": "every"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.slq_roots_as_pair",
+      "description": "Takes the two roots of the quadratic as one pair (x, y), for example writes (2, −1) after finding x = 2 or x = −1.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC; needs human review"
+    },
+    {
+      "id": "misc.slq_cross_pairing",
+      "description": "Pairs each value of x with the y that belongs to the other value of x.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC; needs human review"
+    },
+    {
+      "id": "misc.slq_one_pair_only",
+      "description": "Expects one meeting point, as with two straight lines, and stops after the first root.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6 for this KC; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, word limits, cue words and targets, speak words-only rule, sympy solution of every solve_equation item, first wrong line of every step_error_spotting item, numeric answers and error expressions of q_r3 and q_r4. choose_option pair-set keys are not computed by the validator; build_lesson.py re-solves each one with sympy.",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, distractor hypotheses, every REVIEW line",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation, choose_option pair-set keys, alignment claims",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Contract gap: solve_equation cannot show an answer of two or more pairs (x, y). The validator's parse_assignment_display joins 'x = 3, y = 9 or x = −2, y = 4' into one assignment, so a two-pair key always fails. All two-pair answers (q_f1, slots A and B, q_r1) therefore use choose_option, which the validator does not compute. build_lesson.py re-solves every one with sympy; the checkers must still confirm them. Proposed fix: let solve_equation displays separate pairs with ' or ' or ';'.",
+      "Because of that gap, 10 of the 20 questions are choose_option (REVIEW lines). Slot C (step_error_spotting) and the solve_equation, choose_value and numeric_answer items are machine-checked.",
+      "Slot C works on the equation in x only. step_error_spotting lines must be single equations, so an error in the final pairing step (the roots-as-pair and cross-pairing slips) cannot be a keyed wrong line; those slips are covered by distractors in slots A and B and in q_f1.",
+      "step_error_spotting has no options, so hypotheses for picking the wrong line (kept in plan.md, slot C) cannot be logged per answer.",
+      "Syllabus alignment is provisional: CDG v0.6 row, edges and coverage matrix only (tagged J, JAMB). No JAMB or WAEC primary document was read. Exams is set to JAMB only; a human should confirm whether WAEC Core also covers this topic.",
+      "Exam-frequency data has no items for this KC in the sample (priority low, rank 85).",
+      "The CDG lists no misconceptions for this KC. All three misconceptions are author candidates and need human review.",
+      "The contract allows one prereq_detour. q_p1 wrong goes to kc.quadratic_roots; q_p2 wrong should go to kc.simultaneous_linear_equations, which the app cannot be told yet.",
+      "sc_how_many and rp_walk_count assume the learner met b² − 4ac (nature of roots) in kc.quadratic_roots. A human should confirm that the prerequisite lesson teaches it.",
+      "Not taught here (follow-up lesson or CDG split): solving by drawing the line and the curve (graphical method). It needs kc.graphs_of_functions; the graph appears only as the anchor, sc_how_many and repair rp_graph_pair.",
+      "Not taught here: pairs whose values are surds (for example x + y = 3 with x² + y² = 7) and quadratics that need the formula. Every answer in this lesson is rational so keys stay exact. A follow-up item set should add them.",
+      "Not taught here: two quadratic equations, and systems with three letters. Not part of this KC.",
+      "Not taught here: forming both equations from a word problem (kc.formulating_equations). The transfer items q_r3 and q_r4 give the equations inside the story.",
+      "q_r4 uses numeric_answer with unitless quantities (counts of rows and chairs); its calculation is the quadratic formula for the positive root of 2n² + 10n − 600 = 0. The seating rule p = 2n + 10 is given in the story, not formed by the learner.",
+      "No dependency_application retention item: the CDG lists no downstream KC for this KC.",
+      "Diagram templates (symbolic_steps, comparison_pair, table, text_card, coordinate_grid) must be implemented and reviewed in the app. coordinate_grid series for the curve are sampled every half unit; the app should draw a smooth curve through them. symbolic_steps must render arrows, ✓ and ✗.",
+      "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored."
+    ]
+  }
+}

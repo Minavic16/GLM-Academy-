@@ -1,0 +1,4213 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Modular arithmetic",
+ "lesson_id": "lesson.modular_arithmetic",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.modular_arithmetic",
+ "prerequisite_kcs": [
+  "kc.integer_arithmetic"
+ ],
+ "exams": [
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 syllabus coverage matrix (Number & Numeration: Modular arithmetic, tagged W)",
+   "GLM exam-frequency count (no items found for this KC: JAMB 0 of 176 counted items; WAEC 0 of 32 counted sub-part items)"
+  ],
+  "note": "Third-party syllabus sources only, through the CDG v0.6 coverage matrix. The official WAEC and JAMB documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain that a (mod n) is the remainder when a is divided by n, a whole number from 0 to n − 1, and find it for positive and negative a.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Add, subtract and multiply in mod n and reduce the result.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Find the value of x from 0 to n − 1 that satisfies ax + b ≡ c (mod n) by testing values.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a picture",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Remainders and operations",
+    "scene_ids": [
+     "sc_remainder",
+     "sc_add",
+     "sc_multiply",
+     "sc_negative"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Beyond the week, and finding x",
+    "scene_ids": [
+     "sc_deanchor",
+     "sc_solve",
+     "sc_worked",
+     "sc_faded"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Check",
+    "scene_ids": [
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.integer_arithmetic",
+   "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Quick warm-up: two sums with negative numbers.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions with negative numbers. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Predict first: today is Wednesday. Which day of the week is it 100 days from today?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is a puzzle about the calendar."
+    },
+    {
+     "id": "s2",
+     "speak": "Today is Wednesday. Which day of the week will it be one hundred days from today? Make a prediction before you count."
+    },
+    {
+     "id": "s3",
+     "speak": "We will work it out on the next pages."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Predict",
+     "lines": [
+      "Today: Wednesday",
+      "100 days from today: which day?",
+      "Worked out on the next pages"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "line1",
+     "on_word": "Wednesday"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "hundred"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "work"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "Which day of the week is it 100 days after a Wednesday?",
+     "speak": "Which day of the week is it one hundred days after a Wednesday?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "7 days after Monday it is Monday again. So 9 days after Monday is 2 days after Monday: Wednesday.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Think about the days of the week. Seven days after Monday, it is Monday again. Every full week brings you back to the same day."
+    },
+    {
+     "id": "s2",
+     "speak": "So nine days after Monday is one full week and two days more. The full week changes nothing. Two days after Monday is Wednesday."
+    },
+    {
+     "id": "s3",
+     "speak": "Only the days left over after the full weeks matter."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_mon",
+       "label": "Mon"
+      },
+      {
+       "id": "c_tue",
+       "label": "Tue"
+      },
+      {
+       "id": "c_wed",
+       "label": "Wed"
+      },
+      {
+       "id": "c_thu",
+       "label": "Thu"
+      },
+      {
+       "id": "c_fri",
+       "label": "Fri"
+      },
+      {
+       "id": "c_sat",
+       "label": "Sat"
+      },
+      {
+       "id": "c_sun",
+       "label": "Sun"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_wk1",
+       "cells": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "id": "r_wk2",
+       "cells": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_mon",
+     "on_word": "Monday"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_wk2",
+     "on_word": "full"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "c_wed",
+     "on_word": "Wednesday"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "r_wk1",
+     "on_word": "left"
+    }
+   ]
+  },
+  {
+   "id": "sc_remainder",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Divide by 7 and keep the remainder: 100 = 14 × 7 + 2, so 100 ≡ 2 (mod 7).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Back to the puzzle. How many full weeks are in one hundred days? Fourteen weeks is ninety eight days, and two days are left over."
+    },
+    {
+     "id": "s2",
+     "speak": "So one hundred days after Wednesday is the same day as two days after Wednesday. It will be Friday."
+    },
+    {
+     "id": "s3",
+     "speak": "In maths we write: one hundred is congruent to two, mod seven. Two is the remainder when one hundred is divided by seven."
+    },
+    {
+     "id": "s4",
+     "speak": "Seven is called the modulus. In mod seven, every answer is a whole number from zero to six."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "r0",
+       "display": "100 = 14 × 7 + 2",
+       "note": "14 full weeks, 2 days left over"
+      },
+      {
+       "id": "r1",
+       "display": "Wednesday + 2 days = Friday"
+      },
+      {
+       "id": "r2",
+       "display": "100 ≡ 2 (mod 7)",
+       "note": "read: 100 is congruent to 2, mod 7"
+      },
+      {
+       "id": "r3",
+       "display": "In mod 7, answers are 0, 1, 2, 3, 4, 5, 6"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r0",
+     "on_word": "weeks"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r1",
+     "on_word": "Friday"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r2",
+     "on_word": "congruent"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "r3",
+     "on_word": "modulus"
+    }
+   ]
+  },
+  {
+   "id": "sc_add",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Add, then take the remainder: 5 + 6 = 11 = 1 × 7 + 4, so 5 + 6 ≡ 4 (mod 7).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "To add in mod seven, add as usual, then find the remainder on division by seven."
+    },
+    {
+     "id": "s2",
+     "speak": "Five plus six is eleven. Eleven is one seven and four more."
+    },
+    {
+     "id": "s3",
+     "speak": "So five plus six is congruent to four, mod seven. Subtraction works the same way: subtract, then take the remainder."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "a0",
+       "display": "5 + 6 = 11"
+      },
+      {
+       "id": "a1",
+       "display": "11 = 1 × 7 + 4"
+      },
+      {
+       "id": "a2",
+       "display": "5 + 6 ≡ 4 (mod 7)",
+       "note": "the answer is from 0 to 6"
+      },
+      {
+       "id": "a3",
+       "display": "20 − 6 = 14 = 2 × 7 + 0, so 20 − 6 ≡ 0 (mod 7)"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "a0",
+     "on_word": "add"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "a1",
+     "on_word": "Eleven"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "a2",
+     "on_word": "congruent"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "a3",
+     "on_word": "Subtraction"
+    }
+   ]
+  },
+  {
+   "id": "sc_multiply",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Multiply, then take the remainder. Or reduce each number first: 11 ≡ 4, 12 ≡ 5, and 4 × 5 = 20 ≡ 6.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Multiply in the same way. Eleven times twelve is one hundred and thirty two. That is eighteen sevens and six more, so the answer is six."
+    },
+    {
+     "id": "s2",
+     "speak": "Big products are slow to divide. You can take the remainder of each number first. Eleven is congruent to four, and twelve is congruent to five, mod seven."
+    },
+    {
+     "id": "s3",
+     "speak": "Four times five is twenty, which is two sevens and six more. The answer is six again. Reducing first gives the same remainder."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "m0",
+       "display": "11 × 12 = 132 = 18 × 7 + 6"
+      },
+      {
+       "id": "m1",
+       "display": "11 ≡ 4 and 12 ≡ 5 (mod 7)",
+       "note": "reduce first"
+      },
+      {
+       "id": "m2",
+       "display": "4 × 5 = 20 = 2 × 7 + 6"
+      },
+      {
+       "id": "m3",
+       "display": "Both ways: 11 × 12 ≡ 6 (mod 7)"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "m0",
+     "on_word": "eighteen"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "m1",
+     "on_word": "first"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "m2",
+     "on_word": "twenty"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "m3",
+     "on_word": "same"
+    }
+   ]
+  },
+  {
+   "id": "sc_negative",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "A negative result: add 7 until it is from 0 to 6. 2 − 5 = −3, and −3 + 7 = 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Sometimes a subtraction gives a negative number. Work out two minus five, mod seven. Two minus five is negative three."
+    },
+    {
+     "id": "s2",
+     "speak": "Negative three is not from zero to six, so add seven. Negative three plus seven is four. So two minus five is congruent to four, mod seven."
+    },
+    {
+     "id": "s3",
+     "speak": "Adding seven adds one full cycle, so the remainder does not change. In the same form as before, negative three is negative one times seven, plus four."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -7,
+      7
+     ],
+     "elements": [
+      {
+       "id": "p0",
+       "kind": "point",
+       "at": "0",
+       "label": "0"
+      },
+      {
+       "id": "pm3",
+       "kind": "point",
+       "at": "-3",
+       "label": "−3"
+      },
+      {
+       "id": "p4",
+       "kind": "point",
+       "at": "4",
+       "label": "4",
+       "hidden": true
+      },
+      {
+       "id": "rel",
+       "kind": "relation",
+       "display": "−3 + 7 = 4",
+       "hidden": true
+      },
+      {
+       "id": "form",
+       "kind": "relation",
+       "display": "−3 = −1 × 7 + 4",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "pm3",
+     "on_word": "negative"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "p4",
+     "on_word": "four"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "rel",
+     "on_word": "plus"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "form",
+     "on_word": "form"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Any whole number from 2 up can be the modulus. Answers run from 0 to n − 1. A full cycle is 0, not n.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The week picture has limits. In maths, the modulus can be any whole number from two up, such as mod five, mod nine or mod twenty four."
+    },
+    {
+     "id": "s2",
+     "speak": "The answer is a number, not a day name. In mod n, it is a whole number from zero to n minus one."
+    },
+    {
+     "id": "s3",
+     "speak": "A full cycle is written as zero, never as the modulus. Fourteen is two full weeks, so fourteen is congruent to zero, mod seven, not seven."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the week picture stops",
+     "lines": [
+      "Any modulus from 2 up: mod 5, mod 9, mod 24",
+      "Answers are numbers from 0 to n − 1, not day names",
+      "A full cycle is 0: 14 ≡ 0 (mod 7), not 7"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "modulus"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "number"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "zero"
+    }
+   ]
+  },
+  {
+   "id": "sc_solve",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "To solve 2x + 1 ≡ 4 (mod 5), test x = 0, 1, 2, 3, 4. Only x = 4 leaves remainder 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now find an unknown. Solve two x plus one is congruent to four, mod five, where x is a whole number from zero to four."
+    },
+    {
+     "id": "s2",
+     "speak": "There are only five values to try, so test each one. Work out two x plus one, then find the remainder on division by five."
+    },
+    {
+     "id": "s3",
+     "speak": "Zero gives one. One gives three. Two gives five, remainder zero. Three gives seven, remainder two. Four gives nine, remainder four."
+    },
+    {
+     "id": "s4",
+     "speak": "Only x equals four leaves remainder four. So x is four."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_x",
+       "label": "x"
+      },
+      {
+       "id": "c_val",
+       "label": "2x + 1"
+      },
+      {
+       "id": "c_rem",
+       "label": "Remainder (mod 5)"
+      }
+     ],
+     "rows": [
+      {
+       "id": "x0",
+       "cells": [
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "id": "x1",
+       "cells": [
+        "1",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "id": "x2",
+       "cells": [
+        "2",
+        "5",
+        "0"
+       ]
+      },
+      {
+       "id": "x3",
+       "cells": [
+        "3",
+        "7",
+        "2"
+       ]
+      },
+      {
+       "id": "x4",
+       "cells": [
+        "4",
+        "9",
+        "4"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_x",
+     "on_word": "unknown"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "c_rem",
+     "on_word": "remainder"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "x0",
+     "on_word": "Zero"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "x2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "x4",
+     "on_word": "Four"
+    },
+    {
+     "id": "c6",
+     "segment": "s4",
+     "action": "highlight",
+     "target": "x4",
+     "on_word": "Only"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Worked example: 9 × 6 − 20 (mod 7). Multiply first: 54 − 20 = 34 = 4 × 7 + 6. Answer: 6.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is a full example. Evaluate nine times six minus twenty, mod seven."
+    },
+    {
+     "id": "s2",
+     "speak": "As in the warm-up, multiply before you subtract. Nine times six is fifty four. Fifty four minus twenty is thirty four."
+    },
+    {
+     "id": "s3",
+     "speak": "Thirty four is four sevens, which is twenty eight, and six more. So the answer is six."
+    },
+    {
+     "id": "s4",
+     "speak": "Check: six is from zero to six, so it is a remainder in mod seven."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "9 × 6 − 20 (mod 7)"
+      },
+      {
+       "id": "w1",
+       "display": "= 54 − 20",
+       "note": "multiply first"
+      },
+      {
+       "id": "w2",
+       "display": "= 34"
+      },
+      {
+       "id": "w3",
+       "display": "34 = 4 × 7 + 6"
+      },
+      {
+       "id": "w4",
+       "display": "9 × 6 − 20 ≡ 6 (mod 7)",
+       "note": "6 is from 0 to 6"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "Evaluate"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "multiply"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "w2",
+     "on_word": "thirty"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "sevens"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "w4",
+     "on_word": "Check"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Your turn. The earlier lines are set out. Give the last step.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. In each question the earlier lines are set out for you."
+    },
+    {
+     "id": "s2",
+     "speak": "You give the last step. Use a hint if you need one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "8 × 7 + 5 = 61 = 10 × 6 + 1, so 61 ≡ ? (mod 6)"
+      },
+      {
+       "id": "f1",
+       "display": "3 − 11 = −8. Add 5 until the number is from 0 to 4."
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f0",
+     "on_word": "lines"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "enable_input",
+     "target": "f0",
+     "on_word": "last"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Remember these four points.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is what to remember. One: a number mod n is its remainder on division by n. Two: the answer is always a whole number from zero to n minus one."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: for a negative number, add n until it is in range. Four: to solve a congruence, test each value from zero to n minus one."
+    },
+    {
+     "id": "s3",
+     "speak": "I will bring this back in a couple of weeks."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "a (mod n) is the remainder when a is divided by n",
+      "The answer is a whole number from 0 to n − 1",
+      "Negative number: add n until it is from 0 to n − 1",
+      "To solve ax + b ≡ c (mod n), test x = 0, 1, …, n − 1"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out −9 + 4.",
+    "speak": "Work out negative nine plus four."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds a positive number to a negative number, the step used to reduce negative numbers in a modulus."
+   },
+   "hints": [
+    {
+     "display": "Start at −9 on a number line.",
+     "speak": "Start at negative nine on a number line."
+    },
+    {
+     "display": "Adding 4 moves 4 steps to the right.",
+     "speak": "Adding four moves four steps to the right."
+    },
+    {
+     "display": "Four steps right from −9: −8, −7, −6, −5.",
+     "speak": "Four steps right from negative nine: negative eight, negative seven, negative six, negative five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Start at −9 and move 4 steps to the right.",
+     "speak": "Not quite. Start at negative nine and move four steps to the right."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Start at −9 and move 4 steps to the right.",
+     "speak": "Start at negative nine and move four steps to the right."
+    },
+    {
+     "display": "−9 + 4 = −5.",
+     "speak": "Negative nine plus four equals negative five."
+    }
+   ],
+   "calculation": {
+    "expression": "-9+4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "-5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": true,
+     "value": "-5"
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: subtracted 4 from 9 and dropped the minus sign."
+     ],
+     "error_expression": "9-4"
+    },
+    {
+     "id": "o3",
+     "display": "−13",
+     "speak": "negative thirteen",
+     "correct": false,
+     "value": "-13",
+     "possible_interpretations": [
+      "Possible: added the sizes 9 and 4 and kept the minus sign."
+     ],
+     "error_expression": "-9-4"
+    },
+    {
+     "id": "o4",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "possible_interpretations": [
+      "Possible: added the sizes and dropped the sign."
+     ],
+     "error_expression": "9+4"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out (−2) × 9 + 21.",
+    "speak": "Work out negative two times nine plus twenty one."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the order of operations with a negative number, as in every multi-step modulus calculation."
+   },
+   "hints": [
+    {
+     "display": "Which comes first, × or +?",
+     "speak": "Which comes first, times or plus?"
+    },
+    {
+     "display": "(−2) × 9 is negative.",
+     "speak": "Negative two times nine is negative."
+    },
+    {
+     "display": "−18 + 21.",
+     "speak": "Negative eighteen plus twenty one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply first, then add. A negative times a positive is negative.",
+     "speak": "Not quite. Multiply first, then add. A negative times a positive is negative."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Multiply first: (−2) × 9 = −18.",
+     "speak": "Multiply first: negative two times nine equals negative eighteen."
+    },
+    {
+     "display": "Then add: −18 + 21 = 3.",
+     "speak": "Then add: negative eighteen plus twenty one equals three."
+    }
+   ],
+   "calculation": {
+    "expression": "(-2)*9+21",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "39",
+     "speak": "thirty nine",
+     "correct": false,
+     "value": "39",
+     "possible_interpretations": [
+      "Possible: took (−2) × 9 as +18."
+     ],
+     "error_expression": "2*9+21"
+    },
+    {
+     "id": "o2",
+     "display": "−39",
+     "speak": "negative thirty nine",
+     "correct": false,
+     "value": "-39",
+     "possible_interpretations": [
+      "Possible: got −18, then subtracted 21 instead of adding it."
+     ],
+     "error_expression": "(-2)*9-21"
+    },
+    {
+     "id": "o3",
+     "display": "−60",
+     "speak": "negative sixty",
+     "correct": false,
+     "value": "-60",
+     "possible_interpretations": [
+      "Possible: added 9 + 21 before multiplying."
+     ],
+     "error_expression": "(-2)*(9+21)"
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 8 × 7 + 5 (mod 6). 8 × 7 + 5 = 61. 61 = 10 × 6 + 1. Choose the last line: 61 ≡ ? (mod 6)",
+    "speak": "Evaluate eight times seven plus five, mod six. Eight times seven plus five equals sixty one. Sixty one equals ten times six plus one. Choose the last line: sixty one is congruent to what, mod six?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of a modulus calculation, choosing the remainder, with the earlier lines shown."
+   },
+   "hints": [
+    {
+     "display": "Which part of 10 × 6 + 1 is the remainder?",
+     "speak": "Which part of ten times six plus one is the remainder?"
+    },
+    {
+     "display": "The answer must be from 0 to 5.",
+     "speak": "The answer must be from zero to five."
+    },
+    {
+     "display": "It is the number added at the end.",
+     "speak": "It is the number added at the end."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out, then keep only the remainder: a number from 0 to n − 1.",
+     "speak": "Not quite. Work it out, then keep only the remainder: a number from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "61 = 10 × 6 + 1. Ten sixes, and 1 left over.",
+     "speak": "Sixty one equals ten times six plus one. Ten sixes, and one left over."
+    },
+    {
+     "display": "So 61 ≡ 1 (mod 6).",
+     "speak": "So sixty one is congruent to one, mod six."
+    }
+   ],
+   "calculation": {
+    "expression": "8*7+5-10*6",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "1"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "61",
+     "speak": "sixty one",
+     "correct": false,
+     "value": "61",
+     "possible_interpretations": [
+      "Possible: did not reduce the result."
+     ],
+     "error_expression": "8*7+5"
+    },
+    {
+     "id": "o2",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "value": "7",
+     "possible_interpretations": [
+      "Possible: took away 9 sixes (54) instead of 10, so the number left is still 6 or more."
+     ],
+     "error_expression": "61-9*6"
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "correct": true,
+     "value": "1"
+    },
+    {
+     "id": "o4",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "value": "10",
+     "possible_interpretations": [
+      "Possible: gave the number of sixes (the quotient) instead of the remainder."
+     ],
+     "error_expression": "(61-1)/6"
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Evaluate 3 − 11 (mod 5). 3 − 11 = −8. Add 5 until the number is from 0 to 4. Type the answer.",
+    "speak": "Evaluate three minus eleven, mod five. Three minus eleven equals negative eight. Add five until the number is from zero to four. Type the answer."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the reduction of a negative number by adding the modulus, with the earlier lines shown."
+   },
+   "hints": [
+    {
+     "display": "Is −8 from 0 to 4?",
+     "speak": "Is negative eight from zero to four?"
+    },
+    {
+     "display": "Add 5 more than once.",
+     "speak": "Add five more than once."
+    },
+    {
+     "display": "−8 + 5 + 5.",
+     "speak": "Negative eight plus five plus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the modulus until the number is from 0 to n − 1.",
+     "speak": "Not quite. Add the modulus until the number is from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−8 + 5 = −3. That is still negative.",
+     "speak": "Negative eight plus five equals negative three. That is still negative."
+    },
+    {
+     "display": "−3 + 5 = 2. That is from 0 to 4.",
+     "speak": "Negative three plus five equals two. That is from zero to four."
+    },
+    {
+     "display": "So 3 − 11 ≡ 2 (mod 5).",
+     "speak": "So three minus eleven is congruent to two, mod five."
+    }
+   ],
+   "calculation": {
+    "expression": "3-11+5+5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "2"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 13 × 9 (mod 5).",
+    "speak": "Evaluate thirteen times nine, mod five."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies two numbers in a modulus and reduces the result to a remainder, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 13 × 9, or reduce each number first.",
+     "speak": "Work out thirteen times nine, or reduce each number first."
+    },
+    {
+     "display": "Divide by 5 and keep what is left. The answer is from 0 to 4.",
+     "speak": "Divide by five and keep what is left. The answer is from zero to four."
+    },
+    {
+     "display": "117 = 23 × 5 + 2.",
+     "speak": "One hundred and seventeen equals twenty three times five plus two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out, then keep only the remainder: a number from 0 to n − 1.",
+     "speak": "Not quite. Work it out, then keep only the remainder: a number from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "13 × 9 = 117.",
+     "speak": "Thirteen times nine equals one hundred and seventeen."
+    },
+    {
+     "display": "117 = 23 × 5 + 2.",
+     "speak": "One hundred and seventeen equals twenty three times five plus two."
+    },
+    {
+     "display": "Or reduce first: 13 ≡ 3 and 9 ≡ 4, and 3 × 4 = 12 ≡ 2 (mod 5).",
+     "speak": "Or reduce first: thirteen is congruent to three and nine is congruent to four, and three times four equals twelve is congruent to two, mod five."
+    },
+    {
+     "display": "So 13 × 9 ≡ 2 (mod 5).",
+     "speak": "So thirteen times nine is congruent to two, mod five."
+    }
+   ],
+   "calculation": {
+    "expression": "13*9-23*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "2"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": true,
+     "value": "2"
+    },
+    {
+     "id": "o2",
+     "display": "23",
+     "speak": "twenty three",
+     "correct": false,
+     "value": "23",
+     "possible_interpretations": [
+      "Possible: gave the number of 5s (the quotient) instead of the remainder."
+     ],
+     "error_expression": "(13*9-2)/5"
+    },
+    {
+     "id": "o3",
+     "display": "117",
+     "speak": "one hundred and seventeen",
+     "correct": false,
+     "value": "117",
+     "possible_interpretations": [
+      "Possible: multiplied but did not reduce."
+     ],
+     "error_expression": "13*9"
+    },
+    {
+     "id": "o4",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "possible_interpretations": [
+      "Possible: reduced 13 to 3 and 9 to 4, then did not reduce 3 × 4."
+     ],
+     "error_expression": "(13-2*5)*(9-1*5)"
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 14 × 11 (mod 6).",
+    "speak": "Evaluate fourteen times eleven, mod six."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies two numbers in a modulus and reduces the result to a remainder, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 14 × 11, or reduce each number first.",
+     "speak": "Work out fourteen times eleven, or reduce each number first."
+    },
+    {
+     "display": "Divide by 6 and keep what is left. The answer is from 0 to 5.",
+     "speak": "Divide by six and keep what is left. The answer is from zero to five."
+    },
+    {
+     "display": "154 = 25 × 6 + 4.",
+     "speak": "One hundred and fifty four equals twenty five times six plus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out, then keep only the remainder: a number from 0 to n − 1.",
+     "speak": "Not quite. Work it out, then keep only the remainder: a number from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "14 × 11 = 154.",
+     "speak": "Fourteen times eleven equals one hundred and fifty four."
+    },
+    {
+     "display": "154 = 25 × 6 + 4.",
+     "speak": "One hundred and fifty four equals twenty five times six plus four."
+    },
+    {
+     "display": "Or reduce first: 14 ≡ 2 and 11 ≡ 5, and 2 × 5 = 10 ≡ 4 (mod 6).",
+     "speak": "Or reduce first: fourteen is congruent to two and eleven is congruent to five, and two times five equals ten is congruent to four, mod six."
+    },
+    {
+     "display": "So 14 × 11 ≡ 4 (mod 6).",
+     "speak": "So fourteen times eleven is congruent to four, mod six."
+    }
+   ],
+   "calculation": {
+    "expression": "14*11-25*6",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "25",
+     "speak": "twenty five",
+     "correct": false,
+     "value": "25",
+     "possible_interpretations": [
+      "Possible: gave the number of 6s (the quotient) instead of the remainder."
+     ],
+     "error_expression": "(14*11-4)/6"
+    },
+    {
+     "id": "o2",
+     "display": "154",
+     "speak": "one hundred and fifty four",
+     "correct": false,
+     "value": "154",
+     "possible_interpretations": [
+      "Possible: multiplied but did not reduce."
+     ],
+     "error_expression": "14*11"
+    },
+    {
+     "id": "o3",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "value": "10",
+     "possible_interpretations": [
+      "Possible: reduced 14 to 2 and 11 to 5, then did not reduce 2 × 5."
+     ],
+     "error_expression": "(14-2*6)*(11-1*6)"
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 17 × 12 (mod 7).",
+    "speak": "Evaluate seventeen times twelve, mod seven."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies two numbers in a modulus and reduces the result to a remainder, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 17 × 12, or reduce each number first.",
+     "speak": "Work out seventeen times twelve, or reduce each number first."
+    },
+    {
+     "display": "Divide by 7 and keep what is left. The answer is from 0 to 6.",
+     "speak": "Divide by seven and keep what is left. The answer is from zero to six."
+    },
+    {
+     "display": "204 = 29 × 7 + 1.",
+     "speak": "Two hundred and four equals twenty nine times seven plus one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out, then keep only the remainder: a number from 0 to n − 1.",
+     "speak": "Not quite. Work it out, then keep only the remainder: a number from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "17 × 12 = 204.",
+     "speak": "Seventeen times twelve equals two hundred and four."
+    },
+    {
+     "display": "204 = 29 × 7 + 1.",
+     "speak": "Two hundred and four equals twenty nine times seven plus one."
+    },
+    {
+     "display": "Or reduce first: 17 ≡ 3 and 12 ≡ 5, and 3 × 5 = 15 ≡ 1 (mod 7).",
+     "speak": "Or reduce first: seventeen is congruent to three and twelve is congruent to five, and three times five equals fifteen is congruent to one, mod seven."
+    },
+    {
+     "display": "So 17 × 12 ≡ 1 (mod 7).",
+     "speak": "So seventeen times twelve is congruent to one, mod seven."
+    }
+   ],
+   "calculation": {
+    "expression": "17*12-29*7",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "1"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "204",
+     "speak": "two hundred and four",
+     "correct": false,
+     "value": "204",
+     "possible_interpretations": [
+      "Possible: multiplied but did not reduce."
+     ],
+     "error_expression": "17*12"
+    },
+    {
+     "id": "o2",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "possible_interpretations": [
+      "Possible: reduced 17 to 3 and 12 to 5, then did not reduce 3 × 5."
+     ],
+     "error_expression": "(17-2*7)*(12-1*7)"
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "correct": true,
+     "value": "1"
+    },
+    {
+     "id": "o4",
+     "display": "29",
+     "speak": "twenty nine",
+     "correct": false,
+     "value": "29",
+     "possible_interpretations": [
+      "Possible: gave the number of 7s (the quotient) instead of the remainder."
+     ],
+     "error_expression": "(17*12-1)/7"
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 23 × 15 (mod 8).",
+    "speak": "Evaluate twenty three times fifteen, mod eight."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies two numbers in a modulus and reduces the result to a remainder, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 23 × 15, or reduce each number first.",
+     "speak": "Work out twenty three times fifteen, or reduce each number first."
+    },
+    {
+     "display": "Divide by 8 and keep what is left. The answer is from 0 to 7.",
+     "speak": "Divide by eight and keep what is left. The answer is from zero to seven."
+    },
+    {
+     "display": "345 = 43 × 8 + 1.",
+     "speak": "Three hundred and forty five equals forty three times eight plus one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out, then keep only the remainder: a number from 0 to n − 1.",
+     "speak": "Not quite. Work it out, then keep only the remainder: a number from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "23 × 15 = 345.",
+     "speak": "Twenty three times fifteen equals three hundred and forty five."
+    },
+    {
+     "display": "345 = 43 × 8 + 1.",
+     "speak": "Three hundred and forty five equals forty three times eight plus one."
+    },
+    {
+     "display": "Or reduce first: 23 ≡ 7 and 15 ≡ 7, and 7 × 7 = 49 ≡ 1 (mod 8).",
+     "speak": "Or reduce first: twenty three is congruent to seven and fifteen is congruent to seven, and seven times seven equals forty nine is congruent to one, mod eight."
+    },
+    {
+     "display": "So 23 × 15 ≡ 1 (mod 8).",
+     "speak": "So twenty three times fifteen is congruent to one, mod eight."
+    }
+   ],
+   "calculation": {
+    "expression": "23*15-43*8",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "1"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "49",
+     "speak": "forty nine",
+     "correct": false,
+     "value": "49",
+     "possible_interpretations": [
+      "Possible: reduced 23 to 7 and 15 to 7, then did not reduce 7 × 7."
+     ],
+     "error_expression": "(23-2*8)*(15-1*8)"
+    },
+    {
+     "id": "o2",
+     "display": "1",
+     "speak": "one",
+     "correct": true,
+     "value": "1"
+    },
+    {
+     "id": "o3",
+     "display": "43",
+     "speak": "forty three",
+     "correct": false,
+     "value": "43",
+     "possible_interpretations": [
+      "Possible: gave the number of 8s (the quotient) instead of the remainder."
+     ],
+     "error_expression": "(23*15-1)/8"
+    },
+    {
+     "id": "o4",
+     "display": "345",
+     "speak": "three hundred and forty five",
+     "correct": false,
+     "value": "345",
+     "possible_interpretations": [
+      "Possible: multiplied but did not reduce."
+     ],
+     "error_expression": "23*15"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 4 − 9 (mod 7).",
+    "speak": "Evaluate four minus nine, mod seven."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Subtracts in a modulus when the result is negative and reduces it to a remainder from 0 to n − 1, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 4 − 9 first.",
+     "speak": "Work out four minus nine first."
+    },
+    {
+     "display": "The result is negative. Add 7 until it is from 0 to 6.",
+     "speak": "The result is negative. Add seven until it is from zero to six."
+    },
+    {
+     "display": "−5 + 7.",
+     "speak": "Negative five plus seven."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the modulus until the number is from 0 to n − 1.",
+     "speak": "Not quite. Add the modulus until the number is from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "4 − 9 = −5.",
+     "speak": "Four minus nine equals negative five."
+    },
+    {
+     "display": "−5 + 7 = 2, which is from 0 to 6.",
+     "speak": "Negative five plus seven equals two, which is from zero to six."
+    },
+    {
+     "display": "So 4 − 9 ≡ 2 (mod 7).",
+     "speak": "So four minus nine is congruent to two, mod seven."
+    }
+   ],
+   "calculation": {
+    "expression": "4-9+1*7",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "2"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": true,
+     "value": "2"
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: worked out 9 − 4 and dropped the minus sign."
+     ],
+     "error_expression": "9-4"
+    },
+    {
+     "id": "o3",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": false,
+     "value": "-5",
+     "possible_interpretations": [
+      "Possible: did not reduce the negative result."
+     ],
+     "error_expression": "4-9"
+    },
+    {
+     "id": "o4",
+     "display": "−12",
+     "speak": "negative twelve",
+     "correct": false,
+     "value": "-12",
+     "possible_interpretations": [
+      "Possible: subtracted 7 instead of adding it."
+     ],
+     "error_expression": "4-9-7"
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 2 − 15 (mod 4).",
+    "speak": "Evaluate two minus fifteen, mod four."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Subtracts in a modulus when the result is negative and reduces it to a remainder from 0 to n − 1, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 2 − 15 first.",
+     "speak": "Work out two minus fifteen first."
+    },
+    {
+     "display": "The result is negative. Add 4 until it is from 0 to 3.",
+     "speak": "The result is negative. Add four until it is from zero to three."
+    },
+    {
+     "display": "−13 + 4 + 4 + 4 + 4.",
+     "speak": "Negative thirteen plus four plus four plus four plus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the modulus until the number is from 0 to n − 1.",
+     "speak": "Not quite. Add the modulus until the number is from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2 − 15 = −13.",
+     "speak": "Two minus fifteen equals negative thirteen."
+    },
+    {
+     "display": "−13 + 4 + 4 + 4 + 4 = 3, which is from 0 to 3.",
+     "speak": "Negative thirteen plus four plus four plus four plus four equals three, which is from zero to three."
+    },
+    {
+     "display": "So 2 − 15 ≡ 3 (mod 4).",
+     "speak": "So two minus fifteen is congruent to three, mod four."
+    }
+   ],
+   "calculation": {
+    "expression": "2-15+4*4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "possible_interpretations": [
+      "Possible: found the remainder of 13 and ignored the minus sign."
+     ],
+     "error_expression": "15-2-3*4"
+    },
+    {
+     "id": "o2",
+     "display": "−1",
+     "speak": "negative one",
+     "correct": false,
+     "value": "-1",
+     "possible_interpretations": [
+      "Possible: added 4 three times and stopped while the number was still negative."
+     ],
+     "error_expression": "2-15+3*4"
+    },
+    {
+     "id": "o3",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "possible_interpretations": [
+      "Possible: worked out 15 − 2 and dropped the minus sign, without reducing."
+     ],
+     "error_expression": "15-2"
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 5 − 23 (mod 6).",
+    "speak": "Evaluate five minus twenty three, mod six."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Subtracts in a modulus when the result is negative and reduces it to a remainder from 0 to n − 1, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 5 − 23 first.",
+     "speak": "Work out five minus twenty three first."
+    },
+    {
+     "display": "The result is negative. Add 6 until it is from 0 to 5.",
+     "speak": "The result is negative. Add six until it is from zero to five."
+    },
+    {
+     "display": "−18 + 6 + 6 + 6.",
+     "speak": "Negative eighteen plus six plus six plus six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the modulus until the number is from 0 to n − 1.",
+     "speak": "Not quite. Add the modulus until the number is from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "5 − 23 = −18.",
+     "speak": "Five minus twenty three equals negative eighteen."
+    },
+    {
+     "display": "−18 + 6 + 6 + 6 = 0, which is from 0 to 5.",
+     "speak": "Negative eighteen plus six plus six plus six equals zero, which is from zero to five."
+    },
+    {
+     "display": "So 5 − 23 ≡ 0 (mod 6).",
+     "speak": "So five minus twenty three is congruent to zero, mod six."
+    }
+   ],
+   "calculation": {
+    "expression": "5-23+3*6",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "0"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−18",
+     "speak": "negative eighteen",
+     "correct": false,
+     "value": "-18",
+     "possible_interpretations": [
+      "Possible: did not reduce the negative result."
+     ],
+     "error_expression": "5-23"
+    },
+    {
+     "id": "o2",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": false,
+     "value": "-3",
+     "possible_interpretations": [
+      "Possible: gave the number of sixes (−3) instead of the remainder."
+     ],
+     "error_expression": "(5-23)/6"
+    },
+    {
+     "id": "o3",
+     "display": "0",
+     "speak": "zero",
+     "correct": true,
+     "value": "0"
+    },
+    {
+     "id": "o4",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "possible_interpretations": [
+      "Possible: wrote a full cycle as 6 instead of 0."
+     ],
+     "error_expression": "5-23+4*6"
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Evaluate 6 − 20 (mod 9).",
+    "speak": "Evaluate six minus twenty, mod nine."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Subtracts in a modulus when the result is negative and reduces it to a remainder from 0 to n − 1, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out 6 − 20 first.",
+     "speak": "Work out six minus twenty first."
+    },
+    {
+     "display": "The result is negative. Add 9 until it is from 0 to 8.",
+     "speak": "The result is negative. Add nine until it is from zero to eight."
+    },
+    {
+     "display": "−14 + 9 + 9.",
+     "speak": "Negative fourteen plus nine plus nine."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the modulus until the number is from 0 to n − 1.",
+     "speak": "Not quite. Add the modulus until the number is from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 − 20 = −14.",
+     "speak": "Six minus twenty equals negative fourteen."
+    },
+    {
+     "display": "−14 + 9 + 9 = 4, which is from 0 to 8.",
+     "speak": "Negative fourteen plus nine plus nine equals four, which is from zero to eight."
+    },
+    {
+     "display": "So 6 − 20 ≡ 4 (mod 9).",
+     "speak": "So six minus twenty is congruent to four, mod nine."
+    }
+   ],
+   "calculation": {
+    "expression": "6-20+2*9",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "value": "14",
+     "possible_interpretations": [
+      "Possible: worked out 20 − 6 and dropped the minus sign, without reducing."
+     ],
+     "error_expression": "20-6"
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: found the remainder of 14 and ignored the minus sign."
+     ],
+     "error_expression": "20-6-9"
+    },
+    {
+     "id": "o4",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": false,
+     "value": "-5",
+     "possible_interpretations": [
+      "Possible: added 9 once and stopped while the number was still negative."
+     ],
+     "error_expression": "6-20+9"
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Kemi evaluates 3 − 8 (mod 6). Every line should equal line 1, and the last line should be an integer × 6 + a remainder from 0 to 5. Which line has the first error?",
+    "speak": "Kemi evaluates three minus eight, mod six. Every line should equal line one, and the last line should be an integer times six plus a remainder from zero to five. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a modulus calculation written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check the sign of each number, and the order of × and +.",
+     "speak": "Check the sign of each number, and the order of times and plus."
+    },
+    {
+     "display": "Line 3 does not have the same value as line 1.",
+     "speak": "Line three does not have the same value as line one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 1 is 3 − 8 = −5.",
+     "speak": "Line one is three minus eight equals negative five."
+    },
+    {
+     "display": "Line 3 is 5, not −5: the minus sign was dropped. −5 = −1 × 6 + 1, so the answer is 1.",
+     "speak": "Line three is five, not negative five: the minus sign was dropped. Negative five equals negative one times six plus one, so the answer is one."
+    },
+    {
+     "display": "So 3 − 8 ≡ 1 (mod 6).",
+     "speak": "So three minus eight is congruent to one, mod six."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "3 − 8",
+     "speak": "Three minus eight",
+     "expr": "3-8"
+    },
+    {
+     "display": "= −5",
+     "speak": "Equals negative five",
+     "expr": "-5"
+    },
+    {
+     "display": "= 0 × 6 + 5",
+     "speak": "Equals zero times six plus five",
+     "expr": "0*6+5"
+    },
+    {
+     "display": "= 5",
+     "speak": "Equals five",
+     "expr": "5"
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde evaluates 5 × 8 − 50 (mod 9). Every line should equal line 1, and the last line should be an integer × 9 + a remainder from 0 to 8. Which line has the first error?",
+    "speak": "Tunde evaluates five times eight minus fifty, mod nine. Every line should equal line one, and the last line should be an integer times nine plus a remainder from zero to eight. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a modulus calculation written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check the sign of each number, and the order of × and +.",
+     "speak": "Check the sign of each number, and the order of times and plus."
+    },
+    {
+     "display": "Line 4 does not have the same value as line 1.",
+     "speak": "Line four does not have the same value as line one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 1 is 5 × 8 − 50 = −10.",
+     "speak": "Line one is five times eight minus fifty equals negative ten."
+    },
+    {
+     "display": "Line 4 is −8, not −10. −10 = −2 × 9 + 8, so the answer is 8.",
+     "speak": "Line four is negative eight, not negative ten. Negative ten equals negative two times nine plus eight, so the answer is eight."
+    },
+    {
+     "display": "So 5 × 8 − 50 ≡ 8 (mod 9).",
+     "speak": "So five times eight minus fifty is congruent to eight, mod nine."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 4,
+   "steps": [
+    {
+     "display": "5 × 8 − 50",
+     "speak": "Five times eight minus fifty",
+     "expr": "5*8-50"
+    },
+    {
+     "display": "= 40 − 50",
+     "speak": "Equals forty minus fifty",
+     "expr": "40-50"
+    },
+    {
+     "display": "= −10",
+     "speak": "Equals negative ten",
+     "expr": "-10"
+    },
+    {
+     "display": "= −1 × 9 + 1",
+     "speak": "Equals negative one times nine plus one",
+     "expr": "-1*9+1"
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Ngozi evaluates 7 × 8 + 3 (mod 5). Every line should equal line 1, and the last line should be an integer × 5 + a remainder from 0 to 4. Which line has the first error?",
+    "speak": "Ngozi evaluates seven times eight plus three, mod five. Every line should equal line one, and the last line should be an integer times five plus a remainder from zero to four. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a modulus calculation written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check the sign of each number, and the order of × and +.",
+     "speak": "Check the sign of each number, and the order of times and plus."
+    },
+    {
+     "display": "Line 2 does not have the same value as line 1.",
+     "speak": "Line two does not have the same value as line one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 1 is 7 × 8 + 3 = 59.",
+     "speak": "Line one is seven times eight plus three equals fifty nine."
+    },
+    {
+     "display": "Line 2 adds 8 + 3 before multiplying. 7 × 8 + 3 = 56 + 3 = 59 = 11 × 5 + 4, so the answer is 4.",
+     "speak": "Line two adds eight plus three before multiplying. Seven times eight plus three equals fifty six plus three equals fifty nine equals eleven times five plus four, so the answer is four."
+    },
+    {
+     "display": "So 7 × 8 + 3 ≡ 4 (mod 5).",
+     "speak": "So seven times eight plus three is congruent to four, mod five."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "7 × 8 + 3",
+     "speak": "Seven times eight plus three",
+     "expr": "7*8+3"
+    },
+    {
+     "display": "= 7 × 11",
+     "speak": "Equals seven times eleven",
+     "expr": "7*11"
+    },
+    {
+     "display": "= 77",
+     "speak": "Equals seventy seven",
+     "expr": "77"
+    },
+    {
+     "display": "= 15 × 5 + 2",
+     "speak": "Equals fifteen times five plus two",
+     "expr": "15*5+2"
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Musa evaluates 3 − 17 (mod 5). Every line should equal line 1, and the last line should be an integer × 5 + a remainder from 0 to 4. Which line has the first error?",
+    "speak": "Musa evaluates three minus seventeen, mod five. Every line should equal line one, and the last line should be an integer times five plus a remainder from zero to four. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a modulus calculation written as a chain of equal expressions, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out the value of each line and compare it with line 1.",
+     "speak": "Work out the value of each line and compare it with line one."
+    },
+    {
+     "display": "Check the sign of each number, and the order of × and +.",
+     "speak": "Check the sign of each number, and the order of times and plus."
+    },
+    {
+     "display": "Line 3 does not have the same value as line 1.",
+     "speak": "Line three does not have the same value as line one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out each line and find the first one that is not equal to line 1.",
+     "speak": "Not quite. Work out each line and find the first one that is not equal to line one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 1 is 3 − 17 = −14.",
+     "speak": "Line one is three minus seventeen equals negative fourteen."
+    },
+    {
+     "display": "Line 3 is −6, not −14. −14 = −3 × 5 + 1, so the answer is 1.",
+     "speak": "Line three is negative six, not negative fourteen. Negative fourteen equals negative three times five plus one, so the answer is one."
+    },
+    {
+     "display": "So 3 − 17 ≡ 1 (mod 5).",
+     "speak": "So three minus seventeen is congruent to one, mod five."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "3 − 17",
+     "speak": "Three minus seventeen",
+     "expr": "3-17"
+    },
+    {
+     "display": "= −14",
+     "speak": "Equals negative fourteen",
+     "expr": "-14"
+    },
+    {
+     "display": "= −2 × 5 + 4",
+     "speak": "Equals negative two times five plus four",
+     "expr": "-2*5+4"
+    },
+    {
+     "display": "= −10 + 4",
+     "speak": "Equals negative ten plus four",
+     "expr": "-10+4"
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find x, a whole number from 0 to 6, such that 3x + 4 ≡ 2 (mod 7).",
+    "speak": "Find x, a whole number from zero to six, such that three x plus four is congruent to two, mod seven."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the value of x from 0 to n − 1 that satisfies a linear congruence by testing values, without hints."
+   },
+   "hints": [
+    {
+     "display": "Test x = 0, 1, 2, and so on, up to 6.",
+     "speak": "Test x equals zero, one, two, and so on, up to six."
+    },
+    {
+     "display": "For each x, work out 3x + 4, then find the remainder on division by 7.",
+     "speak": "For each x, work out three x plus four, then find the remainder on division by seven."
+    },
+    {
+     "display": "Try x = 4.",
+     "speak": "Try x equals four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Test each value of x and keep the one that leaves the right remainder.",
+     "speak": "Not quite. Test each value of x and keep the one that leaves the right remainder."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Work out 3x + 4 for each x and reduce (mod 7). Results: x = 0: 4 ≡ 4; x = 1: 7 ≡ 0; x = 2: 10 ≡ 3; x = 3: 13 ≡ 6; x = 4: 16 ≡ 2; x = 5: 19 ≡ 5; x = 6: 22 ≡ 1.",
+     "speak": "Work out three x plus four for each x and reduce, mod seven. Results: x equals zero: four is congruent to four; x equals one: seven is congruent to zero; x equals two: ten is congruent to three; x equals three: thirteen is congruent to six; x equals four: sixteen is congruent to two; x equals five: nineteen is congruent to five; x equals six: twenty two is congruent to one."
+    },
+    {
+     "display": "When x = 4: 3 × 4 + 4 = 16 = 2 × 7 + 2, so it leaves remainder 2.",
+     "speak": "When x equals four: three times four plus four equals sixteen equals two times seven plus two, so it leaves remainder two."
+    },
+    {
+     "display": "No other value from 0 to 6 leaves remainder 2, so x = 4.",
+     "speak": "No other value from zero to six leaves remainder two, so x equals four."
+    }
+   ],
+   "calculation": {
+    "expression": "(2*7+2-4)/3",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    },
+    {
+     "id": "o2",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "possible_interpretations": [
+      "Possible: moved +4 to the other side without changing its sign (3x ≡ 6)."
+     ],
+     "error_expression": "(0*7+6)/3"
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: found the value of 3x (5) and stopped before finding x."
+     ],
+     "error_expression": "2-4+1*7"
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "possible_interpretations": [
+      "Possible: ignored the +4 and solved 3x ≡ 2."
+     ],
+     "error_expression": "(2+1*7)/3"
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find x, a whole number from 0 to 4, such that 2x + 4 ≡ 1 (mod 5).",
+    "speak": "Find x, a whole number from zero to four, such that two x plus four is congruent to one, mod five."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the value of x from 0 to n − 1 that satisfies a linear congruence by testing values, without hints."
+   },
+   "hints": [
+    {
+     "display": "Test x = 0, 1, 2, and so on, up to 4.",
+     "speak": "Test x equals zero, one, two, and so on, up to four."
+    },
+    {
+     "display": "For each x, work out 2x + 4, then find the remainder on division by 5.",
+     "speak": "For each x, work out two x plus four, then find the remainder on division by five."
+    },
+    {
+     "display": "Try x = 1.",
+     "speak": "Try x equals one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Test each value of x and keep the one that leaves the right remainder.",
+     "speak": "Not quite. Test each value of x and keep the one that leaves the right remainder."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Work out 2x + 4 for each x and reduce (mod 5). Results: x = 0: 4 ≡ 4; x = 1: 6 ≡ 1; x = 2: 8 ≡ 3; x = 3: 10 ≡ 0; x = 4: 12 ≡ 2.",
+     "speak": "Work out two x plus four for each x and reduce, mod five. Results: x equals zero: four is congruent to four; x equals one: six is congruent to one; x equals two: eight is congruent to three; x equals three: ten is congruent to zero; x equals four: twelve is congruent to two."
+    },
+    {
+     "display": "When x = 1: 2 × 1 + 4 = 6 = 1 × 5 + 1, so it leaves remainder 1.",
+     "speak": "When x equals one: two times one plus four equals six equals one times five plus one, so it leaves remainder one."
+    },
+    {
+     "display": "No other value from 0 to 4 leaves remainder 1, so x = 1.",
+     "speak": "No other value from zero to four leaves remainder one, so x equals one."
+    }
+   ],
+   "calculation": {
+    "expression": "(1*5+1-4)/2",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "1"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "possible_interpretations": [
+      "Possible: moved +4 to the other side without changing its sign (2x ≡ 0)."
+     ],
+     "error_expression": "(0*5+0)/2"
+    },
+    {
+     "id": "o2",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "possible_interpretations": [
+      "Possible: found the value of 2x (2) and stopped before finding x."
+     ],
+     "error_expression": "1-4+1*5"
+    },
+    {
+     "id": "o3",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "possible_interpretations": [
+      "Possible: ignored the +4 and solved 2x ≡ 1."
+     ],
+     "error_expression": "(1+1*5)/2"
+    },
+    {
+     "id": "o4",
+     "display": "1",
+     "speak": "one",
+     "correct": true,
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find x, a whole number from 0 to 6, such that 4x + 5 ≡ 3 (mod 7).",
+    "speak": "Find x, a whole number from zero to six, such that four x plus five is congruent to three, mod seven."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the value of x from 0 to n − 1 that satisfies a linear congruence by testing values, without hints."
+   },
+   "hints": [
+    {
+     "display": "Test x = 0, 1, 2, and so on, up to 6.",
+     "speak": "Test x equals zero, one, two, and so on, up to six."
+    },
+    {
+     "display": "For each x, work out 4x + 5, then find the remainder on division by 7.",
+     "speak": "For each x, work out four x plus five, then find the remainder on division by seven."
+    },
+    {
+     "display": "Try x = 3.",
+     "speak": "Try x equals three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Test each value of x and keep the one that leaves the right remainder.",
+     "speak": "Not quite. Test each value of x and keep the one that leaves the right remainder."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Work out 4x + 5 for each x and reduce (mod 7). Results: x = 0: 5 ≡ 5; x = 1: 9 ≡ 2; x = 2: 13 ≡ 6; x = 3: 17 ≡ 3; x = 4: 21 ≡ 0; x = 5: 25 ≡ 4; x = 6: 29 ≡ 1.",
+     "speak": "Work out four x plus five for each x and reduce, mod seven. Results: x equals zero: five is congruent to five; x equals one: nine is congruent to two; x equals two: thirteen is congruent to six; x equals three: seventeen is congruent to three; x equals four: twenty one is congruent to zero; x equals five: twenty five is congruent to four; x equals six: twenty nine is congruent to one."
+    },
+    {
+     "display": "When x = 3: 4 × 3 + 5 = 17 = 2 × 7 + 3, so it leaves remainder 3.",
+     "speak": "When x equals three: four times three plus five equals seventeen equals two times seven plus three, so it leaves remainder three."
+    },
+    {
+     "display": "No other value from 0 to 6 leaves remainder 3, so x = 3.",
+     "speak": "No other value from zero to six leaves remainder three, so x equals three."
+    }
+   ],
+   "calculation": {
+    "expression": "(2*7+3-5)/4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: found the value of 4x (5) and stopped before finding x."
+     ],
+     "error_expression": "3-5+1*7"
+    },
+    {
+     "id": "o2",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "possible_interpretations": [
+      "Possible: ignored the +5 and solved 4x ≡ 3."
+     ],
+     "error_expression": "(3+3*7)/4"
+    },
+    {
+     "id": "o3",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    },
+    {
+     "id": "o4",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "possible_interpretations": [
+      "Possible: moved +5 to the other side without changing its sign (4x ≡ 1)."
+     ],
+     "error_expression": "(1*7+1)/4"
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find x, a whole number from 0 to 8, such that 5x + 2 ≡ 4 (mod 9).",
+    "speak": "Find x, a whole number from zero to eight, such that five x plus two is congruent to four, mod nine."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the value of x from 0 to n − 1 that satisfies a linear congruence by testing values, without hints."
+   },
+   "hints": [
+    {
+     "display": "Test x = 0, 1, 2, and so on, up to 8.",
+     "speak": "Test x equals zero, one, two, and so on, up to eight."
+    },
+    {
+     "display": "For each x, work out 5x + 2, then find the remainder on division by 9.",
+     "speak": "For each x, work out five x plus two, then find the remainder on division by nine."
+    },
+    {
+     "display": "Try x = 4.",
+     "speak": "Try x equals four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Test each value of x and keep the one that leaves the right remainder.",
+     "speak": "Not quite. Test each value of x and keep the one that leaves the right remainder."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Work out 5x + 2 for each x and reduce (mod 9). Results: x = 0: 2 ≡ 2; x = 1: 7 ≡ 7; x = 2: 12 ≡ 3; x = 3: 17 ≡ 8; x = 4: 22 ≡ 4; x = 5: 27 ≡ 0; x = 6: 32 ≡ 5; x = 7: 37 ≡ 1; x = 8: 42 ≡ 6.",
+     "speak": "Work out five x plus two for each x and reduce, mod nine. Results: x equals zero: two is congruent to two; x equals one: seven is congruent to seven; x equals two: twelve is congruent to three; x equals three: seventeen is congruent to eight; x equals four: twenty two is congruent to four; x equals five: twenty seven is congruent to zero; x equals six: thirty two is congruent to five; x equals seven: thirty seven is congruent to one; x equals eight: forty two is congruent to six."
+    },
+    {
+     "display": "When x = 4: 5 × 4 + 2 = 22 = 2 × 9 + 4, so it leaves remainder 4.",
+     "speak": "When x equals four: five times four plus two equals twenty two equals two times nine plus four, so it leaves remainder four."
+    },
+    {
+     "display": "No other value from 0 to 8 leaves remainder 4, so x = 4.",
+     "speak": "No other value from zero to eight leaves remainder four, so x equals four."
+    }
+   ],
+   "calculation": {
+    "expression": "(2*9+4-2)/5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "value": "8",
+     "possible_interpretations": [
+      "Possible: ignored the +2 and solved 5x ≡ 4."
+     ],
+     "error_expression": "(4+4*9)/5"
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    },
+    {
+     "id": "o3",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "possible_interpretations": [
+      "Possible: moved +2 to the other side without changing its sign (5x ≡ 6)."
+     ],
+     "error_expression": "(1*9+6)/5"
+    },
+    {
+     "id": "o4",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "possible_interpretations": [
+      "Possible: found the value of 5x (2) and stopped before finding x."
+     ],
+     "error_expression": "4-2"
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find −17 (mod 6). Type a whole number from 0 to 5.",
+    "speak": "Find negative seventeen, mod six. Type a whole number from zero to five."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Reduces a negative number in a modulus some weeks after the lesson, typing the answer."
+   },
+   "hints": [
+    {
+     "display": "Is −17 from 0 to 5?",
+     "speak": "Is negative seventeen from zero to five?"
+    },
+    {
+     "display": "Add 6 until it is.",
+     "speak": "Add six until it is."
+    },
+    {
+     "display": "−17 + 6 + 6 + 6.",
+     "speak": "Negative seventeen plus six plus six plus six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the modulus until the number is from 0 to n − 1.",
+     "speak": "Not quite. Add the modulus until the number is from zero to n minus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−17 + 6 = −11, −11 + 6 = −5, −5 + 6 = 1.",
+     "speak": "Negative seventeen plus six equals negative eleven, negative eleven plus six equals negative five, negative five plus six equals one."
+    },
+    {
+     "display": "So −17 ≡ 1 (mod 6).",
+     "speak": "So negative seventeen is congruent to one, mod six."
+    }
+   ],
+   "calculation": {
+    "expression": "-17+3*6",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "1"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Which of these numbers is congruent to 3 (mod 8)?",
+    "speak": "Which of these numbers is congruent to three, mod eight?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Works backwards from a remainder: picks the number that leaves remainder 3 on division by 8."
+   },
+   "hints": [
+    {
+     "display": "Divide each option by 8.",
+     "speak": "Divide each option by eight."
+    },
+    {
+     "display": "Which one leaves 3 over?",
+     "speak": "Which one leaves three over?"
+    },
+    {
+     "display": "4 × 8 = 32.",
+     "speak": "Four times eight equals thirty two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide each number by 8 and look at what is left over.",
+     "speak": "Not quite. Divide each number by eight and look at what is left over."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "35 = 4 × 8 + 3, so 35 ≡ 3 (mod 8).",
+     "speak": "Thirty five equals four times eight plus three, so thirty five is congruent to three, mod eight."
+    },
+    {
+     "display": "24 = 3 × 8 + 0, 13 = 1 × 8 + 5 and 5 = 0 × 8 + 5.",
+     "speak": "Twenty four equals three times eight plus zero, thirteen equals one times eight plus five and five equals zero times eight plus five."
+    },
+    {
+     "display": "So only 35 leaves remainder 3.",
+     "speak": "So only thirty five leaves remainder three."
+    }
+   ],
+   "calculation": {
+    "expression": "4*8+3",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "35"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": false,
+     "value": "24",
+     "possible_interpretations": [
+      "Possible: multiplied 8 × 3."
+     ],
+     "error_expression": "8*3"
+    },
+    {
+     "id": "o2",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "possible_interpretations": [
+      "Possible: chose a number that ends in 3."
+     ],
+     "error_expression": "10+3"
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "possible_interpretations": [
+      "Possible: worked out 8 − 3."
+     ],
+     "error_expression": "8-3"
+    },
+    {
+     "id": "o4",
+     "display": "35",
+     "speak": "thirty five",
+     "correct": true,
+     "value": "35"
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "The market days Eke, Orie, Afo and Nkwo repeat in that order, every 4 days. Today is Eke. Which market day is it 25 days from today?",
+    "speak": "The market days Eke, Orie, Afo and Nkwo repeat in that order, every four days. Today is Eke. Which market day is it twenty five days from today?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Uses a remainder to move round a four-day cycle in a new context."
+   },
+   "hints": [
+    {
+     "display": "How long is one cycle?",
+     "speak": "How long is one cycle?"
+    },
+    {
+     "display": "Find 25 (mod 4).",
+     "speak": "Find twenty five, mod four."
+    },
+    {
+     "display": "25 = 6 × 4 + 1.",
+     "speak": "Twenty five equals six times four plus one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Full cycles of 4 days change nothing. Count only the days left over.",
+     "speak": "Not quite. Full cycles of four days change nothing. Count only the days left over."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "One cycle is 4 days. 25 = 6 × 4 + 1, so 25 ≡ 1 (mod 4).",
+     "speak": "One cycle is four days. Twenty five equals six times four plus one, so twenty five is congruent to one, mod four."
+    },
+    {
+     "display": "Six full cycles bring you back to Eke. One more day is Orie.",
+     "speak": "Six full cycles bring you back to Eke. One more day is Orie."
+    }
+   ],
+   "rationale": {
+    "display": "25 ≡ 1 (mod 4), and one day after Eke is Orie.",
+    "speak": "Twenty five is congruent to one, mod four, and one day after Eke is Orie."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Afo",
+     "speak": "Afo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the number of full cycles (6) as the number of steps."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Nkwo",
+     "speak": "Nkwo",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted one step backwards instead of forwards."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Orie",
+     "speak": "Orie",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "Eke",
+     "speak": "Eke",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted today as day one, so moved 24 days instead of 25, which is 0 steps."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A bus leaves Onitsha at 21:00 for a trip of 15 hours. Using the 24-hour clock, at what time does it arrive?",
+    "speak": "A bus leaves Onitsha at twenty one hundred hours for a trip of fifteen hours. Using the twenty four hour clock, at what time does it arrive?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Uses addition in mod 24 to find a time on the 24-hour clock."
+   },
+   "hints": [
+    {
+     "display": "How many hours are in a day?",
+     "speak": "How many hours are in a day?"
+    },
+    {
+     "display": "Find 21 + 15 (mod 24).",
+     "speak": "Find twenty one plus fifteen, mod twenty four."
+    },
+    {
+     "display": "36 = 1 × 24 + 12.",
+     "speak": "Thirty six equals one times twenty four plus twelve."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the hours, then take away full days of 24 hours.",
+     "speak": "Not quite. Add the hours, then take away full days of twenty four hours."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "21 + 15 = 36 hours on the clock.",
+     "speak": "Twenty one plus fifteen equals thirty six hours on the clock."
+    },
+    {
+     "display": "36 = 1 × 24 + 12, so 36 ≡ 12 (mod 24).",
+     "speak": "Thirty six equals one times twenty four plus twelve, so thirty six is congruent to twelve, mod twenty four."
+    },
+    {
+     "display": "The bus arrives at 12:00, noon the next day.",
+     "speak": "The bus arrives at twelve hundred hours, noon the next day."
+    }
+   ],
+   "calculation": {
+    "expression": "21+15-24",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "12"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1:00",
+     "speak": "one hundred hours",
+     "correct": false,
+     "value": "1",
+     "possible_interpretations": [
+      "Possible: gave the number of full days (1) instead of the hours left over."
+     ],
+     "error_expression": "(21+15-12)/24"
+    },
+    {
+     "id": "o2",
+     "display": "12:00",
+     "speak": "twelve hundred hours",
+     "correct": true,
+     "value": "12"
+    },
+    {
+     "id": "o3",
+     "display": "36:00",
+     "speak": "thirty six hundred hours",
+     "correct": false,
+     "value": "36",
+     "possible_interpretations": [
+      "Possible: added the hours but did not take away a full day."
+     ],
+     "error_expression": "21+15"
+    },
+    {
+     "id": "o4",
+     "display": "6:00",
+     "speak": "six hundred hours",
+     "correct": false,
+     "value": "6",
+     "possible_interpretations": [
+      "Possible: subtracted 15 from 21 instead of adding."
+     ],
+     "error_expression": "21-15"
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Multiply and reduce",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Subtract and reduce a negative result",
+   "stage": 4,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find x in a congruence",
+   "stage": 6,
+   "format_family": "routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_remainder_concrete",
+   "representation": "concrete_case",
+   "targets_scene": "sc_remainder",
+   "scene": {
+    "id": "sc_rp_remainder_concrete",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "23 oranges in bags of 7: 3 full bags and 2 left over. The 2 left over is 23 (mod 7).",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Picture a trader in the market packing twenty three oranges into bags of seven."
+     },
+     {
+      "id": "s2",
+      "speak": "Three bags are filled. That uses twenty one oranges, and two oranges are left over."
+     },
+     {
+      "id": "s3",
+      "speak": "The two left over is the answer. Twenty three is congruent to two, mod seven. The number of bags, three, is not the answer."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_bags",
+        "label": "Full bags of 7"
+       },
+       {
+        "id": "c_used",
+        "label": "Oranges used"
+       },
+       {
+        "id": "c_left",
+        "label": "Left over"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_pack",
+        "cells": [
+         "3",
+         "21",
+         "2"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_bags",
+      "on_word": "bags"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_pack",
+      "on_word": "filled"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "c_left",
+      "on_word": "answer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_remainder_line",
+   "representation": "number_line",
+   "targets_scene": "sc_remainder",
+   "scene": {
+    "id": "sc_rp_remainder_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Jump by 7 from 0: 7, 14, 21. 23 is 2 past 21, so 23 ≡ 2 (mod 7).",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Put twenty three on a number line. Jump from zero in steps of seven: seven, fourteen, twenty one."
+     },
+     {
+      "id": "s2",
+      "speak": "One more jump would reach twenty eight, which is past twenty three. So stop at twenty one."
+     },
+     {
+      "id": "s3",
+      "speak": "Twenty three is two steps past twenty one. The steps past the last full jump are the remainder: two."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       0,
+       28
+      ],
+      "elements": [
+       {
+        "id": "j0",
+        "kind": "point",
+        "at": "0",
+        "label": "0"
+       },
+       {
+        "id": "j7",
+        "kind": "point",
+        "at": "7",
+        "label": "7"
+       },
+       {
+        "id": "j14",
+        "kind": "point",
+        "at": "14",
+        "label": "14"
+       },
+       {
+        "id": "j21",
+        "kind": "point",
+        "at": "21",
+        "label": "21"
+       },
+       {
+        "id": "p23",
+        "kind": "point",
+        "at": "23",
+        "label": "23"
+       },
+       {
+        "id": "j28",
+        "kind": "point",
+        "at": "28",
+        "label": "28",
+        "hidden": true
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "p23",
+      "on_word": "line"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "j21",
+      "on_word": "one"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "j28",
+      "on_word": "eight"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "p23",
+      "on_word": "past"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_add_count",
+   "representation": "numbers_first",
+   "targets_scene": "sc_add",
+   "scene": {
+    "id": "sc_rp_add_count",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Count 6 steps on from 5, starting again at 0 each time you reach 7: 6, 0, 1, 2, 3, 4.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Count six steps on from five, but start again at zero each time you reach seven."
+     },
+     {
+      "id": "s2",
+      "speak": "Six, then zero in place of seven, then one, two, three, four."
+     },
+     {
+      "id": "s3",
+      "speak": "You land on four. Eleven sits under four in the count. So five plus six is congruent to four, mod seven."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "t1",
+        "label": "Step 1"
+       },
+       {
+        "id": "t2",
+        "label": "Step 2"
+       },
+       {
+        "id": "t3",
+        "label": "Step 3"
+       },
+       {
+        "id": "t4",
+        "label": "Step 4"
+       },
+       {
+        "id": "t5",
+        "label": "Step 5"
+       },
+       {
+        "id": "t6",
+        "label": "Step 6"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_num",
+        "cells": [
+         "6",
+         "7",
+         "8",
+         "9",
+         "10",
+         "11"
+        ]
+       },
+       {
+        "id": "r_mod",
+        "cells": [
+         "6",
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r_num",
+      "on_word": "Count"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_mod",
+      "on_word": "zero"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "t6",
+      "on_word": "land"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_multiply_repeat",
+   "representation": "numbers_first",
+   "targets_scene": "sc_multiply",
+   "scene": {
+    "id": "sc_rp_multiply_repeat",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "4 × 5 is four fives added. In mod 7: 5, then 10 ≡ 3, then 3 + 5 = 8 ≡ 1, then 1 + 5 = 6.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Multiplying is repeated adding. Four times five is four fives added together."
+     },
+     {
+      "id": "s2",
+      "speak": "Add the fives in mod seven, taking the remainder each time. Five. Then five plus five is ten, which is three."
+     },
+     {
+      "id": "s3",
+      "speak": "Three plus five is eight, which is one. One plus five is six. So four times five is congruent to six, mod seven, the same as before."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "e0",
+        "display": "5",
+        "note": "one five"
+       },
+       {
+        "id": "e1",
+        "display": "5 + 5 = 10 ≡ 3",
+        "note": "two fives"
+       },
+       {
+        "id": "e2",
+        "display": "3 + 5 = 8 ≡ 1",
+        "note": "three fives"
+       },
+       {
+        "id": "e3",
+        "display": "1 + 5 = 6",
+        "note": "four fives: 4 × 5 ≡ 6 (mod 7)"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "e0",
+      "on_word": "fives"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "e1",
+      "on_word": "ten"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "e2",
+      "on_word": "eight"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "e3",
+      "on_word": "six"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_negative_days",
+   "representation": "concrete_case",
+   "targets_scene": "sc_negative",
+   "scene": {
+    "id": "sc_rp_negative_days",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Number the days from Sunday = 0. Today is Tuesday, day 2. Five days ago: 2 − 5 = −3, which is day 4, Thursday.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Number the days of the week. Sunday is zero, Monday is one, Tuesday is two, and so on up to Saturday, which is six."
+     },
+     {
+      "id": "s2",
+      "speak": "Today is Tuesday, day two. Which day was it five days ago? Two minus five is negative three."
+     },
+     {
+      "id": "s3",
+      "speak": "Count back five days: Monday, Sunday, Saturday, Friday, Thursday. Thursday is day four. So negative three is congruent to four, mod seven."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "d_sun",
+        "label": "Sun"
+       },
+       {
+        "id": "d_mon",
+        "label": "Mon"
+       },
+       {
+        "id": "d_tue",
+        "label": "Tue"
+       },
+       {
+        "id": "d_wed",
+        "label": "Wed"
+       },
+       {
+        "id": "d_thu",
+        "label": "Thu"
+       },
+       {
+        "id": "d_fri",
+        "label": "Fri"
+       },
+       {
+        "id": "d_sat",
+        "label": "Sat"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_num",
+        "cells": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r_num",
+      "on_word": "Number"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "d_tue",
+      "on_word": "Tuesday"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "d_thu",
+      "on_word": "Thursday"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_negative_test",
+   "representation": "substitution_test",
+   "targets_scene": "sc_negative",
+   "scene": {
+    "id": "sc_rp_negative_test",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Test an answer r: is −3 − r a multiple of 7? r = 4 gives −7, yes. r = 3 gives −6, no.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is a test for any answer. A number r is the right answer if negative three minus r is a multiple of seven."
+     },
+     {
+      "id": "s2",
+      "speak": "Test four. Negative three minus four is negative seven, which is negative one times seven. It passes."
+     },
+     {
+      "id": "s3",
+      "speak": "Test three, which you get by dropping the minus sign. Negative three minus three is negative six. Negative six is not a multiple of seven, so three fails."
+     }
+    ],
+    "visual": {
+     "template": "comparison_pair",
+     "params": {
+      "left": "r = 4: −3 − 4 = −7 = −1 × 7",
+      "operation": "a multiple of 7?",
+      "right": "r = 3: −3 − 3 = −6",
+      "reveal": "−3 ≡ 4 (mod 7)"
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "operation",
+      "on_word": "test"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "left",
+      "on_word": "four"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "right",
+      "on_word": "three"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "reveal",
+      "on_word": "fails"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_solve_walk",
+   "representation": "symbolic_walkthrough",
+   "targets_scene": "sc_solve",
+   "scene": {
+    "id": "sc_rp_solve_walk",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "2x + 1 ≡ 4 (mod 5). Take 1 from both sides: 2x ≡ 3. Numbers ≡ 3: 3, 8, 13. 2x = 8 gives x = 4.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Another way to solve two x plus one is congruent to four, mod five. Take one from both sides: two x is congruent to three."
+     },
+     {
+      "id": "s2",
+      "speak": "Which numbers are congruent to three, mod five? Three, eight, thirteen, and so on, going up in fives."
+     },
+     {
+      "id": "s3",
+      "speak": "Two x must be even. The first even number in the list is eight. Two x equals eight gives x equals four, the same answer as testing."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "v0",
+        "display": "2x + 1 ≡ 4 (mod 5)"
+       },
+       {
+        "id": "v1",
+        "display": "2x ≡ 3 (mod 5)",
+        "note": "take 1 from both sides"
+       },
+       {
+        "id": "v2",
+        "display": "Numbers ≡ 3 (mod 5): 3, 8, 13, …"
+       },
+       {
+        "id": "v3",
+        "display": "2x = 8, so x = 4",
+        "note": "8 is the first even one"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "v0",
+      "on_word": "Another"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "v1",
+      "on_word": "both"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "v2",
+      "on_word": "eight"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "v3",
+      "on_word": "even"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_test",
+   "representation": "substitution_test",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_test",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Check the answer 6: 34 − 6 = 28 = 4 × 7, a whole number of sevens. So 34 ≡ 6 (mod 7).",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You can check a modulus answer by subtracting it. The worked example gave thirty four, and the answer six."
+     },
+     {
+      "id": "s2",
+      "speak": "Thirty four minus six is twenty eight. Twenty eight is four times seven, a whole number of sevens."
+     },
+     {
+      "id": "s3",
+      "speak": "So six is right. If you had said four, thirty four minus four is thirty, and thirty is not a whole number of sevens."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "k0",
+        "display": "9 × 6 − 20 = 34"
+       },
+       {
+        "id": "k1",
+        "display": "34 − 6 = 28 = 4 × 7",
+        "note": "a whole number of sevens"
+       },
+       {
+        "id": "k2",
+        "display": "34 − 4 = 30, not a whole number of sevens"
+       },
+       {
+        "id": "k3",
+        "display": "So 34 ≡ 6 (mod 7)"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "k0",
+      "on_word": "example"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "k1",
+      "on_word": "eight"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "k2",
+      "on_word": "thirty"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "k3",
+      "on_word": "right"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.cand.quotient_for_remainder",
+   "description": "Gives the quotient (the number of full cycles) instead of the remainder, for example 117 ≡ 23 (mod 5) instead of 2.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot A, q_b3, q_f1, q_r3, q_r4."
+  },
+  {
+   "id": "misc.cand.negative_sign_drop",
+   "description": "Reduces a negative number by dropping its minus sign (−5 ≡ 5) or by dividing as if it were positive, instead of adding the modulus.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot B, q_c1, q_c2, q_c4, q_f2, q_r1."
+  },
+  {
+   "id": "misc.cand.unreduced_result",
+   "description": "Leaves a result that is n or more, or negative, as the final answer, or writes a full cycle as n instead of 0.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot A, slot B, q_f1, q_r4."
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-18"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words, speak lint, quantity check of every choose_value and numeric_answer item, sympy check of every step_error_spotting line",
+    "result": "pass",
+    "date": "2026-12-18"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, every key and distractor, and that each keyed number is a true remainder from 0 to n − 1 (the validator cannot check this)",
+    "result": "pending",
+    "date": "2026-12-18"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-18"
+   }
+  ],
+  "outstanding_issues": [
+   "Contract gap: v1.1 has no modulo operator or congruence format. Every choose_value and numeric_answer item writes its calculation as division with remainder (for example 13*9-23*5, or -17+3*6 for a negative number; slot D writes x = (k*n + c - b)/a). The validator proves that arithmetic, but not that the result is the remainder from 0 to n − 1, or that slot D's x is the only solution. build_lesson.py asserts both (Python %, brute force over 0 to n − 1). Requested: a congruence/residue format with a modulus field.",
+   "Slot C (step_error_spotting) writes each reduction as a chain of equal expressions ending in q × n + r, as taught in sc_remainder and sc_negative. The validator proves which line is first unequal to line 1; it cannot see whether the last line's remainder is from 0 to n − 1. Errors in this slot are therefore unequal lines (sign drop, divide-as-if-positive, order of operations); a slip that stays equal but leaves a remainder of n or more cannot be keyed in this format.",
+   "step_error_spotting items are plain numeric expressions; the schema needs a non-empty variables list, so each declares x although no expression uses it.",
+   "q_r2 (which number is congruent to 3 mod 8) is choose_value with calculation 4*8+3 = 35. Many numbers are congruent to 3 (mod 8); the validator only checks that the key equals 35. build_lesson.py checks that no distractor is congruent to 3. A human should confirm the wording makes the single answer clear.",
+   "q_r3 (four-day market week: Eke, Orie, Afo, Nkwo) is choose_option, a REVIEW item; the key is checked in build_lesson.py. The Igbo market week may be unfamiliar to learners outside the South East; a human should decide whether to keep it or swap in another cycle. Spelling Afo (also written Afor) should be confirmed.",
+   "q_r4 displays times as 12:00, 36:00, 6:00 and 1:00 (not 06:00 and 01:00) because choose_value requires the option's number to appear in its display. 36:00 is a deliberately impossible time (the unreduced result). Speak text reads them as twelve hundred hours and so on; a human should confirm this reading.",
+   "Not taught here (deferred, never dropped): division and multiplicative inverses in mod n (for example 3 × ? ≡ 1 (mod 7)); congruences with no solution or with more than one solution (a and n share a factor, for example 2x ≡ 3 (mod 4)); modulo addition and multiplication tables (Cayley tables) and their link to kc.binary_operations; powers in mod n (needs kc.indices_laws, not a CDG prerequisite). Proposed: a follow-up lesson (Modular arithmetic II) if the WAEC syllabus needs them. A human should check the WAEC syllabus wording.",
+   "Notation: this lesson uses ≡ and (mod n), read 'is congruent to … mod n'. Some textbooks and past papers write '= … (mod n)' instead. A human should confirm the notation WAEC uses.",
+   "Exam tag WAEC only, from the CDG coverage matrix (W). The exam-frequency count found no items for this KC in its sample (JAMB 0 of 176, WAEC 0 of 32); a human should confirm whether JAMB should be added.",
+   "Misconceptions: the CDG v0.6 lists none for this KC. All three in this lesson are author candidates (status candidate) and need human review.",
+   "Probe q_p2 checks order of operations with a negative number, which kc.integer_arithmetic covers; division with remainder itself is taught in this lesson (sc_remainder) and not probed, since the CDG does not list a whole-number division KC as a prerequisite.",
+   "Slot-to-repair map (the contract has no repair_targets field; the app uses objective_id): slot A → rp_multiply_repeat, rp_remainder_concrete; slot B → rp_negative_days, rp_negative_test; slot C → rp_negative_test, rp_worked_test; slot D → rp_solve_walk.",
+   "The validator's CORE_REPAIR_SCENES are the gold lesson's ids; this lesson's core concept scenes (sc_remainder, sc_add, sc_multiply, sc_negative, sc_solve) and sc_worked each have at least one repair, checked in build_lesson.py.",
+   "No dependency_application retention item: the CDG lists no downstream KC for this KC.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+   "The hook prediction is logged as productive_challenge against O1; it has no evidence block in the contract.",
+   "The hook is resolved in sc_remainder, one scene after the prediction (the anchor sits between them), not on the very next page."
+  ]
+ }
+}

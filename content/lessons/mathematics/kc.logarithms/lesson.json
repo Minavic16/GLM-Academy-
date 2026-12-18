@@ -1,0 +1,4739 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Logarithms and their laws",
+  "lesson_id": "lesson.logarithms",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.logarithms",
+  "prerequisite_kcs": [
+    "kc.indices_laws"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG_v0.6 syllabus coverage matrix (topic: Logarithms (laws, index relationship); J and W; covered)",
+      "GLM_Math_CDG_v0.6 exam-frequency data (JAMB: 2 primary + 0 secondary of 176 items; WAEC: 0 of 32 sub-part items counted)"
+    ],
+    "note": "CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Change a statement between index form and log form, and evaluate log_b N when N is a whole-number power of b, including log_b b = 1 and log_b 1 = 0.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Use the product, quotient and power laws to write a combination of logarithms as a single logarithm and evaluate it, including with given values such as log 2 = 0.3010.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Explain why log(M + N) is not log M + log N, and find the first wrong line in a working that misuses the laws.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and a picture",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_define"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Finding logs and the product law",
+        "scene_ids": [
+          "sc_evaluate",
+          "sc_special",
+          "sc_product",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "More laws, one trap, base 10",
+        "scene_ids": [
+          "sc_quotient",
+          "sc_power",
+          "sc_not_sum",
+          "sc_common"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Example, practice and check",
+        "scene_ids": [
+          "sc_worked",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.indices_laws",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions on powers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions on powers. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions on powers."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "powers"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Predict first: 1,000 has three zeros and 100 has two. How many zeros does 1,000 × 100 have?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a quick guess before we start. One thousand has three zeros. One hundred has two zeros."
+        },
+        {
+          "id": "s2",
+          "speak": "Now multiply one thousand by one hundred. How many zeros will the answer have? Make your guess now."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Predict",
+          "lines": [
+            "1,000 has 3 zeros",
+            "100 has 2 zeros",
+            "1,000 × 100 has ? zeros"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "thousand"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "hundred"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "line3",
+          "on_word": "guess"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "How many zeros does 1,000 × 100 have?",
+          "speak": "How many zeros does one thousand times one hundred have?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "₦1,000 is 10 × 10 × 10: three tens. ₦1,000 × 100 = ₦100,000: five tens, 3 + 2. The count of tens is the logarithm.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Count the tens in a naira amount. One hundred naira is ten times ten: two tens. One thousand naira is ten times ten times ten: three tens."
+        },
+        {
+          "id": "s2",
+          "speak": "Now the guess. One thousand times one hundred is one hundred thousand. That is five tens multiplied, so five zeros. Three plus two is five."
+        },
+        {
+          "id": "s3",
+          "speak": "The number of tens you multiply to make an amount has a name. It is the logarithm in base ten."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "amt",
+              "label": "Amount"
+            },
+            {
+              "id": "tens",
+              "label": "Tens multiplied"
+            },
+            {
+              "id": "n",
+              "label": "Number of tens"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "₦100",
+                "10 × 10",
+                "2"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "₦1,000",
+                "10 × 10 × 10",
+                "3"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "₦1,000 × 100 = ₦100,000",
+                "10⁵",
+                "3 + 2 = 5"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r1",
+          "on_word": "hundred"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "r2",
+          "on_word": "thousand"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "five"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "n",
+          "on_word": "logarithm"
+        }
+      ]
+    },
+    {
+      "id": "sc_define",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "2⁵ = 32 can be written log₂ 32 = 5. A logarithm is a power: the power you put on the base to get the number.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Two to the power five is thirty two. Here is another way to say the same fact: log base two of thirty two is five."
+        },
+        {
+          "id": "s2",
+          "speak": "Read it as a question. What power of two gives thirty two? The answer, five, is the logarithm."
+        },
+        {
+          "id": "s3",
+          "speak": "In general, if b to the power x is N, then log base b of N is x. The base stays the base. The log is the power."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "2⁵ = 32",
+              "note": "index form"
+            },
+            {
+              "id": "k1",
+              "display": "log₂ 32 = 5",
+              "note": "log form"
+            },
+            {
+              "id": "k2",
+              "display": "If bˣ = N, then log_b N = x",
+              "note": "b is a positive number, not 1"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "power"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "k1",
+          "on_word": "another"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "k1",
+          "on_word": "logarithm"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "general"
+        }
+      ]
+    },
+    {
+      "id": "sc_evaluate",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "To find log₃ 81, ask: 3 to what power gives 81? 3⁴ = 81, so log₃ 81 = 4.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To find a logarithm, ask one question: the base to what power gives the number?"
+        },
+        {
+          "id": "s2",
+          "speak": "Take log base three of eighty one. List the powers of three: three, nine, twenty seven, eighty one."
+        },
+        {
+          "id": "s3",
+          "speak": "Eighty one is three to the power four. So log base three of eighty one is four."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "pw",
+              "label": "Power of 3"
+            },
+            {
+              "id": "val",
+              "label": "Value"
+            }
+          ],
+          "rows": [
+            {
+              "id": "t1",
+              "cells": [
+                "3¹",
+                "3"
+              ]
+            },
+            {
+              "id": "t2",
+              "cells": [
+                "3²",
+                "9"
+              ]
+            },
+            {
+              "id": "t3",
+              "cells": [
+                "3³",
+                "27"
+              ]
+            },
+            {
+              "id": "t4",
+              "cells": [
+                "3⁴",
+                "81"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "pw",
+          "on_word": "question"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t1",
+          "on_word": "List"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "nine"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "t3",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "t4",
+          "on_word": "Eighty"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "t4",
+          "on_word": "four"
+        }
+      ]
+    },
+    {
+      "id": "sc_special",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "log₇ 7 = 1 because 7¹ = 7. log₇ 1 = 0 because 7⁰ = 1. This is true for every base.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Two logs come up often. Seven to the power one is seven, so log base seven of seven is one."
+        },
+        {
+          "id": "s2",
+          "speak": "Seven to the power zero is one, so log base seven of one is zero. You met the zero index in the laws of indices."
+        },
+        {
+          "id": "s3",
+          "speak": "The same is true for any base. The log of the base itself is one. The log of one is zero."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "7¹ = 7, so log₇ 7 = 1"
+            },
+            {
+              "id": "k1",
+              "display": "7⁰ = 1, so log₇ 1 = 0"
+            },
+            {
+              "id": "k2",
+              "display": "Any base b: log_b b = 1 and log_b 1 = 0"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "seven"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "zero"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "any"
+        }
+      ]
+    },
+    {
+      "id": "sc_product",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Multiply the numbers, add the logs: log₂ (8 × 4) = log₂ 8 + log₂ 4 = 3 + 2 = 5.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Eight times four is thirty two, and log base two of thirty two is five."
+        },
+        {
+          "id": "s2",
+          "speak": "Now take the logs one at a time. Log base two of eight is three. Log base two of four is two. Three plus two is five, the same answer."
+        },
+        {
+          "id": "s3",
+          "speak": "This is the product law: multiply the numbers, add the logs. It is the index law from the warm-up: multiply powers, add the indices."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "log₂ (8 × 4) = log₂ 32 = 5"
+            },
+            {
+              "id": "k1",
+              "display": "log₂ 8 + log₂ 4 = 3 + 2 = 5"
+            },
+            {
+              "id": "k2",
+              "display": "log_b (MN) = log_b M + log_b N",
+              "note": "product law"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "one"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "product"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Counting zeros works only in base 10, and only for 10, 100, 1,000 and so on. Keep the rule, not the picture.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Counting zeros helped us start. But it only works in base ten, and only for numbers like one hundred or one thousand."
+        },
+        {
+          "id": "s2",
+          "speak": "Five hundred naira has two zeros, but its log in base ten is not two, because ten squared is one hundred, not five hundred."
+        },
+        {
+          "id": "s3",
+          "speak": "In base two there are no zeros to count: log base two of thirty two is five. Keep the rule: a log is the power on the base."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where counting zeros stops",
+          "lines": [
+            "Counting zeros: base 10 only, for 10, 100, 1,000, …",
+            "₦500 has 2 zeros, but 10² = 100, not 500",
+            "log₂ 32 = 5, but 32 has no zeros",
+            "Keep the rule: a log is the power on the base"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "only"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "zeros"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "base"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "rule"
+        }
+      ]
+    },
+    {
+      "id": "sc_quotient",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Divide the numbers, subtract the logs: log₂ (32 ÷ 4) = log₂ 32 − log₂ 4 = 5 − 2 = 3.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Thirty two divided by four is eight, and log base two of eight is three."
+        },
+        {
+          "id": "s2",
+          "speak": "Log base two of thirty two is five, and log base two of four is two. Five minus two is three. The same answer."
+        },
+        {
+          "id": "s3",
+          "speak": "This is the quotient law: divide the numbers, subtract the logs. It matches the index law for dividing powers."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "log₂ (32 ÷ 4) = log₂ 8 = 3"
+            },
+            {
+              "id": "k1",
+              "display": "log₂ 32 − log₂ 4 = 5 − 2 = 3"
+            },
+            {
+              "id": "k2",
+              "display": "log_b (M ÷ N) = log_b M − log_b N",
+              "note": "quotient law"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "eight"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "minus"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "quotient"
+        }
+      ]
+    },
+    {
+      "id": "sc_power",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "A power on the number comes to the front: log₂ 8² = 2 × log₂ 8 = 2 × 3 = 6.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Eight squared is sixty four, and log base two of sixty four is six, because two to the power six is sixty four."
+        },
+        {
+          "id": "s2",
+          "speak": "Log base two of eight is three, and two times three is six. The same answer."
+        },
+        {
+          "id": "s3",
+          "speak": "This is the power law: a power on the number comes to the front and multiplies the log. It matches the warm-up, where a power of a power multiplied the indices."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "log₂ 8² = log₂ 64 = 6"
+            },
+            {
+              "id": "k1",
+              "display": "2 × log₂ 8 = 2 × 3 = 6"
+            },
+            {
+              "id": "k2",
+              "display": "log_b Mᵏ = k log_b M",
+              "note": "power law"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "sixty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "times"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "front"
+        }
+      ]
+    },
+    {
+      "id": "sc_not_sum",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "log₂ (4 + 4) = 3, but log₂ 4 + log₂ 4 = 4. No law splits the log of a sum.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Be careful with adding inside a log. Four plus four is eight, and log base two of eight is three."
+        },
+        {
+          "id": "s2",
+          "speak": "But log base two of four, plus log base two of four, is two plus two, which is four."
+        },
+        {
+          "id": "s3",
+          "speak": "Three is not four. The product law needs numbers multiplied, not added. No law splits the log of a sum."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "log₂ (4 + 4) = log₂ 8 = 3",
+          "operation": "compare",
+          "right": "log₂ 4 + log₂ 4 = 2 + 2 = 4",
+          "reveal": "3 ≠ 4, so log₂ (4 + 4) ≠ log₂ 4 + log₂ 4"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "three"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "four"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "splits"
+        }
+      ]
+    },
+    {
+      "id": "sc_common",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "No base written means base 10: log(100) = 2. Many logs are not whole numbers, such as log(2) = 0.3010. The laws still work.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "When no base is written, the base is ten. So log of one hundred is two, because ten squared is one hundred."
+        },
+        {
+          "id": "s2",
+          "speak": "Most logs are not whole numbers. Log of two is zero point three zero one zero, to four decimal places. Exam questions often give you values like this."
+        },
+        {
+          "id": "s3",
+          "speak": "The laws still work. Six is two times three, so log of six is log of two plus log of three. With log of three as zero point four seven seven one, that is zero point seven seven eight one."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Logs in base 10",
+          "lines": [
+            "log(100) = log₁₀ 100 = 2",
+            "log(2) = 0.3010 and log(3) = 0.4771 (4 decimal places)",
+            "log(6) = log(2 × 3) = log(2) + log(3)",
+            "= 0.3010 + 0.4771 = 0.7781"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "hundred"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "decimal"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "seven"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Power law first, then the quotient law, then evaluate: 2 log₃ 6 − log₃ 4 = log₃ 9 = 2.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us simplify two log base three of six, minus log base three of four."
+        },
+        {
+          "id": "s2",
+          "speak": "First the power law. The two in front becomes a power: log base three of six squared, which is log base three of thirty six."
+        },
+        {
+          "id": "s3",
+          "speak": "Next the quotient law. Subtracting logs means dividing the numbers: thirty six divided by four is nine."
+        },
+        {
+          "id": "s4",
+          "speak": "Last, evaluate. Three squared is nine, so log base three of nine is two. The power law here is the warm-up's power of a power, in log form."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "2 log₃ 6 − log₃ 4"
+            },
+            {
+              "id": "k1",
+              "display": "= log₃ 6² − log₃ 4",
+              "note": "power law"
+            },
+            {
+              "id": "k2",
+              "display": "= log₃ 36 − log₃ 4",
+              "note": "6² = 36"
+            },
+            {
+              "id": "k3",
+              "display": "= log₃ (36 ÷ 4)",
+              "note": "quotient law"
+            },
+            {
+              "id": "k4",
+              "display": "= log₃ 9"
+            },
+            {
+              "id": "k5",
+              "display": "= 2",
+              "note": "3² = 9"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "simplify"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "power"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "dividing"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "k4",
+          "on_word": "nine"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "k5",
+          "on_word": "two"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Your turn: the first lines are done. Choose the last line.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Your turn. In each working the first lines are done for you. Choose the last line."
+        },
+        {
+          "id": "s2",
+          "speak": "Hints are there if you need them. This is practice, so use them freely."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "log(8) + log(125)"
+            },
+            {
+              "id": "k1",
+              "display": "= log(8 × 125)"
+            },
+            {
+              "id": "k2",
+              "display": "= log(1000)"
+            },
+            {
+              "id": "k3",
+              "display": "= ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "working"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "pulse",
+          "target": "k3",
+          "on_word": "last"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "Hints"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "A log is a power. Multiply: add logs. Divide: subtract logs. A power comes to the front. A sum has no law.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: a logarithm is a power. Log base b of N equals x means b to the power x equals N."
+        },
+        {
+          "id": "s2",
+          "speak": "Two: multiplying numbers adds their logs. Three: dividing subtracts them. Four: a power on the number comes to the front."
+        },
+        {
+          "id": "s3",
+          "speak": "And the log of a sum has no law. I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "log_b N = x means bˣ = N",
+            "log_b (MN) = log_b M + log_b N",
+            "log_b (M ÷ N) = log_b M − log_b N",
+            "log_b Mᵏ = k log_b M",
+            "log_b (M + N): no law"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "line5",
+          "on_word": "sum"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify 2³ × 2⁴.",
+        "speak": "Simplify two to the power three times two to the power four."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2³ × 2⁴",
+        "expression": "2**3*2**4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2⁷",
+          "speak": "two to the power seven",
+          "correct": true,
+          "expression": "2**7"
+        },
+        {
+          "id": "o2",
+          "display": "2¹²",
+          "speak": "two to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the indices instead of adding them."
+          ],
+          "expression": "2**12"
+        },
+        {
+          "id": "o3",
+          "display": "4⁷",
+          "speak": "four to the power seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the bases as well as adding the indices."
+          ],
+          "expression": "4**7"
+        },
+        {
+          "id": "o4",
+          "display": "4¹²",
+          "speak": "four to the power twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied both the bases and the indices."
+          ],
+          "expression": "4**12"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Adds indices when multiplying powers of one base (basis of the product law)."
+      },
+      "hints": [
+        {
+          "display": "The base is the same. What happens to the indices when you multiply?",
+          "speak": "The base is the same. What happens to the indices when you multiply?"
+        },
+        {
+          "display": "Write it out: (2 × 2 × 2) × (2 × 2 × 2 × 2).",
+          "speak": "Write it out: two times two times two, then times two times two times two times two."
+        },
+        {
+          "display": "Count the 2s: there are seven of them.",
+          "speak": "Count the twos. There are seven of them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Same base, multiplied: add the indices.",
+          "speak": "Not quite. Same base, multiplied: add the indices."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2³ × 2⁴ = 2³⁺⁴",
+          "speak": "Two to the power three times two to the power four: add the indices."
+        },
+        {
+          "display": "= 2⁷",
+          "speak": "Three plus four is seven, so the answer is two to the power seven."
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Simplify (3²)⁴.",
+        "speak": "Simplify three to the power two, all to the power four."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "(3²)⁴",
+        "expression": "(3**2)**4"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3⁸",
+          "speak": "three to the power eight",
+          "correct": true,
+          "expression": "3**8"
+        },
+        {
+          "id": "o2",
+          "display": "3⁶",
+          "speak": "three to the power six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the indices instead of multiplying them."
+          ],
+          "expression": "3**6"
+        },
+        {
+          "id": "o3",
+          "display": "6⁴",
+          "speak": "six to the power four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read 3² as 3 × 2 = 6."
+          ],
+          "expression": "6**4"
+        },
+        {
+          "id": "o4",
+          "display": "9⁸",
+          "speak": "nine to the power eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: worked out 3² = 9 and still multiplied the indices."
+          ],
+          "expression": "9**8"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies indices for a power of a power (basis of the power law)."
+      },
+      "hints": [
+        {
+          "display": "A power of a power: add or multiply the indices?",
+          "speak": "A power of a power. Do you add or multiply the indices?"
+        },
+        {
+          "display": "(3²)⁴ means 3² × 3² × 3² × 3².",
+          "speak": "Three to the power two, all to the power four, means four lots of three to the power two, multiplied."
+        },
+        {
+          "display": "Four lots of index 2: 2 × 4.",
+          "speak": "Four lots of index two is two times four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. A power of a power multiplies the indices.",
+          "speak": "Not quite. A power of a power multiplies the indices."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "(3²)⁴ = 3² × 3² × 3² × 3²",
+          "speak": "Three to the power two, all to the power four, is three squared multiplied four times."
+        },
+        {
+          "display": "= 3²⁺²⁺²⁺² = 3⁸",
+          "speak": "Two plus two plus two plus two is eight, so the answer is three to the power eight."
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Complete the working.\nlog(8) + log(125)\n= log(8 × 125)\n= log(1000)\n= ?\nChoose the last line.",
+        "speak": "Complete the working. We start with log of eight plus log of one hundred and twenty five. The next line is log of, eight times one hundred and twenty five. Then log of one thousand. Choose the last line."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "log(8) + log(125)",
+        "expression": "log(8)+log(125)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3",
+          "speak": "three",
+          "correct": true,
+          "expression": "3"
+        },
+        {
+          "id": "o2",
+          "display": "1000",
+          "speak": "one thousand",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote the number, not its log."
+          ],
+          "expression": "1000"
+        },
+        {
+          "id": "o3",
+          "display": "100",
+          "speak": "one hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 1000 by the base 10 instead of finding the power."
+          ],
+          "expression": "100"
+        },
+        {
+          "id": "o4",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted all four digits of 1000 instead of the tens multiplied."
+          ],
+          "expression": "4"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a product-law working by evaluating a base-ten log."
+      },
+      "hints": [
+        {
+          "display": "log(1000) asks: 10 to what power gives 1000?",
+          "speak": "Log of one thousand asks: ten to what power gives one thousand?"
+        },
+        {
+          "display": "10 × 10 = 100, and 100 × 10 = 1000.",
+          "speak": "Ten times ten is one hundred, and one hundred times ten is one thousand."
+        },
+        {
+          "display": "Count the tens: 10³ = 1000.",
+          "speak": "Count the tens. Ten to the power three is one thousand."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The answer is the power, not the number.",
+          "speak": "Not quite. The answer is the power, not the number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "10³ = 1000",
+          "speak": "Ten to the power three is one thousand."
+        },
+        {
+          "display": "So log(1000) = 3.",
+          "speak": "So log of one thousand is three."
+        }
+      ]
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Use log(2) = 0.3010 and log(3) = 0.4771. Complete the working.\nlog(12) = log(4 × 3)\n= log(2²) + log(3)\n= ?",
+        "speak": "Use log of two equals zero point three zero one zero, and log of three equals zero point four seven seven one. Complete the working. Log of twelve is log of, four times three. That is log of two squared, plus log of three. What comes next?"
+      },
+      "calculation": {
+        "expression": "2*a+b",
+        "quantities": {
+          "a": {
+            "value": "0.3010",
+            "unit": ""
+          },
+          "b": {
+            "value": "0.4771",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "1.0791",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "1.0791",
+          "speak": "one point zero seven nine one",
+          "correct": true,
+          "value": "1.0791"
+        },
+        {
+          "id": "o2",
+          "display": "0.7781",
+          "speak": "zero point seven seven eight one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the power 2 on log(2²)."
+          ],
+          "value": "0.7781",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o3",
+          "display": "1.5562",
+          "speak": "one point five five six two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied both logs by 2, not only log(2)."
+          ],
+          "value": "1.5562",
+          "error_expression": "2*a+2*b"
+        },
+        {
+          "id": "o4",
+          "display": "1.2552",
+          "speak": "one point two five five two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put the 2 on log(3) instead of log(2)."
+          ],
+          "value": "1.2552",
+          "error_expression": "a+2*b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a working that uses the power and product laws with given log values."
+      },
+      "hints": [
+        {
+          "display": "Use the power law on log(2²).",
+          "speak": "Use the power law on log of two squared."
+        },
+        {
+          "display": "log(2²) = 2 log(2) = 2 × 0.3010.",
+          "speak": "Log of two squared is two log of two, which is two times zero point three zero one zero."
+        },
+        {
+          "display": "2 × 0.3010 = 0.6020. Now add log(3).",
+          "speak": "Two times zero point three zero one zero is zero point six zero two zero. Now add log of three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The power 2 multiplies log(2) only.",
+          "speak": "Not quite. The power two multiplies log of two only."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(2²) + log(3) = 2 log(2) + log(3)",
+          "speak": "Log of two squared plus log of three is two log of two plus log of three."
+        },
+        {
+          "display": "= 2 × 0.3010 + 0.4771 = 0.6020 + 0.4771 = 1.0791",
+          "speak": "That is zero point six zero two zero plus zero point four seven seven one, which is one point zero seven nine one."
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve log(x) = 3. Here log means log₁₀.",
+        "speak": "Solve log of x equals three. Here log means log base ten."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "log(x) = 3",
+          "lhs": "log(x)",
+          "rhs": "3"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 1000",
+          "speak": "x equals one thousand",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "1000"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 30",
+          "speak": "x equals thirty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the base 10 by the log instead of raising 10 to that power."
+          ],
+          "solutions": [
+            {
+              "x": "30"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 3¹⁰",
+          "speak": "x equals three to the power ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the base and the index."
+          ],
+          "solutions": [
+            {
+              "x": "3**10"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 3",
+          "speak": "x equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the log and kept the number on the right."
+          ],
+          "solutions": [
+            {
+              "x": "3"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Rewrites a base-ten log statement in index form to find the number."
+      },
+      "hints": [
+        {
+          "display": "Write the statement in index form.",
+          "speak": "Write the statement in index form."
+        },
+        {
+          "display": "log(x) = 3 means 10³ = x.",
+          "speak": "Log of x equals three means ten to the power three equals x."
+        },
+        {
+          "display": "Work out 10³: 3 tens multiplied.",
+          "speak": "Work out ten to the power three: three tens multiplied."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The log is the power on the base 10.",
+          "speak": "Not quite. The log is the power on the base ten."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(x) = 3 means 10³ = x.",
+          "speak": "Log of x equals three means ten to the power three equals x."
+        },
+        {
+          "display": "x = 1000",
+          "speak": "So x equals one thousand."
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve log(x) = 2. Here log means log₁₀.",
+        "speak": "Solve log of x equals two. Here log means log base ten."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "log(x) = 2",
+          "lhs": "log(x)",
+          "rhs": "2"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 100",
+          "speak": "x equals one hundred",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "100"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 20",
+          "speak": "x equals twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the base 10 by the log instead of raising 10 to that power."
+          ],
+          "solutions": [
+            {
+              "x": "20"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 2¹⁰",
+          "speak": "x equals two to the power ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the base and the index."
+          ],
+          "solutions": [
+            {
+              "x": "2**10"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 2",
+          "speak": "x equals two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the log and kept the number on the right."
+          ],
+          "solutions": [
+            {
+              "x": "2"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Rewrites a base-ten log statement in index form to find the number."
+      },
+      "hints": [
+        {
+          "display": "Write the statement in index form.",
+          "speak": "Write the statement in index form."
+        },
+        {
+          "display": "log(x) = 2 means 10² = x.",
+          "speak": "Log of x equals two means ten to the power two equals x."
+        },
+        {
+          "display": "Work out 10²: 2 tens multiplied.",
+          "speak": "Work out ten to the power two: two tens multiplied."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The log is the power on the base 10.",
+          "speak": "Not quite. The log is the power on the base ten."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(x) = 2 means 10² = x.",
+          "speak": "Log of x equals two means ten to the power two equals x."
+        },
+        {
+          "display": "x = 100",
+          "speak": "So x equals one hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve log(x) = 4. Here log means log₁₀.",
+        "speak": "Solve log of x equals four. Here log means log base ten."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "log(x) = 4",
+          "lhs": "log(x)",
+          "rhs": "4"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 10000",
+          "speak": "x equals ten thousand",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "10000"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 40",
+          "speak": "x equals forty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the base 10 by the log instead of raising 10 to that power."
+          ],
+          "solutions": [
+            {
+              "x": "40"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 4¹⁰",
+          "speak": "x equals four to the power ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the base and the index."
+          ],
+          "solutions": [
+            {
+              "x": "4**10"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 4",
+          "speak": "x equals four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the log and kept the number on the right."
+          ],
+          "solutions": [
+            {
+              "x": "4"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Rewrites a base-ten log statement in index form to find the number."
+      },
+      "hints": [
+        {
+          "display": "Write the statement in index form.",
+          "speak": "Write the statement in index form."
+        },
+        {
+          "display": "log(x) = 4 means 10⁴ = x.",
+          "speak": "Log of x equals four means ten to the power four equals x."
+        },
+        {
+          "display": "Work out 10⁴: 4 tens multiplied.",
+          "speak": "Work out ten to the power four: four tens multiplied."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The log is the power on the base 10.",
+          "speak": "Not quite. The log is the power on the base ten."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(x) = 4 means 10⁴ = x.",
+          "speak": "Log of x equals four means ten to the power four equals x."
+        },
+        {
+          "display": "x = 10000",
+          "speak": "So x equals ten thousand."
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "understand",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve log(x) = 5. Here log means log₁₀.",
+        "speak": "Solve log of x equals five. Here log means log base ten."
+      },
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "log(x) = 5",
+          "lhs": "log(x)",
+          "rhs": "5"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = 100000",
+          "speak": "x equals one hundred thousand",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "100000"
+            }
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 50",
+          "speak": "x equals fifty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the base 10 by the log instead of raising 10 to that power."
+          ],
+          "solutions": [
+            {
+              "x": "50"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 5¹⁰",
+          "speak": "x equals five to the power ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the base and the index."
+          ],
+          "solutions": [
+            {
+              "x": "5**10"
+            }
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: dropped the log and kept the number on the right."
+          ],
+          "solutions": [
+            {
+              "x": "5"
+            }
+          ]
+        }
+      ],
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Rewrites a base-ten log statement in index form to find the number."
+      },
+      "hints": [
+        {
+          "display": "Write the statement in index form.",
+          "speak": "Write the statement in index form."
+        },
+        {
+          "display": "log(x) = 5 means 10⁵ = x.",
+          "speak": "Log of x equals five means ten to the power five equals x."
+        },
+        {
+          "display": "Work out 10⁵: 5 tens multiplied.",
+          "speak": "Work out ten to the power five: five tens multiplied."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The log is the power on the base 10.",
+          "speak": "Not quite. The log is the power on the base ten."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(x) = 5 means 10⁵ = x.",
+          "speak": "Log of x equals five means ten to the power five equals x."
+        },
+        {
+          "display": "x = 100000",
+          "speak": "So x equals one hundred thousand."
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Evaluate log₃ 81.",
+        "speak": "Evaluate log base three of eighty one."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4",
+          "speak": "four",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "27",
+          "speak": "twenty seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 81 by the base 3 instead of finding the power."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted the multiplication signs in the product of 3s, not the 3s."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "9",
+          "speak": "nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the square root of 81."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "3⁴ = 81, so log₃ 81 = 4.",
+        "speak": "Three to the power four is eighty one, so log base three of eighty one is four."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a logarithm by finding the power of the base that gives the number."
+      },
+      "hints": [
+        {
+          "display": "Ask: 3 to what power gives 81?",
+          "speak": "Ask: three to what power gives eighty one?"
+        },
+        {
+          "display": "List the powers of 3: 3, 9, 27, 81.",
+          "speak": "List the powers of three: three, nine, twenty seven, eighty one."
+        },
+        {
+          "display": "3⁴ = 81",
+          "speak": "Three to the power four is eighty one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the power of the base, not a division.",
+          "speak": "Not quite. Find the power of the base, not a division."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 × 3 × 3 × 3 = 81",
+          "speak": "Four threes multiplied together give eighty one."
+        },
+        {
+          "display": "So 3⁴ = 81 and log₃ 81 = 4.",
+          "speak": "So three to the power four is eighty one, and log base three of eighty one is four."
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Evaluate log₂ 64.",
+        "speak": "Evaluate log base two of sixty four."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6",
+          "speak": "six",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "32",
+          "speak": "thirty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 64 by the base 2 instead of finding the power."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "5",
+          "speak": "five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted the multiplication signs in the product of 2s, not the 2s."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the square root of 64."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "2⁶ = 64, so log₂ 64 = 6.",
+        "speak": "Two to the power six is sixty four, so log base two of sixty four is six."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a logarithm by finding the power of the base that gives the number."
+      },
+      "hints": [
+        {
+          "display": "Ask: 2 to what power gives 64?",
+          "speak": "Ask: two to what power gives sixty four?"
+        },
+        {
+          "display": "List the powers of 2: 2, 4, 8, 16, 32, 64.",
+          "speak": "List the powers of two: two, four, eight, sixteen, thirty two, sixty four."
+        },
+        {
+          "display": "2⁶ = 64",
+          "speak": "Two to the power six is sixty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the power of the base, not a division.",
+          "speak": "Not quite. Find the power of the base, not a division."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 × 2 × 2 × 2 × 2 × 2 = 64",
+          "speak": "Six twos multiplied together give sixty four."
+        },
+        {
+          "display": "So 2⁶ = 64 and log₂ 64 = 6.",
+          "speak": "So two to the power six is sixty four, and log base two of sixty four is six."
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Evaluate log₅ 625.",
+        "speak": "Evaluate log base five of six hundred and twenty five."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "4",
+          "speak": "four",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "125",
+          "speak": "one hundred and twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 625 by the base 5 instead of finding the power."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted the multiplication signs in the product of 5s, not the 5s."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "25",
+          "speak": "twenty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the square root of 625."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "5⁴ = 625, so log₅ 625 = 4.",
+        "speak": "Five to the power four is six hundred and twenty five, so log base five of six hundred and twenty five is four."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a logarithm by finding the power of the base that gives the number."
+      },
+      "hints": [
+        {
+          "display": "Ask: 5 to what power gives 625?",
+          "speak": "Ask: five to what power gives six hundred and twenty five?"
+        },
+        {
+          "display": "List the powers of 5: 5, 25, 125, 625.",
+          "speak": "List the powers of five: five, twenty five, one hundred and twenty five, six hundred and twenty five."
+        },
+        {
+          "display": "5⁴ = 625",
+          "speak": "Five to the power four is six hundred and twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the power of the base, not a division.",
+          "speak": "Not quite. Find the power of the base, not a division."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5 × 5 × 5 × 5 = 625",
+          "speak": "Four fives multiplied together give six hundred and twenty five."
+        },
+        {
+          "display": "So 5⁴ = 625 and log₅ 625 = 4.",
+          "speak": "So five to the power four is six hundred and twenty five, and log base five of six hundred and twenty five is four."
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Evaluate log₄ 64.",
+        "speak": "Evaluate log base four of sixty four."
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3",
+          "speak": "three",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "16",
+          "speak": "sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 64 by the base 4 instead of finding the power."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counted the multiplication signs in the product of 4s, not the 4s."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the square root of 64."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "4³ = 64, so log₄ 64 = 3.",
+        "speak": "Four to the power three is sixty four, so log base four of sixty four is three."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Evaluates a logarithm by finding the power of the base that gives the number."
+      },
+      "hints": [
+        {
+          "display": "Ask: 4 to what power gives 64?",
+          "speak": "Ask: four to what power gives sixty four?"
+        },
+        {
+          "display": "List the powers of 4: 4, 16, 64.",
+          "speak": "List the powers of four: four, sixteen, sixty four."
+        },
+        {
+          "display": "4³ = 64",
+          "speak": "Four to the power three is sixty four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the power of the base, not a division.",
+          "speak": "Not quite. Find the power of the base, not a division."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4 × 4 × 4 = 64",
+          "speak": "Three fours multiplied together give sixty four."
+        },
+        {
+          "display": "So 4³ = 64 and log₄ 64 = 3.",
+          "speak": "So four to the power three is sixty four, and log base four of sixty four is three."
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Here log means log₁₀. Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Here log means log base ten. Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "log(50 + 50)",
+          "speak": "Log of, fifty plus fifty",
+          "expr": "log(50+50)"
+        },
+        {
+          "display": "= log(50) + log(50)",
+          "speak": "Equals log of fifty plus log of fifty",
+          "expr": "log(50)+log(50)"
+        },
+        {
+          "display": "= log(50 × 50)",
+          "speak": "Equals log of, fifty times fifty",
+          "expr": "log(50*50)"
+        },
+        {
+          "display": "= log(2500)",
+          "speak": "Equals log of two thousand five hundred",
+          "expr": "log(2500)"
+        }
+      ],
+      "first_wrong_step": 2,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of logarithms has been misused."
+      },
+      "hints": [
+        {
+          "display": "Which law turns one log into two logs added?",
+          "speak": "Which law turns one log into two logs added?"
+        },
+        {
+          "display": "That law needs a product inside the log. Line 1 has a sum.",
+          "speak": "That law needs a product inside the log. Line one has a sum."
+        },
+        {
+          "display": "Line 1 is log(100) = 2. Is log(50) + log(50) = log(2500) also 2?",
+          "speak": "Line one is log of one hundred, which is two. Is log of two thousand five hundred also two?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. For each line, name the law that should lead to it and check it.",
+          "speak": "Not quite. For each line, name the law that should lead to it, and check it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 1: log(50 + 50) = log(100) = 2.",
+          "speak": "Line one: fifty plus fifty is one hundred, and log of one hundred is two."
+        },
+        {
+          "display": "Line 2 splits a sum. The product law needs 50 × 50, not 50 + 50. Line 2 is the first wrong line.",
+          "speak": "Line two splits a sum. The product law needs fifty times fifty, not fifty plus fifty. Line two is the first wrong line."
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Here log means log₁₀. Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Here log means log base ten. Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "2log(30) − log(9)",
+          "speak": "Two log of thirty minus log of nine",
+          "expr": "2*log(30)-log(9)"
+        },
+        {
+          "display": "= log(900) − log(9)",
+          "speak": "Equals log of nine hundred minus log of nine",
+          "expr": "log(900)-log(9)"
+        },
+        {
+          "display": "= log(900 − 9)",
+          "speak": "Equals log of, nine hundred minus nine",
+          "expr": "log(900-9)"
+        },
+        {
+          "display": "= log(891)",
+          "speak": "Equals log of eight hundred and ninety one",
+          "expr": "log(891)"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of logarithms has been misused."
+      },
+      "hints": [
+        {
+          "display": "Line 2 uses the power law. Is 30² = 900?",
+          "speak": "Line two uses the power law. Is thirty squared nine hundred?"
+        },
+        {
+          "display": "What does subtracting two logs turn into inside one log?",
+          "speak": "What does subtracting two logs turn into inside one log?"
+        },
+        {
+          "display": "log(900) − log(9) should be log(900 ÷ 9).",
+          "speak": "Log of nine hundred minus log of nine should be log of, nine hundred divided by nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. For each line, name the law that should lead to it and check it.",
+          "speak": "Not quite. For each line, name the law that should lead to it, and check it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Lines 1 and 2 are right: 2log(30) = log(30²) = log(900).",
+          "speak": "Lines one and two are right. Two log of thirty is log of thirty squared, which is log of nine hundred."
+        },
+        {
+          "display": "Line 3 subtracts inside the log. It should be log(900 ÷ 9) = log(100) = 2. Line 3 is the first wrong line.",
+          "speak": "Line three subtracts inside the log. It should be log of, nine hundred divided by nine, which is log of one hundred, which is two. Line three is the first wrong line."
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Here log means log₁₀. Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Here log means log base ten. Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "log(10) + 3log(2)",
+          "speak": "Log of ten plus three log of two",
+          "expr": "log(10)+3*log(2)"
+        },
+        {
+          "display": "= 1 + 3log(2)",
+          "speak": "Equals one plus three log of two",
+          "expr": "1+3*log(2)"
+        },
+        {
+          "display": "= 1 + log(6)",
+          "speak": "Equals one plus log of six",
+          "expr": "1+log(6)"
+        },
+        {
+          "display": "= log(60)",
+          "speak": "Equals log of sixty",
+          "expr": "log(60)"
+        }
+      ],
+      "first_wrong_step": 3,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of logarithms has been misused."
+      },
+      "hints": [
+        {
+          "display": "Line 2 uses log(10) = 1. Is that right?",
+          "speak": "Line two uses log of ten equals one. Is that right?"
+        },
+        {
+          "display": "The power law puts the 3 on as a power, not as a multiplier inside.",
+          "speak": "The power law puts the three on as a power, not as a multiplier inside."
+        },
+        {
+          "display": "3log(2) should be log(2³) = log(8).",
+          "speak": "Three log of two should be log of two to the power three, which is log of eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. For each line, name the law that should lead to it and check it.",
+          "speak": "Not quite. For each line, name the law that should lead to it, and check it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is right: log(10) = 1, because 10¹ = 10.",
+          "speak": "Line two is right. Log of ten is one, because ten to the power one is ten."
+        },
+        {
+          "display": "Line 3 is wrong: 3log(2) = log(2³) = log(8), not log(6). Line 3 is the first wrong line.",
+          "speak": "Line three is wrong. Three log of two is log of eight, not log of six. Line three is the first wrong line."
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Here log means log₁₀. Each line should equal the line before it. Which line is the first wrong one?",
+        "speak": "Here log means log base ten. Each line should equal the line before it. Which line is the first wrong one?"
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "expression",
+      "steps": [
+        {
+          "display": "log(500) − log(5)",
+          "speak": "Log of five hundred minus log of five",
+          "expr": "log(500)-log(5)"
+        },
+        {
+          "display": "= log(500 ÷ 5)",
+          "speak": "Equals log of, five hundred divided by five",
+          "expr": "log(500/5)"
+        },
+        {
+          "display": "= log(100)",
+          "speak": "Equals log of one hundred",
+          "expr": "log(100)"
+        },
+        {
+          "display": "= 10",
+          "speak": "Equals ten",
+          "expr": "10"
+        }
+      ],
+      "first_wrong_step": 4,
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Locates the first line where a law of logarithms has been misused."
+      },
+      "hints": [
+        {
+          "display": "Lines 2 and 3 use the quotient law. Check them.",
+          "speak": "Lines two and three use the quotient law. Check them."
+        },
+        {
+          "display": "Is log(100) the number 10?",
+          "speak": "Is log of one hundred the number ten?"
+        },
+        {
+          "display": "Ask: 10 to what power gives 100?",
+          "speak": "Ask: ten to what power gives one hundred?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. For each line, name the law that should lead to it and check it.",
+          "speak": "Not quite. For each line, name the law that should lead to it, and check it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Lines 2 and 3 are right: 500 ÷ 5 = 100.",
+          "speak": "Lines two and three are right. Five hundred divided by five is one hundred."
+        },
+        {
+          "display": "10² = 100, so log(100) = 2, not 10. Line 4 is the first wrong line.",
+          "speak": "Ten squared is one hundred, so log of one hundred is two, not ten. Line four is the first wrong line."
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Here log means log₁₀. Write log(20) − log(5) + log(4) as a single logarithm.",
+        "speak": "Here log means log base ten. Write log of twenty minus log of five plus log of four, as a single logarithm."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "log(20) − log(5) + log(4)",
+        "expression": "log(20)-log(5)+log(4)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "log(16)",
+          "speak": "log of sixteen",
+          "correct": true,
+          "expression": "log(16)"
+        },
+        {
+          "id": "o2",
+          "display": "log(19)",
+          "speak": "log of nineteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added and subtracted the numbers inside (20 − 5 + 4)."
+          ],
+          "expression": "log(19)"
+        },
+        {
+          "id": "o3",
+          "display": "log(1)",
+          "speak": "log of one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided 20 by 5 × 4, as if the minus sign covered both later terms."
+          ],
+          "expression": "log(1)"
+        },
+        {
+          "id": "o4",
+          "display": "log(400)",
+          "speak": "log of four hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied all three numbers, treating the minus as a plus."
+          ],
+          "expression": "log(400)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines sums, differences and multiples of logs into one log."
+      },
+      "hints": [
+        {
+          "display": "Minus means divide. Plus means multiply.",
+          "speak": "Minus means divide. Plus means multiply."
+        },
+        {
+          "display": "Work from left to right: 20 ÷ 5, then × 4.",
+          "speak": "Work from left to right: twenty divided by five, then times four."
+        },
+        {
+          "display": "20 ÷ 5 = 4, and 4 × 4 = 16.",
+          "speak": "Twenty divided by five is four, and four times four is sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check which law fits each step, then try again.",
+          "speak": "Not quite. Check which law fits each step, then try again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(20) − log(5) + log(4) = log(20 ÷ 5 × 4)",
+          "speak": "Log of twenty minus log of five plus log of four is log of, twenty divided by five, times four."
+        },
+        {
+          "display": "= log(16)",
+          "speak": "That is log of sixteen."
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Here log means log₁₀. Write 2log(6) − log(4) as a single logarithm.",
+        "speak": "Here log means log base ten. Write two log of six minus log of four, as a single logarithm."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2log(6) − log(4)",
+        "expression": "2*log(6)-log(4)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "log(9)",
+          "speak": "log of nine",
+          "correct": true,
+          "expression": "log(9)"
+        },
+        {
+          "id": "o2",
+          "display": "log(3)",
+          "speak": "log of three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied 6 by 2 instead of squaring it, then divided by 4."
+          ],
+          "expression": "log(3)"
+        },
+        {
+          "id": "o3",
+          "display": "log(32)",
+          "speak": "log of thirty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 6, then subtracted 4 inside the log."
+          ],
+          "expression": "log(32)"
+        },
+        {
+          "id": "o4",
+          "display": "log(144)",
+          "speak": "log of one hundred and forty four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 6, then multiplied by 4 instead of dividing."
+          ],
+          "expression": "log(144)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines sums, differences and multiples of logs into one log."
+      },
+      "hints": [
+        {
+          "display": "Deal with the 2 in front first: it becomes a power.",
+          "speak": "Deal with the two in front first. It becomes a power."
+        },
+        {
+          "display": "2log(6) = log(6²) = log(36).",
+          "speak": "Two log of six is log of six squared, which is log of thirty six."
+        },
+        {
+          "display": "Then 36 ÷ 4.",
+          "speak": "Then thirty six divided by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check which law fits each step, then try again.",
+          "speak": "Not quite. Check which law fits each step, then try again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2log(6) = log(36)",
+          "speak": "Two log of six is log of thirty six."
+        },
+        {
+          "display": "log(36) − log(4) = log(36 ÷ 4) = log(9)",
+          "speak": "Log of thirty six minus log of four is log of, thirty six divided by four, which is log of nine."
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Here log means log₁₀. Write log(6) + log(15) − log(9) as a single logarithm.",
+        "speak": "Here log means log base ten. Write log of six plus log of fifteen minus log of nine, as a single logarithm."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "log(6) + log(15) − log(9)",
+        "expression": "log(6)+log(15)-log(9)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "log(10)",
+          "speak": "log of ten",
+          "correct": true,
+          "expression": "log(10)"
+        },
+        {
+          "id": "o2",
+          "display": "log(12)",
+          "speak": "log of twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added and subtracted the numbers inside (6 + 15 − 9)."
+          ],
+          "expression": "log(12)"
+        },
+        {
+          "id": "o3",
+          "display": "log(810)",
+          "speak": "log of eight hundred and ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied all three numbers, treating the minus as a plus."
+          ],
+          "expression": "log(810)"
+        },
+        {
+          "id": "o4",
+          "display": "log(81)",
+          "speak": "log of eighty one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied 6 by 15, then subtracted 9 inside the log."
+          ],
+          "expression": "log(81)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines sums, differences and multiples of logs into one log."
+      },
+      "hints": [
+        {
+          "display": "Plus means multiply. Minus means divide.",
+          "speak": "Plus means multiply. Minus means divide."
+        },
+        {
+          "display": "6 × 15 = 90.",
+          "speak": "Six times fifteen is ninety."
+        },
+        {
+          "display": "Then 90 ÷ 9.",
+          "speak": "Then ninety divided by nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check which law fits each step, then try again.",
+          "speak": "Not quite. Check which law fits each step, then try again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(6) + log(15) − log(9) = log(6 × 15 ÷ 9)",
+          "speak": "Log of six plus log of fifteen minus log of nine is log of, six times fifteen divided by nine."
+        },
+        {
+          "display": "= log(90 ÷ 9) = log(10)",
+          "speak": "That is log of ninety divided by nine, which is log of ten."
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Here log means log₁₀. Write 2log(20) − log(4) as a single logarithm.",
+        "speak": "Here log means log base ten. Write two log of twenty minus log of four, as a single logarithm."
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "2log(20) − log(4)",
+        "expression": "2*log(20)-log(4)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "log(100)",
+          "speak": "log of one hundred",
+          "correct": true,
+          "expression": "log(100)"
+        },
+        {
+          "id": "o2",
+          "display": "log(10)",
+          "speak": "log of ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied 20 by 2 instead of squaring it, then divided by 4."
+          ],
+          "expression": "log(10)"
+        },
+        {
+          "id": "o3",
+          "display": "log(396)",
+          "speak": "log of three hundred and ninety six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 20, then subtracted 4 inside the log."
+          ],
+          "expression": "log(396)"
+        },
+        {
+          "id": "o4",
+          "display": "log(1600)",
+          "speak": "log of one thousand six hundred",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: squared 20, then multiplied by 4 instead of dividing."
+          ],
+          "expression": "log(1600)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines sums, differences and multiples of logs into one log."
+      },
+      "hints": [
+        {
+          "display": "Deal with the 2 in front first: it becomes a power.",
+          "speak": "Deal with the two in front first. It becomes a power."
+        },
+        {
+          "display": "2log(20) = log(20²) = log(400).",
+          "speak": "Two log of twenty is log of twenty squared, which is log of four hundred."
+        },
+        {
+          "display": "Then 400 ÷ 4.",
+          "speak": "Then four hundred divided by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check which law fits each step, then try again.",
+          "speak": "Not quite. Check which law fits each step, then try again."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2log(20) = log(400)",
+          "speak": "Two log of twenty is log of four hundred."
+        },
+        {
+          "display": "log(400) − log(4) = log(400 ÷ 4) = log(100)",
+          "speak": "Log of four hundred minus log of four is log of, four hundred divided by four, which is log of one hundred."
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Use log(2) = 0.3010 and log(3) = 0.4771 to find log(18).",
+        "speak": "Use log of two equals zero point three zero one zero, and log of three equals zero point four seven seven one, to find log of eighteen."
+      },
+      "calculation": {
+        "expression": "a+2*b",
+        "quantities": {
+          "a": {
+            "value": "0.3010",
+            "unit": ""
+          },
+          "b": {
+            "value": "0.4771",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "1.2552",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "1.2552",
+          "speak": "one point two five five two",
+          "correct": true,
+          "value": "1.2552"
+        },
+        {
+          "id": "o2",
+          "display": "1.0791",
+          "speak": "one point zero seven nine one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put the square on the 2 instead of the 3 (that is 2² × 3 = 12)."
+          ],
+          "value": "1.0791",
+          "error_expression": "2*a+b"
+        },
+        {
+          "id": "o3",
+          "display": "0.7781",
+          "speak": "zero point seven seven eight one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used only one factor 3, as if 18 = 2 × 3."
+          ],
+          "value": "0.7781",
+          "error_expression": "a+b"
+        },
+        {
+          "id": "o4",
+          "display": "1.5562",
+          "speak": "one point five five six two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: wrote 18 as (2 × 3)², which is 36."
+          ],
+          "value": "1.5562",
+          "error_expression": "2*a+2*b"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls the product and power laws to find a log from given values."
+      },
+      "hints": [
+        {
+          "display": "Write 18 as a product of 2s and 3s.",
+          "speak": "Write eighteen as a product of twos and threes."
+        },
+        {
+          "display": "18 = 2 × 3², so log(18) = log(2) + 2 log(3).",
+          "speak": "Eighteen is two times three squared, so log of eighteen is log of two plus two log of three."
+        },
+        {
+          "display": "0.3010 + 2 × 0.4771",
+          "speak": "Zero point three zero one zero plus two times zero point four seven seven one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Split 18 into prime factors first.",
+          "speak": "Not quite. Split eighteen into prime factors first."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "18 = 2 × 3²",
+          "speak": "Eighteen is two times three squared."
+        },
+        {
+          "display": "log(18) = log(2) + 2 log(3) = 0.3010 + 0.9542 = 1.2552",
+          "speak": "So log of eighteen is log of two plus two log of three: zero point three zero one zero plus zero point nine five four two, which is one point two five five two."
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 1,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which statement means the same as log₃ 243 = 5?",
+        "speak": "Which statement means the same as log base three of two hundred and forty three equals five?"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3⁵ = 243",
+          "speak": "three to the power five equals two hundred and forty three",
+          "correct": true
+        },
+        {
+          "id": "o2",
+          "display": "5³ = 243",
+          "speak": "five to the power three equals two hundred and forty three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the base and the index."
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "243⁵ = 3",
+          "speak": "two hundred and forty three to the power five equals three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the number as the base."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "3²⁴³ = 5",
+          "speak": "three to the power two hundred and forty three equals five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the number and the index."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "log₃ 243 = 5 means 3⁵ = 243, and 3⁵ = 243 is true.",
+        "speak": "Log base three of two hundred and forty three equals five means three to the power five is two hundred and forty three, which is true."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Rewrites a log statement in index form (new direction from the lesson's examples)."
+      },
+      "hints": [
+        {
+          "display": "The base of the log is the base of the power.",
+          "speak": "The base of the log is the base of the power."
+        },
+        {
+          "display": "The log is the index.",
+          "speak": "The log is the index."
+        },
+        {
+          "display": "Base 3, index 5.",
+          "speak": "Base three, index five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Keep the base; the log becomes the index.",
+          "speak": "Not quite. Keep the base. The log becomes the index."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log₃ 243 = 5 means 3 to the power 5 is 243.",
+          "speak": "Log base three of two hundred and forty three equals five means three to the power five is two hundred and forty three."
+        },
+        {
+          "display": "3⁵ = 243",
+          "speak": "Three to the power five equals two hundred and forty three"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "You are given log(2) = 0.3010, and no other value. Find log(5). Type your answer to 4 decimal places.",
+        "speak": "You are given log of two equals zero point three zero one zero, and no other value. Find log of five. Type your answer to four decimal places."
+      },
+      "calculation": {
+        "expression": "1-a",
+        "quantities": {
+          "a": {
+            "value": "0.3010",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "0.6990",
+        "unit": ""
+      },
+      "input_tolerance": "0",
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Sees that 5 = 10 ÷ 2 and uses the quotient law with log(10) = 1 in a task not shown in the lesson."
+      },
+      "hints": [
+        {
+          "display": "Can you write 5 using 10 and 2?",
+          "speak": "Can you write five using ten and two?"
+        },
+        {
+          "display": "5 = 10 ÷ 2, so log(5) = log(10) − log(2).",
+          "speak": "Five is ten divided by two, so log of five is log of ten minus log of two."
+        },
+        {
+          "display": "log(10) = 1.",
+          "speak": "Log of ten is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Try writing 5 as a division.",
+          "speak": "Not quite. Try writing five as a division."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(5) = log(10 ÷ 2) = log(10) − log(2)",
+          "speak": "Log of five is log of ten divided by two, which is log of ten minus log of two."
+        },
+        {
+          "display": "= 1 − 0.3010 = 0.6990",
+          "speak": "That is one minus zero point three zero one zero, which is zero point six nine nine zero."
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 8,
+      "bloom": "evaluate",
+      "format": "expression_equivalence",
+      "stem": {
+        "display": "Tunde says log(2) + log(5) = log(7). Bisi says log(2) + log(5) = 1. Here log means log₁₀. What is log(2) + log(5)?",
+        "speak": "Tunde says log of two plus log of five equals log of seven. Bisi says log of two plus log of five equals one. Here log means log base ten. What is log of two plus log of five?"
+      },
+      "variables": [
+        "x"
+      ],
+      "target": {
+        "display": "log(2) + log(5)",
+        "expression": "log(2)+log(5)"
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "1",
+          "speak": "one",
+          "correct": true,
+          "expression": "1"
+        },
+        {
+          "id": "o2",
+          "display": "log(7)",
+          "speak": "log of seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the numbers inside the logs, as Tunde did."
+          ],
+          "expression": "log(7)"
+        },
+        {
+          "id": "o3",
+          "display": "10",
+          "speak": "ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found 2 × 5 = 10 but gave the number, not its log."
+          ],
+          "expression": "10"
+        },
+        {
+          "id": "o4",
+          "display": "log(2) × log(5)",
+          "speak": "log of two times log of five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the logs instead of the numbers."
+          ],
+          "expression": "log(2)*log(5)"
+        }
+      ],
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Judges two claims about a sum of logs and justifies the product law."
+      },
+      "hints": [
+        {
+          "display": "Which law joins two logs that are added?",
+          "speak": "Which law joins two logs that are added?"
+        },
+        {
+          "display": "Adding logs means multiplying the numbers.",
+          "speak": "Adding logs means multiplying the numbers."
+        },
+        {
+          "display": "log(2 × 5) = log(10).",
+          "speak": "Log of two times five is log of ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Adding logs multiplies the numbers inside.",
+          "speak": "Not quite. Adding logs multiplies the numbers inside."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "log(2) + log(5) = log(2 × 5) = log(10)",
+          "speak": "Log of two plus log of five is log of ten."
+        },
+        {
+          "display": "log(10) = 1, so Bisi is right.",
+          "speak": "Log of ten is one, so Bisi is right."
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "From log form to index form (base 10)",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Evaluate a logarithm",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Write as a single logarithm",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_define_concrete",
+      "representation": "concrete_case",
+      "targets_scene": "sc_define",
+      "scene": {
+        "id": "sc_rp_define_concrete",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Fold a sheet of paper in half again and again. Five folds make 32 layers, so log₂ 32 = 5 counts the folds.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take a sheet of paper and fold it in half. Now there are two layers. Each new fold doubles the layers."
+          },
+          {
+            "id": "s2",
+            "speak": "After two folds there are four layers. After three, eight. After four, sixteen. After five folds, thirty two layers."
+          },
+          {
+            "id": "s3",
+            "speak": "Log base two of thirty two asks how many doublings make thirty two. The answer is five: the number of folds."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "f",
+                "label": "Folds"
+              },
+              {
+                "id": "l",
+                "label": "Layers"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2",
+                  "4"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "3",
+                  "8"
+                ]
+              },
+              {
+                "id": "r4",
+                "cells": [
+                  "4",
+                  "16"
+                ]
+              },
+              {
+                "id": "r5",
+                "cells": [
+                  "5",
+                  "32"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "two"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r3",
+            "on_word": "eight"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "r4",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c5",
+            "segment": "s2",
+            "action": "show",
+            "target": "r5",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c6",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "f",
+            "on_word": "folds"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_evaluate_divide",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_evaluate",
+      "scene": {
+        "id": "sc_rp_evaluate_divide",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Divide by the base until you reach 1: 81 → 27 → 9 → 3 → 1. Four divisions, so log₃ 81 = 4.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another way. Keep dividing by the base until you reach one, and count the divisions."
+          },
+          {
+            "id": "s2",
+            "speak": "Eighty one divided by three is twenty seven. Then nine. Then three. Then one."
+          },
+          {
+            "id": "s3",
+            "speak": "That is four divisions by three. So log base three of eighty one is four."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "d1",
+                "display": "81 ÷ 3 = 27",
+                "note": "1"
+              },
+              {
+                "id": "d2",
+                "display": "27 ÷ 3 = 9",
+                "note": "2"
+              },
+              {
+                "id": "d3",
+                "display": "9 ÷ 3 = 3",
+                "note": "3"
+              },
+              {
+                "id": "d4",
+                "display": "3 ÷ 3 = 1",
+                "note": "4"
+              },
+              {
+                "id": "d5",
+                "display": "Four divisions: log₃ 81 = 4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "d1",
+            "on_word": "dividing"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "d1",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "d2",
+            "on_word": "nine"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "d3",
+            "on_word": "three"
+          },
+          {
+            "id": "c5",
+            "segment": "s2",
+            "action": "show",
+            "target": "d4",
+            "on_word": "one"
+          },
+          {
+            "id": "c6",
+            "segment": "s3",
+            "action": "show",
+            "target": "d5",
+            "on_word": "four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_evaluate_test",
+      "representation": "substitution_test",
+      "targets_scene": "sc_evaluate",
+      "scene": {
+        "id": "sc_rp_evaluate_test",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test a guess. Is log₃ 81 = 3? 3³ = 27, too small. Try 4: 3⁴ = 81. It works.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can test a guess. Suppose log base three of eighty one is three. Then three to the power three should be eighty one."
+          },
+          {
+            "id": "s2",
+            "speak": "But three to the power three is twenty seven. That is too small."
+          },
+          {
+            "id": "s3",
+            "speak": "Try four. Three to the power four is eighty one. It works, so the log is four."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "g1",
+                "display": "Guess 3: 3³ = 27",
+                "note": "too small"
+              },
+              {
+                "id": "g2",
+                "display": "Guess 4: 3⁴ = 81",
+                "note": "works"
+              },
+              {
+                "id": "g3",
+                "display": "log₃ 81 = 4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "g1",
+            "on_word": "Suppose"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "strike",
+            "target": "g1",
+            "on_word": "small"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "g2",
+            "on_word": "four"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "g3",
+            "on_word": "works"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_special_test",
+      "representation": "substitution_test",
+      "targets_scene": "sc_special",
+      "scene": {
+        "id": "sc_rp_special_test",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test log₇ 1 = 1: 7¹ = 7, not 1. Test 0: 7⁰ = 1. So log₇ 1 = 0.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test a guess for log base seven of one. Suppose it is one. Then seven to the power one should be one."
+          },
+          {
+            "id": "s2",
+            "speak": "But seven to the power one is seven, not one. So the guess is wrong."
+          },
+          {
+            "id": "s3",
+            "speak": "Try zero. Seven to the power zero is one. So log base seven of one is zero."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "g1",
+                "display": "Guess 1: 7¹ = 7",
+                "note": "not 1"
+              },
+              {
+                "id": "g2",
+                "display": "Guess 0: 7⁰ = 1",
+                "note": "works"
+              },
+              {
+                "id": "g3",
+                "display": "log₇ 1 = 0"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "g1",
+            "on_word": "Suppose"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "strike",
+            "target": "g1",
+            "on_word": "wrong"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "g2",
+            "on_word": "zero"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "g3",
+            "on_word": "seven"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_product_numbers",
+      "representation": "numbers_first",
+      "targets_scene": "sc_product",
+      "scene": {
+        "id": "sc_rp_product_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Powers of 2 in a row: 2, 4, 8, 16, 32 sit at powers 1 to 5. 4 × 8 = 32, and 2 + 3 = 5.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Write the powers of two in a row: two, four, eight, sixteen, thirty two. Their powers are one, two, three, four, five."
+          },
+          {
+            "id": "s2",
+            "speak": "Four sits at power two. Eight sits at power three. Four times eight is thirty two, which sits at power five."
+          },
+          {
+            "id": "s3",
+            "speak": "Two plus three is five. Multiplying the numbers added their powers, and the powers are the logs."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "n",
+                "label": "Number"
+              },
+              {
+                "id": "p",
+                "label": "Power of 2 (the log)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "2",
+                  "1"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "4",
+                  "2"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "8",
+                  "3"
+                ]
+              },
+              {
+                "id": "r4",
+                "cells": [
+                  "16",
+                  "4"
+                ]
+              },
+              {
+                "id": "r5",
+                "cells": [
+                  "32",
+                  "5"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "row"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r2",
+            "on_word": "Four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r3",
+            "on_word": "Eight"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "r5",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "p",
+            "on_word": "logs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_product_walk",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_product",
+      "scene": {
+        "id": "sc_rp_product_walk",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Let M = 2ᵐ and N = 2ⁿ. Then MN = 2ᵐ⁺ⁿ, so log₂ (MN) = m + n = log₂ M + log₂ N.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is why the law holds. Say M is two to the power m, and N is two to the power n. So m and n are their logs."
+          },
+          {
+            "id": "s2",
+            "speak": "Multiply them. By the index law, M times N is two to the power m plus n."
+          },
+          {
+            "id": "s3",
+            "speak": "So the log of M times N is m plus n. That is the log of M plus the log of N."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "w1",
+                "display": "M = 2ᵐ, N = 2ⁿ",
+                "note": "m = log₂ M, n = log₂ N"
+              },
+              {
+                "id": "w2",
+                "display": "MN = 2ᵐ × 2ⁿ = 2ᵐ⁺ⁿ",
+                "note": "index law"
+              },
+              {
+                "id": "w3",
+                "display": "log₂ (MN) = m + n = log₂ M + log₂ N"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "w1",
+            "on_word": "logs"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "w2",
+            "on_word": "Multiply"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "w3",
+            "on_word": "plus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_quotient_concrete",
+      "representation": "concrete_case",
+      "targets_scene": "sc_quotient",
+      "scene": {
+        "id": "sc_rp_quotient_concrete",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "₦1,000,000 shared equally by 1,000 people gives ₦1,000 each: 6 zeros − 3 zeros = 3 zeros.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A cooperative in Enugu shares one million naira equally among one thousand members."
+          },
+          {
+            "id": "s2",
+            "speak": "One million has six zeros. One thousand has three zeros. Each member gets one thousand naira, which has three zeros."
+          },
+          {
+            "id": "s3",
+            "speak": "Six minus three is three. Dividing the amounts subtracted the counts of tens, and those counts are logs in base ten."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "item",
+                "label": "Amount"
+              },
+              {
+                "id": "z",
+                "label": "Zeros (log in base 10)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "₦1,000,000",
+                  "6"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "1,000 members",
+                  "3"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "₦1,000 each",
+                  "6 − 3 = 3"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "million"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "three"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r3",
+            "on_word": "Each"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "z",
+            "on_word": "subtracted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_power_numbers",
+      "representation": "numbers_first",
+      "targets_scene": "sc_power",
+      "scene": {
+        "id": "sc_rp_power_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "8 = 2³. Then 8² = 64 = 2⁶ and 8³ = 512 = 2⁹. The log of 8 is 3; times 2 gives 6, times 3 gives 9.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with numbers. Eight is two to the power three, so log base two of eight is three."
+          },
+          {
+            "id": "s2",
+            "speak": "Eight squared is sixty four, which is two to the power six. Eight cubed is five hundred and twelve, which is two to the power nine."
+          },
+          {
+            "id": "s3",
+            "speak": "Three times two is six. Three times three is nine. The power on eight multiplies its log."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "e",
+                "label": "Number"
+              },
+              {
+                "id": "p",
+                "label": "As a power of 2"
+              },
+              {
+                "id": "l",
+                "label": "log₂"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "8",
+                  "2³",
+                  "3"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "8² = 64",
+                  "2⁶",
+                  "2 × 3 = 6"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "8³ = 512",
+                  "2⁹",
+                  "3 × 3 = 9"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "Eight"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r3",
+            "on_word": "cubed"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "l",
+            "on_word": "multiplies"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_not_sum_concrete",
+      "representation": "concrete_case",
+      "targets_scene": "sc_not_sum",
+      "scene": {
+        "id": "sc_rp_not_sum_concrete",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "₦1,000 + ₦1,000 = ₦2,000: still three zeros, not six. Six zeros come from 1,000 × 1,000.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think about naira. One thousand naira plus one thousand naira is two thousand naira."
+          },
+          {
+            "id": "s2",
+            "speak": "Two thousand naira still has three zeros, not six."
+          },
+          {
+            "id": "s3",
+            "speak": "Six zeros come from multiplying: one thousand times one thousand is one million. Adding amounts does not add their logs."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "sum",
+                "label": "Working"
+              },
+              {
+                "id": "z",
+                "label": "Zeros"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "₦1,000 + ₦1,000 = ₦2,000",
+                  "3"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "1,000 × 1,000 = 1,000,000",
+                  "6"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "plus"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "z",
+            "on_word": "zeros"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r2",
+            "on_word": "multiplying"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_not_sum_contrast",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_not_sum",
+      "scene": {
+        "id": "sc_rp_not_sum_contrast",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "log(10 × 10) = 2 = log(10) + log(10). But log(10 + 10) = log(20), which is less than 2.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two cases in base ten. Ten times ten is one hundred, and log of one hundred is two. That equals log of ten plus log of ten."
+          },
+          {
+            "id": "s2",
+            "speak": "Now ten plus ten is twenty. Twenty is less than one hundred, so log of twenty is less than two."
+          },
+          {
+            "id": "s3",
+            "speak": "So the law works for times, and fails for plus. Look at the sign inside the log before you split it."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "w",
+                "label": "Inside the log"
+              },
+              {
+                "id": "v",
+                "label": "Value"
+              },
+              {
+                "id": "ok",
+                "label": "Equal to log(10) + log(10) = 2?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "10 × 10 = 100",
+                  "log(100) = 2",
+                  "yes"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "10 + 10 = 20",
+                  "log(20) < 2",
+                  "no"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "hundred"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "w",
+            "on_word": "sign"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_common_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_common",
+      "scene": {
+        "id": "sc_rp_common_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "log(1) = 0, log(10) = 1, log(100) = 2. 2 is between 1 and 10, so log(2) is between 0 and 1: 0.3010.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Line up some base ten logs. Log of one is zero. Log of ten is one. Log of one hundred is two."
+          },
+          {
+            "id": "s2",
+            "speak": "Two lies between one and ten. So log of two lies between zero and one. Its value is about zero point three zero one zero."
+          },
+          {
+            "id": "s3",
+            "speak": "That is why most logs are decimals. Exam questions give values like this, and you combine them with the laws."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "n",
+                "label": "Number"
+              },
+              {
+                "id": "l",
+                "label": "log (base 10)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "1",
+                  "0"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2",
+                  "0.3010"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "10",
+                  "1"
+                ]
+              },
+              {
+                "id": "r4",
+                "cells": [
+                  "100",
+                  "2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "zero"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "r3",
+            "on_word": "ten"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "r4",
+            "on_word": "hundred"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "r2",
+            "on_word": "about"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "l",
+            "on_word": "decimals"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_worked_order",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked_order",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Another route: 2 log₃ 6 = log₃ 6 + log₃ 6 = log₃ 36. Then log₃ (36 ÷ 4) = log₃ 9 = 2.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another route to the same answer. Two log base three of six means log base three of six, added twice."
+          },
+          {
+            "id": "s2",
+            "speak": "By the product law, that is log base three of six times six, which is log base three of thirty six."
+          },
+          {
+            "id": "s3",
+            "speak": "Then subtract log base three of four: thirty six divided by four is nine, and log base three of nine is two."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "w1",
+                "display": "2 log₃ 6 = log₃ 6 + log₃ 6"
+              },
+              {
+                "id": "w2",
+                "display": "= log₃ (6 × 6) = log₃ 36",
+                "note": "product law"
+              },
+              {
+                "id": "w3",
+                "display": "log₃ 36 − log₃ 4 = log₃ 9 = 2",
+                "note": "quotient law"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "w1",
+            "on_word": "twice"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "w2",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "w3",
+            "on_word": "nine"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.log_addition_distribution",
+      "description": "Writing log(a+b) as log(a) + log(b). The law is log(a) + log(b) = log(ab); log(a+b) has no such expansion.",
+      "status": "accepted",
+      "source": "GLM_Math_CDG_v0.6 (accepted misconception for kc.logarithms)"
+    },
+    {
+      "id": "misc.log_divide_by_base",
+      "description": "Evaluating log_b N as N ÷ b, for example log₃ 81 taken as 27.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.log_power_law_as_multiplier",
+      "description": "Writing k log M as log(kM) instead of log(Mᵏ), for example 3 log 2 taken as log 6.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    },
+    {
+      "id": "misc.log_base_index_swap",
+      "description": "Swapping the base and the index when changing between log form and index form, for example log₃ 243 = 5 read as 5³ = 243.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in CDG v0.6; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words, speak words-only rule, sympy equivalence of every base-ten log key, distractor and step, solution sets of log(x) = n, exact values for every choose_value and numeric_answer key and error_expression",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, choose_option keys in bases 2 to 7",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG coverage matrix and exam-frequency data only; no JAMB or WAEC primary document was read.",
+      "Not taught here: change of base, log tables (characteristic and mantissa), antilogs and logarithmic equations. They belong to the downstream KC kc.logarithm_applications.",
+      "Not taught here: logs with negative or fractional values, such as log₂ (1/8) = −3 or log₄ 2 = 1/2. They need kc.negative_fractional_indices, which is not a CDG prerequisite of this KC. Proposed: add that edge, or teach these in kc.logarithm_applications.",
+      "sc_common says most base-ten logs are decimals (log(2) = 0.3010) and uses them only as given values. What 10 to the power 0.3010 means needs fractional indices, which this KC does not have as a prerequisite. A human should confirm this is acceptable.",
+      "Given values are rounded to 4 decimal places, so a combined answer can differ in the last digit from a 4-figure table: 0.3010 + 0.4771 = 0.7781, while log 6 is 0.77815 (0.7782 rounded). Stems say 'use' the given values; the keys follow them, as exam papers do.",
+      "Contract gap: the validator reads log only as base ten written with brackets, log(N). It cannot read a written base such as log₂ 32. So slot B and q_r2 (bases 2 to 7) are choose_option (REVIEW lines); their keys and distractors are proved only in build_lesson.py. Request: a log_b function in the maths parser.",
+      "Display style: base-ten logs are written log(100) with brackets because the parser needs them; exam papers write log 100. The app may render either. Subscript bases (log₂, log₁₀) and 'log_b' in general statements need a font check.",
+      "Calculator use and natural logs (ln) are not taught; exam work here is exact or uses given values.",
+      "Three of the four misconceptions are author candidates (divide by base, power law as multiplier, base and index swapped) and need human review. misc.log_addition_distribution is the CDG's accepted one.",
+      "step_error_spotting has no options, so hypotheses for picking a wrong line in slot C are kept in plan.md only.",
+      "q_r3 is a typed numeric_answer, so its likely slips (0.3010 from giving log 2, 1.3010 from adding log 10, 0.1505 from halving) have no possible_interpretations in the lesson; they are named in plan.md.",
+      "Some given-value questions (q_f2, q_r1, q_r3) put the given values only in the stem; number_in_text checks they are shown. Answers have no unit; the app must show plain decimals.",
+      "dependency_application retention items are not added: they need the downstream lesson kc.logarithm_applications.",
+      "Exam frequency: JAMB 2 primary of 176 items; WAEC 0 counted. Priority medium (score 13.5)."
+    ]
+  }
+}
