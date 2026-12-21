@@ -1,0 +1,4328 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "lesson_id": "lesson.periodic_table_periodicity",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "subject": "chemistry",
+  "title": "The periodic table: groups, periods and trends",
+  "kc": "kc.periodic_table_periodicity",
+  "prerequisite_kcs": [
+    "kc.atomic_structure_orbitals"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM Chemistry CDG v0.1 node kc.periodic_table_periodicity (JAMB 4, WAEC A4), built from third-party syllabus copies"
+    ],
+    "note": "Third-party syllabus copies only; the official JAMB and WAEC documents have not been checked. The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Use the electron configuration of a main-group element (Z up to 20) to find its period, group and family, and work backwards from period and group to the atomic number.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Predict how atomic radius, ionic radius, first ionization energy, electronegativity, electron affinity and metallic character change across a period and down a group, using nuclear charge, shells and shielding.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Find and correct the fault in an explanation of a periodic trend, and apply the same reasoning to unfamiliar atoms and ions.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene; the prediction is on sc_radius and is always shown.",
+      "skip_when": "Not applicable: no hook scene."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Finding an element's place",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_locate",
+          "sc_families"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Pull, size and ionization energy",
+        "scene_ids": [
+          "sc_pull",
+          "sc_radius",
+          "sc_ionic",
+          "sc_ie"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Attraction, metals and a worked example",
+        "scene_ids": [
+          "sc_attract",
+          "sc_metallic",
+          "sc_deanchor",
+          "sc_worked"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.atomic_structure_orbitals",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Warm-up: two quick questions about electrons in shells.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions about electrons in shells. They show me where to begin."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Electrons in shells"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A calendar repeats every seven days. The periodic table also has a repeating pattern.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of a calendar page. The days run in order along each row. After seven days a new row starts, and every Sunday falls in the same column."
+        },
+        {
+          "id": "s2",
+          "speak": "The periodic table is similar. Elements are placed in order of atomic number. The rows are called periods and the columns are called groups."
+        },
+        {
+          "id": "s3",
+          "speak": "Elements in one column have similar properties, because the properties repeat at intervals. This repeating pattern is called periodicity."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Calendar and periodic table",
+          "lines": [
+            "Date order → order of atomic number",
+            "Week (row) → period",
+            "Weekday (column) → group",
+            "Pattern repeats → periodicity"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "order"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "periods"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "groups"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "repeating"
+        }
+      ]
+    },
+    {
+      "id": "sc_locate",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Period = number of shells with electrons. Group = number of outer-shell electrons (main groups).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The electron configuration tells you where an element belongs. Count the shells that contain electrons. That number is the period."
+        },
+        {
+          "id": "s2",
+          "speak": "Then look at the outermost shell. For the main groups, the number of electrons there is the group number."
+        },
+        {
+          "id": "s3",
+          "speak": "Sodium is two, eight, one. It has three shells and one outer electron, so it is in period three, group one. Sulfur is two, eight, six: period three, group six."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "el",
+              "label": "Element"
+            },
+            {
+              "id": "cfg",
+              "label": "Shells"
+            },
+            {
+              "id": "per",
+              "label": "Period"
+            },
+            {
+              "id": "grp",
+              "label": "Group"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_na",
+              "cells": [
+                "Sodium",
+                "2, 8, 1",
+                "3",
+                "1"
+              ]
+            },
+            {
+              "id": "r_s",
+              "cells": [
+                "Sulfur",
+                "2, 8, 6",
+                "3",
+                "6"
+              ]
+            },
+            {
+              "id": "r_ca",
+              "cells": [
+                "Calcium",
+                "2, 8, 8, 2",
+                "4",
+                "2"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "per",
+          "on_word": "period"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "grp",
+          "on_word": "group"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r_na",
+          "on_word": "Sodium"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r_s",
+          "on_word": "Sulfur"
+        }
+      ]
+    },
+    {
+      "id": "sc_families",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Same group, same number of outer electrons, similar chemistry. Some groups have family names.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Elements in the same group have the same number of outer electrons. Outer electrons take part in reactions, so these elements react in similar ways."
+        },
+        {
+          "id": "s2",
+          "speak": "Some groups have family names. Group one is the alkali metals. Group two is the alkaline earth metals. Group seven is the halogens."
+        },
+        {
+          "id": "s3",
+          "speak": "Group zero is the noble gases. Their outer shells are stable, with eight electrons, or two in helium, so they are very unreactive. Transition metals sit in the block between groups two and three."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "grp",
+              "label": "Group"
+            },
+            {
+              "id": "fam",
+              "label": "Family"
+            },
+            {
+              "id": "ex",
+              "label": "Examples"
+            }
+          ],
+          "rows": [
+            {
+              "id": "g1",
+              "cells": [
+                "1",
+                "Alkali metals",
+                "Li, Na, K"
+              ]
+            },
+            {
+              "id": "g2",
+              "cells": [
+                "2",
+                "Alkaline earth metals",
+                "Be, Mg, Ca"
+              ]
+            },
+            {
+              "id": "tm",
+              "cells": [
+                "between 2 and 3",
+                "Transition metals",
+                "Mn, Fe, Cu"
+              ]
+            },
+            {
+              "id": "g7",
+              "cells": [
+                "7",
+                "Halogens",
+                "F, Cl, Br, I"
+              ]
+            },
+            {
+              "id": "g0",
+              "cells": [
+                "0 (or 8)",
+                "Noble gases",
+                "He, Ne, Ar"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "g1",
+          "on_word": "alkali"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "g2",
+          "on_word": "earth"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "g7",
+          "on_word": "halogens"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "g0",
+          "on_word": "noble"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "tm",
+          "on_word": "Transition"
+        }
+      ]
+    },
+    {
+      "id": "sc_pull",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Pull on outer electrons: stronger with more protons, weaker with more inner shells.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One idea explains the trends in the table: how strongly the nucleus pulls on the outer electrons."
+        },
+        {
+          "id": "s2",
+          "speak": "Across a period, each element has one more proton, but the number of shells stays the same. The pull on the outer electrons gets stronger."
+        },
+        {
+          "id": "s3",
+          "speak": "Down a group, each element has an extra shell. The outer electrons are farther away, and the inner shells screen them from the nucleus. This is called shielding. The pull gets weaker, even though there are more protons."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "dir",
+              "label": "Direction"
+            },
+            {
+              "id": "prot",
+              "label": "Protons"
+            },
+            {
+              "id": "shell",
+              "label": "Shells"
+            },
+            {
+              "id": "pull",
+              "label": "Pull on outer electrons"
+            }
+          ],
+          "rows": [
+            {
+              "id": "across",
+              "cells": [
+                "Across a period →",
+                "more",
+                "same number",
+                "stronger"
+              ]
+            },
+            {
+              "id": "down",
+              "cells": [
+                "Down a group ↓",
+                "more",
+                "more, so more shielding",
+                "weaker"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "pull",
+          "on_word": "pulls"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "across",
+          "on_word": "Across"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "down",
+          "on_word": "Down"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "shell",
+          "on_word": "shielding"
+        }
+      ]
+    },
+    {
+      "id": "sc_radius",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Atomic radius decreases across a period and increases down a group.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Atomic radius is a measure of the size of an atom. From sodium to chlorine, does the atom get bigger or smaller?"
+        },
+        {
+          "id": "s2",
+          "speak": "It gets smaller. The added electrons go into the same outer shell, while the nucleus gains protons and pulls that shell inward."
+        },
+        {
+          "id": "s3",
+          "speak": "Down group one, from lithium to sodium to potassium, each atom has one more shell. So the atoms get bigger."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "Atomic number (Na to Cl)",
+            "unit": "",
+            "min": 10,
+            "max": 18
+          },
+          "y_axis": {
+            "label": "Atomic radius",
+            "unit": "nm",
+            "min": 0.08,
+            "max": 0.18
+          },
+          "series": [
+            {
+              "id": "period3",
+              "points": [
+                [
+                  11,
+                  0.166
+                ],
+                [
+                  12,
+                  0.141
+                ],
+                [
+                  13,
+                  0.121
+                ],
+                [
+                  14,
+                  0.111
+                ],
+                [
+                  15,
+                  0.107
+                ],
+                [
+                  16,
+                  0.105
+                ],
+                [
+                  17,
+                  0.102
+                ]
+              ]
+            }
+          ],
+          "markers": [
+            {
+              "id": "m_na",
+              "x": 11,
+              "y": 0.166,
+              "label": "Na"
+            },
+            {
+              "id": "m_cl",
+              "x": 17,
+              "y": 0.102,
+              "label": "Cl"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "m_na",
+          "on_word": "sodium"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "trace",
+          "target": "period3",
+          "on_word": "smaller"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "m_cl",
+          "on_word": "inward"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "From sodium to chlorine, do the atoms get bigger or smaller?",
+          "speak": "From sodium to chlorine, do the atoms get bigger or smaller?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_ionic",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "A positive ion is smaller than its atom. A negative ion is larger than its atom.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Ions are not the same size as their atoms. A sodium atom is two, eight, one. When it loses its outer electron, the third shell is empty, so the sodium ion is smaller."
+        },
+        {
+          "id": "s2",
+          "speak": "A chlorine atom gains one electron to form a chloride ion. The number of protons stays the same, but more electrons repel one another, so the ion is larger."
+        },
+        {
+          "id": "s3",
+          "speak": "Down a group, ions with the same charge get larger, because each has one more shell."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Na: 2, 8, 1 → Na⁺: 2, 8 (smaller)",
+          "right": "Cl: 2, 8, 7 → Cl⁻: 2, 8, 8 (larger)",
+          "operation": "atom → ion",
+          "reveal": "Positive ion smaller, negative ion larger"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "loses"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "gains"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "charge"
+        }
+      ]
+    },
+    {
+      "id": "sc_ie",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "First ionization energy generally increases across a period and decreases down a group.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "First ionization energy is the energy needed to remove one electron from each atom in one mole of gaseous atoms."
+        },
+        {
+          "id": "s2",
+          "speak": "Across a period the pull on the outer electrons gets stronger, so more energy is needed. The graph rises from sodium to argon, with two small dips."
+        },
+        {
+          "id": "s3",
+          "speak": "Down a group the outer electron is farther away and better shielded, so less energy is needed. Potassium loses its outer electron more readily than sodium does."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "Atomic number (Na to Ar)",
+            "unit": "",
+            "min": 10,
+            "max": 19
+          },
+          "y_axis": {
+            "label": "First ionization energy",
+            "unit": "kJ/mol",
+            "min": 300,
+            "max": 1600
+          },
+          "series": [
+            {
+              "id": "period3",
+              "points": [
+                [
+                  11,
+                  496
+                ],
+                [
+                  12,
+                  738
+                ],
+                [
+                  13,
+                  578
+                ],
+                [
+                  14,
+                  787
+                ],
+                [
+                  15,
+                  1012
+                ],
+                [
+                  16,
+                  1000
+                ],
+                [
+                  17,
+                  1251
+                ],
+                [
+                  18,
+                  1521
+                ]
+              ]
+            }
+          ],
+          "markers": [
+            {
+              "id": "m_na",
+              "x": 11,
+              "y": 496,
+              "label": "Na"
+            },
+            {
+              "id": "m_ar",
+              "x": 18,
+              "y": 1521,
+              "label": "Ar"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "trace",
+          "target": "period3",
+          "on_word": "rises"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "m_ar",
+          "on_word": "argon"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "m_na",
+          "on_word": "sodium"
+        }
+      ]
+    },
+    {
+      "id": "sc_attract",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Electronegativity and electron affinity generally increase across a period and decrease down a group.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The same pull also acts on electrons from outside the atom. Two terms describe this attraction."
+        },
+        {
+          "id": "s2",
+          "speak": "Electronegativity is the power of an atom to attract the shared electrons in a covalent bond. Electron affinity is the energy change when a gaseous atom gains one electron."
+        },
+        {
+          "id": "s3",
+          "speak": "Small atoms with a strong pull attract electrons best. So both generally increase across a period and decrease down a group. Fluorine is the most electronegative element. The noble gases are left out of this pattern."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "term",
+              "label": "Term"
+            },
+            {
+              "id": "what",
+              "label": "Attraction for"
+            },
+            {
+              "id": "across",
+              "label": "Across →"
+            },
+            {
+              "id": "down",
+              "label": "Down ↓"
+            }
+          ],
+          "rows": [
+            {
+              "id": "en",
+              "cells": [
+                "Electronegativity",
+                "shared electrons in a bond",
+                "increases",
+                "decreases"
+              ]
+            },
+            {
+              "id": "ea",
+              "cells": [
+                "Electron affinity",
+                "one electron added to a gaseous atom",
+                "generally increases",
+                "generally decreases"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "en",
+          "on_word": "Electronegativity"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "ea",
+          "on_word": "affinity"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "across",
+          "on_word": "across"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "down",
+          "on_word": "down"
+        }
+      ]
+    },
+    {
+      "id": "sc_metallic",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Metallic character decreases across a period and increases down a group.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Metals react by losing electrons. An element is more metallic when its atoms lose outer electrons more readily."
+        },
+        {
+          "id": "s2",
+          "speak": "Across period three, the pull gets stronger, so electrons are harder to lose. Sodium, magnesium and aluminium are metals, silicon is a metalloid, and phosphorus, sulfur, chlorine and argon are non metals."
+        },
+        {
+          "id": "s3",
+          "speak": "Down a group the pull gets weaker, so metallic character increases. Potassium is more metallic than sodium."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "kind",
+              "label": "Type"
+            },
+            {
+              "id": "els",
+              "label": "Period 3 elements"
+            }
+          ],
+          "rows": [
+            {
+              "id": "metal",
+              "cells": [
+                "Metals",
+                "Na, Mg, Al"
+              ]
+            },
+            {
+              "id": "mid",
+              "cells": [
+                "Metalloid",
+                "Si"
+              ]
+            },
+            {
+              "id": "non",
+              "cells": [
+                "Non-metals",
+                "P, S, Cl, Ar"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "metal",
+          "on_word": "Sodium"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "mid",
+          "on_word": "silicon"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "non",
+          "on_word": "phosphorus"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Where the calendar picture stops working.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The calendar helped, but it has limits. Every week has seven days, but periods have different lengths. The first period has two elements, the next two have eight, and the fourth has eighteen."
+        },
+        {
+          "id": "s2",
+          "speak": "All Sundays are alike, but elements in a group are only similar. Their properties change step by step down the group."
+        },
+        {
+          "id": "s3",
+          "speak": "Also, the trends are general patterns with small exceptions. For example, aluminium has a lower first ionization energy than magnesium. This lesson does not cover the reasons."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Calendar versus periodic table",
+          "lines": [
+            "Weeks: always 7. Periods: 2, 8, 8, 18 elements ...",
+            "Same group: similar, not identical",
+            "Trends have small exceptions (Mg to Al, P to S)"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "lengths"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "similar"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "exceptions"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Worked example: compare magnesium (Z = 12) and chlorine (Z = 17).",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Magnesium was in the warm-up. Compare it with chlorine. Which atom is larger, and which has the higher first ionization energy?"
+        },
+        {
+          "id": "s2",
+          "speak": "Step one, find their places. Magnesium is two, eight, two: period three, group two. Chlorine is two, eight, seven: period three, group seven."
+        },
+        {
+          "id": "s3",
+          "speak": "Step two, compare the pull. Both have three shells, so shielding is about the same. Chlorine has seventeen protons and magnesium has twelve, so chlorine pulls harder."
+        },
+        {
+          "id": "s4",
+          "speak": "Step three, conclude. Magnesium is larger, and chlorine has the higher first ionization energy."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "Mg (Z = 12) and Cl (Z = 17)"
+            },
+            {
+              "id": "w1",
+              "display": "Mg: 2, 8, 2 → Period 3, Group 2"
+            },
+            {
+              "id": "w2",
+              "display": "Cl: 2, 8, 7 → Period 3, Group 7"
+            },
+            {
+              "id": "w3",
+              "display": "Same shells; Cl has 17 protons, Mg has 12",
+              "note": "Cl pulls harder"
+            },
+            {
+              "id": "w4",
+              "display": "Radius: Mg > Cl. First ionization energy: Cl > Mg"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "Compare"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "Magnesium"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Chlorine"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "shielding"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "conclude"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Your turn: the first steps are done. Finish the last step.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. In each question, the first steps are already done for you."
+        },
+        {
+          "id": "s2",
+          "speak": "Use the shells to find the place, then use the pull on the outer electrons to compare."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "S (Z = 16): 2, 8, ? → Group ?"
+            },
+            {
+              "id": "f2",
+              "display": "Li: 2, 1 and K: 2, 8, 8, 1 → both Group 1",
+              "note": "which is larger?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "compare"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Remember: shells give the period, outer electrons give the group, and pull explains the trends.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: the number of shells gives the period. Two: the number of outer electrons gives the main group."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: across a period the pull gets stronger, so atoms get smaller, and ionization energy and electronegativity increase. Four: down a group there is more shielding, so these trends reverse."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring these back later, so they stay with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Shells → period",
+            "Outer electrons → group",
+            "Across →: smaller atoms, higher ionization energy and electronegativity",
+            "Down ↓: larger atoms, lower ionization energy and electronegativity"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "period"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "group"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "across"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "down"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A magnesium atom has 12 electrons. The first shell holds 2 and the second holds 8. How many electrons are in the third shell?",
+        "speak": "A magnesium atom has twelve electrons. The first shell holds two and the second holds eight. How many electrons are in the third shell?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the outer-shell electrons by filling the inner shells first."
+      },
+      "hints": [
+        {
+          "display": "All the electrons must be placed in shells.",
+          "speak": "All the electrons must be placed in shells."
+        },
+        {
+          "display": "Add the electrons in the first two shells.",
+          "speak": "Add the electrons in the first two shells."
+        },
+        {
+          "display": "Take 10 away from 12.",
+          "speak": "Take ten away from twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Take the electrons in both inner shells away from the total.",
+          "speak": "Not quite. Take the electrons in both inner shells away from the total."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The first two shells hold 2 + 8 = 10 electrons.",
+          "speak": "The first two shells hold two plus eight, which is ten electrons."
+        },
+        {
+          "display": "12 − 10 = 2, so magnesium is 2, 8, 2.",
+          "speak": "Twelve minus ten is two, so magnesium is two, eight, two."
+        }
+      ],
+      "calculation": {
+        "expression": "z - a - b",
+        "quantities": {
+          "z": {
+            "value": "12",
+            "unit": ""
+          },
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: takes away the second shell only."
+          ],
+          "value": "4",
+          "unit": "",
+          "error_expression": "z - b"
+        },
+        {
+          "id": "b",
+          "display": "2",
+          "speak": "two",
+          "correct": true,
+          "value": "2",
+          "unit": ""
+        },
+        {
+          "id": "c",
+          "display": "10",
+          "speak": "ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: takes away the first shell only."
+          ],
+          "value": "10",
+          "unit": "",
+          "error_expression": "z - a"
+        },
+        {
+          "id": "d",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumes the third shell always holds eight."
+          ],
+          "value": "8",
+          "unit": "",
+          "error_expression": "b"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which is the shell configuration of potassium (Z = 19)?",
+        "speak": "Which is the shell configuration of potassium, atomic number nineteen?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a shell configuration that uses the fourth shell after 2, 8, 8."
+      },
+      "hints": [
+        {
+          "display": "The first shell holds two and the second holds eight.",
+          "speak": "The first shell holds two and the second holds eight."
+        },
+        {
+          "display": "Which subshell fills after 3p?",
+          "speak": "Which subshell fills after three p?"
+        },
+        {
+          "display": "4s fills before 3d.",
+          "speak": "Four s fills before three d."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Remember that 4s fills before 3d.",
+          "speak": "Not quite. Remember that four s fills before three d."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 + 8 + 8 = 18 electrons fill 1s to 3p.",
+          "speak": "Two plus eight plus eight is eighteen electrons, which fill one s to three p."
+        },
+        {
+          "display": "One electron is left, and it goes into 4s: 2, 8, 8, 1.",
+          "speak": "One electron is left, and it goes into four s: two, eight, eight, one."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2, 8, 9",
+          "speak": "two, eight, nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps filling the third shell after eight electrons."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2, 8, 8, 1",
+          "speak": "two, eight, eight, one",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "2, 9, 8",
+          "speak": "two, nine, eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not use the limit of eight for the second shell."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "8, 8, 2, 1",
+          "speak": "eight, eight, two, one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes the shells in the wrong order."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "4s fills before 3d, so the nineteenth electron starts the fourth shell: 2, 8, 8, 1.",
+        "speak": "Four s fills before three d, so the nineteenth electron starts the fourth shell: two, eight, eight, one."
+      }
+    },
+    {
+      "id": "q_f1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Sulfur has 16 electrons: 2 in the first shell and 8 in the second. The rest are in the outer shell. What is its group number?",
+        "speak": "Sulfur has sixteen electrons: two in the first shell and eight in the second. The rest are in the outer shell. What is its group number?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finds outer-shell electrons and reads them as the group number."
+      },
+      "hints": [
+        {
+          "display": "For the main groups, the group number equals the number of outer electrons.",
+          "speak": "For the main groups, the group number equals the number of outer electrons."
+        },
+        {
+          "display": "Find how many electrons are left for the third shell.",
+          "speak": "Find how many electrons are left for the third shell."
+        },
+        {
+          "display": "Work out 16 − 2 − 8.",
+          "speak": "Work out sixteen minus two minus eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the electrons in the outer shell.",
+          "speak": "Not quite. Count the electrons in the outer shell."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "16 − 2 − 8 = 6 outer electrons.",
+          "speak": "Sixteen minus two minus eight is six outer electrons."
+        },
+        {
+          "display": "So sulfur is in Group 6.",
+          "speak": "So sulfur is in group six."
+        }
+      ],
+      "calculation": {
+        "expression": "z - a - b",
+        "quantities": {
+          "z": {
+            "value": "16",
+            "unit": ""
+          },
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 3,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "Lithium is 2, 1 and potassium is 2, 8, 8, 1. Both are in Group 1. Which atom is larger, and why?",
+        "speak": "Lithium is two, one, and potassium is two, eight, eight, one. Both are in group one. Which atom is larger, and why?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "conceptual",
+        "expected_evidence": "Links more shells and more shielding to a larger radius down a group."
+      },
+      "hints": [
+        {
+          "display": "Count the shells in each atom.",
+          "speak": "Count the shells in each atom."
+        },
+        {
+          "display": "An outer shell with a higher number is farther from the nucleus.",
+          "speak": "An outer shell with a higher number is farther from the nucleus."
+        },
+        {
+          "display": "Potassium has four shells. Lithium has two.",
+          "speak": "Potassium has four shells. Lithium has two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare the number of shells.",
+          "speak": "Not quite. Compare the number of shells."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Potassium has four shells and lithium has two.",
+          "speak": "Potassium has four shells and lithium has two."
+        },
+        {
+          "display": "The outer electron of potassium is farther out and more shielded, so potassium is the larger atom.",
+          "speak": "The outer electron of potassium is farther out and more shielded, so potassium is the larger atom."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Potassium, because it has more shells",
+          "speak": "Potassium, because it has more shells",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Lithium, because it has fewer protons to pull its electrons in",
+          "speak": "Lithium, because it has fewer protons to pull its electrons in",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compares protons only and leaves out the number of shells."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Lithium, because atoms get smaller down a group",
+          "speak": "Lithium, because atoms get smaller down a group",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: applies the trend across a period to a group."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "They are the same size, because both have one outer electron",
+          "speak": "They are the same size, because both have one outer electron",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the number of outer electrons sets the size of an atom."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Potassium has four shells and lithium has two. Each extra shell is farther from the nucleus.",
+        "speak": "Potassium has four shells and lithium has two. Each extra shell is farther from the nucleus."
+      }
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "An element has the electron configuration 2, 8, 5. Where is it in the periodic table?",
+        "speak": "An element has the electron configuration two, eight, five. Where is it in the periodic table?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads period from the number of shells and group from the outer electrons."
+      },
+      "hints": [
+        {
+          "display": "Two numbers matter: how many shells there are, and how many electrons are in the last one.",
+          "speak": "Two numbers matter: how many shells there are, and how many electrons are in the last one."
+        },
+        {
+          "display": "Shells give the period. Outer electrons give the group.",
+          "speak": "Shells give the period. Outer electrons give the group."
+        },
+        {
+          "display": "There are three shells.",
+          "speak": "There are three shells."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the shells first, then look at the last shell only.",
+          "speak": "Not quite. Count the shells first, then look at the last shell only."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2, 8, 5 shows three shells, so the period is 3.",
+          "speak": "Two, eight, five shows three shells, so the period is three."
+        },
+        {
+          "display": "The last shell has 5 electrons, so the group is 5.",
+          "speak": "The last shell has five electrons, so the group is five."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Period 5, Group 3",
+          "speak": "period five, group three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swaps the meanings of period and group."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Period 3, Group 5",
+          "speak": "period three, group five",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Period 3, Group 8",
+          "speak": "period three, group eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reads the shell before the outermost one for the group."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Period 2, Group 5",
+          "speak": "period two, group five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts only the full inner shells for the period."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "It has three shells and five outer electrons, so it is in Period 3, Group 5. This is phosphorus.",
+        "speak": "It has three shells and five outer electrons, so it is in period three, group five. This is phosphorus."
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "An element has the electron configuration 2, 8, 8, 2. Where is it in the periodic table?",
+        "speak": "An element has the electron configuration two, eight, eight, two. Where is it in the periodic table?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads period from the number of shells and group from the outer electrons."
+      },
+      "hints": [
+        {
+          "display": "Two numbers matter: how many shells there are, and how many electrons are in the last one.",
+          "speak": "Two numbers matter: how many shells there are, and how many electrons are in the last one."
+        },
+        {
+          "display": "Shells give the period. Outer electrons give the group.",
+          "speak": "Shells give the period. Outer electrons give the group."
+        },
+        {
+          "display": "There are four shells.",
+          "speak": "There are four shells."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the shells first, then look at the last shell only.",
+          "speak": "Not quite. Count the shells first, then look at the last shell only."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2, 8, 8, 2 shows four shells, so the period is 4.",
+          "speak": "Two, eight, eight, two shows four shells, so the period is four."
+        },
+        {
+          "display": "The last shell has 2 electrons, so the group is 2.",
+          "speak": "The last shell has two electrons, so the group is two."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Period 4, Group 8",
+          "speak": "period four, group eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reads the shell before the outermost one for the group."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Period 3, Group 2",
+          "speak": "period three, group two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts only the full inner shells for the period."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Period 4, Group 2",
+          "speak": "period four, group two",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Period 2, Group 4",
+          "speak": "period two, group four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swaps the meanings of period and group."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "It has four shells and two outer electrons, so it is in Period 4, Group 2. This is calcium.",
+        "speak": "It has four shells and two outer electrons, so it is in period four, group two. This is calcium."
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "An element has the electron configuration 2, 8, 7. Where is it in the periodic table?",
+        "speak": "An element has the electron configuration two, eight, seven. Where is it in the periodic table?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads period from the number of shells and group from the outer electrons."
+      },
+      "hints": [
+        {
+          "display": "Two numbers matter: how many shells there are, and how many electrons are in the last one.",
+          "speak": "Two numbers matter: how many shells there are, and how many electrons are in the last one."
+        },
+        {
+          "display": "Shells give the period. Outer electrons give the group.",
+          "speak": "Shells give the period. Outer electrons give the group."
+        },
+        {
+          "display": "There are three shells.",
+          "speak": "There are three shells."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the shells first, then look at the last shell only.",
+          "speak": "Not quite. Count the shells first, then look at the last shell only."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2, 8, 7 shows three shells, so the period is 3.",
+          "speak": "Two, eight, seven shows three shells, so the period is three."
+        },
+        {
+          "display": "The last shell has 7 electrons, so the group is 7.",
+          "speak": "The last shell has seven electrons, so the group is seven."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Period 3, Group 7",
+          "speak": "period three, group seven",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Period 3, Group 8",
+          "speak": "period three, group eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reads the shell before the outermost one for the group."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Period 7, Group 3",
+          "speak": "period seven, group three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swaps the meanings of period and group."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Period 2, Group 7",
+          "speak": "period two, group seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts only the full inner shells for the period."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "It has three shells and seven outer electrons, so it is in Period 3, Group 7. This is chlorine.",
+        "speak": "It has three shells and seven outer electrons, so it is in period three, group seven. This is chlorine."
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "An element has the electron configuration 2, 8, 4. Where is it in the periodic table?",
+        "speak": "An element has the electron configuration two, eight, four. Where is it in the periodic table?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads period from the number of shells and group from the outer electrons."
+      },
+      "hints": [
+        {
+          "display": "Two numbers matter: how many shells there are, and how many electrons are in the last one.",
+          "speak": "Two numbers matter: how many shells there are, and how many electrons are in the last one."
+        },
+        {
+          "display": "Shells give the period. Outer electrons give the group.",
+          "speak": "Shells give the period. Outer electrons give the group."
+        },
+        {
+          "display": "There are three shells.",
+          "speak": "There are three shells."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the shells first, then look at the last shell only.",
+          "speak": "Not quite. Count the shells first, then look at the last shell only."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2, 8, 4 shows three shells, so the period is 3.",
+          "speak": "Two, eight, four shows three shells, so the period is three."
+        },
+        {
+          "display": "The last shell has 4 electrons, so the group is 4.",
+          "speak": "The last shell has four electrons, so the group is four."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Period 2, Group 4",
+          "speak": "period two, group four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts only the full inner shells for the period."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Period 4, Group 3",
+          "speak": "period four, group three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swaps the meanings of period and group."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Period 3, Group 8",
+          "speak": "period three, group eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reads the shell before the outermost one for the group."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Period 3, Group 4",
+          "speak": "period three, group four",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "It has three shells and four outer electrons, so it is in Period 3, Group 4. This is silicon.",
+        "speak": "It has three shells and four outer electrons, so it is in period three, group four. This is silicon."
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "order_steps",
+      "stem": {
+        "display": "Put these atoms in order of increasing atomic radius. Start with the lowest value.",
+        "speak": "Put these atoms in order of increasing atomic radius. Start with the lowest value."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Combines the across-period and down-group trends to order four atoms."
+      },
+      "hints": [
+        {
+          "display": "Find the period and the group of each atom first.",
+          "speak": "Find the period and the group of each atom first."
+        },
+        {
+          "display": "Atoms get smaller across a period and larger down a group.",
+          "speak": "Atoms get smaller across a period and larger down a group."
+        },
+        {
+          "display": "Potassium has four shells. The other three atoms have three.",
+          "speak": "Potassium has four shells. The other three atoms have three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons.",
+          "speak": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Chlorine, aluminium and sodium are in Period 3. Size decreases across, so chlorine is smallest, then aluminium, then sodium.",
+          "speak": "Chlorine, aluminium and sodium are in period three. Size decreases across, so chlorine is smallest, then aluminium, then sodium."
+        },
+        {
+          "display": "Potassium is below sodium and has one more shell, so it is the largest.",
+          "speak": "Potassium is below sodium and has one more shell, so it is the largest."
+        }
+      ],
+      "items": [
+        {
+          "id": "na",
+          "display": "Sodium (2, 8, 1)",
+          "speak": "Sodium, two, eight, one"
+        },
+        {
+          "id": "cl",
+          "display": "Chlorine (2, 8, 7)",
+          "speak": "Chlorine, two, eight, seven"
+        },
+        {
+          "id": "k",
+          "display": "Potassium (2, 8, 8, 1)",
+          "speak": "Potassium, two, eight, eight, one"
+        },
+        {
+          "id": "al",
+          "display": "Aluminium (2, 8, 3)",
+          "speak": "Aluminium, two, eight, three"
+        }
+      ],
+      "correct_order": [
+        "cl",
+        "al",
+        "na",
+        "k"
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "order_steps",
+      "stem": {
+        "display": "Put these atoms in order of increasing first ionization energy. Start with the lowest value.",
+        "speak": "Put these atoms in order of increasing first ionization energy. Start with the lowest value."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Combines the across-period and down-group trends to order four atoms."
+      },
+      "hints": [
+        {
+          "display": "Find the period and the group of each atom first.",
+          "speak": "Find the period and the group of each atom first."
+        },
+        {
+          "display": "Ionization energy rises when the pull on the outer electrons is stronger.",
+          "speak": "Ionization energy rises when the pull on the outer electrons is stronger."
+        },
+        {
+          "display": "Potassium has the outer electron that is farthest away.",
+          "speak": "Potassium has the outer electron that is farthest away."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons.",
+          "speak": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Potassium is below sodium. Its outer electron is farther away and more shielded, so it has the lowest value.",
+          "speak": "Potassium is below sodium. Its outer electron is farther away and more shielded, so it has the lowest value."
+        },
+        {
+          "display": "Sodium, silicon and chlorine are in Period 3, and the value rises across: sodium, silicon, chlorine.",
+          "speak": "Sodium, silicon and chlorine are in period three, and the value rises across: sodium, silicon, chlorine."
+        }
+      ],
+      "items": [
+        {
+          "id": "si",
+          "display": "Silicon (2, 8, 4)",
+          "speak": "Silicon, two, eight, four"
+        },
+        {
+          "id": "k",
+          "display": "Potassium (2, 8, 8, 1)",
+          "speak": "Potassium, two, eight, eight, one"
+        },
+        {
+          "id": "cl",
+          "display": "Chlorine (2, 8, 7)",
+          "speak": "Chlorine, two, eight, seven"
+        },
+        {
+          "id": "na",
+          "display": "Sodium (2, 8, 1)",
+          "speak": "Sodium, two, eight, one"
+        }
+      ],
+      "correct_order": [
+        "k",
+        "na",
+        "si",
+        "cl"
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "order_steps",
+      "stem": {
+        "display": "Put these atoms in order of increasing electronegativity. Start with the lowest value.",
+        "speak": "Put these atoms in order of increasing electronegativity. Start with the lowest value."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Combines the across-period and down-group trends to order four atoms."
+      },
+      "hints": [
+        {
+          "display": "Find the period and the group of each atom first.",
+          "speak": "Find the period and the group of each atom first."
+        },
+        {
+          "display": "Electronegativity increases across a period and decreases down a group.",
+          "speak": "Electronegativity increases across a period and decreases down a group."
+        },
+        {
+          "display": "Fluorine has only two shells and seven outer electrons.",
+          "speak": "Fluorine has only two shells and seven outer electrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons.",
+          "speak": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Potassium is lowest: it is in Group 1 and has the most shells.",
+          "speak": "Potassium is lowest: it is in group one and has the most shells."
+        },
+        {
+          "display": "Magnesium and sulfur are in Period 3, and sulfur is farther right. Fluorine is higher up and farther right still, so it is the highest.",
+          "speak": "Magnesium and sulfur are in period three, and sulfur is farther right. Fluorine is higher up and farther right still, so it is the highest."
+        }
+      ],
+      "items": [
+        {
+          "id": "s",
+          "display": "Sulfur (2, 8, 6)",
+          "speak": "Sulfur, two, eight, six"
+        },
+        {
+          "id": "f",
+          "display": "Fluorine (2, 7)",
+          "speak": "Fluorine, two, seven"
+        },
+        {
+          "id": "k",
+          "display": "Potassium (2, 8, 8, 1)",
+          "speak": "Potassium, two, eight, eight, one"
+        },
+        {
+          "id": "mg",
+          "display": "Magnesium (2, 8, 2)",
+          "speak": "Magnesium, two, eight, two"
+        }
+      ],
+      "correct_order": [
+        "k",
+        "mg",
+        "s",
+        "f"
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "order_steps",
+      "stem": {
+        "display": "Put these atoms in order of increasing atomic radius. Start with the lowest value.",
+        "speak": "Put these atoms in order of increasing atomic radius. Start with the lowest value."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Combines the across-period and down-group trends to order four atoms."
+      },
+      "hints": [
+        {
+          "display": "Find the period and the group of each atom first.",
+          "speak": "Find the period and the group of each atom first."
+        },
+        {
+          "display": "Atoms get smaller across a period and larger down a group.",
+          "speak": "Atoms get smaller across a period and larger down a group."
+        },
+        {
+          "display": "Sodium has three shells. The other three atoms have two.",
+          "speak": "Sodium has three shells. The other three atoms have two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons.",
+          "speak": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Fluorine, carbon and lithium are in Period 2. Size decreases across, so fluorine is smallest, then carbon, then lithium.",
+          "speak": "Fluorine, carbon and lithium are in period two. Size decreases across, so fluorine is smallest, then carbon, then lithium."
+        },
+        {
+          "display": "Sodium is below lithium and has one more shell, so it is the largest.",
+          "speak": "Sodium is below lithium and has one more shell, so it is the largest."
+        }
+      ],
+      "items": [
+        {
+          "id": "c",
+          "display": "Carbon (2, 4)",
+          "speak": "Carbon, two, four"
+        },
+        {
+          "id": "na",
+          "display": "Sodium (2, 8, 1)",
+          "speak": "Sodium, two, eight, one"
+        },
+        {
+          "id": "f",
+          "display": "Fluorine (2, 7)",
+          "speak": "Fluorine, two, seven"
+        },
+        {
+          "id": "li",
+          "display": "Lithium (2, 1)",
+          "speak": "Lithium, two, one"
+        }
+      ],
+      "correct_order": [
+        "f",
+        "c",
+        "li",
+        "na"
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A neutral atom belongs to an element in Period 3, Group 5. What is its atomic number?",
+        "speak": "A neutral atom belongs to an element in period three, group five. What is its atomic number?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards from period and group to the configuration and atomic number."
+      },
+      "hints": [
+        {
+          "display": "Write the shell configuration first.",
+          "speak": "Write the shell configuration first."
+        },
+        {
+          "display": "There are three shells, and the last one holds five electrons.",
+          "speak": "There are three shells, and the last one holds five electrons."
+        },
+        {
+          "display": "The inner shells hold 2, 8.",
+          "speak": "The inner shells hold two, eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the inner shells, then add the outer electrons.",
+          "speak": "Not quite. Fill the inner shells, then add the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Period 3 means three shells, and Group 5 means five outer electrons: 2, 8, 5.",
+          "speak": "Period three means three shells, and group five means five outer electrons: two, eight, five."
+        },
+        {
+          "display": "2 + 8 + 5 = 15 electrons, so there are 15 protons. The element is phosphorus.",
+          "speak": "Two plus eight plus five is fifteen electrons, so there are fifteen protons. The element is phosphorus."
+        }
+      ],
+      "calculation": {
+        "expression": "2 + 8 + g",
+        "quantities": {
+          "g": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c2",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A neutral atom belongs to an element in Period 2, Group 4. What is its atomic number?",
+        "speak": "A neutral atom belongs to an element in period two, group four. What is its atomic number?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards from period and group to the configuration and atomic number."
+      },
+      "hints": [
+        {
+          "display": "Write the shell configuration first.",
+          "speak": "Write the shell configuration first."
+        },
+        {
+          "display": "There are two shells, and the last one holds four electrons.",
+          "speak": "There are two shells, and the last one holds four electrons."
+        },
+        {
+          "display": "The inner shell holds 2.",
+          "speak": "The inner shell holds two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the inner shells, then add the outer electrons.",
+          "speak": "Not quite. Fill the inner shells, then add the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Period 2 means two shells, and Group 4 means four outer electrons: 2, 4.",
+          "speak": "Period two means two shells, and group four means four outer electrons: two, four."
+        },
+        {
+          "display": "2 + 4 = 6 electrons, so there are 6 protons. The element is carbon.",
+          "speak": "Two plus four is six electrons, so there are six protons. The element is carbon."
+        }
+      ],
+      "calculation": {
+        "expression": "2 + g",
+        "quantities": {
+          "g": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A neutral atom belongs to an element in Period 4, Group 2. What is its atomic number?",
+        "speak": "A neutral atom belongs to an element in period four, group two. What is its atomic number?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards from period and group to the configuration and atomic number."
+      },
+      "hints": [
+        {
+          "display": "Write the shell configuration first.",
+          "speak": "Write the shell configuration first."
+        },
+        {
+          "display": "There are four shells, and the last one holds two electrons.",
+          "speak": "There are four shells, and the last one holds two electrons."
+        },
+        {
+          "display": "The inner shells hold 2, 8, 8.",
+          "speak": "The inner shells hold two, eight, eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the inner shells, then add the outer electrons.",
+          "speak": "Not quite. Fill the inner shells, then add the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Period 4 means four shells, and Group 2 means two outer electrons: 2, 8, 8, 2.",
+          "speak": "Period four means four shells, and group two means two outer electrons: two, eight, eight, two."
+        },
+        {
+          "display": "2 + 8 + 8 + 2 = 20 electrons, so there are 20 protons. The element is calcium.",
+          "speak": "Two plus eight plus eight plus two is twenty electrons, so there are twenty protons. The element is calcium."
+        }
+      ],
+      "calculation": {
+        "expression": "2 + 8 + 8 + g",
+        "quantities": {
+          "g": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A neutral atom belongs to an element in Period 3, Group 7. What is its atomic number?",
+        "speak": "A neutral atom belongs to an element in period three, group seven. What is its atomic number?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards from period and group to the configuration and atomic number."
+      },
+      "hints": [
+        {
+          "display": "Write the shell configuration first.",
+          "speak": "Write the shell configuration first."
+        },
+        {
+          "display": "There are three shells, and the last one holds seven electrons.",
+          "speak": "There are three shells, and the last one holds seven electrons."
+        },
+        {
+          "display": "The inner shells hold 2, 8.",
+          "speak": "The inner shells hold two, eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the inner shells, then add the outer electrons.",
+          "speak": "Not quite. Fill the inner shells, then add the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Period 3 means three shells, and Group 7 means seven outer electrons: 2, 8, 7.",
+          "speak": "Period three means three shells, and group seven means seven outer electrons: two, eight, seven."
+        },
+        {
+          "display": "2 + 8 + 7 = 17 electrons, so there are 17 protons. The element is chlorine.",
+          "speak": "Two plus eight plus seven is seventeen electrons, so there are seventeen protons. The element is chlorine."
+        }
+      ],
+      "calculation": {
+        "expression": "2 + 8 + g",
+        "quantities": {
+          "g": {
+            "value": "7",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "17",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_d1",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Ngozi says: “Chlorine has more electrons than sodium, so a chlorine atom is larger.” Which statement corrects this?",
+        "speak": "Ngozi says: Chlorine has more electrons than sodium, so a chlorine atom is larger. Which statement corrects this?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the fault in an explanation of a trend and gives the correct cause."
+      },
+      "hints": [
+        {
+          "display": "Write both configurations. How many shells does each have?",
+          "speak": "Write both configurations. How many shells does each have?"
+        },
+        {
+          "display": "Which atom has more protons?",
+          "speak": "Which atom has more protons?"
+        },
+        {
+          "display": "The same number of shells with a stronger pull gives a smaller atom.",
+          "speak": "The same number of shells with a stronger pull gives a smaller atom."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare protons, shells and electrons one at a time.",
+          "speak": "Not quite. Compare protons, shells and electrons one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Sodium is 2, 8, 1 and chlorine is 2, 8, 7. Both have three shells.",
+          "speak": "Sodium is two, eight, one, and chlorine is two, eight, seven. Both have three shells."
+        },
+        {
+          "display": "Chlorine has 17 protons and sodium has 11, so chlorine pulls its electrons closer and is smaller.",
+          "speak": "Chlorine has seventeen protons and sodium has eleven, so chlorine pulls its electrons closer and is smaller."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Chlorine is larger, but because it has more shells than sodium",
+          "speak": "Chlorine is larger, but because it has more shells than sodium",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks each added electron starts a new shell."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The two atoms are the same size, because both have three shells",
+          "speak": "The two atoms are the same size, because both have three shells",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses the shells but leaves out the extra protons."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Chlorine is smaller: its extra protons pull the same number of shells closer",
+          "speak": "Chlorine is smaller: its extra protons pull the same number of shells closer",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Chlorine is smaller, because it has fewer shells than sodium",
+          "speak": "Chlorine is smaller, because it has fewer shells than sodium",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: has the right trend with the wrong cause."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Both atoms have three shells. Chlorine has more protons, so its shells are pulled in more strongly.",
+        "speak": "Both atoms have three shells. Chlorine has more protons, so its shells are pulled in more strongly."
+      }
+    },
+    {
+      "id": "q_d2",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Tunde says: “Potassium has more protons than sodium, so its outer electron is harder to remove.” Which statement corrects this?",
+        "speak": "Tunde says: Potassium has more protons than sodium, so its outer electron is harder to remove. Which statement corrects this?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the fault in an explanation of a trend and gives the correct cause."
+      },
+      "hints": [
+        {
+          "display": "Write both configurations.",
+          "speak": "Write both configurations."
+        },
+        {
+          "display": "In which shell is the outer electron of each atom?",
+          "speak": "In which shell is the outer electron of each atom?"
+        },
+        {
+          "display": "Distance and shielding both weaken the pull.",
+          "speak": "Distance and shielding both weaken the pull."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare protons, shells and electrons one at a time.",
+          "speak": "Not quite. Compare protons, shells and electrons one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Sodium is 2, 8, 1 and potassium is 2, 8, 8, 1.",
+          "speak": "Sodium is two, eight, one, and potassium is two, eight, eight, one."
+        },
+        {
+          "display": "The outer electron of potassium is farther out and more shielded, so less energy is needed to remove it.",
+          "speak": "The outer electron of potassium is farther out and more shielded, so less energy is needed to remove it."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "It is easier to remove: it is in a shell farther out and is more shielded",
+          "speak": "It is easier to remove: it is in a shell farther out and is more shielded",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "It is easier to remove, because potassium has fewer protons than sodium",
+          "speak": "It is easier to remove, because potassium has fewer protons than sodium",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: has the right trend with a false reason about protons."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "It is equally hard to remove, because both have one outer electron",
+          "speak": "It is equally hard to remove, because both have one outer electron",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the group number alone fixes the ionization energy."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "It is harder to remove, but because potassium has more shells",
+          "speak": "It is harder to remove, but because potassium has more shells",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks extra shells hold the outer electron more tightly."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Potassium does have more protons, but its outer electron is one shell farther out and is screened by more inner electrons. That effect is larger.",
+        "speak": "Potassium does have more protons, but its outer electron is one shell farther out and is screened by more inner electrons. That effect is larger."
+      }
+    },
+    {
+      "id": "q_d3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Amina says: “A sodium ion and a sodium atom have the same number of protons, so they are the same size.” Which statement corrects this?",
+        "speak": "Amina says: A sodium ion and a sodium atom have the same number of protons, so they are the same size. Which statement corrects this?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the fault in an explanation of a trend and gives the correct cause."
+      },
+      "hints": [
+        {
+          "display": "What does a sodium atom lose when it forms an ion?",
+          "speak": "What does a sodium atom lose when it forms an ion?"
+        },
+        {
+          "display": "Write the configuration of the atom and of the ion.",
+          "speak": "Write the configuration of the atom and of the ion."
+        },
+        {
+          "display": "Count the shells that still have electrons.",
+          "speak": "Count the shells that still have electrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare protons, shells and electrons one at a time.",
+          "speak": "Not quite. Compare protons, shells and electrons one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The atom is 2, 8, 1. It loses one electron to form Na⁺, which is 2, 8.",
+          "speak": "The atom is two, eight, one. It loses one electron to form the sodium ion, which is two, eight."
+        },
+        {
+          "display": "The ion has two shells instead of three, so it is smaller. The number of protons is unchanged.",
+          "speak": "The ion has two shells instead of three, so it is smaller. The number of protons is unchanged."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The ion is larger, because a positive charge pushes the electrons outward",
+          "speak": "The ion is larger, because a positive charge pushes the electrons outward",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks positive charge repels electrons."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The ion is smaller, because it has lost its only third-shell electron",
+          "speak": "The ion is smaller, because it has lost its only third-shell electron",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "The ion is smaller, because it has lost a proton",
+          "speak": "The ion is smaller, because it has lost a proton",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a positive ion forms by a change in protons."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The ion is larger, because it has gained an electron",
+          "speak": "The ion is larger, because it has gained an electron",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the formation of positive and negative ions."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The sodium atom is 2, 8, 1. The ion is 2, 8, with one shell fewer, so it is smaller.",
+        "speak": "The sodium atom is two, eight, one. The ion is two, eight, with one shell fewer, so it is smaller."
+      }
+    },
+    {
+      "id": "q_d4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Emeka says: “A chloride ion has one more electron than a chlorine atom, so it is pulled in more and is smaller.” Which statement corrects this?",
+        "speak": "Emeka says: A chloride ion has one more electron than a chlorine atom, so it is pulled in more and is smaller. Which statement corrects this?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the fault in an explanation of a trend and gives the correct cause."
+      },
+      "hints": [
+        {
+          "display": "Has the number of protons changed?",
+          "speak": "Has the number of protons changed?"
+        },
+        {
+          "display": "Has the number of shells changed?",
+          "speak": "Has the number of shells changed?"
+        },
+        {
+          "display": "Electrons repel one another. The ion has one more electron.",
+          "speak": "Electrons repel one another. The ion has one more electron."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare protons, shells and electrons one at a time.",
+          "speak": "Not quite. Compare protons, shells and electrons one at a time."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Cl is 2, 8, 7 and Cl⁻ is 2, 8, 8. Both have 17 protons and three shells.",
+          "speak": "Chlorine is two, eight, seven, and the chloride ion is two, eight, eight. Both have seventeen protons and three shells."
+        },
+        {
+          "display": "The extra electron increases the repulsion, so the ion is larger than the atom.",
+          "speak": "The extra electron increases the repulsion, so the ion is larger than the atom."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The ion is smaller, but because it has gained a proton",
+          "speak": "The ion is smaller, but because it has gained a proton",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks ions form by a change in protons."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The ion is larger, because it has one more shell than the atom",
+          "speak": "The ion is larger, because it has one more shell than the atom",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the added electron starts a new shell."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "The ion is the same size, because the protons have not changed",
+          "speak": "The ion is the same size, because the protons have not changed",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses the protons but leaves out the repulsion between electrons."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The ion is larger: the protons are unchanged, but the electrons repel one another more",
+          "speak": "The ion is larger: the protons are unchanged, but the electrons repel one another more",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Both have 17 protons and three shells. The extra electron adds repulsion, so the electron cloud spreads out.",
+        "speak": "Both have seventeen protons and three shells. The extra electron adds repulsion, so the electron cloud spreads out."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "remember",
+      "format": "order_steps",
+      "stem": {
+        "display": "Put these atoms in order of increasing electronegativity. Start with the lowest value.",
+        "speak": "Put these atoms in order of increasing electronegativity. Start with the lowest value."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls that electronegativity decreases down a group."
+      },
+      "hints": [
+        {
+          "display": "These are all halogens, in the same group.",
+          "speak": "These are all halogens, in the same group."
+        },
+        {
+          "display": "More shells means a weaker pull on shared electrons.",
+          "speak": "More shells means a weaker pull on shared electrons."
+        },
+        {
+          "display": "Iodine has the most shells. Fluorine has the fewest.",
+          "speak": "Iodine has the most shells. Fluorine has the fewest."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons.",
+          "speak": "Not quite. Find the period and group of each atom, then compare the pull on the outer electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Down the group there are more shells, so the pull on shared electrons gets weaker.",
+          "speak": "Down the group there are more shells, so the pull on shared electrons gets weaker."
+        },
+        {
+          "display": "Iodine is lowest, then bromine, then chlorine, and fluorine is highest.",
+          "speak": "Iodine is lowest, then bromine, then chlorine, and fluorine is highest."
+        }
+      ],
+      "items": [
+        {
+          "id": "cl",
+          "display": "Chlorine (Period 3)",
+          "speak": "Chlorine, period three"
+        },
+        {
+          "id": "i",
+          "display": "Iodine (Period 5)",
+          "speak": "Iodine, period five"
+        },
+        {
+          "id": "f",
+          "display": "Fluorine (Period 2)",
+          "speak": "Fluorine, period two"
+        },
+        {
+          "id": "br",
+          "display": "Bromine (Period 4)",
+          "speak": "Bromine, period four"
+        }
+      ],
+      "correct_order": [
+        "i",
+        "br",
+        "cl",
+        "f"
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "To which family does an element with the configuration 2, 8, 8 belong?",
+        "speak": "To which family does an element with the configuration two, eight, eight belong?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Links eight outer electrons to the noble gases."
+      },
+      "hints": [
+        {
+          "display": "Look at the outermost shell.",
+          "speak": "Look at the outermost shell."
+        },
+        {
+          "display": "The outer shell has eight electrons.",
+          "speak": "The outer shell has eight electrons."
+        },
+        {
+          "display": "Which family is very unreactive because its outer shells are stable?",
+          "speak": "Which family is very unreactive because its outer shells are stable?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the outer electrons and recall the family names.",
+          "speak": "Not quite. Count the outer electrons and recall the family names."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The outer shell has eight electrons, which is a stable arrangement.",
+          "speak": "The outer shell has eight electrons, which is a stable arrangement."
+        },
+        {
+          "display": "Elements like this are the noble gases, Group 0. This one is argon.",
+          "speak": "Elements like this are the noble gases, group zero. This one is argon."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Halogens",
+          "speak": "Halogens",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up seven outer electrons with eight."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Alkali metals",
+          "speak": "Alkali metals",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the two ends of the table."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Noble gases",
+          "speak": "Noble gases",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Transition metals",
+          "speak": "Transition metals",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links larger atoms with transition metals."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Eight outer electrons is a stable arrangement, so this is a noble gas. It is argon.",
+        "speak": "Eight outer electrons is a stable arrangement, so this is a noble gas. It is argon."
+      }
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "order_steps",
+      "stem": {
+        "display": "Each of these ions has 10 electrons, arranged 2, 8. Put them in order of increasing ionic radius. Start with the smallest.",
+        "speak": "Each of these ions has ten electrons, arranged two, eight. Put them in order of increasing ionic radius. Start with the smallest."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses nuclear pull to order ions that all have the same electrons."
+      },
+      "hints": [
+        {
+          "display": "All four ions have the same electrons and the same shells.",
+          "speak": "All four ions have the same electrons and the same shells."
+        },
+        {
+          "display": "What is different about their nuclei?",
+          "speak": "What is different about their nuclei?"
+        },
+        {
+          "display": "The ion with the most protons pulls its electrons closest.",
+          "speak": "The ion with the most protons pulls its electrons closest."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. The electrons are the same, so compare the protons.",
+          "speak": "Not quite. The electrons are the same, so compare the protons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "All four have the arrangement 2, 8, so only the pull of the nucleus differs.",
+          "speak": "All four have the arrangement two, eight, so only the pull of the nucleus differs."
+        },
+        {
+          "display": "More protons means a stronger pull and a smaller ion: Mg²⁺, Na⁺, F⁻, O²⁻.",
+          "speak": "More protons means a stronger pull and a smaller ion: magnesium, sodium, fluoride, oxide."
+        }
+      ],
+      "items": [
+        {
+          "id": "f",
+          "display": "F⁻ (9 protons)",
+          "speak": "Fluoride ion, nine protons"
+        },
+        {
+          "id": "mg",
+          "display": "Mg²⁺ (12 protons)",
+          "speak": "Magnesium ion, twelve protons"
+        },
+        {
+          "id": "o",
+          "display": "O²⁻ (8 protons)",
+          "speak": "Oxide ion, eight protons"
+        },
+        {
+          "id": "na",
+          "display": "Na⁺ (11 protons)",
+          "speak": "Sodium ion, eleven protons"
+        }
+      ],
+      "correct_order": [
+        "mg",
+        "na",
+        "f",
+        "o"
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The table shows four unknown elements. Which one loses an outer electron most readily?",
+        "speak": "The table shows four unknown elements. Which one loses an outer electron most readily?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses unnamed configurations to decide which atom has the lowest first ionization energy."
+      },
+      "hints": [
+        {
+          "display": "Which atoms have only one outer electron?",
+          "speak": "Which atoms have only one outer electron?"
+        },
+        {
+          "display": "P and R are in the same group. Which has more shells?",
+          "speak": "P and R are in the same group. Which has more shells?"
+        },
+        {
+          "display": "The outer electron of R is farther from the nucleus than that of P.",
+          "speak": "The outer electron of R is farther from the nucleus than that of P."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look for few outer electrons, then compare the number of shells.",
+          "speak": "Not quite. Look for few outer electrons, then compare the number of shells."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T has a stable outer shell of eight and Q is far to the right in its period, so both hold their electrons strongly.",
+          "speak": "T has a stable outer shell of eight and Q is far to the right in its period, so both hold their electrons strongly."
+        },
+        {
+          "display": "P and R are both in Group 1. R has one more shell, so its outer electron is held less strongly.",
+          "speak": "P and R are both in group one. R has one more shell, so its outer electron is held less strongly."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "el",
+              "label": "Element"
+            },
+            {
+              "id": "cfg",
+              "label": "Shells"
+            }
+          ],
+          "rows": [
+            {
+              "id": "u_p",
+              "cells": [
+                "P",
+                "2, 1"
+              ]
+            },
+            {
+              "id": "u_q",
+              "cells": [
+                "Q",
+                "2, 8, 7"
+              ]
+            },
+            {
+              "id": "u_r",
+              "cells": [
+                "R",
+                "2, 8, 1"
+              ]
+            },
+            {
+              "id": "u_t",
+              "cells": [
+                "T",
+                "2, 8"
+              ]
+            }
+          ]
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "P (2, 1)",
+          "speak": "P, two, one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: sees one outer electron but does not compare the number of shells."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Q (2, 8, 7)",
+          "speak": "Q, two, eight, seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks more outer electrons makes losing one easier."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "R (2, 8, 1)",
+          "speak": "R, two, eight, one",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "T (2, 8)",
+          "speak": "T, two, eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not recognise that a stable outer shell of eight holds its electrons strongly."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "R is in Group 1 and has more shells than P, so it has the lowest first ionization energy of the four.",
+        "speak": "R is in group one and has more shells than P, so it has the lowest first ionization energy of the four."
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Configuration to period and group",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Put atoms in order of a property",
+      "stage": 3,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Period and group to atomic number",
+      "stage": 6,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Correct a faulty explanation",
+      "stage": 6,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_locate",
+      "representation": "process_flow",
+      "targets_scene": "sc_locate",
+      "scene": {
+        "id": "sc_rp_locate",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Four steps: write the shells, count them, read the last number, state the place.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Use four steps for any main group element. Take aluminium, atomic number thirteen. Step one, write the shells: two, eight, three."
+          },
+          {
+            "id": "s2",
+            "speak": "Step two, count the numbers you wrote. There are three, so it is in period three. Step three, read the last number only. It is three, so it is in group three."
+          },
+          {
+            "id": "s3",
+            "speak": "Step four, state the place: period three, group three."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "p1",
+                "label": "Write the shells: Al is 2, 8, 3"
+              },
+              {
+                "id": "p2",
+                "label": "Count the shells: 3 → Period 3"
+              },
+              {
+                "id": "p3",
+                "label": "Read the last number: 3 → Group 3"
+              },
+              {
+                "id": "p4",
+                "label": "Place: Period 3, Group 3"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "p1",
+                "to": "p2"
+              },
+              {
+                "id": "e2",
+                "from": "p2",
+                "to": "p3"
+              },
+              {
+                "id": "e3",
+                "from": "p3",
+                "to": "p4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "p1",
+            "on_word": "shells"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "p2",
+            "on_word": "count"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "p3",
+            "on_word": "last"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "p4",
+            "on_word": "place"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_families",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_families",
+      "scene": {
+        "id": "sc_rp_families",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Compare sodium with potassium, then with magnesium: the outer electrons decide.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare sodium and potassium. Sodium is two, eight, one. Potassium is two, eight, eight, one. Both have one outer electron, and both react with cold water to give hydrogen."
+          },
+          {
+            "id": "s2",
+            "speak": "Now compare sodium and magnesium. They are next to each other, but magnesium has two outer electrons. It reacts only very slowly with cold water."
+          },
+          {
+            "id": "s3",
+            "speak": "Being in the same column matters more than being side by side."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "pair",
+                "label": "Pair"
+              },
+              {
+                "id": "outer",
+                "label": "Outer electrons"
+              },
+              {
+                "id": "chem",
+                "label": "With cold water"
+              }
+            ],
+            "rows": [
+              {
+                "id": "same",
+                "cells": [
+                  "Na and K (same group)",
+                  "1 and 1",
+                  "both react quickly"
+                ]
+              },
+              {
+                "id": "diff",
+                "cells": [
+                  "Na and Mg (same period)",
+                  "1 and 2",
+                  "Na quickly, Mg very slowly"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "same",
+            "on_word": "potassium"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "diff",
+            "on_word": "magnesium"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "same",
+            "on_word": "column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_pull",
+      "representation": "analogy",
+      "targets_scene": "sc_pull",
+      "scene": {
+        "id": "sc_rp_pull",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Like hearing a speaker in a hall: louder is stronger, but distance and a crowd weaken it.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture a speaker on a school assembly ground. A louder speaker is heard more clearly. That is like adding protons across a period."
+          },
+          {
+            "id": "s2",
+            "speak": "Now stand much farther back, with rows of people in between. The sound is weaker, even if the speaker is a little louder. That is like adding shells down a group."
+          },
+          {
+            "id": "s3",
+            "speak": "This is only a picture. In an atom, the inner electrons repel the outer electron, and that cancels part of the pull of the nucleus."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Speaker and listener",
+            "lines": [
+              "Louder speaker → more protons → stronger pull",
+              "Farther back → more shells → weaker pull",
+              "People in between → shielding",
+              "In atoms: inner electrons repel outer ones"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "louder"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "farther"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "line3",
+            "on_word": "people"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "line4",
+            "on_word": "repel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_radius",
+      "representation": "numbers_first",
+      "targets_scene": "sc_radius",
+      "scene": {
+        "id": "sc_rp_radius",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Look at approximate sizes in nanometres, then find the pattern.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at the sizes in the table. The numbers are approximate, and books differ a little. Sodium has eleven protons and three shells. Chlorine has seventeen protons and also three shells. Chlorine is smaller."
+          },
+          {
+            "id": "s2",
+            "speak": "Now compare sodium with potassium. Potassium has more protons too, but it also has a fourth shell. Potassium is larger."
+          },
+          {
+            "id": "s3",
+            "speak": "Same shells and more protons: smaller. One more shell: larger."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "el",
+                "label": "Atom"
+              },
+              {
+                "id": "prot",
+                "label": "Protons"
+              },
+              {
+                "id": "sh",
+                "label": "Shells"
+              },
+              {
+                "id": "rad",
+                "label": "Radius (nm, approx.)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "a_na",
+                "cells": [
+                  "Na",
+                  "11",
+                  "3",
+                  "0.166"
+                ]
+              },
+              {
+                "id": "a_cl",
+                "cells": [
+                  "Cl",
+                  "17",
+                  "3",
+                  "0.102"
+                ]
+              },
+              {
+                "id": "a_k",
+                "cells": [
+                  "K",
+                  "19",
+                  "4",
+                  "0.203"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "a_na",
+            "on_word": "Sodium"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "a_cl",
+            "on_word": "Chlorine"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "a_k",
+            "on_word": "potassium"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "rad",
+            "on_word": "smaller"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_ionic",
+      "representation": "numbers_first",
+      "targets_scene": "sc_ionic",
+      "scene": {
+        "id": "sc_rp_ionic",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Count protons and electrons in the atom and its ion, then compare the sizes.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Count the particles. A sodium atom has eleven protons and eleven electrons. Its ion has eleven protons and ten electrons in only two shells. Fewer electrons, one shell fewer: smaller."
+          },
+          {
+            "id": "s2",
+            "speak": "A chlorine atom has seventeen protons and seventeen electrons. Its ion has seventeen protons and eighteen electrons. The same protons now hold more electrons: larger."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "sp",
+                "label": "Particle"
+              },
+              {
+                "id": "prot",
+                "label": "Protons"
+              },
+              {
+                "id": "elec",
+                "label": "Electrons"
+              },
+              {
+                "id": "size",
+                "label": "Size"
+              }
+            ],
+            "rows": [
+              {
+                "id": "na",
+                "cells": [
+                  "Na",
+                  "11",
+                  "11 (2, 8, 1)",
+                  "larger"
+                ]
+              },
+              {
+                "id": "nap",
+                "cells": [
+                  "Na⁺",
+                  "11",
+                  "10 (2, 8)",
+                  "smaller"
+                ]
+              },
+              {
+                "id": "cl",
+                "cells": [
+                  "Cl",
+                  "17",
+                  "17 (2, 8, 7)",
+                  "smaller"
+                ]
+              },
+              {
+                "id": "clm",
+                "cells": [
+                  "Cl⁻",
+                  "17",
+                  "18 (2, 8, 8)",
+                  "larger"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "na",
+            "on_word": "atom"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "nap",
+            "on_word": "ion"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "cl",
+            "on_word": "chlorine"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "clm",
+            "on_word": "ion"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_ie",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_ie",
+      "scene": {
+        "id": "sc_rp_ie",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Compare lithium, sodium and potassium: less energy is needed each time.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare three atoms in group one. Each has one outer electron to remove."
+          },
+          {
+            "id": "s2",
+            "speak": "In lithium it is in the second shell. In sodium it is in the third. In potassium it is in the fourth. Each time it is farther out, with more inner electrons in between."
+          },
+          {
+            "id": "s3",
+            "speak": "So the energy needed falls from lithium to potassium. In a period, the outer shell stays the same and the protons increase, so the energy generally rises."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "el",
+                "label": "Atom"
+              },
+              {
+                "id": "sh",
+                "label": "Outer electron in"
+              },
+              {
+                "id": "ie",
+                "label": "First ionization energy (kJ/mol, approx.)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "li",
+                "cells": [
+                  "Li",
+                  "shell 2",
+                  "520"
+                ]
+              },
+              {
+                "id": "na",
+                "cells": [
+                  "Na",
+                  "shell 3",
+                  "496"
+                ]
+              },
+              {
+                "id": "k",
+                "cells": [
+                  "K",
+                  "shell 4",
+                  "419"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "li",
+            "on_word": "lithium"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "na",
+            "on_word": "sodium"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "k",
+            "on_word": "potassium"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "ie",
+            "on_word": "falls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_attract",
+      "representation": "concrete_case",
+      "targets_scene": "sc_attract",
+      "scene": {
+        "id": "sc_rp_attract",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "In hydrogen chloride, chlorine pulls the shared pair closer to itself.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take one molecule, hydrogen chloride. The two atoms share a pair of electrons. Chlorine is more electronegative, so the pair sits closer to chlorine."
+          },
+          {
+            "id": "s2",
+            "speak": "Replace chlorine with fluorine. Fluorine has fewer shells, so it pulls the pair even more strongly. Replace it with iodine, which has more shells, and the pull is weaker."
+          },
+          {
+            "id": "s3",
+            "speak": "So in group seven, the pull on shared electrons falls from fluorine to iodine."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "h1",
+                "display": "H : Cl",
+                "note": "shared pair nearer to Cl"
+              },
+              {
+                "id": "h2",
+                "display": "H : F",
+                "note": "stronger pull: fewer shells"
+              },
+              {
+                "id": "h3",
+                "display": "H : I",
+                "note": "weaker pull: more shells"
+              },
+              {
+                "id": "h4",
+                "display": "F > Cl > Br > I"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "h1",
+            "on_word": "chlorine"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "h2",
+            "on_word": "fluorine"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "h3",
+            "on_word": "iodine"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "h4",
+            "on_word": "falls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_metallic",
+      "representation": "process_flow",
+      "targets_scene": "sc_metallic",
+      "scene": {
+        "id": "sc_rp_metallic",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Weaker pull, electrons lost more readily, more metallic.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Follow the chain. The pull on the outer electrons gets weaker. Then the atom loses electrons more readily. Then the element is more metallic."
+          },
+          {
+            "id": "s2",
+            "speak": "Test it with calcium and magnesium in group two. Calcium has one more shell, so its pull is weaker, so it is more metallic than magnesium."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "m1",
+                "label": "Weaker pull on outer electrons"
+              },
+              {
+                "id": "m2",
+                "label": "Electrons lost more readily"
+              },
+              {
+                "id": "m3",
+                "label": "More metallic"
+              },
+              {
+                "id": "m4",
+                "label": "Group 2: Ca is more metallic than Mg"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "m1",
+                "to": "m2"
+              },
+              {
+                "id": "e2",
+                "from": "m2",
+                "to": "m3"
+              },
+              {
+                "id": "e3",
+                "from": "m3",
+                "to": "m4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m1",
+            "on_word": "weaker"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "m2",
+            "on_word": "readily"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "m3",
+            "on_word": "metallic"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "m4",
+            "on_word": "calcium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_worked",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O1",
+          "O2"
+        ],
+        "caption": "Compare oxygen and sulfur side by side, one line at a time.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare oxygen and sulfur in a table, one line at a time. Oxygen is two, six. Sulfur is two, eight, six. Both have six outer electrons, so both are in group six."
+          },
+          {
+            "id": "s2",
+            "speak": "Oxygen has two shells and sulfur has three. So in sulfur the outer electrons are farther out and more shielded, and the pull on them is weaker."
+          },
+          {
+            "id": "s3",
+            "speak": "So sulfur is larger, and oxygen has the higher first ionization energy and the higher electronegativity."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "line",
+                "label": "Compare"
+              },
+              {
+                "id": "o",
+                "label": "Oxygen (Z = 8)"
+              },
+              {
+                "id": "s",
+                "label": "Sulfur (Z = 16)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "cfg",
+                "cells": [
+                  "Shells",
+                  "2, 6",
+                  "2, 8, 6"
+                ]
+              },
+              {
+                "id": "place",
+                "cells": [
+                  "Place",
+                  "Period 2, Group 6",
+                  "Period 3, Group 6"
+                ]
+              },
+              {
+                "id": "pull",
+                "cells": [
+                  "Pull on outer electrons",
+                  "stronger",
+                  "weaker"
+                ]
+              },
+              {
+                "id": "res",
+                "cells": [
+                  "Result",
+                  "smaller; higher ionization energy",
+                  "larger; lower ionization energy"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "cfg",
+            "on_word": "Oxygen"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "place",
+            "on_word": "group"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "pull",
+            "on_word": "weaker"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "res",
+            "on_word": "larger"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.more_electrons_bigger_atom",
+      "status": "candidate",
+      "description": "Thinking atoms get larger across a period because they have more electrons, without noticing that the shells stay the same and the nuclear charge rises.",
+      "source": "authoring hypothesis; the Chemistry CDG v0.1 lists none for this KC"
+    },
+    {
+      "id": "misc.protons_only_down_group",
+      "status": "candidate",
+      "description": "Thinking outer electrons are held more tightly down a group because there are more protons, leaving out distance and shielding.",
+      "source": "authoring hypothesis; the Chemistry CDG v0.1 lists none for this KC"
+    },
+    {
+      "id": "misc.period_group_swapped",
+      "status": "candidate",
+      "description": "Swapping period and group: reading the number of shells as the group and the outer electrons as the period.",
+      "source": "authoring hypothesis; the Chemistry CDG v0.1 lists none for this KC"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, word limits, speak text, cue words and targets, numeric answers and choose_value distractors, order permutations",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "chemistry facts, keys and distractors, pedagogy",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-check of every fact, key and alignment claim",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party copies only). The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner.",
+      "The Chemistry CDG v0.1 lists no misconceptions for this KC. The three in this lesson are author candidates and need human review.",
+      "Contract gap: no format checks a periodic-table fact, so slot_a, slot_d, q_p2, q_f2, q_r2 and q_r4 use choose_option, and the validator lists slot_b, q_r1 and q_r3 (order_steps) as REVIEW. build_lesson.py derives period and group from generated configurations and checks each order against reference data and against the across/down rules.",
+      "Reference values (covalent radii, first ionization energies, electronegativities, ionic radii) were typed from general knowledge of standard data books, not read from a source in this job. A few are shown to the learner (radius and ionization energy graphs, two repair tables): spot-check them. Ionic and covalent radii come from different scales, so the atom-to-ion comparison is qualitative.",
+      "Group labels: Groups 1 to 7 and 0, as in WAEC and JAMB papers. The IUPAC 1 to 18 numbering is not taught; a human should confirm the house style.",
+      "Helium (one shell, two outer electrons, yet a noble gas) and hydrogen are exceptions to the outer-electron rule. They are not explained or tested; helium appears only as a noble gas example.",
+      "Noble gas outer shells are described as stable (eight electrons, or two in helium), not full, because the prerequisite lesson teaches that the third shell can hold eighteen.",
+      "Trend exceptions are named only in sc_deanchor (magnesium to aluminium, phosphorus to sulfur) and not explained. No question depends on an exceptional pair.",
+      "Electron affinity is taught only as a general trend. Chlorine has a slightly higher value than fluorine, and nitrogen and Group 2 do not fit; no question tests electron affinity. sc_attract gives two terms in one scene because one idea (attraction for outside electrons) covers both; a reviewer may prefer two scenes.",
+      "Not taught here (follow-up): s, p, d, f blocks; history (Doebereiner, Newlands, Mendeleev, Moseley) and the wording of the periodic law; successive ionization energies; melting point, density and conductivity trends; diagonal relationships; oxides and chlorides across Period 3 and halogen reactions (kc.period3_group7_trends); transition metal properties (kc.transition_elements).",
+      "The lesson has 15 main scenes, one more than the guide of about 14, so that radius, ionic size, ionization energy, electronegativity and metallic character each keep their own scene.",
+      "Contract gap: the unit parser has no picometre (pm), so radii are shown in nanometres.",
+      "No template draws a periodic table grid. A periodic-table highlight template (named in LESSON_FLOW_SPEC section 7) would improve sc_anchor, sc_locate and sc_families.",
+      "xy_graph markers carry a label field (Na, Cl, Ar); confirm the app draws marker labels.",
+      "No dependency_application retention item yet: it needs downstream lessons such as kc.ionic_bonding or kc.period3_group7_trends.",
+      "Independent checker reviews have not been run. Audio not generated. TTS: check 'electronegativity', 'metalloid', 'halogens' and the single letters P, Q, R and T in q_r4."
+    ]
+  }
+}

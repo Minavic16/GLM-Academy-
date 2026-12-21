@@ -1,0 +1,4090 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "The counting principle",
+ "lesson_id": "lesson.counting_principle",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.counting_principle",
+ "prerequisite_kcs": [
+  "kc.integer_arithmetic"
+ ],
+ "exams": [
+  "JAMB"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 syllabus coverage matrix (Statistics & Probability: Counting; permutations & combinations, tagged J)",
+   "GLM exam-frequency count (no items found for this KC: JAMB 0 of 176 counted items; WAEC 0 of 32 counted sub-part items)"
+  ],
+  "note": "Third-party syllabus sources only, through the CDG v0.6 coverage matrix. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain why the numbers of choices are multiplied when choices are made one after another, and use this to count outcomes.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Count codes and arrangements with repetition allowed and with no repetition.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Count outcomes when one place has a condition, by filling that place first.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Decide whether to add or multiply the numbers of choices.",
+   "bloom": "analyze"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a picture",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Multiply the choices",
+    "scene_ids": [
+     "sc_rule",
+     "sc_deanchor",
+     "sc_repeat",
+     "sc_norepeat"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Conditions, and when to add",
+    "scene_ids": [
+     "sc_restrict",
+     "sc_add",
+     "sc_worked",
+     "sc_faded"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Check",
+    "scene_ids": [
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.integer_arithmetic",
+   "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Quick warm-up: two calculations.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick calculations. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "calculations"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Predict first: 3 shirts and 2 pairs of trousers. How many different outfits?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is a question about clothes."
+    },
+    {
+     "id": "s2",
+     "speak": "Emeka has three shirts and two pairs of trousers. An outfit is one shirt with one pair of trousers. How many different outfits are there? Make a prediction."
+    },
+    {
+     "id": "s3",
+     "speak": "We will count them on the next page."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Predict",
+     "lines": [
+      "3 shirts",
+      "2 pairs of trousers",
+      "How many outfits? Counted on the next page"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "line1",
+     "on_word": "shirts"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "trousers"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "count"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "How many outfits can be made from 3 shirts and 2 pairs of trousers?",
+     "speak": "How many outfits can be made from three shirts and two pairs of trousers?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Each of the 3 shirts goes with 2 pairs of trousers. That is 2 + 2 + 2, or 3 × 2 = 6 outfits.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Think about getting dressed. Emeka has a white, a blue and a green shirt, and black and brown trousers."
+    },
+    {
+     "id": "s2",
+     "speak": "The white shirt goes with black or with brown. That is two outfits. The blue shirt gives two more, and the green shirt gives two more."
+    },
+    {
+     "id": "s3",
+     "speak": "Three groups of two make six outfits. Three times two is six."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_shirt",
+       "label": "Shirt"
+      },
+      {
+       "id": "c_black",
+       "label": "Black trousers"
+      },
+      {
+       "id": "c_brown",
+       "label": "Brown trousers"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_white",
+       "cells": [
+        "White",
+        "White, black",
+        "White, brown"
+       ]
+      },
+      {
+       "id": "r_blue",
+       "cells": [
+        "Blue",
+        "Blue, black",
+        "Blue, brown"
+       ]
+      },
+      {
+       "id": "r_green",
+       "cells": [
+        "Green",
+        "Green, black",
+        "Green, brown"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_shirt",
+     "on_word": "shirt"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_white",
+     "on_word": "white"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_blue",
+     "on_word": "blue"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_green",
+     "on_word": "green"
+    }
+   ]
+  },
+  {
+   "id": "sc_rule",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Counting principle: for choices made one after another, multiply the numbers of choices. 3 × 2 × 2 = 12.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now add two pairs of shoes. Each of the six outfits can go with either pair, so six becomes twelve."
+    },
+    {
+     "id": "s2",
+     "speak": "Choosing an outfit now has three stages: shirt, trousers, shoes. The numbers of choices are three, two and two."
+    },
+    {
+     "id": "s3",
+     "speak": "Three times two times two is twelve. This is the counting principle. When choices are made one after another, multiply the numbers of choices."
+    }
+   ],
+   "visual": {
+    "template": "process_flow",
+    "params": {
+     "nodes": [
+      {
+       "id": "n_shirt",
+       "label": "Shirt: 3 choices"
+      },
+      {
+       "id": "n_trousers",
+       "label": "Trousers: 2 choices"
+      },
+      {
+       "id": "n_shoes",
+       "label": "Shoes: 2 choices"
+      },
+      {
+       "id": "n_total",
+       "label": "3 × 2 × 2 = 12 outfits"
+      }
+     ],
+     "edges": [
+      {
+       "id": "e_n_shirt_n_trousers",
+       "from": "n_shirt",
+       "to": "n_trousers"
+      },
+      {
+       "id": "e_n_trousers_n_shoes",
+       "from": "n_trousers",
+       "to": "n_shoes"
+      },
+      {
+       "id": "e_n_shoes_n_total",
+       "from": "n_shoes",
+       "to": "n_total"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "n_shoes",
+     "on_word": "shoes"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "n_shirt",
+     "on_word": "shirt"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "n_trousers",
+     "on_word": "trousers"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "n_total",
+     "on_word": "twelve"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "With clothes, one choice does not change the next. In other questions it can. At each stage ask: how many choices are there now?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The clothes picture has a limit. The shirt Emeka picks does not change the number of trousers."
+    },
+    {
+     "id": "s2",
+     "speak": "In other questions, an earlier choice can use something up, or a rule can stop some choices."
+    },
+    {
+     "id": "s3",
+     "speak": "So at every stage, ask: how many choices are there now? Then multiply those numbers."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the clothes picture stops",
+     "lines": [
+      "Clothes: one choice does not change the next",
+      "Other questions: a choice may be used up or not allowed",
+      "At each stage ask: how many choices now?"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "shirt"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "earlier"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "ask"
+    }
+   ]
+  },
+  {
+   "id": "sc_repeat",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Repetition allowed: every place keeps all its choices. A 3-digit code from 0 to 9: 10 × 10 × 10 = 1000.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A lock has a code of three digits. Each digit is from zero to nine, and digits may be repeated."
+    },
+    {
+     "id": "s2",
+     "speak": "From zero to nine there are ten digits, not nine. So the first place has ten choices."
+    },
+    {
+     "id": "s3",
+     "speak": "Digits may be repeated, so nothing is used up. The second place has ten choices, and so does the third. Ten times ten times ten is one thousand codes."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "a0",
+       "display": "First digit: 10 choices",
+       "note": "0, 1, 2, … 9 is ten digits"
+      },
+      {
+       "id": "a1",
+       "display": "Second digit: 10 choices",
+       "note": "repeats allowed"
+      },
+      {
+       "id": "a2",
+       "display": "Third digit: 10 choices"
+      },
+      {
+       "id": "a3",
+       "display": "10 × 10 × 10 = 1000 codes"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "a0",
+     "on_word": "ten"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "a1",
+     "on_word": "second"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "a2",
+     "on_word": "third"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "a3",
+     "on_word": "thousand"
+    }
+   ]
+  },
+  {
+   "id": "sc_norepeat",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "No repetition: one choice is used up at each stage. 3-letter codes from A, B, C, D, E: 5 × 4 × 3 = 60.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now make a code of three letters from A, B, C, D and E, but no letter may be used twice."
+    },
+    {
+     "id": "s2",
+     "speak": "The first place has five choices. One letter is now used, so the second place has four choices left."
+    },
+    {
+     "id": "s3",
+     "speak": "Two letters are used, so the third place has three choices. Five times four times three is sixty codes."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "b0",
+       "display": "First letter: 5 choices"
+      },
+      {
+       "id": "b1",
+       "display": "Second letter: 4 choices left",
+       "note": "1 letter used"
+      },
+      {
+       "id": "b2",
+       "display": "Third letter: 3 choices left",
+       "note": "2 letters used"
+      },
+      {
+       "id": "b3",
+       "display": "5 × 4 × 3 = 60 codes"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "b0",
+     "on_word": "five"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "b1",
+     "on_word": "four"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "b2",
+     "on_word": "third"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "b3",
+     "on_word": "sixty"
+    }
+   ]
+  },
+  {
+   "id": "sc_restrict",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "One place has a condition? Fill it first. Even numbers from 1, 2, 3, 4, 5, no repeats: 2 × 4 × 3 = 24.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Make three digit even numbers from one, two, three, four and five, with no digit repeated."
+    },
+    {
+     "id": "s2",
+     "speak": "An even number must end in an even digit. So the last place has a condition. Fill it first: it can be two or four. That is two choices."
+    },
+    {
+     "id": "s3",
+     "speak": "One digit is used, so the first place has four choices left. Then the middle place has three. Two times four times three is twenty four."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "d0",
+       "display": "Last place: 2 or 4, so 2 choices",
+       "note": "the condition: fill it first"
+      },
+      {
+       "id": "d1",
+       "display": "First place: 4 choices left"
+      },
+      {
+       "id": "d2",
+       "display": "Middle place: 3 choices left"
+      },
+      {
+       "id": "d3",
+       "display": "2 × 4 × 3 = 24 even numbers"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "d0",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "d1",
+     "on_word": "four"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "middle"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "d3",
+     "on_word": "twenty"
+    }
+   ]
+  },
+  {
+   "id": "sc_add",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "One stage then another: multiply. One group or another, never both: add.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Not every count is a multiplication. Suppose you can go to Lagos with one of four bus companies, or on one of two flights."
+    },
+    {
+     "id": "s2",
+     "speak": "You take a bus or a plane, not both. So add: four plus two is six ways."
+    },
+    {
+     "id": "s3",
+     "speak": "Now suppose you take one of four buses to Onitsha, and then one of three buses on to Lagos. You do both, so multiply: four times three is twelve ways."
+    }
+   ],
+   "visual": {
+    "template": "comparison_pair",
+    "params": {
+     "left": "Bus or plane: 4 + 2 = 6",
+     "operation": "One or the other, or one then the other?",
+     "right": "Bus, then bus: 4 × 3 = 12",
+     "reveal": "Or: add. Then: multiply."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "operation",
+     "on_word": "multiplication"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "left",
+     "on_word": "add"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "right",
+     "on_word": "multiply"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "reveal",
+     "on_word": "twelve"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Worked example: 3-digit numbers from 0, 1, 2, 3, 4, 5, no repeats. The first place cannot be 0. 5 × 5 × 4 = 100.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "How many three digit numbers can be made from zero, one, two, three, four and five, with no digit repeated?"
+    },
+    {
+     "id": "s2",
+     "speak": "A three digit number cannot start with zero. So fill the first place first. It has five choices."
+    },
+    {
+     "id": "s3",
+     "speak": "Now the middle place. One digit is used, but zero is allowed here. Six digits take away one leaves five choices. Then the last place has four."
+    },
+    {
+     "id": "s4",
+     "speak": "Multiply two at a time, as in the warm-up. Five times five is twenty five. Twenty five times four is one hundred."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "First place: 1, 2, 3, 4 or 5, so 5 choices",
+       "note": "0 cannot be first"
+      },
+      {
+       "id": "w1",
+       "display": "Middle place: 6 − 1 = 5 choices",
+       "note": "0 is allowed here"
+      },
+      {
+       "id": "w2",
+       "display": "Last place: 6 − 2 = 4 choices"
+      },
+      {
+       "id": "w3",
+       "display": "5 × 5 × 4 = 100 numbers"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "w0",
+     "on_word": "five"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "w1",
+     "on_word": "middle"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "last"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w3",
+     "on_word": "hundred"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Your turn. The first stages are set out. Finish the count.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. In each question the first stages are set out for you."
+    },
+    {
+     "id": "s2",
+     "speak": "You finish the count. Use a hint if you need one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "Code: 4 × 4 × 10 = ?"
+      },
+      {
+       "id": "f1",
+       "display": "Odd numbers: 3 × 4 × ? = ?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f0",
+     "on_word": "stages"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "f1",
+     "on_word": "question"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "enable_input",
+     "target": "f0",
+     "on_word": "finish"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Remember these four points.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is what to remember. One: for choices made one after another, multiply the numbers of choices."
+    },
+    {
+     "id": "s2",
+     "speak": "Two: if repeats are not allowed, each stage has one choice fewer. Three: fill the place with a condition first."
+    },
+    {
+     "id": "s3",
+     "speak": "Four: for one group or another, add. I will bring this back in a couple of weeks."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "One after another: multiply",
+      "No repeats: one choice fewer each time",
+      "Condition on a place: fill it first",
+      "One group or another: add"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out 6 × 5 × 4.",
+    "speak": "Work out six times five times four."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies three whole numbers, the calculation used in every counting question here."
+   },
+   "hints": [
+    {
+     "display": "Multiply two numbers at a time.",
+     "speak": "Multiply two numbers at a time."
+    },
+    {
+     "display": "Start with 6 × 5.",
+     "speak": "Start with six times five."
+    },
+    {
+     "display": "30 × 4.",
+     "speak": "Thirty times four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply the first two numbers, then multiply the result by the third.",
+     "speak": "Not quite. Multiply the first two numbers, then multiply the result by the third."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 × 5 = 30.",
+     "speak": "Six times five equals thirty."
+    },
+    {
+     "display": "30 × 4 = 120.",
+     "speak": "Thirty times four equals one hundred and twenty."
+    }
+   ],
+   "calculation": {
+    "expression": "6*5*4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "120"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "120",
+     "speak": "one hundred and twenty",
+     "correct": true,
+     "value": "120"
+    },
+    {
+     "id": "o2",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "possible_interpretations": [
+      "Possible: added the three numbers."
+     ],
+     "error_expression": "6+5+4"
+    },
+    {
+     "id": "o3",
+     "display": "34",
+     "speak": "thirty four",
+     "correct": false,
+     "value": "34",
+     "possible_interpretations": [
+      "Possible: multiplied 6 by 5, then added 4."
+     ],
+     "error_expression": "6*5+4"
+    },
+    {
+     "id": "o4",
+     "display": "30",
+     "speak": "thirty",
+     "correct": false,
+     "value": "30",
+     "possible_interpretations": [
+      "Possible: stopped after the first two numbers."
+     ],
+     "error_expression": "6*5"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out (4 + 3) × 5.",
+    "speak": "Work out four plus three, in brackets, times five."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works out a bracket before multiplying, as needed when a count mixes adding and multiplying."
+   },
+   "hints": [
+    {
+     "display": "Which part comes first?",
+     "speak": "Which part comes first?"
+    },
+    {
+     "display": "Work out the bracket: 4 + 3.",
+     "speak": "Work out the bracket: Four plus three."
+    },
+    {
+     "display": "7 × 5.",
+     "speak": "Seven times five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out the bracket first, then multiply.",
+     "speak": "Not quite. Work out the bracket first, then multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The bracket comes first: 4 + 3 = 7.",
+     "speak": "The bracket comes first: Four plus three equals seven."
+    },
+    {
+     "display": "7 × 5 = 35.",
+     "speak": "Seven times five equals thirty five."
+    }
+   ],
+   "calculation": {
+    "expression": "(4+3)*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "35"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": false,
+     "value": "19",
+     "possible_interpretations": [
+      "Possible: multiplied 3 by 5 before adding, ignoring the bracket."
+     ],
+     "error_expression": "4+3*5"
+    },
+    {
+     "id": "o2",
+     "display": "60",
+     "speak": "sixty",
+     "correct": false,
+     "value": "60",
+     "possible_interpretations": [
+      "Possible: multiplied all three numbers."
+     ],
+     "error_expression": "4*3*5"
+    },
+    {
+     "id": "o3",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "possible_interpretations": [
+      "Possible: added all three numbers."
+     ],
+     "error_expression": "4+3+5"
+    },
+    {
+     "id": "o4",
+     "display": "35",
+     "speak": "thirty five",
+     "correct": true,
+     "value": "35"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A code has 2 letters, each from A, B, C, D, then 1 digit from 0 to 9. The letters may be the same. Choices: first letter 4, second letter 4, digit 10. How many codes are possible?",
+    "speak": "A code has two letters, each from A, B, C, D, then one digit from zero to nine. The letters may be the same. Choices: First letter four, second letter four, digit ten. How many codes are possible?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of a count, multiplying the stage sizes, with the stages set out."
+   },
+   "hints": [
+    {
+     "display": "The three stages happen one after another.",
+     "speak": "The three stages happen one after another."
+    },
+    {
+     "display": "Do you add or multiply the stage numbers?",
+     "speak": "Do you add or multiply the stage numbers?"
+    },
+    {
+     "display": "Work out 4 × 4, then × 10.",
+     "speak": "Work out four times four, then times ten."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Write the number of choices for each stage, then multiply.",
+     "speak": "Not quite. Write the number of choices for each stage, then multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The stages follow one another, so multiply: 4 × 4 × 10.",
+     "speak": "The stages follow one another, so multiply: Four times four times ten."
+    },
+    {
+     "display": "4 × 4 = 16, and 16 × 10 = 160.",
+     "speak": "Four times four equals sixteen, and sixteen times ten equals one hundred and sixty."
+    }
+   ],
+   "calculation": {
+    "expression": "4*4*10",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "160"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "120",
+     "speak": "one hundred and twenty",
+     "correct": false,
+     "value": "120",
+     "possible_interpretations": [
+      "Possible: treated the letters as if they could not be the same."
+     ],
+     "error_expression": "4*3*10"
+    },
+    {
+     "id": "o2",
+     "display": "144",
+     "speak": "one hundred and forty four",
+     "correct": false,
+     "value": "144",
+     "possible_interpretations": [
+      "Possible: counted the digits 0 to 9 as nine digits."
+     ],
+     "error_expression": "4*4*9"
+    },
+    {
+     "id": "o3",
+     "display": "160",
+     "speak": "one hundred and sixty",
+     "correct": true,
+     "value": "160"
+    },
+    {
+     "id": "o4",
+     "display": "18",
+     "speak": "eighteen",
+     "correct": false,
+     "value": "18",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices."
+     ],
+     "error_expression": "4+4+10"
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "How many 3-digit odd numbers can be made from 2, 3, 4, 5, 7 with no digit repeated? Last place: 3, 5 or 7, so 3 choices. First place: 4 digits left. Finish the middle place, then type the total.",
+    "speak": "How many three digit odd numbers can be made from two, three, four, five, seven with no digit repeated? Last place: Three, five or seven, so three choices. First place: Four digits left. Finish the middle place, then type the total."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last stage of a count with a condition on the last digit, then multiplies."
+   },
+   "hints": [
+    {
+     "display": "Two digits are already used.",
+     "speak": "Two digits are already used."
+    },
+    {
+     "display": "5 digits, take away 2.",
+     "speak": "Five digits, take away two."
+    },
+    {
+     "display": "3 × 4 × 3.",
+     "speak": "Three times four times three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Fill the place with the condition first, then count what is left for the other places.",
+     "speak": "Not quite. Fill the place with the condition first, then count what is left for the other places."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Two digits are used. 5 − 2 = 3, so the middle place has 3 choices.",
+     "speak": "Two digits are used. Five minus two equals three, so the middle place has three choices."
+    },
+    {
+     "display": "Total: 3 × 4 × 3 = 36.",
+     "speak": "Total: Three times four times three equals thirty six."
+    }
+   ],
+   "calculation": {
+    "expression": "3*4*3",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "36"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A school canteen has 4 main dishes, 3 drinks and 2 fruits. A meal is one of each. How many different meals are possible?",
+    "speak": "A school canteen has four main dishes, three drinks and two fruits. A meal is one of each. How many different meals are possible?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts the outcomes of three stages by multiplying the numbers of choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many stages are there, and how many choices at each?",
+     "speak": "How many stages are there, and how many choices at each?"
+    },
+    {
+     "display": "Each choice at one stage can go with every choice at the next.",
+     "speak": "Each choice at one stage can go with every choice at the next."
+    },
+    {
+     "display": "4 × 3 × 2.",
+     "speak": "Four times three times two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Write the number of choices for each stage, then multiply.",
+     "speak": "Not quite. Write the number of choices for each stage, then multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Three stages: main dish 4 choices, drink 3 choices, fruit 2 choices.",
+     "speak": "Three stages: Main dish four choices, drink three choices, fruit two choices."
+    },
+    {
+     "display": "Multiply: 4 × 3 × 2 = 24.",
+     "speak": "Multiply: Four times three times two equals twenty four."
+    }
+   ],
+   "calculation": {
+    "expression": "a*b*c",
+    "quantities": {
+     "a": {
+      "value": "4"
+     },
+     "b": {
+      "value": "3"
+     },
+     "c": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "24"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": true,
+     "value": "24"
+    },
+    {
+     "id": "o2",
+     "display": "9",
+     "speak": "nine",
+     "correct": false,
+     "value": "9",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "a+b+c"
+    },
+    {
+     "id": "o3",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "possible_interpretations": [
+      "Possible: left out the last stage."
+     ],
+     "error_expression": "a*b"
+    },
+    {
+     "id": "o4",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "value": "14",
+     "possible_interpretations": [
+      "Possible: multiplied the first two stages, then added the third."
+     ],
+     "error_expression": "a*b+c"
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Bala has 5 shirts, 4 pairs of trousers and 3 caps. An outfit is one of each. How many different outfits are possible?",
+    "speak": "Bala has five shirts, four pairs of trousers and three caps. An outfit is one of each. How many different outfits are possible?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts the outcomes of three stages by multiplying the numbers of choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many stages are there, and how many choices at each?",
+     "speak": "How many stages are there, and how many choices at each?"
+    },
+    {
+     "display": "Each choice at one stage can go with every choice at the next.",
+     "speak": "Each choice at one stage can go with every choice at the next."
+    },
+    {
+     "display": "5 × 4 × 3.",
+     "speak": "Five times four times three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Write the number of choices for each stage, then multiply.",
+     "speak": "Not quite. Write the number of choices for each stage, then multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Three stages: shirt 5 choices, trousers 4 choices, cap 3 choices.",
+     "speak": "Three stages: Shirt five choices, trousers four choices, cap three choices."
+    },
+    {
+     "display": "Multiply: 5 × 4 × 3 = 60.",
+     "speak": "Multiply: Five times four times three equals sixty."
+    }
+   ],
+   "calculation": {
+    "expression": "a*b*c",
+    "quantities": {
+     "a": {
+      "value": "5"
+     },
+     "b": {
+      "value": "4"
+     },
+     "c": {
+      "value": "3"
+     }
+    }
+   },
+   "answer": {
+    "value": "60"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "a+b+c"
+    },
+    {
+     "id": "o2",
+     "display": "20",
+     "speak": "twenty",
+     "correct": false,
+     "value": "20",
+     "possible_interpretations": [
+      "Possible: left out the last stage."
+     ],
+     "error_expression": "a*b"
+    },
+    {
+     "id": "o3",
+     "display": "23",
+     "speak": "twenty three",
+     "correct": false,
+     "value": "23",
+     "possible_interpretations": [
+      "Possible: multiplied the first two stages, then added the third."
+     ],
+     "error_expression": "a*b+c"
+    },
+    {
+     "id": "o4",
+     "display": "60",
+     "speak": "sixty",
+     "correct": true,
+     "value": "60"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "There are 3 roads from town P to town Q, 5 roads from Q to R and 2 roads from R to S. In how many ways can a driver go from P to Q to R to S?",
+    "speak": "There are three roads from town P to town Q, five roads from Q to R and two roads from R to S. In how many ways can a driver go from P to Q to R to S?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts the outcomes of three stages by multiplying the numbers of choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many stages are there, and how many choices at each?",
+     "speak": "How many stages are there, and how many choices at each?"
+    },
+    {
+     "display": "Each choice at one stage can go with every choice at the next.",
+     "speak": "Each choice at one stage can go with every choice at the next."
+    },
+    {
+     "display": "3 × 5 × 2.",
+     "speak": "Three times five times two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Write the number of choices for each stage, then multiply.",
+     "speak": "Not quite. Write the number of choices for each stage, then multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Three stages: P to Q 3 choices, Q to R 5 choices, R to S 2 choices.",
+     "speak": "Three stages: P to Q three choices, Q to R five choices, R to S two choices."
+    },
+    {
+     "display": "Multiply: 3 × 5 × 2 = 30.",
+     "speak": "Multiply: Three times five times two equals thirty."
+    }
+   ],
+   "calculation": {
+    "expression": "a*b*c",
+    "quantities": {
+     "a": {
+      "value": "3"
+     },
+     "b": {
+      "value": "5"
+     },
+     "c": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "30"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "possible_interpretations": [
+      "Possible: left out the last stage."
+     ],
+     "error_expression": "a*b"
+    },
+    {
+     "id": "o2",
+     "display": "17",
+     "speak": "seventeen",
+     "correct": false,
+     "value": "17",
+     "possible_interpretations": [
+      "Possible: multiplied the first two stages, then added the third."
+     ],
+     "error_expression": "a*b+c"
+    },
+    {
+     "id": "o3",
+     "display": "30",
+     "speak": "thirty",
+     "correct": true,
+     "value": "30"
+    },
+    {
+     "id": "o4",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "value": "10",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "a+b+c"
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A phone comes in 6 colours and 4 storage sizes, with a choice of 3 cases. How many different sets of one colour, one size and one case are possible?",
+    "speak": "A phone comes in six colours and four storage sizes, with a choice of three cases. How many different sets of one colour, one size and one case are possible?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts the outcomes of three stages by multiplying the numbers of choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many stages are there, and how many choices at each?",
+     "speak": "How many stages are there, and how many choices at each?"
+    },
+    {
+     "display": "Each choice at one stage can go with every choice at the next.",
+     "speak": "Each choice at one stage can go with every choice at the next."
+    },
+    {
+     "display": "6 × 4 × 3.",
+     "speak": "Six times four times three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Write the number of choices for each stage, then multiply.",
+     "speak": "Not quite. Write the number of choices for each stage, then multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Three stages: colour 6 choices, size 4 choices, case 3 choices.",
+     "speak": "Three stages: Colour six choices, size four choices, case three choices."
+    },
+    {
+     "display": "Multiply: 6 × 4 × 3 = 72.",
+     "speak": "Multiply: Six times four times three equals seventy two."
+    }
+   ],
+   "calculation": {
+    "expression": "a*b*c",
+    "quantities": {
+     "a": {
+      "value": "6"
+     },
+     "b": {
+      "value": "4"
+     },
+     "c": {
+      "value": "3"
+     }
+    }
+   },
+   "answer": {
+    "value": "72"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "27",
+     "speak": "twenty seven",
+     "correct": false,
+     "value": "27",
+     "possible_interpretations": [
+      "Possible: multiplied the first two stages, then added the third."
+     ],
+     "error_expression": "a*b+c"
+    },
+    {
+     "id": "o2",
+     "display": "72",
+     "speak": "seventy two",
+     "correct": true,
+     "value": "72"
+    },
+    {
+     "id": "o3",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "a+b+c"
+    },
+    {
+     "id": "o4",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": false,
+     "value": "24",
+     "possible_interpretations": [
+      "Possible: left out the last stage."
+     ],
+     "error_expression": "a*b"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "How many 3-digit codes can be made from the digits 1 to 7 if no digit is repeated? Type a whole number.",
+    "speak": "How many three digit codes can be made from the digits one to seven if no digit is repeated? Type a whole number."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts arrangements with no repetition by reducing the number of choices at each stage, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many choices are there for the first place?",
+     "speak": "How many choices are there for the first place?"
+    },
+    {
+     "display": "One is used each time, so the next place has one choice fewer.",
+     "speak": "One is used each time, so the next place has one choice fewer."
+    },
+    {
+     "display": "7 × 6 × 5.",
+     "speak": "Seven times six times five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. After each choice, ask how many are left for the next place.",
+     "speak": "Not quite. After each choice, ask how many are left for the next place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first place has 7 choices. Each choice uses one up.",
+     "speak": "The first place has seven choices. Each choice uses one up."
+    },
+    {
+     "display": "The numbers of digits left are 7, 6, 5.",
+     "speak": "The numbers of digits left are seven, six, five."
+    },
+    {
+     "display": "7 × 6 × 5 = 210.",
+     "speak": "Seven times six times five equals two hundred and ten."
+    }
+   ],
+   "calculation": {
+    "expression": "7*6*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "210"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A club of 8 students chooses a president, a secretary and a treasurer. No one can hold two posts. In how many ways can this be done? Type a whole number.",
+    "speak": "A club of eight students chooses a president, a secretary and a treasurer. No one can hold two posts. In how many ways can this be done? Type a whole number."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts arrangements with no repetition by reducing the number of choices at each stage, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many choices are there for the first post?",
+     "speak": "How many choices are there for the first post?"
+    },
+    {
+     "display": "One is used each time, so the next post has one choice fewer.",
+     "speak": "One is used each time, so the next post has one choice fewer."
+    },
+    {
+     "display": "8 × 7 × 6.",
+     "speak": "Eight times seven times six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. After each choice, ask how many are left for the next place.",
+     "speak": "Not quite. After each choice, ask how many are left for the next place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first post has 8 choices. Each choice uses one up.",
+     "speak": "The first post has eight choices. Each choice uses one up."
+    },
+    {
+     "display": "The numbers of students left are 8, 7, 6.",
+     "speak": "The numbers of students left are eight, seven, six."
+    },
+    {
+     "display": "8 × 7 × 6 = 336.",
+     "speak": "Eight times seven times six equals three hundred and thirty six."
+    }
+   ],
+   "calculation": {
+    "expression": "8*7*6",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "336"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b3",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "In a race with 9 runners there are no ties. In how many ways can first, second and third be filled? Type a whole number.",
+    "speak": "In a race with nine runners there are no ties. In how many ways can first, second and third be filled? Type a whole number."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts arrangements with no repetition by reducing the number of choices at each stage, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many choices are there for the first position?",
+     "speak": "How many choices are there for the first position?"
+    },
+    {
+     "display": "One is used each time, so the next position has one choice fewer.",
+     "speak": "One is used each time, so the next position has one choice fewer."
+    },
+    {
+     "display": "9 × 8 × 7.",
+     "speak": "Nine times eight times seven."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. After each choice, ask how many are left for the next place.",
+     "speak": "Not quite. After each choice, ask how many are left for the next place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first position has 9 choices. Each choice uses one up.",
+     "speak": "The first position has nine choices. Each choice uses one up."
+    },
+    {
+     "display": "The numbers of runners left are 9, 8, 7.",
+     "speak": "The numbers of runners left are nine, eight, seven."
+    },
+    {
+     "display": "9 × 8 × 7 = 504.",
+     "speak": "Nine times eight times seven equals five hundred and four."
+    }
+   ],
+   "calculation": {
+    "expression": "9*8*7",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "504"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b4",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "How many 4-letter codes can be made from A, B, C, D, E, F if no letter is repeated? Type a whole number.",
+    "speak": "How many four letter codes can be made from A, B, C, D, E, F if no letter is repeated? Type a whole number."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts arrangements with no repetition by reducing the number of choices at each stage, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many choices are there for the first place?",
+     "speak": "How many choices are there for the first place?"
+    },
+    {
+     "display": "One is used each time, so the next place has one choice fewer.",
+     "speak": "One is used each time, so the next place has one choice fewer."
+    },
+    {
+     "display": "6 × 5 × 4 × 3.",
+     "speak": "Six times five times four times three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. After each choice, ask how many are left for the next place.",
+     "speak": "Not quite. After each choice, ask how many are left for the next place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first place has 6 choices. Each choice uses one up.",
+     "speak": "The first place has six choices. Each choice uses one up."
+    },
+    {
+     "display": "The numbers of letters left are 6, 5, 4, 3.",
+     "speak": "The numbers of letters left are six, five, four, three."
+    },
+    {
+     "display": "6 × 5 × 4 × 3 = 360.",
+     "speak": "Six times five times four times three equals three hundred and sixty."
+    }
+   ],
+   "calculation": {
+    "expression": "6*5*4*3",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "360"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which line has the first error?",
+    "speak": "Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a worked count and so shows when to multiply, add or reduce the choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the question, starting from line 1.",
+     "speak": "Check each line against the question, starting from line one."
+    },
+    {
+     "display": "Ask: is anything used up, is anything not allowed, and are the choices one after another?",
+     "speak": "Ask: Is anything used up, is anything not allowed, and are the choices one after another?"
+    },
+    {
+     "display": "Look closely at line 3.",
+     "speak": "Look closely at line three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order and stop at the first one that does not fit the question.",
+     "speak": "Not quite. Check the lines in order and stop at the first one that does not fit the question."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is the first error.",
+     "speak": "Line three is the first error."
+    },
+    {
+     "display": "It is a bus or a plane, not one after the other. So the total is 4 + 3 = 7.",
+     "speak": "It is a bus or a plane, not one after the other. So the total is four plus three equals seven."
+    }
+   ],
+   "context": {
+    "display": "Tunde can travel from Enugu to Lagos with one of 4 bus companies or on one of 3 flights. He makes one trip. How many choices does he have? Working: Line 1. By bus: 4 choices. Line 2. By plane: 3 choices. Line 3. Total: 4 × 3. Line 4. Answer: 12.",
+    "speak": "Tunde can travel from Enugu to Lagos with one of four bus companies or on one of three flights. He makes one trip. How many choices does he have? Working: Line one. By bus: Four choices. Line two. By plane: Three choices. Line three. Total: Four times three. Line four. Answer: Twelve."
+   },
+   "rationale": {
+    "display": "It is a bus or a plane, not one after the other. So the total is 4 + 3 = 7.",
+    "speak": "It is a bus or a plane, not one after the other. So the total is four plus three equals seven."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the 4 bus choices as wrong."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read the 3 flights as wrong."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw a wrong answer, but the line before it already has the error."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which line has the first error?",
+    "speak": "Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a worked count and so shows when to multiply, add or reduce the choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the question, starting from line 1.",
+     "speak": "Check each line against the question, starting from line one."
+    },
+    {
+     "display": "Ask: is anything used up, is anything not allowed, and are the choices one after another?",
+     "speak": "Ask: Is anything used up, is anything not allowed, and are the choices one after another?"
+    },
+    {
+     "display": "Look closely at line 2.",
+     "speak": "Look closely at line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order and stop at the first one that does not fit the question.",
+     "speak": "Not quite. Check the lines in order and stop at the first one that does not fit the question."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is the first error.",
+     "speak": "Line two is the first error."
+    },
+    {
+     "display": "The letters are different, so only 4 are left for the second. The total is 5 × 4 × 10 = 200.",
+     "speak": "The letters are different, so only four are left for the second. The total is five times four times ten equals two hundred."
+    }
+   ],
+   "context": {
+    "display": "A code has 2 different letters from A, B, C, D, E, then 1 digit from 0 to 9. How many codes are there? Working: Line 1. First letter: 5 choices. Line 2. Second letter: 5 choices. Line 3. Digit: 10 choices. Line 4. Total: 5 × 5 × 10 = 250.",
+    "speak": "A code has two different letters from A, B, C, D, E, then one digit from zero to nine. How many codes are there? Working: Line one. First letter: Five choices. Line two. Second letter: Five choices. Line three. Digit: Ten choices. Line four. Total: Five times five times ten equals two hundred and fifty."
+   },
+   "rationale": {
+    "display": "The letters are different, so only 4 are left for the second. The total is 5 × 4 × 10 = 200.",
+    "speak": "The letters are different, so only four are left for the second. The total is five times four times ten equals two hundred."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thought one of the five letters was not allowed in the first place."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted the digits 0 to 9 as nine digits."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw a wrong total, but an earlier line already has the error."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which line has the first error?",
+    "speak": "Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a worked count and so shows when to multiply, add or reduce the choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the question, starting from line 1.",
+     "speak": "Check each line against the question, starting from line one."
+    },
+    {
+     "display": "Ask: is anything used up, is anything not allowed, and are the choices one after another?",
+     "speak": "Ask: Is anything used up, is anything not allowed, and are the choices one after another?"
+    },
+    {
+     "display": "Look closely at line 1.",
+     "speak": "Look closely at line one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order and stop at the first one that does not fit the question.",
+     "speak": "Not quite. Check the lines in order and stop at the first one that does not fit the question."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 1 is the first error.",
+     "speak": "Line one is the first error."
+    },
+    {
+     "display": "A 3-digit number cannot start with 0, so the first place has 4 choices. Then 0 can be used, so the middle place has 4 and the last has 3. The total is 4 × 4 × 3 = 48.",
+     "speak": "A three digit number cannot start with zero, so the first place has four choices. Then zero can be used, so the middle place has four and the last has three. The total is four times four times three equals forty eight."
+    }
+   ],
+   "context": {
+    "display": "How many 3-digit numbers can be made from 0, 1, 2, 3, 4 with no digit repeated? Working: Line 1. First place: 5 choices. Line 2. Middle place: 4 choices left. Line 3. Last place: 3 choices left. Line 4. Total: 5 × 4 × 3 = 60.",
+    "speak": "How many three digit numbers can be made from zero, one, two, three, four with no digit repeated? Working: Line one. First place: Five choices. Line two. Middle place: Four choices left. Line three. Last place: Three choices left. Line four. Total: Five times four times three equals sixty."
+   },
+   "rationale": {
+    "display": "A 3-digit number cannot start with 0, so the first place has 4 choices. Then 0 can be used, so the middle place has 4 and the last has 3. The total is 4 × 4 × 3 = 48.",
+    "speak": "A three digit number cannot start with zero, so the first place has four choices. Then zero can be used, so the middle place has four and the last has three. The total is four times four times three equals forty eight."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected 3 choices here, taking 0 out of the middle place as well."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected a different number in the last place."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw a wrong total, but an earlier line already has the error."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which line has the first error?",
+    "speak": "Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first wrong line in a worked count and so shows when to multiply, add or reduce the choices, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the question, starting from line 1.",
+     "speak": "Check each line against the question, starting from line one."
+    },
+    {
+     "display": "Ask: is anything used up, is anything not allowed, and are the choices one after another?",
+     "speak": "Ask: Is anything used up, is anything not allowed, and are the choices one after another?"
+    },
+    {
+     "display": "Look closely at line 4.",
+     "speak": "Look closely at line four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order and stop at the first one that does not fit the question.",
+     "speak": "Not quite. Check the lines in order and stop at the first one that does not fit the question."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is the first error.",
+     "speak": "Line four is the first error."
+    },
+    {
+     "display": "The digits are chosen one after another, so multiply. The total is 4 × 4 × 4 = 64.",
+     "speak": "The digits are chosen one after another, so multiply. The total is four times four times four equals sixty four."
+    }
+   ],
+   "context": {
+    "display": "A 3-digit code uses the digits 1, 2, 3, 4. Digits may be repeated. How many codes are there? Working: Line 1. First digit: 4 choices. Line 2. Second digit: 4 choices. Line 3. Third digit: 4 choices. Line 4. Total: 4 + 4 + 4 = 12.",
+    "speak": "A three digit code uses the digits one, two, three, four. Digits may be repeated. How many codes are there? Working: Line one. First digit: Four choices. Line two. Second digit: Four choices. Line three. Third digit: Four choices. Line four. Total: Four plus four plus four equals twelve."
+   },
+   "rationale": {
+    "display": "The digits are chosen one after another, so multiply. The total is 4 × 4 × 4 = 64.",
+    "speak": "The digits are chosen one after another, so multiply. The total is four times four times four equals sixty four."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thought the first digit had fewer than 4 choices."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: reduced the choices to 3, although digits may be repeated."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: reduced the choices to 2, although digits may be repeated."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "How many 3-digit even numbers can be made from the digits 1, 2, 3, 4, 5, 6, 7 with no digit repeated?",
+    "speak": "How many three digit even numbers can be made from the digits one, two, three, four, five, six, seven with no digit repeated?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Fills the place with the condition first, then counts what is left for the other places, without hints."
+   },
+   "hints": [
+    {
+     "display": "Which place has the condition?",
+     "speak": "Which place has the condition?"
+    },
+    {
+     "display": "The last place can only be 2, 4 or 6. Fill it first.",
+     "speak": "The last place can only be two, four or six. Fill it first."
+    },
+    {
+     "display": "3 × 6 × 5.",
+     "speak": "Three times six times five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Fill the place with the condition first, then count what is left for the other places.",
+     "speak": "Not quite. Fill the place with the condition first, then count what is left for the other places."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The last place must be 2, 4 or 6: 3 choices.",
+     "speak": "The last place must be two, four or six: Three choices."
+    },
+    {
+     "display": "One is used, so the next place has 6 choices, then 5.",
+     "speak": "One is used, so the next place has six choices, then five."
+    },
+    {
+     "display": "3 × 6 × 5 = 90.",
+     "speak": "Three times six times five equals ninety."
+    }
+   ],
+   "calculation": {
+    "expression": "3*6*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "90"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "90",
+     "speak": "ninety",
+     "correct": true,
+     "value": "90"
+    },
+    {
+     "id": "o2",
+     "display": "210",
+     "speak": "two hundred and ten",
+     "correct": false,
+     "value": "210",
+     "possible_interpretations": [
+      "Possible: counted every arrangement and ignored the condition."
+     ],
+     "error_expression": "7*6*5"
+    },
+    {
+     "id": "o3",
+     "display": "126",
+     "speak": "one hundred and twenty six",
+     "correct": false,
+     "value": "126",
+     "possible_interpretations": [
+      "Possible: filled the place with the condition, but did not take away the one used."
+     ],
+     "error_expression": "3*7*6"
+    },
+    {
+     "id": "o4",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "value": "14",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "3+6+5"
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "How many 3-digit odd numbers can be made from the digits 2, 3, 5, 6, 8, 9 with no digit repeated?",
+    "speak": "How many three digit odd numbers can be made from the digits two, three, five, six, eight, nine with no digit repeated?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Fills the place with the condition first, then counts what is left for the other places, without hints."
+   },
+   "hints": [
+    {
+     "display": "Which place has the condition?",
+     "speak": "Which place has the condition?"
+    },
+    {
+     "display": "The last place can only be 3, 5 or 9. Fill it first.",
+     "speak": "The last place can only be three, five or nine. Fill it first."
+    },
+    {
+     "display": "3 × 5 × 4.",
+     "speak": "Three times five times four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Fill the place with the condition first, then count what is left for the other places.",
+     "speak": "Not quite. Fill the place with the condition first, then count what is left for the other places."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The last place must be 3, 5 or 9: 3 choices.",
+     "speak": "The last place must be three, five or nine: Three choices."
+    },
+    {
+     "display": "One is used, so the next place has 5 choices, then 4.",
+     "speak": "One is used, so the next place has five choices, then four."
+    },
+    {
+     "display": "3 × 5 × 4 = 60.",
+     "speak": "Three times five times four equals sixty."
+    }
+   ],
+   "calculation": {
+    "expression": "3*5*4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "60"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "120",
+     "speak": "one hundred and twenty",
+     "correct": false,
+     "value": "120",
+     "possible_interpretations": [
+      "Possible: counted every arrangement and ignored the condition."
+     ],
+     "error_expression": "6*5*4"
+    },
+    {
+     "id": "o2",
+     "display": "90",
+     "speak": "ninety",
+     "correct": false,
+     "value": "90",
+     "possible_interpretations": [
+      "Possible: filled the place with the condition, but did not take away the one used."
+     ],
+     "error_expression": "3*6*5"
+    },
+    {
+     "id": "o3",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "3+5+4"
+    },
+    {
+     "id": "o4",
+     "display": "60",
+     "speak": "sixty",
+     "correct": true,
+     "value": "60"
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "How many 3-digit numbers greater than 500 can be made from the digits 1, 3, 4, 5, 6, 8, 9 with no digit repeated?",
+    "speak": "How many three digit numbers greater than five hundred can be made from the digits one, three, four, five, six, eight, nine with no digit repeated?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Fills the place with the condition first, then counts what is left for the other places, without hints."
+   },
+   "hints": [
+    {
+     "display": "Which place has the condition?",
+     "speak": "Which place has the condition?"
+    },
+    {
+     "display": "The first place can only be 5, 6, 8 or 9. Fill it first.",
+     "speak": "The first place can only be five, six, eight or nine. Fill it first."
+    },
+    {
+     "display": "4 × 6 × 5.",
+     "speak": "Four times six times five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Fill the place with the condition first, then count what is left for the other places.",
+     "speak": "Not quite. Fill the place with the condition first, then count what is left for the other places."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first place must be 5, 6, 8 or 9: 4 choices.",
+     "speak": "The first place must be five, six, eight or nine: Four choices."
+    },
+    {
+     "display": "One is used, so the next place has 6 choices, then 5.",
+     "speak": "One is used, so the next place has six choices, then five."
+    },
+    {
+     "display": "4 × 6 × 5 = 120.",
+     "speak": "Four times six times five equals one hundred and twenty."
+    }
+   ],
+   "calculation": {
+    "expression": "4*6*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "120"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "168",
+     "speak": "one hundred and sixty eight",
+     "correct": false,
+     "value": "168",
+     "possible_interpretations": [
+      "Possible: filled the place with the condition, but did not take away the one used."
+     ],
+     "error_expression": "4*7*6"
+    },
+    {
+     "id": "o2",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "4+6+5"
+    },
+    {
+     "id": "o3",
+     "display": "120",
+     "speak": "one hundred and twenty",
+     "correct": true,
+     "value": "120"
+    },
+    {
+     "id": "o4",
+     "display": "210",
+     "speak": "two hundred and ten",
+     "correct": false,
+     "value": "210",
+     "possible_interpretations": [
+      "Possible: counted every arrangement and ignored the condition."
+     ],
+     "error_expression": "7*6*5"
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "How many 3-letter codes can be made from A, B, C, D, E, F, G if no letter is repeated and the first letter is a vowel?",
+    "speak": "How many three letter codes can be made from A, B, C, D, E, F, G if no letter is repeated and the first letter is a vowel?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Fills the place with the condition first, then counts what is left for the other places, without hints."
+   },
+   "hints": [
+    {
+     "display": "Which place has the condition?",
+     "speak": "Which place has the condition?"
+    },
+    {
+     "display": "The first place can only be A or E. Fill it first.",
+     "speak": "The first place can only be A or E. Fill it first."
+    },
+    {
+     "display": "2 × 6 × 5.",
+     "speak": "Two times six times five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Fill the place with the condition first, then count what is left for the other places.",
+     "speak": "Not quite. Fill the place with the condition first, then count what is left for the other places."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first place must be A or E: 2 choices.",
+     "speak": "The first place must be A or E: Two choices."
+    },
+    {
+     "display": "One is used, so the next place has 6 choices, then 5.",
+     "speak": "One is used, so the next place has six choices, then five."
+    },
+    {
+     "display": "2 × 6 × 5 = 60.",
+     "speak": "Two times six times five equals sixty."
+    }
+   ],
+   "calculation": {
+    "expression": "2*6*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "60"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "possible_interpretations": [
+      "Possible: added the numbers of choices instead of multiplying."
+     ],
+     "error_expression": "2+6+5"
+    },
+    {
+     "id": "o2",
+     "display": "60",
+     "speak": "sixty",
+     "correct": true,
+     "value": "60"
+    },
+    {
+     "id": "o3",
+     "display": "210",
+     "speak": "two hundred and ten",
+     "correct": false,
+     "value": "210",
+     "possible_interpretations": [
+      "Possible: counted every arrangement and ignored the condition."
+     ],
+     "error_expression": "7*6*5"
+    },
+    {
+     "id": "o4",
+     "display": "84",
+     "speak": "eighty four",
+     "correct": false,
+     "value": "84",
+     "possible_interpretations": [
+      "Possible: filled the place with the condition, but did not take away the one used."
+     ],
+     "error_expression": "2*7*6"
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A phone PIN has 4 digits, each from 0 to 9. Digits may be repeated. How many different PINs are possible? Type a whole number.",
+    "speak": "A phone PIN has four digits, each from zero to nine. Digits may be repeated. How many different PINs are possible? Type a whole number."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Counts a code with repetition allowed some weeks after the lesson, typing the answer."
+   },
+   "hints": [
+    {
+     "display": "How many digits are there from 0 to 9?",
+     "speak": "How many digits are there from zero to nine?"
+    },
+    {
+     "display": "Digits may be repeated, so every place has the same number of choices.",
+     "speak": "Digits may be repeated, so every place has the same number of choices."
+    },
+    {
+     "display": "10 × 10 × 10 × 10.",
+     "speak": "Ten times ten times ten times ten."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Each place has 10 choices, because digits may be repeated. Multiply the four places.",
+     "speak": "Not quite. Each place has ten choices, because digits may be repeated. Multiply the four places."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "There are 10 digits from 0 to 9, and each place can use any of them.",
+     "speak": "There are ten digits from zero to nine, and each place can use any of them."
+    },
+    {
+     "display": "10 × 10 × 10 × 10 = 10000.",
+     "speak": "Ten times ten times ten times ten equals ten thousand."
+    }
+   ],
+   "calculation": {
+    "expression": "10*10*10*10",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "10000"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "How many 3-digit numbers can be made from the digits 0, 1, 2, 3, 4 if digits may be repeated?",
+    "speak": "How many three digit numbers can be made from the digits zero, one, two, three, four if digits may be repeated?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Handles the zero condition on the first place together with repetition allowed."
+   },
+   "hints": [
+    {
+     "display": "Which digit cannot go in the first place?",
+     "speak": "Which digit cannot go in the first place?"
+    },
+    {
+     "display": "Digits may be repeated, so the other places keep all 5 choices.",
+     "speak": "Digits may be repeated, so the other places keep all five choices."
+    },
+    {
+     "display": "4 × 5 × 5.",
+     "speak": "Four times five times five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. A 3-digit number cannot start with 0. The other places can use all 5 digits.",
+     "speak": "Not quite. A three digit number cannot start with zero. The other places can use all five digits."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first place cannot be 0: 4 choices.",
+     "speak": "The first place cannot be zero: Four choices."
+    },
+    {
+     "display": "The other two places have 5 choices each.",
+     "speak": "The other two places have five choices each."
+    },
+    {
+     "display": "4 × 5 × 5 = 100.",
+     "speak": "Four times five times five equals one hundred."
+    }
+   ],
+   "calculation": {
+    "expression": "4*5*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "100"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "125",
+     "speak": "one hundred and twenty five",
+     "correct": false,
+     "value": "125",
+     "possible_interpretations": [
+      "Possible: allowed 0 in the first place."
+     ],
+     "error_expression": "5*5*5"
+    },
+    {
+     "id": "o2",
+     "display": "48",
+     "speak": "forty eight",
+     "correct": false,
+     "value": "48",
+     "possible_interpretations": [
+      "Possible: treated the digits as if they could not be repeated."
+     ],
+     "error_expression": "4*4*3"
+    },
+    {
+     "id": "o3",
+     "display": "64",
+     "speak": "sixty four",
+     "correct": false,
+     "value": "64",
+     "possible_interpretations": [
+      "Possible: took 0 out of every place, not only the first."
+     ],
+     "error_expression": "4*4*4"
+    },
+    {
+     "id": "o4",
+     "display": "100",
+     "speak": "one hundred",
+     "correct": true,
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "analyze",
+   "format": "choose_value",
+   "stem": {
+    "display": "A food seller has 3 rice dishes, 2 yam dishes and 4 drinks. Ngozi buys one dish, rice or yam, and one drink. How many different orders are possible?",
+    "speak": "A food seller has three rice dishes, two yam dishes and four drinks. Ngozi buys one dish, rice or yam, and one drink. How many different orders are possible?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Adds for the either-or part and multiplies for the one-after-another part, in a new context."
+   },
+   "hints": [
+    {
+     "display": "How many dishes can Ngozi choose from altogether?",
+     "speak": "How many dishes can Ngozi choose from altogether?"
+    },
+    {
+     "display": "Rice or yam: add. Then a drink: multiply.",
+     "speak": "Rice or yam: Add. Then a drink: Multiply."
+    },
+    {
+     "display": "(3 + 2) × 4.",
+     "speak": "Three plus two, in brackets, times four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the dishes, because it is rice or yam. Then multiply by the drinks.",
+     "speak": "Not quite. Add the dishes, because it is rice or yam. Then multiply by the drinks."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "One dish, rice or yam: 3 + 2 = 5 choices.",
+     "speak": "One dish, rice or yam: Three plus two equals five choices."
+    },
+    {
+     "display": "Then a drink: 4 choices. 5 × 4 = 20.",
+     "speak": "Then a drink: Four choices. Five times four equals twenty."
+    }
+   ],
+   "calculation": {
+    "expression": "(r+y)*d",
+    "quantities": {
+     "r": {
+      "value": "3"
+     },
+     "y": {
+      "value": "2"
+     },
+     "d": {
+      "value": "4"
+     }
+    }
+   },
+   "answer": {
+    "value": "20"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "9",
+     "speak": "nine",
+     "correct": false,
+     "value": "9",
+     "possible_interpretations": [
+      "Possible: added all three numbers."
+     ],
+     "error_expression": "r+y+d"
+    },
+    {
+     "id": "o2",
+     "display": "11",
+     "speak": "eleven",
+     "correct": false,
+     "value": "11",
+     "possible_interpretations": [
+      "Possible: added the rice dishes to the yam dishes times the drinks."
+     ],
+     "error_expression": "r+y*d"
+    },
+    {
+     "id": "o3",
+     "display": "20",
+     "speak": "twenty",
+     "correct": true,
+     "value": "20"
+    },
+    {
+     "id": "o4",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": false,
+     "value": "24",
+     "possible_interpretations": [
+      "Possible: multiplied all three numbers, as if Ngozi bought a rice dish and a yam dish."
+     ],
+     "error_expression": "r*y*d"
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A quiz has 5 questions. Each answer is either true or false. In how many different ways can a student answer all 5 questions?",
+    "speak": "A quiz has five questions. Each answer is either true or false. In how many different ways can a student answer all five questions?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Sees each quiz question as a stage with two choices, in a new context."
+   },
+   "hints": [
+    {
+     "display": "What are the stages?",
+     "speak": "What are the stages?"
+    },
+    {
+     "display": "Each question is a stage with 2 choices.",
+     "speak": "Each question is a stage with two choices."
+    },
+    {
+     "display": "2 × 2 × 2 × 2 × 2.",
+     "speak": "Two times two times two times two times two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Each question is a stage with 2 choices. Multiply five twos.",
+     "speak": "Not quite. Each question is a stage with two choices. Multiply five twos."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "There are 5 stages, one for each question, with 2 choices each.",
+     "speak": "There are five stages, one for each question, with two choices each."
+    },
+    {
+     "display": "2 × 2 × 2 × 2 × 2 = 32.",
+     "speak": "Two times two times two times two times two equals thirty two."
+    }
+   ],
+   "calculation": {
+    "expression": "2**5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "32"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "value": "7",
+     "possible_interpretations": [
+      "Possible: added the number of questions and the number of answers."
+     ],
+     "error_expression": "5+2"
+    },
+    {
+     "id": "o2",
+     "display": "32",
+     "speak": "thirty two",
+     "correct": true,
+     "value": "32"
+    },
+    {
+     "id": "o3",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "value": "10",
+     "possible_interpretations": [
+      "Possible: multiplied the number of questions by the number of answers."
+     ],
+     "error_expression": "5*2"
+    },
+    {
+     "id": "o4",
+     "display": "25",
+     "speak": "twenty five",
+     "correct": false,
+     "value": "25",
+     "possible_interpretations": [
+      "Possible: multiplied 5 by 5, swapping the stages and the choices."
+     ],
+     "error_expression": "5**2"
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Multiply the stages",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "No repetition",
+   "stage": 4,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "One place has a condition",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_rule_tree",
+   "representation": "diagram",
+   "targets_scene": "sc_rule",
+   "scene": {
+    "id": "sc_rp_rule_tree",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "A tree: 2 drinks, then 3 snacks from each. Count the ends: 2 × 3 = 6.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Draw the choices as branches. First choose a drink: water or juice. That gives two branches."
+     },
+     {
+      "id": "s2",
+      "speak": "From water, draw three branches: bread, biscuit and groundnuts. From juice, draw the same three."
+     },
+     {
+      "id": "s3",
+      "speak": "Count the ends of the branches. Two groups of three make six. Every path from start to end is one outcome."
+     }
+    ],
+    "visual": {
+     "template": "process_flow",
+     "params": {
+      "nodes": [
+       {
+        "id": "start",
+        "label": "Start"
+       },
+       {
+        "id": "water",
+        "label": "Water"
+       },
+       {
+        "id": "juice",
+        "label": "Juice"
+       },
+       {
+        "id": "w1",
+        "label": "Bread"
+       },
+       {
+        "id": "w2",
+        "label": "Biscuit"
+       },
+       {
+        "id": "w3",
+        "label": "Groundnuts"
+       },
+       {
+        "id": "j1",
+        "label": "Bread"
+       },
+       {
+        "id": "j2",
+        "label": "Biscuit"
+       },
+       {
+        "id": "j3",
+        "label": "Groundnuts"
+       }
+      ],
+      "edges": [
+       {
+        "id": "e_start_water",
+        "from": "start",
+        "to": "water"
+       },
+       {
+        "id": "e_start_juice",
+        "from": "start",
+        "to": "juice"
+       },
+       {
+        "id": "e_water_w1",
+        "from": "water",
+        "to": "w1"
+       },
+       {
+        "id": "e_water_w2",
+        "from": "water",
+        "to": "w2"
+       },
+       {
+        "id": "e_water_w3",
+        "from": "water",
+        "to": "w3"
+       },
+       {
+        "id": "e_juice_j1",
+        "from": "juice",
+        "to": "j1"
+       },
+       {
+        "id": "e_juice_j2",
+        "from": "juice",
+        "to": "j2"
+       },
+       {
+        "id": "e_juice_j3",
+        "from": "juice",
+        "to": "j3"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "water",
+      "on_word": "water"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "juice",
+      "on_word": "juice"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "w1",
+      "on_word": "bread"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "w2",
+      "on_word": "biscuit"
+     },
+     {
+      "id": "c5",
+      "segment": "s2",
+      "action": "show",
+      "target": "w3",
+      "on_word": "groundnuts"
+     },
+     {
+      "id": "c6",
+      "segment": "s2",
+      "action": "show",
+      "target": "j1",
+      "on_word": "juice"
+     },
+     {
+      "id": "c7",
+      "segment": "s3",
+      "action": "show",
+      "target": "j2",
+      "on_word": "Two"
+     },
+     {
+      "id": "c8",
+      "segment": "s3",
+      "action": "show",
+      "target": "j3",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_repeat_grid",
+   "representation": "numbers_first",
+   "targets_scene": "sc_repeat",
+   "scene": {
+    "id": "sc_rp_repeat_grid",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "2-digit codes from 1, 2, 3 with repeats: 3 rows of 3, so 3 × 3 = 9.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Take a smaller case and list every code. Use the digits one, two and three, two places, with repeats allowed."
+     },
+     {
+      "id": "s2",
+      "speak": "Start with one: one one, one two, one three. That is three codes. Starting with two gives three more, and starting with three gives three more."
+     },
+     {
+      "id": "s3",
+      "speak": "The second place always has three choices, because the first digit can be used again. Three times three is nine."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_first",
+        "label": "First digit"
+       },
+       {
+        "id": "c_1",
+        "label": "Second digit 1"
+       },
+       {
+        "id": "c_2",
+        "label": "Second digit 2"
+       },
+       {
+        "id": "c_3",
+        "label": "Second digit 3"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r1",
+        "cells": [
+         "1",
+         "11",
+         "12",
+         "13"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2",
+         "21",
+         "22",
+         "23"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3",
+         "31",
+         "32",
+         "33"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_first",
+      "on_word": "digits"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r1",
+      "on_word": "one"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "r2",
+      "on_word": "two"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "r3",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_norepeat_grid",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_norepeat",
+   "scene": {
+    "id": "sc_rp_norepeat_grid",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "The same codes without repeats: 11, 22 and 33 go out. Each row keeps 2, so 3 × 2 = 6.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here are all the two digit codes from one, two and three. Now repeats are not allowed."
+     },
+     {
+      "id": "s2",
+      "speak": "One one, two two and three three must go. Each row loses one code."
+     },
+     {
+      "id": "s3",
+      "speak": "Every first digit now has two second digits left. Three times two is six codes, not nine."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_first",
+        "label": "First digit"
+       },
+       {
+        "id": "c_1",
+        "label": "Second digit 1"
+       },
+       {
+        "id": "c_2",
+        "label": "Second digit 2"
+       },
+       {
+        "id": "c_3",
+        "label": "Second digit 3"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r1",
+        "cells": [
+         "1",
+         "not allowed",
+         "12",
+         "13"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2",
+         "21",
+         "not allowed",
+         "23"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3",
+         "31",
+         "32",
+         "not allowed"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_first",
+      "on_word": "codes"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "r1",
+      "on_word": "One"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "r2",
+      "on_word": "two"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "r3",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_norepeat_seats",
+   "representation": "concrete_case",
+   "targets_scene": "sc_norepeat",
+   "scene": {
+    "id": "sc_rp_norepeat_seats",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "4 students, 3 chairs in a row: 4 choices, then 3, then 2. 4 × 3 × 2 = 24.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Picture three empty chairs in a row and four students standing: Ada, Bala, Chika and Dayo."
+     },
+     {
+      "id": "s2",
+      "speak": "Any of the four can take the first chair. That student is now sitting, so three are left for the second chair."
+     },
+     {
+      "id": "s3",
+      "speak": "Then two are left for the third chair. Four times three times two is twenty four ways to fill the chairs."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_chair",
+        "label": "Chair"
+       },
+       {
+        "id": "c_stand",
+        "label": "Students still standing"
+       }
+      ],
+      "rows": [
+       {
+        "id": "ch1",
+        "cells": [
+         "First",
+         "4"
+        ]
+       },
+       {
+        "id": "ch2",
+        "cells": [
+         "Second",
+         "3"
+        ]
+       },
+       {
+        "id": "ch3",
+        "cells": [
+         "Third",
+         "2"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_chair",
+      "on_word": "chairs"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "ch1",
+      "on_word": "first"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "ch2",
+      "on_word": "second"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "ch3",
+      "on_word": "third"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_restrict_list",
+   "representation": "numbers_first",
+   "targets_scene": "sc_restrict",
+   "scene": {
+    "id": "sc_rp_restrict_list",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "2-digit even numbers from 1, 2, 3, 4, no repeats: 12, 32, 42 and 14, 24, 34. That is 2 × 3 = 6.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Take a smaller case and list it. Make two digit even numbers from one, two, three and four, with no repeats."
+     },
+     {
+      "id": "s2",
+      "speak": "The last digit must be two or four. Ending in two: twelve, thirty two, forty two. Ending in four: fourteen, twenty four, thirty four."
+     },
+     {
+      "id": "s3",
+      "speak": "Two choices for the last place, and three digits left each time for the first place. Two times three is six."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_last",
+        "label": "Last digit"
+       },
+       {
+        "id": "c_list",
+        "label": "Numbers"
+       },
+       {
+        "id": "c_n",
+        "label": "How many"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_two",
+        "cells": [
+         "2",
+         "12, 32, 42",
+         "3"
+        ]
+       },
+       {
+        "id": "r_four",
+        "cells": [
+         "4",
+         "14, 24, 34",
+         "3"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_list",
+      "on_word": "list"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_two",
+      "on_word": "twelve"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_four",
+      "on_word": "fourteen"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "c_n",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_add_list",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_add",
+   "scene": {
+    "id": "sc_rp_add_list",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "3 fruits and 2 drinks. One item: 3 + 2 = 5 choices. One fruit and one drink: 3 × 2 = 6 pairs.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A table has three fruits, an orange, a mango and a banana, and two drinks, water and juice."
+     },
+     {
+      "id": "s2",
+      "speak": "You may take one item only. List the choices: orange, mango, banana, water, juice. That is five. Three plus two."
+     },
+     {
+      "id": "s3",
+      "speak": "Now you may take one fruit and one drink. Each fruit pairs with two drinks, so there are six pairs. Three times two."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_task",
+        "label": "Take"
+       },
+       {
+        "id": "c_out",
+        "label": "Outcomes"
+       },
+       {
+        "id": "c_count",
+        "label": "Count"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_or",
+        "cells": [
+         "One item",
+         "orange; mango; banana; water; juice",
+         "3 + 2 = 5"
+        ]
+       },
+       {
+        "id": "r_and",
+        "cells": [
+         "A fruit and a drink",
+         "orange, water; orange, juice; mango, water; mango, juice; banana, water; banana, juice",
+         "3 × 2 = 6"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_out",
+      "on_word": "fruits"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_or",
+      "on_word": "five"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "r_and",
+      "on_word": "six"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_zero",
+   "representation": "concrete_case",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_zero",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "From 0, 1, 2 with no repeats: 01 and 02 are not 2-digit numbers. 10, 12, 20, 21 are. So 2 × 2 = 4.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "See why zero matters with a small case. Use zero, one and two, in two places, with no repeats."
+     },
+     {
+      "id": "s2",
+      "speak": "There are six arrangements. But zero one and zero two are not two digit numbers, because they start with zero."
+     },
+     {
+      "id": "s3",
+      "speak": "Four are left: ten, twelve, twenty and twenty one. The first place has two choices. The second place also has two, because zero is allowed there."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_start",
+        "label": "First digit"
+       },
+       {
+        "id": "c_made",
+        "label": "Arrangements"
+       },
+       {
+        "id": "c_ok",
+        "label": "2-digit numbers?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_zero",
+        "cells": [
+         "0",
+         "01, 02",
+         "No"
+        ]
+       },
+       {
+        "id": "r_one",
+        "cells": [
+         "1",
+         "10, 12",
+         "Yes"
+        ]
+       },
+       {
+        "id": "r_two",
+        "cells": [
+         "2",
+         "20, 21",
+         "Yes"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_start",
+      "on_word": "places"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "strike",
+      "target": "r_zero",
+      "on_word": "zero"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "r_one",
+      "on_word": "ten"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "r_two",
+      "on_word": "twenty"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.cand.add_multiply_confusion",
+   "status": "candidate",
+   "description": "Adds the numbers of choices for stages that follow one another, or multiplies for either-or choices.",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot A, slot D, q_f1, q_c1, q_c4, q_r3, q_r4."
+  },
+  {
+   "id": "misc.cand.repetition_not_tracked",
+   "status": "candidate",
+   "description": "Keeps the same number of choices at every stage when repetition is not allowed, or reduces it when repetition is allowed.",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot B, slot D, q_f1, q_c2, q_c4, q_r1, q_r2."
+  },
+  {
+   "id": "misc.cand.condition_ignored",
+   "status": "candidate",
+   "description": "Ignores a condition on one place, for example lets a 3-digit number start with 0.",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot D, q_c3, q_f2, q_r2."
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-21"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words, speak lint, arithmetic of every choose_value and numeric_answer item",
+    "result": "pass",
+    "date": "2026-12-21"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, every key and distractor, and that each product is the right count for its story",
+    "result": "pending",
+    "date": "2026-12-21"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-21"
+   }
+  ],
+  "outstanding_issues": [
+   "Contract gap: v1.1 has no counting format. The validator proves the arithmetic of each product, not that the product fits the story. build_lesson.py checks every key by listing all outcomes (itertools). Requested: a count_outcomes format with pool, places, repetition and conditions.",
+   "Slot C (find the first wrong line) is choose_option because step_error_spotting only compares lines of equal algebra and cannot hold lines such as 'Second letter: 5 choices'. All four are REVIEW items; the correct totals (7, 200, 48, 64) are checked in build_lesson.py, the keyed line is a judgement for a human to confirm.",
+   "Slot C variants test different ideas (or/then, no repetition, zero first, adding stages), so a miss points to a different repair for each variant: q_c1 to rp_add_list, q_c2 to rp_norepeat_grid, q_c3 to rp_worked_zero, q_c4 to rp_rule_tree. The contract has no repair_targets field; the app uses objective_id, which is set per variant.",
+   "Adding against multiplying (O4) is in the session check only through q_c1, so a learner who gets another slot C variant is not checked on it until q_r3. A human may want a fifth slot.",
+   "Not taught here (deferred, never dropped): counts that need separate cases, such as even numbers from digits that include 0 with no repetition; 'at least one' counts by subtraction; items that must stay together or apart; circular arrangements; factorial notation, nPr and nCr (kc.permutation_combination). Proposed: cover these in kc.permutation_combination or a follow-up lesson.",
+   "Exam tag JAMB only, from the CDG coverage matrix (J). The frequency sample found no items for this KC (JAMB 0 of 176, WAEC 0 of 32); its use is mainly as the base for kc.permutation_combination (high priority). A human should confirm whether WAEC should be added.",
+   "Misconceptions: the CDG v0.6 lists none for this KC. All three in this lesson are author candidates (status candidate) and need human review.",
+   "No dependency_application item yet: kc.permutation_combination is the downstream KC. Add one when that lesson is in the repository.",
+   "rp_rule_tree uses process_flow as a branching tree; the app must be able to lay out one node with several children. A tree_diagram template would suit counting and probability lessons better.",
+   "Slot B is typed (numeric_answer), so the contract cannot store likely wrong answers. Useful ones to log: q_b1 343, q_b2 512, q_b3 729, q_b4 1296 (choices not reduced) and q_b1 18, q_b2 21, q_b3 24, q_b4 18 (added).",
+   "q_r1 asks the learner to type 10000; the app should also accept 10,000.",
+   "The validator's CORE_REPAIR_SCENES are the gold lesson's ids; build_lesson.py checks that each concept scene here and sc_worked has at least one repair.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Audio has not been generated."
+  ]
+ }
+}
