@@ -1,0 +1,4738 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Elasticity and Hooke's law",
+  "lesson_id": "lesson.elasticity_hookes_law",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.elasticity_hookes_law",
+  "prerequisite_kcs": [
+    "kc.work_energy_power"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Energy & matter: 'Elasticity, Hooke's law, Young's modulus', J and W, Partial)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Read a force and extension graph: use its straight part, and describe what happens beyond the limit of proportionality and the elastic limit.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "O2",
+      "text": "Find the extension first, then use Hooke's law, F = ke, to find force, force constant, extension or length in SI units.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Find the energy stored in a stretched or compressed spring with W = ½Fe = ½ke².",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find stress, strain and Young's modulus of a wire, and use them to find a force or an extension.",
+      "bloom": "apply"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, a guess and extension",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_extension"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Hooke's law and its limits",
+        "scene_ids": [
+          "sc_hooke",
+          "sc_limit",
+          "sc_elastic",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Energy, stress, strain and Young's modulus",
+        "scene_ids": [
+          "sc_energy",
+          "sc_stress",
+          "sc_strain",
+          "sc_young"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Worked example and check",
+        "scene_ids": [
+          "sc_worked",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.work_energy_power",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Quick warm-up: one question on proportion, one on work done.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions, one on direct proportion and one on work done. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions: proportion and work done."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Guess first: one load makes a 10 cm spring 12 cm long. How long is it with two equal loads?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A spring is ten centimetres long. You hang one load on it, and it becomes twelve centimetres long."
+        },
+        {
+          "id": "s2",
+          "speak": "Now you hang a second, equal load below the first."
+        },
+        {
+          "id": "s3",
+          "speak": "Make a guess. Is the spring now fourteen, twenty two or twenty four centimetres long? Hold on to your guess. The next pages answer it."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "One load: 10 cm → 12 cm",
+          "right": "Two loads: 10 cm → ?",
+          "operation": "14 cm, 22 cm or 24 cm?",
+          "reveal": "Keep your guess for the next pages"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "one"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "second"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "guess"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "answer"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Is the spring 14 cm, 22 cm or 24 cm long with two equal loads?",
+          "speak": "Is the spring fourteen, twenty two or twenty four centimetres long with two equal loads?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Pull the rubber of a catapult and let go. It stretches, then returns to its first shape.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of the rubber strip on a catapult. Pull it, and it gets longer. Pull harder, and it stretches more."
+        },
+        {
+          "id": "s2",
+          "speak": "Let go, and it springs back to its first length. A material that returns to its original size and shape when the force is removed is called elastic."
+        },
+        {
+          "id": "s3",
+          "speak": "Steel springs and even metal wires do this too. For a wire the stretch is too small to notice without careful measurement."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Pulled: the rubber is longer",
+          "right": "Let go: back to its first length",
+          "operation": "force on, force off",
+          "reveal": "elastic: returns to its original size and shape"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "Pull"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "back"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "elastic"
+        }
+      ]
+    },
+    {
+      "id": "sc_extension",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Extension = stretched length − original length. It is the change, not the whole length.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The first quantity to find is the extension. It is the increase in length: the stretched length minus the original length."
+        },
+        {
+          "id": "s2",
+          "speak": "Our spring was ten centimetres long. One load makes it twelve centimetres, so the extension is two centimetres."
+        },
+        {
+          "id": "s3",
+          "speak": "Two equal loads make it fourteen centimetres, so the extension is four centimetres. The load doubled and the extension doubled. The whole length did not."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_load",
+              "label": "Loads"
+            },
+            {
+              "id": "c_len",
+              "label": "Length"
+            },
+            {
+              "id": "c_ext",
+              "label": "Extension e"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_0",
+              "cells": [
+                "none",
+                "10 cm",
+                "0"
+              ]
+            },
+            {
+              "id": "r_1",
+              "cells": [
+                "1",
+                "12 cm",
+                "12 − 10 = 2 cm"
+              ]
+            },
+            {
+              "id": "r_2",
+              "cells": [
+                "2",
+                "14 cm",
+                "14 − 10 = 4 cm"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "c_ext",
+          "on_word": "extension"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_0",
+          "on_word": "ten"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_1",
+          "on_word": "twelve"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_2",
+          "on_word": "fourteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_hooke",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Hooke's law: extension is proportional to force, so F = ke, up to the limit of proportionality.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Hooke's law says that the extension is directly proportional to the stretching force, as long as the limit of proportionality is not passed."
+        },
+        {
+          "id": "s2",
+          "speak": "We write F equals k e. F is the force in newtons and e is the extension in metres. The constant k is called the force constant, or stiffness."
+        },
+        {
+          "id": "s3",
+          "speak": "In our spring, four newtons gives two centimetres, which is zero point zero two metres. So k is four divided by zero point zero two, or two hundred newtons per metre."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h1",
+              "display": "F = ke",
+              "note": "within the limit of proportionality"
+            },
+            {
+              "id": "h2",
+              "display": "F in N,  e in m,  k in N/m",
+              "note": "larger k = stiffer spring"
+            },
+            {
+              "id": "h3",
+              "display": "k = F ÷ e = 4 ÷ 0.02 = 200 N/m",
+              "note": "2 cm = 0.02 m"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "h1",
+          "on_word": "equals"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "h2",
+          "on_word": "newtons"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "h3",
+          "on_word": "divided"
+        }
+      ]
+    },
+    {
+      "id": "sc_limit",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The graph is straight up to P, the limit of proportionality. F = ke works only on the straight part.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Plot force against extension for our spring. At first the graph is a straight line through the origin. Here F equals k e, and the slope of the line is k."
+        },
+        {
+          "id": "s2",
+          "speak": "At point P the line begins to bend. P is the limit of proportionality."
+        },
+        {
+          "id": "s3",
+          "speak": "Beyond P, each extra newton stretches the spring by more than before, so F equals k e no longer works. Always find k from the straight part."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "extension",
+            "unit": "cm",
+            "min": 0,
+            "max": 12
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 18
+          },
+          "series": [
+            {
+              "id": "line",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  12
+                ]
+              ],
+              "label": "straight part"
+            },
+            {
+              "id": "curve",
+              "points": [
+                [
+                  6,
+                  12
+                ],
+                [
+                  7,
+                  13.5
+                ],
+                [
+                  8,
+                  14.5
+                ],
+                [
+                  10,
+                  15.5
+                ]
+              ],
+              "label": "beyond P"
+            }
+          ],
+          "markers": [
+            {
+              "id": "m_p",
+              "x": 6,
+              "y": 12,
+              "label": "P: limit of proportionality"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "line",
+          "on_word": "straight"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "m_p",
+          "on_word": "P"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "trace",
+          "target": "curve",
+          "on_word": "Beyond"
+        }
+      ]
+    },
+    {
+      "id": "sc_elastic",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Beyond the elastic limit, Q, the material does not return to its original length. It stays stretched.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A little beyond P there is a second point, Q, the elastic limit. Remove the load at any point before Q, and the spring returns to its original length."
+        },
+        {
+          "id": "s2",
+          "speak": "Load it beyond Q and then remove the load. The graph comes down along a different line, and the spring stays longer than before. This is called permanent, or plastic, deformation."
+        },
+        {
+          "id": "s3",
+          "speak": "Keep adding load to a wire, and in the end it breaks."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "extension",
+            "unit": "cm",
+            "min": 0,
+            "max": 12
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 18
+          },
+          "series": [
+            {
+              "id": "line",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  12
+                ]
+              ],
+              "label": "straight part"
+            },
+            {
+              "id": "curve",
+              "points": [
+                [
+                  6,
+                  12
+                ],
+                [
+                  7,
+                  13.5
+                ],
+                [
+                  8,
+                  14.5
+                ],
+                [
+                  10,
+                  15.5
+                ]
+              ],
+              "label": "beyond P"
+            },
+            {
+              "id": "unload",
+              "points": [
+                [
+                  2.25,
+                  0
+                ],
+                [
+                  10,
+                  15.5
+                ]
+              ],
+              "label": "load removed"
+            }
+          ],
+          "markers": [
+            {
+              "id": "m_p",
+              "x": 6,
+              "y": 12,
+              "label": "P: limit of proportionality"
+            },
+            {
+              "id": "m_q",
+              "x": 7,
+              "y": 13.5,
+              "label": "Q: elastic limit"
+            },
+            {
+              "id": "m_perm",
+              "x": 2.25,
+              "y": 0,
+              "label": "permanent extension"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "m_q",
+          "on_word": "second"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "trace",
+          "target": "unload",
+          "on_word": "down"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "m_perm",
+          "on_word": "permanent"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the catapult picture misleads: rubber is elastic, but it does not follow F = ke closely.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The catapult picture has limits. Rubber returns to its length, so it is elastic. But its graph of force against extension is a curve, not a straight line."
+        },
+        {
+          "id": "s2",
+          "speak": "So elastic does not mean that F equals k e. In calculations we use steel springs and metal wires, and only within the limit of proportionality."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "rubber: elastic, but its graph is curved",
+            "steel spring: elastic, and straight up to P"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "limits"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "curve"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "steel"
+        }
+      ]
+    },
+    {
+      "id": "sc_energy",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Energy stored = area under the graph = ½Fe = ½ke². The force grows from zero, so we take half.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Stretching a spring takes work, and the spring stores it as elastic potential energy. But the force is not constant. It grows from zero up to F."
+        },
+        {
+          "id": "s2",
+          "speak": "The work done is the area under the graph, which is a triangle. That is half times F times e. Because F equals k e, it is also half times k times e squared."
+        },
+        {
+          "id": "s3",
+          "speak": "Here F is eight newtons and e is zero point zero four metres. The energy stored is zero point one six joules."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "extension",
+            "unit": "m",
+            "min": 0,
+            "max": 0.06
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 12
+          },
+          "series": [
+            {
+              "id": "stretch",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.04,
+                  8
+                ]
+              ],
+              "label": "F = ke"
+            }
+          ],
+          "markers": [
+            {
+              "id": "m_top",
+              "x": 0.04,
+              "y": 8,
+              "label": "W = ½ × 8 × 0.04 = 0.16 J"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "stretch",
+          "on_word": "grows"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "fill",
+          "target": "stretch",
+          "on_word": "area"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "m_top",
+          "on_word": "eight"
+        }
+      ]
+    },
+    {
+      "id": "sc_stress",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Stress = force ÷ cross-sectional area. Its unit is N/m², also called the pascal.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The force constant k belongs to one spring or one wire. To compare materials, we must allow for size. Start with thickness."
+        },
+        {
+          "id": "s2",
+          "speak": "A thick wire shares the force over a larger area. Stress is the force divided by the cross-sectional area. Its unit is newtons per square metre, or pascals."
+        },
+        {
+          "id": "s3",
+          "speak": "A steel wire has an area of one square millimetre, which is ten to the power minus six square metres. A pull of one hundred newtons gives a stress of ten to the power eight newtons per square metre."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "s_def",
+              "display": "stress = F ÷ A",
+              "note": "unit: N/m² (Pa)"
+            },
+            {
+              "id": "s_area",
+              "display": "A = 1 mm² = 10⁻⁶ m²",
+              "note": "steel wire"
+            },
+            {
+              "id": "s_val",
+              "display": "stress = 100 ÷ 10⁻⁶ = 10⁸ N/m²"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "s_def",
+          "on_word": "divided"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "s_area",
+          "on_word": "millimetre"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "s_val",
+          "on_word": "hundred"
+        }
+      ]
+    },
+    {
+      "id": "sc_strain",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Strain = extension ÷ original length. It is a ratio, so it has no unit.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now allow for length. Under the same stress, a long wire stretches more than a short one, because every part of it stretches."
+        },
+        {
+          "id": "s2",
+          "speak": "Strain is the extension divided by the original length. Both are lengths, so strain has no unit."
+        },
+        {
+          "id": "s3",
+          "speak": "Our steel wire is two metres long and stretches by one millimetre. That is zero point zero zero one metres. Divide by two, and the strain is zero point zero zero zero five."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t_def",
+              "display": "strain = e ÷ L",
+              "note": "L = original length; no unit"
+            },
+            {
+              "id": "t_conv",
+              "display": "e = 1 mm = 0.001 m, L = 2 m",
+              "note": "same unit for both"
+            },
+            {
+              "id": "t_val",
+              "display": "strain = 0.001 ÷ 2 = 0.0005 = 5 × 10⁻⁴"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "t_def",
+          "on_word": "divided"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "t_conv",
+          "on_word": "millimetre"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t_val",
+          "on_word": "Divide"
+        }
+      ]
+    },
+    {
+      "id": "sc_young",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Young's modulus E = stress ÷ strain. It depends on the material, not on the size of the wire.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Within the limit of proportionality, stress divided by strain is constant for a material. This constant is Young's modulus, written as a capital E."
+        },
+        {
+          "id": "s2",
+          "speak": "For our steel wire, ten to the power eight divided by zero point zero zero zero five is two times ten to the power eleven newtons per square metre."
+        },
+        {
+          "id": "s3",
+          "speak": "A thicker or longer wire of the same steel has the same Young's modulus. A larger value means a stiffer material."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "y_def",
+              "display": "E = stress ÷ strain",
+              "note": "unit: N/m², because strain has no unit"
+            },
+            {
+              "id": "y_val",
+              "display": "E = 10⁸ ÷ (5 × 10⁻⁴) = 2 × 10¹¹ N/m²",
+              "note": "steel"
+            },
+            {
+              "id": "y_same",
+              "display": "same material → same E",
+              "note": "large values: 10⁹ N/m² = 1 GPa"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "y_def",
+          "on_word": "divided"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "y_val",
+          "on_word": "steel"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "y_same",
+          "on_word": "same"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Extension first, in metres. Then F = ke for the spring, and ½Fe for the energy.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A spring is thirty centimetres long. A load of twenty newtons makes it thirty five centimetres long. Find k and the energy stored."
+        },
+        {
+          "id": "s2",
+          "speak": "Extension first. Thirty five minus thirty is five centimetres, or zero point zero five metres. Then k is twenty divided by zero point zero five, which is four hundred newtons per metre."
+        },
+        {
+          "id": "s3",
+          "speak": "The energy is half times twenty times zero point zero five, which is zero point five joules."
+        },
+        {
+          "id": "s4",
+          "speak": "With forty newtons, the force has doubled. As in the warm-up, proportion tells us the extension doubles to ten centimetres, if the limit is not passed. The length becomes forty centimetres."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "30 cm → 35 cm with 20 N"
+            },
+            {
+              "id": "k1",
+              "display": "e = 35 − 30 = 5 cm = 0.05 m",
+              "note": "extension first"
+            },
+            {
+              "id": "k2",
+              "display": "k = F ÷ e = 20 ÷ 0.05 = 400 N/m",
+              "note": "Hooke's law"
+            },
+            {
+              "id": "k3",
+              "display": "W = ½Fe = ½ × 20 × 0.05 = 0.5 J",
+              "note": "energy stored"
+            },
+            {
+              "id": "k4",
+              "display": "40 N → e = 40 ÷ 400 = 0.1 m → length = 40 cm",
+              "note": "within the limit"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "minus"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "divided"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "half"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "k4",
+          "on_word": "doubled"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "The first is the energy stored in a spring. The second is Young's modulus of a brass wire. In the second, one thousand megapascals make one gigapascal."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "W = ½ × 300 × 0.04 = ? J",
+            "E = 90 MPa ÷ 0.001 = ? GPa"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "make"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: extension first, F = ke within the limit, half for energy, stress over strain for E.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: find the extension first, in metres, then use F equals k e. Two: this works only up to the limit of proportionality."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: the energy stored is half times force times extension. Four: Young's modulus is stress divided by strain, and it depends on the material."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "e = new length − original length;  F = ke",
+            "Use the straight part of the graph only",
+            "W = ½Fe = ½ke²",
+            "E = stress ÷ strain = (F/A) ÷ (e/L)"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A cyclist rides at a steady speed, so distance is directly proportional to time. She covers 30 m in 4 s. How far does she go in 10 s?",
+        "speak": "A cyclist rides at a steady speed, so distance is directly proportional to time. She covers thirty metres in four seconds. How far does she go in ten seconds?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses direct proportion to scale a quantity (kc.direct_variation)."
+      },
+      "hints": [
+        {
+          "display": "Directly proportional means that distance divided by time stays the same.",
+          "speak": "Directly proportional means that distance divided by time stays the same."
+        },
+        {
+          "display": "Find the distance for one second first.",
+          "speak": "Find the distance for one second first."
+        },
+        {
+          "display": "30 ÷ 4 × 10 = ?",
+          "speak": "Work out thirty divided by four, then times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "30 ÷ 4 = 7.5 m each second",
+          "speak": "Thirty divided by four is seven point five metres each second."
+        },
+        {
+          "display": "7.5 × 10 = 75 m",
+          "speak": "Seven point five times ten is seventy five metres."
+        }
+      ],
+      "calculation": {
+        "expression": "d/t1*t2",
+        "quantities": {
+          "d": {
+            "value": "30",
+            "unit": "m"
+          },
+          "t1": {
+            "value": "4",
+            "unit": "s"
+          },
+          "t2": {
+            "value": "10",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "75",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "12 m",
+          "speak": "twelve metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the ratio of the times upside down."
+          ],
+          "value": "12",
+          "unit": "m",
+          "error_expression": "d*t1/t2"
+        },
+        {
+          "id": "b",
+          "display": "300 m",
+          "speak": "three hundred metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by the new time without finding the distance for one second."
+          ],
+          "value": "300",
+          "unit": "m",
+          "error_expression": "d*t2"
+        },
+        {
+          "id": "c",
+          "display": "75 m",
+          "speak": "seventy five metres",
+          "correct": true,
+          "value": "75",
+          "unit": "m"
+        },
+        {
+          "id": "d",
+          "display": "7.5 m",
+          "speak": "seven point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at the distance for one second."
+          ],
+          "value": "7.5",
+          "unit": "m",
+          "error_expression": "d/t1"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A constant force of 30 N moves a crate 2 m in the direction of the force. How much work does the force do?",
+        "speak": "A constant force of thirty newtons moves a crate two metres in the direction of the force. How much work does the force do?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds work done by a constant force (kc.work_energy_power)."
+      },
+      "hints": [
+        {
+          "display": "Work done depends on the force and on the distance moved.",
+          "speak": "Work done depends on the force and on the distance moved."
+        },
+        {
+          "display": "Work done is force times distance in the direction of the force.",
+          "speak": "Work done is force times distance in the direction of the force."
+        },
+        {
+          "display": "30 × 2 = ?",
+          "speak": "Work out thirty times two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = F × d = 30 × 2",
+          "speak": "Work done is force times distance, which is thirty times two."
+        },
+        {
+          "display": "W = 60 J",
+          "speak": "So the work done is sixty joules."
+        }
+      ],
+      "calculation": {
+        "expression": "F*d",
+        "quantities": {
+          "F": {
+            "value": "30",
+            "unit": "N"
+          },
+          "d": {
+            "value": "2",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "60",
+        "unit": "J"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "60 J",
+          "speak": "sixty joules",
+          "correct": true,
+          "value": "60",
+          "unit": "J"
+        },
+        {
+          "id": "b",
+          "display": "15 J",
+          "speak": "fifteen joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided force by distance instead of multiplying."
+          ],
+          "value": "15",
+          "unit": "J",
+          "error_expression": "F/d"
+        },
+        {
+          "id": "c",
+          "display": "30 J",
+          "speak": "thirty joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the force and left out the distance."
+          ],
+          "value": "30",
+          "unit": "J",
+          "error_expression": "F"
+        },
+        {
+          "id": "d",
+          "display": "120 J",
+          "speak": "one hundred and twenty joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled the product, or used the distance twice."
+          ],
+          "value": "120",
+          "unit": "J",
+          "error_expression": "F*d*2"
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A spring with k = 300 N/m is stretched by 20 cm, within its limit. First, 20 cm = 0.2 m. Then 0.2² = 0.04. Finish the last step: W = ½ × 300 × 0.04 = ? J",
+        "speak": "A spring with a force constant of three hundred newtons per metre is stretched by twenty centimetres, within its limit. First, twenty centimetres is zero point two metres. Then zero point two squared is zero point zero four. Finish the last step. The energy is half times three hundred times zero point zero four. How many joules is that?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes the energy formula once the extension is squared in metres."
+      },
+      "hints": [
+        {
+          "display": "The extension is already in metres and already squared for you.",
+          "speak": "The extension is already in metres and already squared for you."
+        },
+        {
+          "display": "Take half of three hundred first.",
+          "speak": "Take half of three hundred first."
+        },
+        {
+          "display": "150 × 0.04 = ?",
+          "speak": "Work out one hundred and fifty times zero point zero four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "½ × 300 = 150",
+          "speak": "Half of three hundred is one hundred and fifty."
+        },
+        {
+          "display": "W = 150 × 0.04 = 6 J",
+          "speak": "One hundred and fifty times zero point zero four is six joules."
+        }
+      ],
+      "calculation": {
+        "expression": "k*e**2/2",
+        "quantities": {
+          "k": {
+            "value": "300",
+            "unit": "N/m"
+          },
+          "e": {
+            "value": "20",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A brass wire is under a stress of 9 × 10⁷ N/m² (90 MPa). Its strain is 0.001. Finish the last step: E = stress ÷ strain = 90 MPa ÷ 0.001 = ? GPa. (1 GPa = 1000 MPa)",
+        "speak": "A brass wire is under a stress of nine times ten to the power seven newtons per square metre, which is ninety megapascals. Its strain is zero point zero zero one. Finish the last step. Young's modulus is ninety megapascals divided by zero point zero zero one. How many gigapascals is that? One gigapascal is one thousand megapascals."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes Young's modulus once stress and strain are given."
+      },
+      "hints": [
+        {
+          "display": "Stress and strain are already found for you.",
+          "speak": "Stress and strain are already found for you."
+        },
+        {
+          "display": "Dividing by one thousandth is the same as multiplying by one thousand.",
+          "speak": "Dividing by one thousandth is the same as multiplying by one thousand."
+        },
+        {
+          "display": "90 × 1000 = 90 000 MPa. How many GPa is that?",
+          "speak": "Ninety times one thousand is ninety thousand megapascals. How many gigapascals is that?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "E = 90 ÷ 0.001 = 90 000 MPa",
+          "speak": "Young's modulus is ninety thousand megapascals."
+        },
+        {
+          "display": "E = 90 GPa = 9 × 10¹⁰ N/m²",
+          "speak": "That is ninety gigapascals, or nine times ten to the power ten newtons per square metre."
+        }
+      ],
+      "calculation": {
+        "expression": "s/n",
+        "quantities": {
+          "s": {
+            "value": "90",
+            "unit": "MPa"
+          },
+          "n": {
+            "value": "0.001",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "90",
+        "unit": "GPa",
+        "accept_units": [
+          "N/m^2",
+          "MPa"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A spring is 20 cm long. A force of 10 N stretches it to 25 cm. It obeys Hooke's law. What is its force constant?",
+        "speak": "A spring is twenty centimetres long. A force of ten newtons stretches it to twenty five centimetres. It obeys Hooke's law. What is its force constant?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the extension from two lengths, then uses F = ke in SI units."
+      },
+      "hints": [
+        {
+          "display": "Which length goes into Hooke's law: the whole length or the extension?",
+          "speak": "Which length goes into Hooke's law: the whole length or the extension?"
+        },
+        {
+          "display": "Find e = 25 − 20 in cm, change it to metres, then use k = F ÷ e.",
+          "speak": "The extension is twenty five minus twenty centimetres. Change it to metres, then divide the force by it."
+        },
+        {
+          "display": "10 ÷ 0.05 = ?",
+          "speak": "Work out ten divided by zero point zero five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = 25 − 20 = 5 cm = 0.05 m",
+          "speak": "The extension is five centimetres, which is zero point zero five metres."
+        },
+        {
+          "display": "k = F ÷ e = 10 ÷ 0.05 = 200 N/m",
+          "speak": "The force constant is ten divided by zero point zero five, which is two hundred newtons per metre."
+        }
+      ],
+      "calculation": {
+        "expression": "F/(L2-L1)",
+        "quantities": {
+          "F": {
+            "value": "10",
+            "unit": "N"
+          },
+          "L1": {
+            "value": "20",
+            "unit": "cm"
+          },
+          "L2": {
+            "value": "25",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "200",
+        "unit": "N/m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "40 N/m",
+          "speak": "forty newtons per metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the stretched length instead of the extension."
+          ],
+          "value": "40",
+          "unit": "N/m",
+          "error_expression": "F/L2"
+        },
+        {
+          "id": "b",
+          "display": "200 N/m",
+          "speak": "two hundred newtons per metre",
+          "correct": true,
+          "value": "200",
+          "unit": "N/m"
+        },
+        {
+          "id": "c",
+          "display": "2 N/m",
+          "speak": "two newtons per metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left the extension in centimetres."
+          ],
+          "value": "2",
+          "unit": "N/m",
+          "error_expression": "F/(L2-L1)/100"
+        },
+        {
+          "id": "d",
+          "display": "0.5 N/m",
+          "speak": "zero point five newtons per metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied force by extension instead of dividing."
+          ],
+          "value": "0.5",
+          "unit": "N/m",
+          "error_expression": "F*(L2-L1)"
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A spring has a force constant of 400 N/m and an original length of 15 cm. A load of 20 N is hung on it, within its limit. How long is the spring now?",
+        "speak": "A spring has a force constant of four hundred newtons per metre and an original length of fifteen centimetres. A load of twenty newtons is hung on it, within its limit. How long is the spring now?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the extension from two lengths, then uses F = ke in SI units."
+      },
+      "hints": [
+        {
+          "display": "Hooke's law gives the extension. The question asks for the length.",
+          "speak": "Hooke's law gives the extension. The question asks for the length."
+        },
+        {
+          "display": "Use e = F ÷ k, change it to cm, then add the original length.",
+          "speak": "The extension is force divided by the force constant. Change it to centimetres, then add the original length."
+        },
+        {
+          "display": "20 ÷ 400 = 0.05 m = 5 cm. Now add 15 cm.",
+          "speak": "Twenty divided by four hundred is zero point zero five metres, which is five centimetres. Now add fifteen centimetres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = F ÷ k = 20 ÷ 400 = 0.05 m = 5 cm",
+          "speak": "The extension is twenty divided by four hundred, which is five centimetres."
+        },
+        {
+          "display": "new length = 15 + 5 = 20 cm",
+          "speak": "The new length is fifteen plus five, which is twenty centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "L+F/k",
+        "quantities": {
+          "k": {
+            "value": "400",
+            "unit": "N/m"
+          },
+          "L": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "F": {
+            "value": "20",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": "cm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "5 cm",
+          "speak": "five centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the extension instead of the new length."
+          ],
+          "value": "5",
+          "unit": "cm",
+          "error_expression": "F/k"
+        },
+        {
+          "id": "b",
+          "display": "15.05 cm",
+          "speak": "fifteen point zero five centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the extension in metres to the length in centimetres."
+          ],
+          "value": "15.05",
+          "unit": "cm",
+          "error_expression": "L+F/k/100"
+        },
+        {
+          "id": "c",
+          "display": "10 cm",
+          "speak": "ten centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the extension, as if the load compressed the spring."
+          ],
+          "value": "10",
+          "unit": "cm",
+          "error_expression": "L-F/k"
+        },
+        {
+          "id": "d",
+          "display": "20 cm",
+          "speak": "twenty centimetres",
+          "correct": true,
+          "value": "20",
+          "unit": "cm"
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A spring is 12 cm long. A load of 6 N makes it 16 cm long. What load would make it 22 cm long, if Hooke's law still holds?",
+        "speak": "A spring is twelve centimetres long. A load of six newtons makes it sixteen centimetres long. What load would make it twenty two centimetres long, if Hooke's law still holds?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the extension from two lengths, then uses F = ke in SI units."
+      },
+      "hints": [
+        {
+          "display": "Load is proportional to extension, not to length.",
+          "speak": "Load is proportional to extension, not to length."
+        },
+        {
+          "display": "Find both extensions: 16 − 12 and 22 − 12.",
+          "speak": "Find both extensions: sixteen minus twelve, and twenty two minus twelve."
+        },
+        {
+          "display": "6 × 10 ÷ 4 = ?",
+          "speak": "Work out six times ten, then divide by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e₁ = 16 − 12 = 4 cm, e₂ = 22 − 12 = 10 cm",
+          "speak": "The first extension is four centimetres. The second is ten centimetres."
+        },
+        {
+          "display": "F = 6 × 10 ÷ 4 = 15 N",
+          "speak": "The load is six times ten, divided by four, which is fifteen newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "F*(L3-L1)/(L2-L1)",
+        "quantities": {
+          "F": {
+            "value": "6",
+            "unit": "N"
+          },
+          "L1": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "L2": {
+            "value": "16",
+            "unit": "cm"
+          },
+          "L3": {
+            "value": "22",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "15 N",
+          "speak": "fifteen newtons",
+          "correct": true,
+          "value": "15",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "8.25 N",
+          "speak": "eight point two five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the whole lengths instead of the extensions."
+          ],
+          "value": "8.25",
+          "unit": "N",
+          "error_expression": "F*L3/L2"
+        },
+        {
+          "id": "c",
+          "display": "11 N",
+          "speak": "eleven newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compared the new length with the original length."
+          ],
+          "value": "11",
+          "unit": "N",
+          "error_expression": "F*L3/L1"
+        },
+        {
+          "id": "d",
+          "display": "2.4 N",
+          "speak": "two point four newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the ratio of the extensions upside down."
+          ],
+          "value": "2.4",
+          "unit": "N",
+          "error_expression": "F*(L2-L1)/(L3-L1)"
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A mass of 400 g is hung on a spring. The spring's length changes from 10 cm to 18 cm, within its limit. Take g = 10 N/kg. What is its force constant?",
+        "speak": "A mass of four hundred grams is hung on a spring. The spring's length changes from ten centimetres to eighteen centimetres, within its limit. Take g as ten newtons per kilogram. What is its force constant?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the extension from two lengths, then uses F = ke in SI units."
+      },
+      "hints": [
+        {
+          "display": "The stretching force is the weight of the mass.",
+          "speak": "The stretching force is the weight of the mass."
+        },
+        {
+          "display": "Weight = 0.4 × 10 N. Extension = 18 − 10 in cm. Use metres.",
+          "speak": "The weight is zero point four times ten newtons. The extension is eighteen minus ten centimetres. Change it to metres."
+        },
+        {
+          "display": "4 ÷ 0.08 = ?",
+          "speak": "Work out four divided by zero point zero eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "F = mg = 0.4 × 10 = 4 N",
+          "speak": "The force is the weight, zero point four times ten, which is four newtons."
+        },
+        {
+          "display": "e = 18 − 10 = 8 cm = 0.08 m",
+          "speak": "The extension is eight centimetres, which is zero point zero eight metres."
+        },
+        {
+          "display": "k = 4 ÷ 0.08 = 50 N/m",
+          "speak": "The force constant is four divided by zero point zero eight, which is fifty newtons per metre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g/(L2-L1)",
+        "quantities": {
+          "m": {
+            "value": "400",
+            "unit": "g"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          },
+          "L1": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "L2": {
+            "value": "18",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "50",
+        "unit": "N/m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "5 N/m",
+          "speak": "five newtons per metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass in kilograms as the force."
+          ],
+          "value": "5",
+          "unit": "N/m",
+          "error_expression": "m/(L2-L1)"
+        },
+        {
+          "id": "b",
+          "display": "40 N/m",
+          "speak": "forty newtons per metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the original length instead of the extension."
+          ],
+          "value": "40",
+          "unit": "N/m",
+          "error_expression": "m*g/L1"
+        },
+        {
+          "id": "c",
+          "display": "50 N/m",
+          "speak": "fifty newtons per metre",
+          "correct": true,
+          "value": "50",
+          "unit": "N/m"
+        },
+        {
+          "id": "d",
+          "display": "0.5 N/m",
+          "speak": "zero point five newtons per metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left the extension in centimetres."
+          ],
+          "value": "0.5",
+          "unit": "N/m",
+          "error_expression": "m*g/(L2-L1)/100"
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A spring with force constant 200 N/m is stretched by 10 cm, within its limit. How much energy does it store, in J?",
+        "speak": "A spring with a force constant of two hundred newtons per metre is stretched by ten centimetres, within its limit. How much energy does it store, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds elastic potential energy, with the half and with metres."
+      },
+      "hints": [
+        {
+          "display": "The force grows from zero as the spring is stretched or compressed.",
+          "speak": "The force grows from zero as the spring is stretched or compressed."
+        },
+        {
+          "display": "Use W = ½ke², with e in metres.",
+          "speak": "The energy is half times k times the extension squared, with the extension in metres."
+        },
+        {
+          "display": "½ × 200 × 0.1² = ?",
+          "speak": "Work out half times two hundred times zero point one squared."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = 10 cm = 0.1 m, so e² = 0.01",
+          "speak": "The extension is zero point one metres. Squared, that is zero point zero one."
+        },
+        {
+          "display": "W = ½ × 200 × 0.01 = 1 J",
+          "speak": "The energy is half times two hundred times zero point zero one, which is one joule."
+        }
+      ],
+      "calculation": {
+        "expression": "k*e**2/2",
+        "quantities": {
+          "k": {
+            "value": "200",
+            "unit": "N/m"
+          },
+          "e": {
+            "value": "10",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "1",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A steadily increasing force stretches a spring. When the extension is 20 cm the force is 30 N, and Hooke's law still holds. How much energy is stored, in J?",
+        "speak": "A steadily increasing force stretches a spring. When the extension is twenty centimetres the force is thirty newtons, and Hooke's law still holds. How much energy is stored, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds elastic potential energy, with the half and with metres."
+      },
+      "hints": [
+        {
+          "display": "The force grows from zero as the spring is stretched or compressed.",
+          "speak": "The force grows from zero as the spring is stretched or compressed."
+        },
+        {
+          "display": "Use W = ½Fe, with e in metres.",
+          "speak": "The energy is half times the final force times the extension in metres."
+        },
+        {
+          "display": "½ × 30 × 0.2 = ?",
+          "speak": "Work out half times thirty times zero point two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = 20 cm = 0.2 m",
+          "speak": "The extension is zero point two metres."
+        },
+        {
+          "display": "W = ½ × 30 × 0.2 = 3 J",
+          "speak": "The energy is half times thirty times zero point two, which is three joules."
+        }
+      ],
+      "calculation": {
+        "expression": "F*e/2",
+        "quantities": {
+          "F": {
+            "value": "30",
+            "unit": "N"
+          },
+          "e": {
+            "value": "20",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The spring in a door lock has force constant 500 N/m. It is compressed by 4 cm, within its limit. How much energy does it store, in J?",
+        "speak": "The spring in a door lock has a force constant of five hundred newtons per metre. It is compressed by four centimetres, within its limit. How much energy does it store, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds elastic potential energy, with the half and with metres."
+      },
+      "hints": [
+        {
+          "display": "A compressed spring stores energy in the same way as a stretched one. Use the compression as e.",
+          "speak": "A compressed spring stores energy in the same way as a stretched one. Use the compression as e."
+        },
+        {
+          "display": "Use W = ½ke², with e in metres.",
+          "speak": "The energy is half times k times the compression squared, with the compression in metres."
+        },
+        {
+          "display": "½ × 500 × 0.04² = ?",
+          "speak": "Work out half times five hundred times zero point zero four squared."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = 4 cm = 0.04 m, so e² = 0.0016",
+          "speak": "The compression is zero point zero four metres. Squared, that is zero point zero zero one six."
+        },
+        {
+          "display": "W = ½ × 500 × 0.0016 = 0.4 J",
+          "speak": "The energy is two hundred and fifty times zero point zero zero one six, which is zero point four joules."
+        }
+      ],
+      "calculation": {
+        "expression": "k*e**2/2",
+        "quantities": {
+          "k": {
+            "value": "500",
+            "unit": "N/m"
+          },
+          "e": {
+            "value": "4",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.4",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A spring has force constant 100 N/m. A slowly increasing pull reaches 20 N, within its limit. How much energy is stored in the spring, in J?",
+        "speak": "A spring has a force constant of one hundred newtons per metre. A slowly increasing pull reaches twenty newtons, within its limit. How much energy is stored in the spring, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds elastic potential energy, with the half and with metres."
+      },
+      "hints": [
+        {
+          "display": "The extension is not given. Which law can you use to find it?",
+          "speak": "The extension is not given. Which law can you use to find it?"
+        },
+        {
+          "display": "Find e = F ÷ k, then use W = ½Fe.",
+          "speak": "Find the extension as force divided by the force constant. Then the energy is half times force times extension."
+        },
+        {
+          "display": "e = 20 ÷ 100 = 0.2 m, so ½ × 20 × 0.2 = ?",
+          "speak": "The extension is zero point two metres. Work out half times twenty times zero point two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = F ÷ k = 20 ÷ 100 = 0.2 m",
+          "speak": "The extension is twenty divided by one hundred, which is zero point two metres."
+        },
+        {
+          "display": "W = ½ × 20 × 0.2 = 2 J",
+          "speak": "The energy is half times twenty times zero point two, which is two joules."
+        }
+      ],
+      "calculation": {
+        "expression": "F*(F/k)/2",
+        "quantities": {
+          "k": {
+            "value": "100",
+            "unit": "N/m"
+          },
+          "F": {
+            "value": "20",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The graph shows the force on a spring against its extension. It is straight at first, then it bends. Find the force constant of the spring in newtons per metre.",
+        "speak": "The graph shows the force on a spring against its extension. It is straight at first, then it bends. Find the force constant of the spring in newtons per metre."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Chooses the straight part of a force and extension graph and finds the force constant from it, not from the last point."
+      },
+      "hints": [
+        {
+          "display": "Which part of the graph obeys Hooke's law?",
+          "speak": "Which part of the graph obeys Hooke's law?"
+        },
+        {
+          "display": "Read the point where the straight part ends. Divide its force by its extension in metres.",
+          "speak": "Read the point where the straight part ends. Divide its force by its extension in metres."
+        },
+        {
+          "display": "The straight part ends at 5 cm and 20 N. 20 ÷ 0.05 = ?",
+          "speak": "The straight part ends at five centimetres and twenty newtons. Work out twenty divided by zero point zero five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The straight part ends at (5 cm, 20 N), and 5 cm = 0.05 m.",
+          "speak": "The straight part ends at five centimetres and twenty newtons. Five centimetres is zero point zero five metres."
+        },
+        {
+          "display": "k = 20 ÷ 0.05 = 400 N/m",
+          "speak": "The force constant is twenty divided by zero point zero five, which is four hundred newtons per metre."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "extension",
+            "unit": "cm",
+            "min": 0,
+            "max": 10
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 30
+          },
+          "series": [
+            {
+              "id": "spring",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  20
+                ],
+                [
+                  7,
+                  25
+                ],
+                [
+                  9,
+                  27
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "gradient('spring', 0, 5)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "400",
+        "unit": "N/m"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_c2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The graph shows the force on a long wire against its extension in millimetres. It is straight at first, then it bends. Find the force constant of the wire in newtons per metre.",
+        "speak": "The graph shows the force on a long wire against its extension in millimetres. It is straight at first, then it bends. Find the force constant of the wire in newtons per metre."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Chooses the straight part of a force and extension graph and finds the force constant from it, not from the last point."
+      },
+      "hints": [
+        {
+          "display": "Which part of the graph obeys Hooke's law?",
+          "speak": "Which part of the graph obeys Hooke's law?"
+        },
+        {
+          "display": "Read the point where the straight part ends. Divide its force by its extension in metres.",
+          "speak": "Read the point where the straight part ends. Divide its force by its extension in metres."
+        },
+        {
+          "display": "The straight part ends at 2 mm and 60 N. 60 ÷ 0.002 = ?",
+          "speak": "The straight part ends at two millimetres and sixty newtons. Work out sixty divided by zero point zero zero two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The straight part ends at (2 mm, 60 N), and 2 mm = 0.002 m.",
+          "speak": "The straight part ends at two millimetres and sixty newtons. Two millimetres is zero point zero zero two metres."
+        },
+        {
+          "display": "k = 60 ÷ 0.002 = 30 000 N/m",
+          "speak": "The force constant is sixty divided by zero point zero zero two, which is thirty thousand newtons per metre."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "extension",
+            "unit": "mm",
+            "min": 0,
+            "max": 5
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 100
+          },
+          "series": [
+            {
+              "id": "wire",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  60
+                ],
+                [
+                  3,
+                  80
+                ],
+                [
+                  4,
+                  85
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "gradient('wire', 0, 2)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "30000",
+        "unit": "N/m"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_c3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The graph shows force against extension for two springs, A and B. Both lines are straight at first, then they bend. Find the force constant of the less stiff spring in newtons per metre.",
+        "speak": "The graph shows force against extension for two springs, A and B. Both lines are straight at first, then they bend. Find the force constant of the less stiff spring in newtons per metre."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Chooses the straight part of a force and extension graph and finds the force constant from it, not from the last point."
+      },
+      "hints": [
+        {
+          "display": "Which part of the graph obeys Hooke's law?",
+          "speak": "Which part of the graph obeys Hooke's law?"
+        },
+        {
+          "display": "The less stiff spring stretches more for the same force, so its line is less steep. Use its straight part.",
+          "speak": "The less stiff spring stretches more for the same force, so its line is less steep. Use its straight part."
+        },
+        {
+          "display": "Use B. Its straight part ends at 8 cm and 12 N. 12 ÷ 0.08 = ?",
+          "speak": "Use spring B. Its straight part ends at eight centimetres and twelve newtons. Work out twelve divided by zero point zero eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "B is less steep, so B is less stiff. Its straight part ends at (8 cm, 12 N).",
+          "speak": "Spring B has the less steep line, so it is less stiff. Its straight part ends at eight centimetres and twelve newtons."
+        },
+        {
+          "display": "k = 12 ÷ 0.08 = 150 N/m",
+          "speak": "The force constant is twelve divided by zero point zero eight, which is one hundred and fifty newtons per metre."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "extension",
+            "unit": "cm",
+            "min": 0,
+            "max": 12
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 20
+          },
+          "series": [
+            {
+              "id": "spring_a",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  16
+                ],
+                [
+                  6,
+                  19
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "id": "spring_b",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  12
+                ],
+                [
+                  10,
+                  13
+                ]
+              ],
+              "label": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "gradient('spring_b', 0, 8)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "150",
+        "unit": "N/m"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_c4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Look at the axes with care. This graph shows the extension of a spring against the load. It is straight at first, then it bends. Find the force constant of the spring in newtons per metre.",
+        "speak": "Look at the axes with care. This graph shows the extension of a spring against the load. It is straight at first, then it bends. Find the force constant of the spring in newtons per metre."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Chooses the straight part of a force and extension graph and finds the force constant from it, not from the last point."
+      },
+      "hints": [
+        {
+          "display": "Which part of the graph obeys Hooke's law?",
+          "speak": "Which part of the graph obeys Hooke's law?"
+        },
+        {
+          "display": "Extension is on the vertical axis here, so the slope is not k. Divide the load by the extension in metres.",
+          "speak": "Extension is on the vertical axis here, so the slope is not k. Divide the load by the extension in metres."
+        },
+        {
+          "display": "The straight part ends at 15 N and 6 cm. 15 ÷ 0.06 = ?",
+          "speak": "The straight part ends at fifteen newtons and six centimetres. Work out fifteen divided by zero point zero six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The straight part ends at a load of 15 N and an extension of 6 cm = 0.06 m.",
+          "speak": "The straight part ends at a load of fifteen newtons and an extension of six centimetres, which is zero point zero six metres."
+        },
+        {
+          "display": "k = 15 ÷ 0.06 = 250 N/m",
+          "speak": "The force constant is fifteen divided by zero point zero six, which is two hundred and fifty newtons per metre."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "load",
+            "unit": "N",
+            "min": 0,
+            "max": 25
+          },
+          "y_axis": {
+            "label": "extension",
+            "unit": "cm",
+            "min": 0,
+            "max": 14
+          },
+          "series": [
+            {
+              "id": "spring",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  15,
+                  6
+                ],
+                [
+                  20,
+                  9
+                ],
+                [
+                  22,
+                  12
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "1/gradient('spring', 0, 15)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "250",
+        "unit": "N/m"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A steel wire is 2 m long and has a cross-sectional area of 5 × 10⁻⁷ m² (0.5 mm²). A force of 80 N stretches it by 1.6 mm, within its limit. What is Young's modulus for the steel?",
+        "speak": "A steel wire is two metres long and has a cross-sectional area of five times ten to the power minus seven square metres, which is half a square millimetre. A force of eighty newtons stretches it by one point six millimetres, within its limit. What is Young's modulus for the steel?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines stress, strain and Young's modulus with consistent units."
+      },
+      "hints": [
+        {
+          "display": "Young's modulus is stress divided by strain. What do you need for each?",
+          "speak": "Young's modulus is stress divided by strain. What do you need for each?"
+        },
+        {
+          "display": "stress = 80 ÷ (5 × 10⁻⁷), strain = 0.0016 ÷ 2",
+          "speak": "The stress is eighty divided by five times ten to the power minus seven. The strain is zero point zero zero one six divided by two."
+        },
+        {
+          "display": "(1.6 × 10⁸) ÷ (8 × 10⁻⁴) = ?",
+          "speak": "Work out one point six times ten to the power eight, divided by eight times ten to the power minus four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "stress = 80 ÷ (5 × 10⁻⁷) = 1.6 × 10⁸ N/m²",
+          "speak": "The stress is one point six times ten to the power eight newtons per square metre."
+        },
+        {
+          "display": "strain = 0.0016 ÷ 2 = 8 × 10⁻⁴",
+          "speak": "The strain is eight times ten to the power minus four."
+        },
+        {
+          "display": "E = (1.6 × 10⁸) ÷ (8 × 10⁻⁴) = 2 × 10¹¹ N/m²",
+          "speak": "Young's modulus is two times ten to the power eleven newtons per square metre."
+        }
+      ],
+      "calculation": {
+        "expression": "F*L/(A*e)",
+        "quantities": {
+          "L": {
+            "value": "2",
+            "unit": "m"
+          },
+          "A": {
+            "value": "0.5",
+            "unit": "mm^2"
+          },
+          "F": {
+            "value": "80",
+            "unit": "N"
+          },
+          "e": {
+            "value": "1.6",
+            "unit": "mm"
+          }
+        }
+      },
+      "answer": {
+        "value": "200",
+        "unit": "GPa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1 × 10¹¹ N/m² (100 GPa)",
+          "speak": "one times ten to the power eleven newtons per square metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put in a half, as in the energy formula."
+          ],
+          "value": "100",
+          "unit": "GPa",
+          "error_expression": "F*L/(2*A*e)"
+        },
+        {
+          "id": "b",
+          "display": "1.6 × 10⁸ N/m² (0.16 GPa)",
+          "speak": "one point six times ten to the power eight newtons per square metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at the stress and did not divide by the strain."
+          ],
+          "value": "0.16",
+          "unit": "GPa",
+          "error_expression": "F/A"
+        },
+        {
+          "id": "c",
+          "display": "2 × 10⁸ N/m² (0.2 GPa)",
+          "speak": "two times ten to the power eight newtons per square metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the extension in millimetres with the length in metres."
+          ],
+          "value": "0.2",
+          "unit": "GPa",
+          "error_expression": "F*L/(A*e)/1000"
+        },
+        {
+          "id": "d",
+          "display": "2 × 10¹¹ N/m² (200 GPa)",
+          "speak": "two times ten to the power eleven newtons per square metre",
+          "correct": true,
+          "value": "200",
+          "unit": "GPa"
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A copper wire is 2 m long and has a cross-sectional area of 1 × 10⁻⁶ m² (1 mm²). Young's modulus for copper is 1.2 × 10¹¹ N/m² (120 GPa). How far does a force of 60 N stretch it, within its limit?",
+        "speak": "A copper wire is two metres long and has a cross-sectional area of one times ten to the power minus six square metres, which is one square millimetre. Young's modulus for copper is one point two times ten to the power eleven newtons per square metre. How far does a force of sixty newtons stretch it, within its limit?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines stress, strain and Young's modulus with consistent units."
+      },
+      "hints": [
+        {
+          "display": "Find the stress first. Then use Young's modulus to find the strain.",
+          "speak": "Find the stress first. Then use Young's modulus to find the strain."
+        },
+        {
+          "display": "stress = 60 ÷ 10⁻⁶ = 6 × 10⁷ N/m². strain = stress ÷ E. Then e = strain × L.",
+          "speak": "The stress is six times ten to the power seven newtons per square metre. The strain is stress divided by Young's modulus. Then the extension is strain times length."
+        },
+        {
+          "display": "strain = 0.0005, so e = 0.0005 × 2 m. Change it to mm.",
+          "speak": "The strain is zero point zero zero zero five. The extension is that number times two metres. Change it to millimetres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "stress = 60 ÷ 10⁻⁶ = 6 × 10⁷ N/m²",
+          "speak": "The stress is six times ten to the power seven newtons per square metre."
+        },
+        {
+          "display": "strain = (6 × 10⁷) ÷ (1.2 × 10¹¹) = 5 × 10⁻⁴",
+          "speak": "The strain is five times ten to the power minus four."
+        },
+        {
+          "display": "e = 5 × 10⁻⁴ × 2 = 0.001 m = 1 mm",
+          "speak": "The extension is five times ten to the power minus four, times two metres, which is one millimetre."
+        }
+      ],
+      "calculation": {
+        "expression": "F*L/(A*E)",
+        "quantities": {
+          "L": {
+            "value": "2",
+            "unit": "m"
+          },
+          "A": {
+            "value": "1",
+            "unit": "mm^2"
+          },
+          "E": {
+            "value": "120",
+            "unit": "GPa"
+          },
+          "F": {
+            "value": "60",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "1",
+        "unit": "mm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "0.5 mm",
+          "speak": "zero point five millimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the strain and did not multiply by the original length."
+          ],
+          "value": "0.5",
+          "unit": "mm",
+          "error_expression": "F/(A*E)"
+        },
+        {
+          "id": "b",
+          "display": "1 mm",
+          "speak": "one millimetre",
+          "correct": true,
+          "value": "1",
+          "unit": "mm"
+        },
+        {
+          "id": "c",
+          "display": "0.25 mm",
+          "speak": "zero point two five millimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the strain by the length instead of multiplying."
+          ],
+          "value": "0.25",
+          "unit": "mm",
+          "error_expression": "F/(A*E*L)"
+        },
+        {
+          "id": "d",
+          "display": "10 mm",
+          "speak": "ten millimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: made a power of ten slip when changing metres to millimetres."
+          ],
+          "value": "10",
+          "unit": "mm",
+          "error_expression": "F*L/(A*E)*10"
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A steel wire is 3 m long and has a cross-sectional area of 2 × 10⁻⁶ m² (2 mm²). Young's modulus for steel is 2 × 10¹¹ N/m² (200 GPa). What force stretches it by 1.5 mm, within its limit?",
+        "speak": "A steel wire is three metres long and has a cross-sectional area of two times ten to the power minus six square metres, which is two square millimetres. Young's modulus for steel is two times ten to the power eleven newtons per square metre. What force stretches it by one point five millimetres, within its limit?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines stress, strain and Young's modulus with consistent units."
+      },
+      "hints": [
+        {
+          "display": "You can find the strain first, from the extension and the length.",
+          "speak": "You can find the strain first, from the extension and the length."
+        },
+        {
+          "display": "strain = 0.0015 ÷ 3. Then stress = E × strain, and F = stress × A.",
+          "speak": "The strain is zero point zero zero one five divided by three. Then stress is Young's modulus times strain, and force is stress times area."
+        },
+        {
+          "display": "stress = 2 × 10¹¹ × 5 × 10⁻⁴ = 10⁸ N/m², so F = 10⁸ × 2 × 10⁻⁶ = ?",
+          "speak": "The stress is ten to the power eight newtons per square metre. Multiply it by two times ten to the power minus six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "strain = 0.0015 ÷ 3 = 5 × 10⁻⁴",
+          "speak": "The strain is five times ten to the power minus four."
+        },
+        {
+          "display": "stress = 2 × 10¹¹ × 5 × 10⁻⁴ = 10⁸ N/m²",
+          "speak": "The stress is ten to the power eight newtons per square metre."
+        },
+        {
+          "display": "F = 10⁸ × 2 × 10⁻⁶ = 200 N",
+          "speak": "The force is stress times area, which is two hundred newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "E*A*e/L",
+        "quantities": {
+          "L": {
+            "value": "3",
+            "unit": "m"
+          },
+          "A": {
+            "value": "2",
+            "unit": "mm^2"
+          },
+          "E": {
+            "value": "200",
+            "unit": "GPa"
+          },
+          "e": {
+            "value": "1.5",
+            "unit": "mm"
+          }
+        }
+      },
+      "answer": {
+        "value": "200",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "600 N",
+          "speak": "six hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the extension as the strain and left out the length."
+          ],
+          "value": "600",
+          "unit": "N",
+          "error_expression": "E*A*e"
+        },
+        {
+          "id": "b",
+          "display": "100 N",
+          "speak": "one hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: put in a half, as in the energy formula."
+          ],
+          "value": "100",
+          "unit": "N",
+          "error_expression": "E*A*e/L/2"
+        },
+        {
+          "id": "c",
+          "display": "200 N",
+          "speak": "two hundred newtons",
+          "correct": true,
+          "value": "200",
+          "unit": "N"
+        },
+        {
+          "id": "d",
+          "display": "1800 N",
+          "speak": "one thousand eight hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by the length instead of dividing by it."
+          ],
+          "value": "1800",
+          "unit": "N",
+          "error_expression": "E*A*e*L"
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A mass of 4 kg hangs from an aluminium wire 3.5 m long. The cross-sectional area is 1 × 10⁻⁶ m² (1 mm²). The wire stretches by 2 mm, within its limit. Take g = 10 N/kg. What is Young's modulus for the aluminium?",
+        "speak": "A mass of four kilograms hangs from an aluminium wire three point five metres long. The cross-sectional area is one times ten to the power minus six square metres, which is one square millimetre. The wire stretches by two millimetres, within its limit. Take g as ten newtons per kilogram. What is Young's modulus for the aluminium?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Combines stress, strain and Young's modulus with consistent units."
+      },
+      "hints": [
+        {
+          "display": "The stretching force is the weight of the mass. Find it first.",
+          "speak": "The stretching force is the weight of the mass. Find it first."
+        },
+        {
+          "display": "F = 40 N. stress = 40 ÷ 10⁻⁶, strain = 0.002 ÷ 3.5",
+          "speak": "The force is forty newtons. The stress is forty divided by ten to the power minus six. The strain is zero point zero zero two divided by three point five."
+        },
+        {
+          "display": "E = (4 × 10⁷) × 3.5 ÷ 0.002 = ?",
+          "speak": "Work out four times ten to the power seven, times three point five, divided by zero point zero zero two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "F = mg = 4 × 10 = 40 N",
+          "speak": "The force is four times ten, which is forty newtons."
+        },
+        {
+          "display": "stress = 40 ÷ 10⁻⁶ = 4 × 10⁷ N/m²; strain = 0.002 ÷ 3.5",
+          "speak": "The stress is four times ten to the power seven newtons per square metre. The strain is zero point zero zero two divided by three point five."
+        },
+        {
+          "display": "E = (4 × 10⁷) × 3.5 ÷ 0.002 = 7 × 10¹⁰ N/m²",
+          "speak": "Young's modulus is seven times ten to the power ten newtons per square metre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*L/(A*e)",
+        "quantities": {
+          "m": {
+            "value": "4",
+            "unit": "kg"
+          },
+          "L": {
+            "value": "3.5",
+            "unit": "m"
+          },
+          "A": {
+            "value": "1",
+            "unit": "mm^2"
+          },
+          "e": {
+            "value": "2",
+            "unit": "mm"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "70",
+        "unit": "GPa"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "7 × 10¹⁰ N/m² (70 GPa)",
+          "speak": "seven times ten to the power ten newtons per square metre",
+          "correct": true,
+          "value": "70",
+          "unit": "GPa"
+        },
+        {
+          "id": "b",
+          "display": "7 × 10⁹ N/m² (7 GPa)",
+          "speak": "seven times ten to the power nine newtons per square metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass as the force and left out g."
+          ],
+          "value": "7",
+          "unit": "GPa",
+          "error_expression": "m*L/(A*e)"
+        },
+        {
+          "id": "c",
+          "display": "4 × 10⁷ N/m² (0.04 GPa)",
+          "speak": "four times ten to the power seven newtons per square metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: stopped at the stress and did not divide by the strain."
+          ],
+          "value": "0.04",
+          "unit": "GPa",
+          "error_expression": "m*g/A"
+        },
+        {
+          "id": "d",
+          "display": "7 × 10⁷ N/m² (0.07 GPa)",
+          "speak": "seven times ten to the power seven newtons per square metre",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the extension in millimetres with the length in metres."
+          ],
+          "value": "0.07",
+          "unit": "GPa",
+          "error_expression": "m*g*L/(A*e)/1000"
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A spring of original length 10 cm has force constant 250 N/m. A load of 5 N hangs from it, within its limit. What is its new length in cm?",
+        "speak": "A spring of original length ten centimetres has a force constant of two hundred and fifty newtons per metre. A load of five newtons hangs from it, within its limit. What is its new length in centimetres?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Finds extension, then length, after a delay."
+      },
+      "hints": [
+        {
+          "display": "Hooke's law gives the extension, not the length.",
+          "speak": "Hooke's law gives the extension, not the length."
+        },
+        {
+          "display": "Divide the force by the force constant, change to centimetres, then add the original length.",
+          "speak": "Divide the force by the force constant, change to centimetres, then add the original length."
+        },
+        {
+          "display": "5 ÷ 250 = 0.02 m = 2 cm. Now add 10 cm.",
+          "speak": "Five divided by two hundred and fifty is zero point zero two metres, which is two centimetres. Now add ten centimetres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "e = 5 ÷ 250 = 0.02 m = 2 cm",
+          "speak": "The extension is two centimetres."
+        },
+        {
+          "display": "length = 10 + 2 = 12 cm",
+          "speak": "The new length is ten plus two, which is twelve centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "L+F/k",
+        "quantities": {
+          "L": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "k": {
+            "value": "250",
+            "unit": "N/m"
+          },
+          "F": {
+            "value": "5",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "cm",
+        "accept_units": [
+          "m"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "The energy w stored in a spring is w = ke²/2. Bisi rearranges this to find the force constant k. Which line has the first error?",
+        "speak": "The energy w stored in a spring equals k times e squared, over two. Bisi rearranges this to find the force constant k. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Spots a slip in rearranging the stored energy formula after a delay."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the one before it.",
+          "speak": "Compare each line with the one before it."
+        },
+        {
+          "display": "Each step must do the same thing to both sides.",
+          "speak": "Each step must do the same thing to both sides."
+        },
+        {
+          "display": "In line two, e squared multiplies k. What removes it: subtracting or dividing?",
+          "speak": "In line two, e squared multiplies k. What removes it: subtracting or dividing?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is right: both sides were multiplied by 2.",
+          "speak": "Line two is right. Both sides were multiplied by two."
+        },
+        {
+          "display": "Line 3 is wrong. Dividing by e² gives k = 2w/e².",
+          "speak": "Line three is wrong, because e squared was subtracted. Dividing by it gives k equals two w over e squared."
+        }
+      ],
+      "variables": [
+        "w",
+        "k",
+        "e"
+      ],
+      "step_kind": "equation",
+      "pivot": "k",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "w = ke²/2",
+          "speak": "w equals k times e squared, over two",
+          "lhs": "w",
+          "rhs": "k*e**2/2"
+        },
+        {
+          "display": "2w = ke²",
+          "speak": "two w equals k times e squared",
+          "lhs": "2*w",
+          "rhs": "k*e**2"
+        },
+        {
+          "display": "2w − e² = k",
+          "speak": "two w minus e squared equals k",
+          "lhs": "2*w-e**2",
+          "rhs": "k"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A market trader hangs a very heavy sack on a small spring balance. After the sack is taken off, the pointer does not return to zero. Which explanation is best?",
+        "speak": "A market trader hangs a very heavy sack on a small spring balance. After the sack is taken off, the pointer does not return to zero. Which explanation is best?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Links a permanent change in length with passing the elastic limit."
+      },
+      "hints": [
+        {
+          "display": "What should an elastic spring do when the load is removed?",
+          "speak": "What should an elastic spring do when the load is removed?"
+        },
+        {
+          "display": "This spring did not return to its original length.",
+          "speak": "This spring did not return to its original length."
+        },
+        {
+          "display": "Which limit was passed, if the spring stays longer?",
+          "speak": "Which limit was passed, if the spring stays longer?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The spring stayed longer after the load was removed, so it was permanently deformed.",
+          "speak": "The spring stayed longer after the load was removed, so it was permanently deformed."
+        },
+        {
+          "display": "This happens when a spring is loaded beyond its elastic limit.",
+          "speak": "This happens when a spring is loaded beyond its elastic limit."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The spring still obeys Hooke's law, so it must stay longer.",
+          "speak": "The spring still obeys Hooke's law, so it must stay longer.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links Hooke's law with staying stretched, not with returning."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The spring has become stiffer, so it keeps part of the load.",
+          "speak": "The spring has become stiffer, so it keeps part of the load.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a force stays in the spring after the load is removed."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "The spring was stretched beyond its elastic limit, so it stays longer.",
+          "speak": "The spring was stretched beyond its elastic limit, so it stays longer.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Every spring stays longer after any load is removed.",
+          "speak": "Every spring stays longer after any load is removed.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not separate elastic from plastic behaviour."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "A spring that does not return to its original length has been loaded beyond its elastic limit.",
+        "speak": "A spring that does not return to its original length has been loaded beyond its elastic limit."
+      }
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A toy launcher has a spring of force constant 400 N/m, compressed by 5 cm. All its stored energy becomes the kinetic energy of a ball of mass 40 g. What is the speed of the ball in m/s?",
+        "speak": "A toy launcher has a spring of force constant four hundred newtons per metre, compressed by five centimetres. All its stored energy becomes the kinetic energy of a ball of mass forty grams. What is the speed of the ball in metres per second?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Connects elastic potential energy with kinetic energy."
+      },
+      "hints": [
+        {
+          "display": "Find the energy stored in the spring first.",
+          "speak": "Find the energy stored in the spring first."
+        },
+        {
+          "display": "½ke² = ½mv², with e in metres and m in kilograms.",
+          "speak": "Half times k times the compression squared equals half times m times the speed squared. Use metres and kilograms."
+        },
+        {
+          "display": "½ × 400 × 0.05² = 0.5 J, so ½ × 0.04 × v² = 0.5",
+          "speak": "The energy is zero point five joules. So half times zero point zero four times the speed squared is zero point five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = ½ × 400 × 0.05² = 0.5 J",
+          "speak": "The stored energy is zero point five joules."
+        },
+        {
+          "display": "v² = 0.5 ÷ 0.02 = 25, so v = 5 m/s",
+          "speak": "The speed squared is zero point five divided by zero point zero two, which is twenty five. The speed is five metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(k*e**2/m)",
+        "quantities": {
+          "k": {
+            "value": "400",
+            "unit": "N/m"
+          },
+          "e": {
+            "value": "5",
+            "unit": "cm"
+          },
+          "m": {
+            "value": "40",
+            "unit": "g"
+          }
+        }
+      },
+      "answer": {
+        "value": "5",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r5",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_value",
+      "stem": {
+        "display": "A wire is 1 m long with a cross-sectional area of 1 mm². A load stretches it by 2 mm. Another wire of the same metal is 3 m long with a cross-sectional area of 2 mm². How far does the same load stretch it, within its limit?",
+        "speak": "A wire is one metre long with a cross-sectional area of one square millimetre. A load stretches it by two millimetres. Another wire of the same metal is three metres long with a cross-sectional area of two square millimetres. How far does the same load stretch it, within its limit?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Compares two wires of one material by reasoning with stress and strain, with no load or Young's modulus given."
+      },
+      "hints": [
+        {
+          "display": "The two wires have the same Young's modulus. Compare their stresses first.",
+          "speak": "The two wires have the same Young's modulus. Compare their stresses first."
+        },
+        {
+          "display": "Twice the area means half the stress, so half the strain. Then allow for the length.",
+          "speak": "Twice the area means half the stress, so half the strain. Then allow for the length."
+        },
+        {
+          "display": "2 × 3 ÷ 2 = ?",
+          "speak": "Work out two times three, then divide by two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The area is twice as large, so the stress and the strain are half as large.",
+          "speak": "The area is twice as large, so the stress and the strain are half as large."
+        },
+        {
+          "display": "The wire is three times as long, so the same strain gives three times the extension.",
+          "speak": "The wire is three times as long, so the same strain gives three times the extension."
+        },
+        {
+          "display": "e = 2 × 3 ÷ 2 = 3 mm",
+          "speak": "The extension is two times three, divided by two, which is three millimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "e*(L2/L1)*(A1/A2)",
+        "quantities": {
+          "L1": {
+            "value": "1",
+            "unit": "m"
+          },
+          "A1": {
+            "value": "1",
+            "unit": "mm^2"
+          },
+          "e": {
+            "value": "2",
+            "unit": "mm"
+          },
+          "L2": {
+            "value": "3",
+            "unit": "m"
+          },
+          "A2": {
+            "value": "2",
+            "unit": "mm^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "mm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "6 mm",
+          "speak": "six millimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: allowed for the length and left out the area."
+          ],
+          "value": "6",
+          "unit": "mm",
+          "error_expression": "e*L2/L1"
+        },
+        {
+          "id": "b",
+          "display": "3 mm",
+          "speak": "three millimetres",
+          "correct": true,
+          "value": "3",
+          "unit": "mm"
+        },
+        {
+          "id": "c",
+          "display": "1 mm",
+          "speak": "one millimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: allowed for the area and left out the length."
+          ],
+          "value": "1",
+          "unit": "mm",
+          "error_expression": "e*A1/A2"
+        },
+        {
+          "id": "d",
+          "display": "12 mm",
+          "speak": "twelve millimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thought a larger area gives a larger stretch."
+          ],
+          "value": "12",
+          "unit": "mm",
+          "error_expression": "e*(L2/L1)*(A2/A1)"
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Extension first, then Hooke's law",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Energy stored in a spring",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Force constant from a graph that bends",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Stress, strain and Young's modulus",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_pointer",
+      "representation": "concrete_case",
+      "targets_scene": "sc_extension",
+      "scene": {
+        "id": "sc_rp_pointer",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Watch the pointer on a ruler: extension is how far it moved.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Hang a spring beside a ruler, with a pointer at its lower end. With no load, the pointer is at the fifteen centimetre mark."
+          },
+          {
+            "id": "s2",
+            "speak": "Hang a load. The pointer moves down to the eighteen centimetre mark. How far did it move? Three centimetres."
+          },
+          {
+            "id": "s3",
+            "speak": "That movement is the extension. The ruler reading of eighteen is only a position. It is not the extension."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "No load: pointer at 15 cm",
+            "right": "With load: pointer at 18 cm",
+            "operation": "how far did it move?",
+            "reveal": "18 − 15 = 3 cm"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "fifteen"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "eighteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "movement"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_ratio_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_hooke",
+      "scene": {
+        "id": "sc_rp_ratio_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Divide force by extension in every row. The answer is always the same: that is k.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at the readings for another spring. Three newtons gives one centimetre. Six newtons gives two. Nine newtons gives three."
+          },
+          {
+            "id": "s2",
+            "speak": "Now divide force by extension in metres in each row. Every row gives three hundred newtons per metre."
+          },
+          {
+            "id": "s3",
+            "speak": "That constant answer is k. So for any force on this spring, within its limit, the extension is the force divided by three hundred."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_F",
+                "label": "Force F"
+              },
+              {
+                "id": "c_e",
+                "label": "Extension e"
+              },
+              {
+                "id": "c_k",
+                "label": "F ÷ e"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_3",
+                "cells": [
+                  "3 N",
+                  "1 cm = 0.01 m",
+                  "3 ÷ 0.01 = 300 N/m"
+                ]
+              },
+              {
+                "id": "r_6",
+                "cells": [
+                  "6 N",
+                  "2 cm = 0.02 m",
+                  "6 ÷ 0.02 = 300 N/m"
+                ]
+              },
+              {
+                "id": "r_9",
+                "cells": [
+                  "9 N",
+                  "3 cm = 0.03 m",
+                  "9 ÷ 0.03 = 300 N/m"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_3",
+            "on_word": "Three"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_6",
+            "on_word": "Six"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_9",
+            "on_word": "Nine"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "c_k",
+            "on_word": "divide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_unit_check",
+      "representation": "unit_analysis",
+      "targets_scene": "sc_hooke",
+      "scene": {
+        "id": "sc_rp_unit_check",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "The unit of k tells you what to divide: newtons by metres.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The unit of the force constant is newtons per metre. It tells you what to do: divide newtons by metres."
+          },
+          {
+            "id": "s2",
+            "speak": "Six newtons stretches a spring by three centimetres. Six divided by three gives two, but that is two newtons per centimetre."
+          },
+          {
+            "id": "s3",
+            "speak": "Change three centimetres to zero point zero three metres first. Six divided by zero point zero three is two hundred newtons per metre."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "u1",
+                "display": "k → N/m → newtons ÷ metres"
+              },
+              {
+                "id": "u2",
+                "display": "6 N ÷ 3 cm = 2 N/cm",
+                "note": "not yet in N/m"
+              },
+              {
+                "id": "u3",
+                "display": "6 N ÷ 0.03 m = 200 N/m",
+                "note": "same spring, SI unit"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "u1",
+            "on_word": "metre"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "u2",
+            "on_word": "centimetre"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "u3",
+            "on_word": "Change"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_equal_steps",
+      "representation": "numbers_first",
+      "targets_scene": "sc_limit",
+      "scene": {
+        "id": "sc_rp_equal_steps",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Add 5 N each time. Equal extra stretch means Hooke's law. A larger jump means the limit is passed.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can find the limit without a graph. Add five newtons each time and see how much extra the spring stretches."
+          },
+          {
+            "id": "s2",
+            "speak": "The first three steps each add two centimetres. Equal steps in force give equal steps in extension, so Hooke's law holds."
+          },
+          {
+            "id": "s3",
+            "speak": "The last step adds three centimetres. The pattern is broken. The limit of proportionality lies somewhere after fifteen newtons."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_f",
+                "label": "Force"
+              },
+              {
+                "id": "c_x",
+                "label": "Extension"
+              },
+              {
+                "id": "c_d",
+                "label": "Extra stretch"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_5",
+                "cells": [
+                  "5 N",
+                  "2 cm",
+                  "2 cm"
+                ]
+              },
+              {
+                "id": "r_10",
+                "cells": [
+                  "10 N",
+                  "4 cm",
+                  "2 cm"
+                ]
+              },
+              {
+                "id": "r_15",
+                "cells": [
+                  "15 N",
+                  "6 cm",
+                  "2 cm"
+                ]
+              },
+              {
+                "id": "r_20",
+                "cells": [
+                  "20 N",
+                  "9 cm",
+                  "3 cm"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_d",
+            "on_word": "extra"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_5",
+            "on_word": "first"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_10",
+            "on_word": "steps"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_15",
+            "on_word": "two"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_20",
+            "on_word": "last"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_paper_clip",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_elastic",
+      "scene": {
+        "id": "sc_rp_paper_clip",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Bend a paper clip a little and it returns. Bend it a lot and it stays bent.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take a metal paper clip. Open it by a tiny amount and let go. It returns to its shape. The change was elastic."
+          },
+          {
+            "id": "s2",
+            "speak": "Now open it wide and let go. It stays open. It has passed its elastic limit, so the change is permanent."
+          },
+          {
+            "id": "s3",
+            "speak": "The metal is the same in both cases. What changed is how far you forced it."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Small bend: returns",
+            "right": "Large bend: stays bent",
+            "operation": "same metal",
+            "reveal": "the elastic limit is between them"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "returns"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "stays"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "far"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_average_force",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_energy",
+      "scene": {
+        "id": "sc_rp_average_force",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Use the average force: halfway between zero and the final force.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work done is force times distance, if the force is constant. For a spring it is not. So use the average force."
+          },
+          {
+            "id": "s2",
+            "speak": "A spring is pulled until the force is twelve newtons and the extension is zero point five metres. The force began at zero, so its average is six newtons."
+          },
+          {
+            "id": "s3",
+            "speak": "Six times zero point five is three joules. Using twelve newtons for the whole stretch would give six joules, twice too much."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "a1",
+                "display": "average force = (0 + 12) ÷ 2 = 6 N",
+                "note": "force grows steadily from 0"
+              },
+              {
+                "id": "a2",
+                "display": "W = 6 × 0.5 = 3 J",
+                "note": "same as ½ × 12 × 0.5"
+              },
+              {
+                "id": "a3",
+                "display": "12 × 0.5 = 6 J is too large",
+                "note": "12 N acts only at the end"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "a1",
+            "on_word": "average"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "a2",
+            "on_word": "Six"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "a3",
+            "on_word": "twice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_two_ropes",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_stress",
+      "scene": {
+        "id": "sc_rp_two_ropes",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Same pull, three times the area: one third of the stress.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Pull two wires of the same metal with sixty newtons each. The thin one has an area of one square millimetre. The thick one has three."
+          },
+          {
+            "id": "s2",
+            "speak": "In the thin wire, each square millimetre carries sixty newtons. In the thick wire, each carries only twenty."
+          },
+          {
+            "id": "s3",
+            "speak": "Stress is the force carried by each unit of area. That is why a thin wire breaks before a thick one."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "Wire"
+              },
+              {
+                "id": "c_a",
+                "label": "Area"
+              },
+              {
+                "id": "c_s",
+                "label": "Force on each mm²"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_thin",
+                "cells": [
+                  "thin",
+                  "1 mm²",
+                  "60 ÷ 1 = 60 N"
+                ]
+              },
+              {
+                "id": "r_thick",
+                "cells": [
+                  "thick",
+                  "3 mm²",
+                  "60 ÷ 3 = 20 N"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_thin",
+            "on_word": "thin"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_thick",
+            "on_word": "thick"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_s",
+            "on_word": "unit"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_joined_wires",
+      "representation": "numbers_first",
+      "targets_scene": "sc_strain",
+      "scene": {
+        "id": "sc_rp_joined_wires",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Each metre stretches by the same amount, so longer wires stretch more but have the same strain.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Suppose a load stretches a one metre wire by one millimetre. Join two such wires end to end and hang the same load."
+          },
+          {
+            "id": "s2",
+            "speak": "Each metre still stretches by one millimetre, so the total is two. With three metres, the total is three."
+          },
+          {
+            "id": "s3",
+            "speak": "The extension changes, but the stretch in each metre does not. That fixed value, one millimetre in every metre, is the strain."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_L",
+                "label": "Length L"
+              },
+              {
+                "id": "c_e",
+                "label": "Extension e"
+              },
+              {
+                "id": "c_n",
+                "label": "Strain e ÷ L"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_1",
+                "cells": [
+                  "1 m",
+                  "1 mm",
+                  "0.001 ÷ 1 = 0.001"
+                ]
+              },
+              {
+                "id": "r_2",
+                "cells": [
+                  "2 m",
+                  "2 mm",
+                  "0.002 ÷ 2 = 0.001"
+                ]
+              },
+              {
+                "id": "r_3",
+                "cells": [
+                  "3 m",
+                  "3 mm",
+                  "0.003 ÷ 3 = 0.001"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_2",
+            "on_word": "two"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_3",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_n",
+            "on_word": "strain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_one_formula",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_young",
+      "scene": {
+        "id": "sc_rp_one_formula",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Put stress and strain together: E = FL ÷ (Ae). Length on top, extension below.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Write stress as F over A. Write strain as extension over length. Young's modulus is the first divided by the second."
+          },
+          {
+            "id": "s2",
+            "speak": "Dividing by a fraction means turning it over and multiplying. So the length goes to the top and the extension goes to the bottom."
+          },
+          {
+            "id": "s3",
+            "speak": "Check it by thinking. For the same pull, a stiffer material stretches less. A small extension on the bottom gives a large Young's modulus."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "f1",
+                "display": "E = (F/A) ÷ (e/L)",
+                "note": "stress ÷ strain"
+              },
+              {
+                "id": "f2",
+                "display": "E = (F/A) × (L/e)",
+                "note": "turn the second fraction over"
+              },
+              {
+                "id": "f3",
+                "display": "E = FL/(Ae)",
+                "note": "smaller e → larger E"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "f1",
+            "on_word": "divided"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "f2",
+            "on_word": "multiplying"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "f3",
+            "on_word": "bottom"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_read_graph",
+      "representation": "graph",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_read_graph",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3"
+        ],
+        "caption": "One straight line gives both answers: its slope is k, and the area under it is the energy.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is one straight line for a different spring. It ends at zero point zero eight metres and twenty four newtons."
+          },
+          {
+            "id": "s2",
+            "speak": "The slope is the force divided by the extension. Twenty four divided by zero point zero eight is three hundred newtons per metre. That is k."
+          },
+          {
+            "id": "s3",
+            "speak": "The area under the line is a triangle. Half times zero point zero eight times twenty four is zero point nine six joules. That is the energy stored."
+          }
+        ],
+        "visual": {
+          "template": "xy_graph",
+          "params": {
+            "x_axis": {
+              "label": "extension",
+              "unit": "m",
+              "min": 0,
+              "max": 0.1
+            },
+            "y_axis": {
+              "label": "force",
+              "unit": "N",
+              "min": 0,
+              "max": 30
+            },
+            "series": [
+              {
+                "id": "spring",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.08,
+                    24
+                  ]
+                ],
+                "label": "slope = k = 300 N/m"
+              }
+            ],
+            "markers": [
+              {
+                "id": "m_end",
+                "x": 0.08,
+                "y": 24,
+                "label": "area = ½ × 0.08 × 24 = 0.96 J"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "trace",
+            "target": "spring",
+            "on_word": "line"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "spring",
+            "on_word": "slope"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "m_end",
+            "on_word": "area"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.length_for_extension",
+      "description": "Uses the total stretched length in F = ke instead of the extension.",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.elasticity_hookes_law"
+    },
+    {
+      "id": "misc.elastic_energy_without_half",
+      "description": "Finds the energy stored in a spring as force times extension, as if the force were constant.",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.elasticity_hookes_law"
+    },
+    {
+      "id": "misc.hookes_law_always_holds",
+      "description": "Applies F = ke to every load, beyond the limit of proportionality, or thinks elastic and 'obeys Hooke's law' mean the same thing.",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.elasticity_hookes_law"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation, key and error_expression, graph gradients, the rearrangement in q_r2",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent physics re-derivation of every calculation, physics facts in narration, alignment",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "The CDG lists no misconception for this KC. The three in this lesson are candidates written by the author and need human review.",
+      "Wording to confirm: the lesson says Hooke's law holds up to the limit of proportionality, and treats the elastic limit as a separate point slightly beyond it. Some school textbooks and past papers state the law with 'provided the elastic limit is not exceeded'. Owner to decide whether learners should be told both wordings.",
+      "Not taught here, follow-up needed: springs in series and in parallel (common in exams), yield point, breaking stress, ductile and brittle materials, energy stored per unit volume, the experiments to verify Hooke's law and to measure Young's modulus, area from a wire's diameter, and simple harmonic motion of a loaded spring.",
+      "The CDG coverage matrix marks Young's modulus and force and extension curves as present in the TaskModel name but not in the methods. This lesson teaches both. The CDG methods should be updated by the owner.",
+      "Elastic and plastic behaviour (sc_elastic) is checked only by the transfer item q_r3, not by a check slot. Slot C checks the limit of proportionality.",
+      "q_r3 is choose_option and shows as a REVIEW line; its key needs a human's confirmation.",
+      "Only one prereq_detour fits the schema. It points to kc.work_energy_power, but q_p1 tests direct proportion (kc.direct_variation). The app should route a wrong q_p1 there.",
+      "kc.work_energy_power was being written at the same time. It must be available before this lesson ships, and its notation for elastic energy should be checked against this one (W, F, e, k).",
+      "The validator cannot read values written as powers of ten in a stem, so large and small values are shown in standard form with the prefixed value in brackets, for example 2 × 10¹¹ N/m² (200 GPa). The app should display both. MPa and GPa are explained only briefly (sc_young and q_f2).",
+      "Slot C needs gridlines fine enough to read the end of the straight part. The app must draw the xy_graph with readable scales, and needs a text alternative for learners who cannot see the graph. The part beyond the limit in every graph is illustrative, not measured data. In sc_elastic the unloading line is drawn parallel to the straight part, the usual model for a metal. The elastic limit is labelled Q there, not E, so that E is used only for Young's modulus.",
+      "text_card, symbolic_steps and comparison_pair are v1 app-registry templates, so the validator does not check their cue targets; the app must confirm them. In sc_energy the fill cue should shade the area under the line.",
+      "Values used for Young's modulus are rounded textbook values: steel 200 GPa, copper 120 GPa, aluminium 70 GPa, brass 90 GPa (published values for brass vary, about 90 to 110 GPa).",
+      "16 main scenes, slightly more than the usual 10 to 14, so that stress, strain and Young's modulus each get their own scene. A reviewer may prefer to split the lesson into springs and wires.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored.",
+      "No dependency_application items yet: the downstream lessons do not exist."
+    ]
+  }
+}

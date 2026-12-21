@@ -1,0 +1,4428 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Work, energy and power",
+  "lesson_id": "lesson.work_energy_power",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.work_energy_power",
+  "prerequisite_kcs": [
+    "kc.newtons_laws"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Energy & matter: 'Work, energy, power', J and W, Covered)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Find the work done by a force from W = Fd cos θ or from the area under a force and distance graph, using only distance moved in the direction of the force.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Use KE = ½mv² and PE = mgh to find energy, mass, speed or height in SI units.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Use conservation of energy to find speed, height or the energy changed to heat.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "O4",
+      "text": "Find power from P = W ÷ t or P = Fv, and tell power apart from work and energy.",
+      "bloom": "apply"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "never: this lesson has no hook scene",
+      "skip_when": "always: this lesson has no hook scene"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and work",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_work",
+          "sc_angle"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Changing forces, kinetic and potential energy",
+        "scene_ids": [
+          "sc_deanchor",
+          "sc_area",
+          "sc_ke",
+          "sc_pe"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Conservation of energy and power",
+        "scene_ids": [
+          "sc_conserve",
+          "sc_loss",
+          "sc_power",
+          "sc_fv"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Worked examples and check",
+        "scene_ids": [
+          "sc_worked",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.newtons_laws",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2",
+        "O4"
+      ],
+      "caption": "Quick warm-up: one question on a steady lift, one on a rate.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions, one on lifting a bucket and one on a rate. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions: a steady lift and a rate."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Drawing water from a well: a heavier bucket or a deeper well costs you more.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture drawing water from a well with a rope and a bucket. You pull the bucket up, hand over hand."
+        },
+        {
+          "id": "s2",
+          "speak": "A heavier bucket needs a bigger pull. A deeper well means you pull through a longer distance. Each one makes the job cost more."
+        },
+        {
+          "id": "s3",
+          "speak": "Physics joins these two things, force and distance, into one quantity called work."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Heavier bucket: bigger force",
+          "right": "Deeper well: longer distance",
+          "operation": "what does the job cost?",
+          "reveal": "work: force and distance together"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "left",
+          "on_word": "heavier"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "deeper"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "work"
+        }
+      ]
+    },
+    {
+      "id": "sc_work",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Work = force × distance moved in the direction of the force. The unit is the joule.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Work is done when a force moves something. When the force and the movement are along the same line, work equals force times distance. We write W equals F d."
+        },
+        {
+          "id": "s2",
+          "speak": "A bucket of weight one hundred and fifty newtons is pulled up four metres at a steady speed. The work done by the pull is one hundred and fifty times four, which is six hundred joules."
+        },
+        {
+          "id": "s3",
+          "speak": "One joule is the work done when one newton moves something one metre. Work transfers energy, so energy is also measured in joules."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w1",
+              "display": "W = F × d",
+              "note": "d is measured in the direction of F"
+            },
+            {
+              "id": "w2",
+              "display": "W = 150 N × 4 m = 600 J"
+            },
+            {
+              "id": "w3",
+              "display": "1 J = 1 N × 1 m",
+              "note": "work transfers energy"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "equals"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "times"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "joule"
+        }
+      ]
+    },
+    {
+      "id": "sc_angle",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Force at an angle θ to the motion: W = Fd cos θ. At 90° the force does no work.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A box is pulled along a level floor by a rope that slopes upward. Only part of the pull points along the floor, and only that part does work."
+        },
+        {
+          "id": "s2",
+          "speak": "If the angle between the force and the motion is theta, work equals F d cos theta. Take forty newtons at sixty degrees, over five metres. Cos sixty degrees is one half, so the work is one hundred joules."
+        },
+        {
+          "id": "s3",
+          "speak": "At ninety degrees, cos theta is zero. A force at right angles to the motion does no work."
+        }
+      ],
+      "visual": {
+        "template": "vector_diagram",
+        "params": {
+          "vectors": [
+            {
+              "id": "v_pull",
+              "magnitude": 40,
+              "unit": "N",
+              "angle_deg": 60,
+              "label": "pull, 40 N at 60° to the floor"
+            },
+            {
+              "id": "v_along",
+              "magnitude": 20,
+              "unit": "N",
+              "angle_deg": 0,
+              "label": "part along the floor: 40 cos 60° = 20 N → W = 20 × 5 = 100 J"
+            },
+            {
+              "id": "v_floor",
+              "magnitude": 90,
+              "unit": "N",
+              "angle_deg": 90,
+              "label": "push of the floor, at 90° to the motion: no work"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "v_pull",
+          "on_word": "pulled"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "v_along",
+          "on_word": "along"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "v_along",
+          "on_word": "half"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "v_floor",
+          "on_word": "right"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Tired arms are not a measure of work: no movement along the force, no work on the bucket.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The well picture has a limit. It suggests that work means getting tired."
+        },
+        {
+          "id": "s2",
+          "speak": "Hold a full bucket still. Your arms tire, because your muscles are using energy inside your body. But the bucket does not move, so you do no work on the bucket."
+        },
+        {
+          "id": "s3",
+          "speak": "Now carry it along a level road at a steady speed. Your upward force is at right angles to the motion, so that force does no work either."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "holding still: d = 0 → W = 0",
+            "upward force, level road: 90° → W = 0",
+            "feeling tired is not the test"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "limit"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "still"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line2",
+          "on_word": "level"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "either"
+        }
+      ]
+    },
+    {
+      "id": "sc_area",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "When the force changes, work = area under the force and distance graph.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sometimes the force changes as the body moves. Then one multiplication is not enough. Draw force against distance. The work done is the area under the graph."
+        },
+        {
+          "id": "s2",
+          "speak": "Here the force rises steadily from zero to twenty newtons over four metres. That part is a triangle. Half of four times twenty is forty joules."
+        },
+        {
+          "id": "s3",
+          "speak": "Then the force stays at twenty newtons for two more metres. That part is a rectangle, two times twenty, also forty joules. The total work is eighty joules."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "distance",
+            "unit": "m",
+            "min": 0,
+            "max": 6
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 25
+          },
+          "series": [
+            {
+              "id": "force",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  4,
+                  20
+                ],
+                [
+                  6,
+                  20
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "force",
+          "on_word": "Draw"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "fill",
+          "target": "force",
+          "on_word": "area"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "trace",
+          "target": "force",
+          "on_word": "rises"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "force",
+          "on_word": "total"
+        }
+      ]
+    },
+    {
+      "id": "sc_ke",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Kinetic energy is energy of motion: KE = ½mv². Double the speed gives four times the energy.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Energy is the ability to do work. A moving body has kinetic energy, the energy of motion. It equals one half m v squared, with mass in kilograms and speed in metres per second."
+        },
+        {
+          "id": "s2",
+          "speak": "A two kilogram ball at three metres per second has one half times two times nine, which is nine joules."
+        },
+        {
+          "id": "s3",
+          "speak": "Double the speed to six metres per second. Now it is one half times two times thirty six, which is thirty six joules. That is four times as much, because the speed is squared."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k1",
+              "display": "KE = ½mv²",
+              "note": "m in kg, v in m/s"
+            },
+            {
+              "id": "k2",
+              "display": "v = 3 m/s:  ½ × 2 × 3² = 9 J",
+              "note": "square the speed first"
+            },
+            {
+              "id": "k3",
+              "display": "v = 6 m/s:  ½ × 2 × 6² = 36 J",
+              "note": "speed × 2 → energy × 4"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k1",
+          "on_word": "half"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "nine"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "Double"
+        }
+      ]
+    },
+    {
+      "id": "sc_pe",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Gravitational potential energy is energy of position: PE = mgh.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Lift a two kilogram book three metres at a steady speed. Your pull equals its weight, m g, and it moves through a height h. So the work you do is m g h."
+        },
+        {
+          "id": "s2",
+          "speak": "That energy is now stored as gravitational potential energy, the energy a body has because of its height. With g as ten, it is two times ten times three, which is sixty joules."
+        },
+        {
+          "id": "s3",
+          "speak": "The height is always measured from a level you choose, often the ground."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "p1",
+              "display": "work to lift = force × distance = mg × h"
+            },
+            {
+              "id": "p2",
+              "display": "PE = mgh",
+              "note": "h is the vertical height"
+            },
+            {
+              "id": "p3",
+              "display": "PE = 2 × 10 × 3 = 60 J"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "p1",
+          "on_word": "work"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "p2",
+          "on_word": "stored"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "p3",
+          "on_word": "sixty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "p2",
+          "on_word": "height"
+        }
+      ]
+    },
+    {
+      "id": "sc_conserve",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Energy is never created or destroyed. With no air resistance, PE + KE stays constant.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Energy cannot be created or destroyed. It only changes from one form to another. This is the principle of conservation of energy."
+        },
+        {
+          "id": "s2",
+          "speak": "Drop a one kilogram ball from five metres, with no air resistance. At the top it has fifty joules of potential energy and no kinetic energy."
+        },
+        {
+          "id": "s3",
+          "speak": "At three metres it has thirty joules of potential energy, so twenty joules is now kinetic. Just before the ground, all fifty joules is kinetic. In every row the total is fifty."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_h",
+              "label": "Height"
+            },
+            {
+              "id": "c_pe",
+              "label": "PE"
+            },
+            {
+              "id": "c_ke",
+              "label": "KE"
+            },
+            {
+              "id": "c_tot",
+              "label": "Total"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_5",
+              "cells": [
+                "5 m",
+                "50 J",
+                "0 J",
+                "50 J"
+              ]
+            },
+            {
+              "id": "r_3",
+              "cells": [
+                "3 m",
+                "30 J",
+                "20 J",
+                "50 J"
+              ]
+            },
+            {
+              "id": "r_0",
+              "cells": [
+                "0 m",
+                "0 J",
+                "50 J",
+                "50 J"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_5",
+          "on_word": "top"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_3",
+          "on_word": "three"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_0",
+          "on_word": "ground"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "c_tot",
+          "on_word": "total"
+        }
+      ]
+    },
+    {
+      "id": "sc_loss",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "With friction, some energy becomes heat. PE at the top = KE at the bottom + heat.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A thirty kilogram child starts from rest and slides down a playground slide two metres high. At the top, the potential energy is six hundred joules."
+        },
+        {
+          "id": "s2",
+          "speak": "At the bottom the child moves at four metres per second. The kinetic energy is one half times thirty times sixteen, only two hundred and forty joules."
+        },
+        {
+          "id": "s3",
+          "speak": "The other three hundred and sixty joules has not vanished. Friction changed it to heat, in the slide and the clothes. Count the heat, and the total is still six hundred joules."
+        }
+      ],
+      "visual": {
+        "template": "process_flow",
+        "params": {
+          "nodes": [
+            {
+              "id": "n_top",
+              "label": "PE at the top: 600 J"
+            },
+            {
+              "id": "n_ke",
+              "label": "KE at the bottom: 240 J"
+            },
+            {
+              "id": "n_heat",
+              "label": "heat from friction: 360 J"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_ke",
+              "from": "n_top",
+              "to": "n_ke"
+            },
+            {
+              "id": "e_heat",
+              "from": "n_top",
+              "to": "n_heat"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n_top",
+          "on_word": "potential"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "n_ke",
+          "on_word": "kinetic"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "n_heat",
+          "on_word": "heat"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "n_top",
+          "on_word": "total"
+        }
+      ]
+    },
+    {
+      "id": "sc_power",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Power is the rate of doing work: P = W ÷ t. Its unit is the watt, one joule per second.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Two pupils each weigh five hundred newtons. Both climb stairs to a height of six metres. Each does five hundred times six, which is three thousand joules of work against gravity."
+        },
+        {
+          "id": "s2",
+          "speak": "One takes ten seconds. The other takes twenty. The work is the same, but the rate is different."
+        },
+        {
+          "id": "s3",
+          "speak": "Power is work divided by time. The first has a power of three hundred watts, the second one hundred and fifty. One watt is one joule per second."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_who",
+              "label": "Pupil"
+            },
+            {
+              "id": "c_w",
+              "label": "Work W"
+            },
+            {
+              "id": "c_t",
+              "label": "Time t"
+            },
+            {
+              "id": "c_p",
+              "label": "Power P = W ÷ t"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_fast",
+              "cells": [
+                "first",
+                "3000 J",
+                "10 s",
+                "300 W"
+              ]
+            },
+            {
+              "id": "r_slow",
+              "cells": [
+                "second",
+                "3000 J",
+                "20 s",
+                "150 W"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "c_w",
+          "on_word": "work"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_fast",
+          "on_word": "ten"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_slow",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "c_p",
+          "on_word": "divided"
+        }
+      ]
+    },
+    {
+      "id": "sc_fv",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "At a steady speed, power = force × speed: P = Fv, with the force along the motion.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "There is a second way to find power when something moves at a steady speed. Work is force times distance. Divide by time, and distance over time becomes speed. So power equals force times speed."
+        },
+        {
+          "id": "s2",
+          "speak": "A tricycle moves at a steady ten metres per second. Its driving force is four hundred newtons, equal to the total resistance. The power is four hundred times ten, which is four thousand watts, or four kilowatts."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "P = W ÷ t = F × d ÷ t"
+            },
+            {
+              "id": "f2",
+              "display": "d ÷ t = v,  so  P = Fv",
+              "note": "steady speed, force along the motion"
+            },
+            {
+              "id": "f3",
+              "display": "P = 400 × 10 = 4000 W = 4 kW",
+              "note": "1 kW = 1000 W"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "Divide"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "f2",
+          "on_word": "speed"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "f3",
+          "on_word": "times"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Falling: PE lost = KE gained. Lifting back: work = mgh, then divide by the time.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A three kilogram block falls from rest from a height of seven point two metres. Ignore air resistance. Find its landing speed."
+        },
+        {
+          "id": "s2",
+          "speak": "Potential energy lost equals kinetic energy gained. So m g h equals one half m v squared. The mass cancels, and v squared equals two g h. That is one hundred and forty four, so v is twelve metres per second."
+        },
+        {
+          "id": "s3",
+          "speak": "Now a motor lifts the block back at a steady speed in four seconds. The pull equals the weight. The work is three times ten times seven point two, which is two hundred and sixteen joules."
+        },
+        {
+          "id": "s4",
+          "speak": "Power is two hundred and sixteen divided by four, which is fifty four watts."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "s_a",
+              "display": "mgh = ½mv²  →  v² = 2gh",
+              "note": "PE lost = KE gained; the mass cancels"
+            },
+            {
+              "id": "s_b",
+              "display": "v² = 2 × 10 × 7.2 = 144  →  v = 12 m/s",
+              "note": "take the square root"
+            },
+            {
+              "id": "s_c",
+              "display": "lifting back: W = mgh = 3 × 10 × 7.2 = 216 J",
+              "note": "pull = weight at steady speed"
+            },
+            {
+              "id": "s_d",
+              "display": "P = W ÷ t = 216 ÷ 4 = 54 W"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "s_a",
+          "on_word": "equals"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "s_b",
+          "on_word": "twelve"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "s_c",
+          "on_word": "work"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "s_d",
+          "on_word": "divided"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "For the first, find the speed from its square. For the second, divide the work by the time."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "v² = 100 → v = ? m/s",
+            "P = 6000 J ÷ 20 s = ? W"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "divide"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: work moves energy, energy is conserved, and power is the rate.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: work is force times the distance moved in the direction of the force. Two: kinetic energy is one half m v squared, and potential energy is m g h."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: energy is conserved. Count the heat if there is friction. Four: power is work divided by time, or force times speed."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "W = Fd cos θ, or area under force and distance graph",
+            "KE = ½mv²,  PE = mgh",
+            "Energy before = energy after, counting heat",
+            "P = W ÷ t = Fv"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 15 kg bucket is lifted straight up at a constant velocity. Take g = 10 m/s². What is the upward pull on it?",
+        "speak": "A fifteen kilogram bucket is lifted straight up at a constant velocity. Take g as ten metres per second squared. What is the upward pull on it?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses balanced forces and W = mg (kc.newtons_laws)."
+      },
+      "hints": [
+        {
+          "display": "Is the velocity of the bucket changing?",
+          "speak": "Is the velocity of the bucket changing?"
+        },
+        {
+          "display": "Constant velocity means the net force is zero, so the pull equals the weight.",
+          "speak": "Constant velocity means the net force is zero, so the pull equals the weight."
+        },
+        {
+          "display": "15 × 10 = ?",
+          "speak": "Work out fifteen times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The velocity is constant, so the upward pull is equal in size to the weight.",
+          "speak": "The velocity is constant, so the upward pull is equal in size to the weight."
+        },
+        {
+          "display": "pull = mg = 15 × 10 = 150 N",
+          "speak": "The pull is m g, which is fifteen times ten, or one hundred and fifty newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "15",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "150",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "15 N",
+          "speak": "fifteen newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the mass as if it were the weight."
+          ],
+          "value": "15",
+          "unit": "N",
+          "error_expression": "m"
+        },
+        {
+          "id": "b",
+          "display": "0 N",
+          "speak": "zero newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read zero net force as no pull at all."
+          ],
+          "value": "0",
+          "unit": "N",
+          "error_expression": "m*g*0"
+        },
+        {
+          "id": "c",
+          "display": "150 N",
+          "speak": "one hundred and fifty newtons",
+          "correct": true,
+          "value": "150",
+          "unit": "N"
+        },
+        {
+          "id": "d",
+          "display": "1.5 N",
+          "speak": "one point five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by g instead of multiplying."
+          ],
+          "value": "1.5",
+          "unit": "N",
+          "error_expression": "m/g"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Cable is pulled steadily off a drum. 60 m of cable comes off in 12 s. At what rate does it come off?",
+        "speak": "Cable is pulled steadily off a drum. Sixty metres of cable comes off in twelve seconds. At what rate does it come off?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a rate as amount divided by time (kc.rate_of_change)."
+      },
+      "hints": [
+        {
+          "display": "A rate tells you how much happens in each second.",
+          "speak": "A rate tells you how much happens in each second."
+        },
+        {
+          "display": "Divide the amount by the time.",
+          "speak": "Divide the amount by the time."
+        },
+        {
+          "display": "60 ÷ 12 = ?",
+          "speak": "Work out sixty divided by twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The rate is the length divided by the time.",
+          "speak": "The rate is the length divided by the time."
+        },
+        {
+          "display": "rate = 60 ÷ 12 = 5 m/s",
+          "speak": "The rate is sixty divided by twelve, which is five metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "d/t",
+        "quantities": {
+          "d": {
+            "value": "60",
+            "unit": "m"
+          },
+          "t": {
+            "value": "12",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "5",
+        "unit": "m/s"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "5 m/s",
+          "speak": "five metres per second",
+          "correct": true,
+          "value": "5",
+          "unit": "m/s"
+        },
+        {
+          "id": "b",
+          "display": "720 m/s",
+          "speak": "seven hundred and twenty metres per second",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by the time instead of dividing."
+          ],
+          "value": "720",
+          "unit": "m/s",
+          "error_expression": "d*t"
+        },
+        {
+          "id": "c",
+          "display": "0.2 m/s",
+          "speak": "zero point two metres per second",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the wrong way round."
+          ],
+          "value": "0.2",
+          "unit": "m/s",
+          "error_expression": "t/d"
+        },
+        {
+          "id": "d",
+          "display": "60 m/s",
+          "speak": "sixty metres per second",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the total amount instead of the amount in each second."
+          ],
+          "value": "60",
+          "unit": "m/s",
+          "error_expression": "d"
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 2 kg coconut falls from rest from a height of 5 m. Take g = 10 m/s² and ignore air resistance. PE lost = 2 × 10 × 5 = 100 J. So ½ × 2 × v² = 100, which gives v² = 100. Finish the last step: v = ? m/s",
+        "speak": "A two kilogram coconut falls from rest from a height of five metres. Take g as ten metres per second squared and ignore air resistance. The potential energy lost is two times ten times five, which is one hundred joules. So one half times two times v squared is one hundred, which gives v squared equals one hundred. Finish the last step. How many metres per second is v?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes the square root step after PE lost = KE gained."
+      },
+      "hints": [
+        {
+          "display": "You have v squared. The question asks for v.",
+          "speak": "You have v squared. The question asks for v."
+        },
+        {
+          "display": "Take the square root of v squared.",
+          "speak": "Take the square root of v squared."
+        },
+        {
+          "display": "Which number, multiplied by itself, gives one hundred?",
+          "speak": "Which number, multiplied by itself, gives one hundred?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v² = 100",
+          "speak": "V squared is one hundred."
+        },
+        {
+          "display": "v = √100 = 10 m/s",
+          "speak": "The square root of one hundred is ten, so the speed is ten metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(2*g*h)",
+        "quantities": {
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "5",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A pump raises 50 kg of water through 12 m in 20 s. Take g = 10 m/s². Work done = 50 × 10 × 12 = 6000 J. Finish the last step: P = 6000 ÷ 20 = ? W",
+        "speak": "A pump raises fifty kilograms of water through twelve metres in twenty seconds. Take g as ten metres per second squared. The work done is fifty times ten times twelve, which is six thousand joules. Finish the last step. The power is six thousand divided by twenty. How many watts is that?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes P = W/t once the work is given."
+      },
+      "hints": [
+        {
+          "display": "The work is already found for you.",
+          "speak": "The work is already found for you."
+        },
+        {
+          "display": "Power is work divided by time.",
+          "speak": "Power is work divided by time."
+        },
+        {
+          "display": "6000 ÷ 20 = ?",
+          "speak": "Work out six thousand divided by twenty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "P = W ÷ t = 6000 ÷ 20",
+          "speak": "The power is six thousand divided by twenty."
+        },
+        {
+          "display": "P = 300 W",
+          "speak": "So the power is three hundred watts."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*h/t",
+        "quantities": {
+          "m": {
+            "value": "50",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "12",
+            "unit": "m"
+          },
+          "t": {
+            "value": "20",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "300",
+        "unit": "W"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A crate of weight 400 N is pulled 6 m along a level floor by a horizontal rope. The pull is 90 N. How much work does the pull do, in J?",
+        "speak": "A crate of weight four hundred newtons is pulled six metres along a level floor by a horizontal rope. The pull is ninety newtons. How much work does the pull do, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the force named and the distance moved in its direction, then finds the work, ignoring values that do not matter."
+      },
+      "hints": [
+        {
+          "display": "Which force does the question ask about?",
+          "speak": "Which force does the question ask about?"
+        },
+        {
+          "display": "The pull and the motion are both along the floor. The weight points down, at right angles to the motion.",
+          "speak": "The pull and the motion are both along the floor. The weight points down, at right angles to the motion."
+        },
+        {
+          "display": "90 × 6 = ?",
+          "speak": "Work out ninety times six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The pull is along the motion. The weight is not needed.",
+          "speak": "The pull is along the motion. The weight is not needed."
+        },
+        {
+          "display": "W = Fd = 90 × 6 = 540 J",
+          "speak": "The work is ninety times six, which is five hundred and forty joules."
+        }
+      ],
+      "calculation": {
+        "expression": "F*d",
+        "quantities": {
+          "F": {
+            "value": "90",
+            "unit": "N"
+          },
+          "d": {
+            "value": "6",
+            "unit": "m"
+          },
+          "w": {
+            "value": "400",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "540",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A porter carries a load of weight 250 N for 30 m along a level corridor, then up stairs to a floor 4 m higher. How much work is done against gravity on the load, in J?",
+        "speak": "A porter carries a load of weight two hundred and fifty newtons for thirty metres along a level corridor, then up stairs to a floor four metres higher. How much work is done against gravity on the load, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the force named and the distance moved in its direction, then finds the work, ignoring values that do not matter."
+      },
+      "hints": [
+        {
+          "display": "Gravity acts straight down. Which distance matters for work against gravity?",
+          "speak": "Gravity acts straight down. Which distance matters for work against gravity?"
+        },
+        {
+          "display": "Moving along the level corridor does not raise the load. Only the vertical height counts.",
+          "speak": "Moving along the level corridor does not raise the load. Only the vertical height counts."
+        },
+        {
+          "display": "250 × 4 = ?",
+          "speak": "Work out two hundred and fifty times four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The level part does not raise the load, so no work is done against gravity there.",
+          "speak": "The level part does not raise the load, so no work is done against gravity there."
+        },
+        {
+          "display": "W = 250 × 4 = 1000 J",
+          "speak": "The work against gravity is two hundred and fifty times four, which is one thousand joules."
+        }
+      ],
+      "calculation": {
+        "expression": "w*h",
+        "quantities": {
+          "w": {
+            "value": "250",
+            "unit": "N"
+          },
+          "h": {
+            "value": "4",
+            "unit": "m"
+          },
+          "d": {
+            "value": "30",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "1000",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a3",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A box of weight 200 N is pulled 5 m along a level floor. The rope makes 60° with the floor and the pull is 80 N. Take cos 60° = 0.5. How much work does the pull do, in J?",
+        "speak": "A box of weight two hundred newtons is pulled five metres along a level floor. The rope makes sixty degrees with the floor and the pull is eighty newtons. Take cos sixty degrees as zero point five. How much work does the pull do, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the force named and the distance moved in its direction, then finds the work, ignoring values that do not matter."
+      },
+      "hints": [
+        {
+          "display": "The pull is not along the floor. What does that change?",
+          "speak": "The pull is not along the floor. What does that change?"
+        },
+        {
+          "display": "Use W = Fd cos θ with the pull, not the weight.",
+          "speak": "Use W equals F d cos theta, with the pull and not the weight."
+        },
+        {
+          "display": "80 × 5 × 0.5 = ?",
+          "speak": "Work out eighty times five times zero point five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = Fd cos θ = 80 × 5 × 0.5",
+          "speak": "The work is eighty times five times zero point five."
+        },
+        {
+          "display": "W = 200 J",
+          "speak": "So the work done by the pull is two hundred joules."
+        }
+      ],
+      "calculation": {
+        "expression": "F*d*cos(q)",
+        "quantities": {
+          "F": {
+            "value": "80",
+            "unit": "N"
+          },
+          "d": {
+            "value": "5",
+            "unit": "m"
+          },
+          "q": {
+            "value": "60",
+            "unit": "°"
+          },
+          "w": {
+            "value": "200",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "200",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a4",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A drum of weight 300 N is pulled up a ramp to a platform 2 m high. The ramp is 5 m long and the pull along the ramp is 160 N. How much work does the pull do, in J?",
+        "speak": "A drum of weight three hundred newtons is pulled up a ramp to a platform two metres high. The ramp is five metres long and the pull along the ramp is one hundred and sixty newtons. How much work does the pull do, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the force named and the distance moved in its direction, then finds the work, ignoring values that do not matter."
+      },
+      "hints": [
+        {
+          "display": "The question asks about the pull. In which direction does the pull act?",
+          "speak": "The question asks about the pull. In which direction does the pull act?"
+        },
+        {
+          "display": "The pull acts along the ramp, so use the distance moved along the ramp.",
+          "speak": "The pull acts along the ramp, so use the distance moved along the ramp."
+        },
+        {
+          "display": "160 × 5 = ?",
+          "speak": "Work out one hundred and sixty times five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The pull and the motion are both along the ramp.",
+          "speak": "The pull and the motion are both along the ramp."
+        },
+        {
+          "display": "W = 160 × 5 = 800 J",
+          "speak": "The work is one hundred and sixty times five, which is eight hundred joules."
+        }
+      ],
+      "calculation": {
+        "expression": "F*d",
+        "quantities": {
+          "F": {
+            "value": "160",
+            "unit": "N"
+          },
+          "d": {
+            "value": "5",
+            "unit": "m"
+          },
+          "w": {
+            "value": "300",
+            "unit": "N"
+          },
+          "h": {
+            "value": "2",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "800",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A 4 kg trolley moves at 3 m/s. Sade works out its kinetic energy e, in joules. Which line has the first error?",
+        "speak": "A four kilogram trolley moves at three metres per second. Sade works out its kinetic energy e, in joules. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first wrong line in a KE or PE calculation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the one before it.",
+          "speak": "Check each line against the one before it."
+        },
+        {
+          "display": "One half of four is two. Now look at the squared part.",
+          "speak": "One half of four is two. Now look at the squared part."
+        },
+        {
+          "display": "Three squared means three times three.",
+          "speak": "Three squared means three times three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3² = 3 × 3 = 9, not 6",
+          "speak": "Three squared is three times three, which is nine, not six."
+        },
+        {
+          "display": "Line 2 is wrong. It should be e = 2 × 9 = 18 J",
+          "speak": "Line two is wrong. It should be two times nine, which gives eighteen joules."
+        }
+      ],
+      "variables": [
+        "e"
+      ],
+      "step_kind": "equation",
+      "pivot": "e",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "e = (1/2) × 4 × 3²",
+          "speak": "e equals one half times four times three squared",
+          "lhs": "e",
+          "rhs": "(1/2)*4*3**2"
+        },
+        {
+          "display": "e = 2 × 6",
+          "speak": "e equals two times six",
+          "lhs": "e",
+          "rhs": "2*6"
+        },
+        {
+          "display": "e = 12",
+          "speak": "e equals twelve",
+          "lhs": "e",
+          "rhs": "12"
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A body moving at 6 m/s has 90 J of kinetic energy. Uche works out its mass m, in kg. Which line has the first error?",
+        "speak": "A body moving at six metres per second has ninety joules of kinetic energy. Uche works out its mass m, in kilograms. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first wrong line in a KE or PE calculation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the one before it.",
+          "speak": "Check each line against the one before it."
+        },
+        {
+          "display": "Half of thirty six is eighteen, so line two is right.",
+          "speak": "Half of thirty six is eighteen, so line two is right."
+        },
+        {
+          "display": "Eighteen m means eighteen times m. What undoes multiplying by eighteen?",
+          "speak": "Eighteen m means eighteen times m. What undoes multiplying by eighteen?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Eighteen multiplies m, so divide both sides by eighteen.",
+          "speak": "Eighteen multiplies m, so divide both sides by eighteen."
+        },
+        {
+          "display": "Line 3 is wrong. It should be m = 90 ÷ 18 = 5 kg",
+          "speak": "Line three is wrong. It should be ninety divided by eighteen, which gives five kilograms."
+        }
+      ],
+      "variables": [
+        "m"
+      ],
+      "step_kind": "equation",
+      "pivot": "m",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "(1/2) × m × 6² = 90",
+          "speak": "one half times m times six squared equals ninety",
+          "lhs": "(1/2)*m*6**2",
+          "rhs": "90"
+        },
+        {
+          "display": "18m = 90",
+          "speak": "eighteen m equals ninety",
+          "lhs": "18*m",
+          "rhs": "90"
+        },
+        {
+          "display": "m = 90 − 18",
+          "speak": "m equals ninety minus eighteen",
+          "lhs": "m",
+          "rhs": "90-18"
+        },
+        {
+          "display": "m = 72",
+          "speak": "m equals seventy two",
+          "lhs": "m",
+          "rhs": "72"
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A 5 kg bag has 300 J of potential energy above the ground. Taking g = 10 m/s², Hauwa works out its height h, in metres. Which line has the first error?",
+        "speak": "A five kilogram bag has three hundred joules of potential energy above the ground. Taking g as ten metres per second squared, Hauwa works out its height h, in metres. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first wrong line in a KE or PE calculation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the one before it.",
+          "speak": "Check each line against the one before it."
+        },
+        {
+          "display": "Potential energy is m times g times h. Everything is multiplied.",
+          "speak": "Potential energy is m times g times h. Everything is multiplied."
+        },
+        {
+          "display": "What is five times ten?",
+          "speak": "What is five times ten?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5 × 10 = 50, not 15",
+          "speak": "Five times ten is fifty, not fifteen."
+        },
+        {
+          "display": "Line 2 is wrong. It should be 50h = 300, so h = 6 m",
+          "speak": "Line two is wrong. It should be fifty h equals three hundred, so the height is six metres."
+        }
+      ],
+      "variables": [
+        "h"
+      ],
+      "step_kind": "equation",
+      "pivot": "h",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "5 × 10 × h = 300",
+          "speak": "five times ten times h equals three hundred",
+          "lhs": "5*10*h",
+          "rhs": "300"
+        },
+        {
+          "display": "15h = 300",
+          "speak": "fifteen h equals three hundred",
+          "lhs": "15*h",
+          "rhs": "300"
+        },
+        {
+          "display": "h = 20",
+          "speak": "h equals twenty",
+          "lhs": "h",
+          "rhs": "20"
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A 6 kg dog runs with 75 J of kinetic energy. Ibrahim works out the square of its speed v. Which line has the first error?",
+        "speak": "A six kilogram dog runs with seventy five joules of kinetic energy. Ibrahim works out the square of its speed v. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first wrong line in a KE or PE calculation."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the one before it.",
+          "speak": "Check each line against the one before it."
+        },
+        {
+          "display": "Half of six is three, so line two is right.",
+          "speak": "Half of six is three, so line two is right."
+        },
+        {
+          "display": "Three multiplies v squared. What undoes multiplying by three?",
+          "speak": "Three multiplies v squared. What undoes multiplying by three?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Divide both sides by three.",
+          "speak": "Divide both sides by three."
+        },
+        {
+          "display": "Line 3 is wrong. It should be v² = 75 ÷ 3 = 25, so v = 5 m/s",
+          "speak": "Line three is wrong. It should be seventy five divided by three, which is twenty five, so the speed is five metres per second."
+        }
+      ],
+      "variables": [
+        "v"
+      ],
+      "step_kind": "equation",
+      "pivot": "v",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "(1/2) × 6 × v² = 75",
+          "speak": "one half times six times v squared equals seventy five",
+          "lhs": "(1/2)*6*v**2",
+          "rhs": "75"
+        },
+        {
+          "display": "3v² = 75",
+          "speak": "three v squared equals seventy five",
+          "lhs": "3*v**2",
+          "rhs": "75"
+        },
+        {
+          "display": "v² = 75 × 3",
+          "speak": "v squared equals seventy five times three",
+          "lhs": "v**2",
+          "rhs": "75*3"
+        },
+        {
+          "display": "v² = 225",
+          "speak": "v squared equals two hundred and twenty five",
+          "lhs": "v**2",
+          "rhs": "225"
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 0.5 kg stone falls from rest from a height of 3.2 m. Take g = 10 m/s² and ignore air resistance. What is its speed just before it lands, in m/s?",
+        "speak": "A zero point five kilogram stone falls from rest from a height of three point two metres. Take g as ten metres per second squared and ignore air resistance. What is its speed just before it lands, in metres per second?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets up an energy balance and solves it for speed, height, kinetic energy or heat."
+      },
+      "hints": [
+        {
+          "display": "Which energy does the stone lose, and which does it gain?",
+          "speak": "Which energy does the stone lose, and which does it gain?"
+        },
+        {
+          "display": "mgh = ½mv², so v² = 2gh.",
+          "speak": "M g h equals one half m v squared, so v squared equals two g h."
+        },
+        {
+          "display": "v² = 2 × 10 × 3.2 = 64. Then take the square root.",
+          "speak": "V squared is two times ten times three point two, which is sixty four. Then take the square root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "PE lost = KE gained, so v² = 2gh = 2 × 10 × 3.2 = 64",
+          "speak": "Potential energy lost equals kinetic energy gained, so v squared equals two g h, which is sixty four."
+        },
+        {
+          "display": "v = 8 m/s",
+          "speak": "The speed is eight metres per second. The mass is not needed."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(2*g*h)",
+        "quantities": {
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "3.2",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A ball is thrown straight up at 14 m/s. Take g = 10 m/s² and ignore air resistance. How high above the throwing point does it rise, in m?",
+        "speak": "A ball is thrown straight up at fourteen metres per second. Take g as ten metres per second squared and ignore air resistance. How high above the throwing point does it rise, in metres?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets up an energy balance and solves it for speed, height, kinetic energy or heat."
+      },
+      "hints": [
+        {
+          "display": "What is the kinetic energy of the ball at its highest point?",
+          "speak": "What is the kinetic energy of the ball at its highest point?"
+        },
+        {
+          "display": "½mv² = mgh, so h = v² ÷ (2g).",
+          "speak": "One half m v squared equals m g h, so h equals v squared divided by two g."
+        },
+        {
+          "display": "14² = 196. Then 196 ÷ 20 = ?",
+          "speak": "Fourteen squared is one hundred and ninety six. Then divide by twenty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "At the top, the ball stops for an instant, so all its kinetic energy has become potential energy.",
+          "speak": "At the top, the ball stops for an instant, so all its kinetic energy has become potential energy."
+        },
+        {
+          "display": "h = v² ÷ (2g) = 196 ÷ 20 = 9.8 m",
+          "speak": "The height is one hundred and ninety six divided by twenty, which is nine point eight metres."
+        }
+      ],
+      "calculation": {
+        "expression": "v**2/(2*g)",
+        "quantities": {
+          "v": {
+            "value": "14",
+            "unit": "m/s"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "9.8",
+        "unit": "m"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 4 kg box slides from rest down a rough slope of vertical height 5 m. It reaches the bottom at 6 m/s. Take g = 10 m/s². How much energy is changed to heat, in J?",
+        "speak": "A four kilogram box slides from rest down a rough slope of vertical height five metres. It reaches the bottom at six metres per second. Take g as ten metres per second squared. How much energy is changed to heat, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets up an energy balance and solves it for speed, height, kinetic energy or heat."
+      },
+      "hints": [
+        {
+          "display": "Compare the energy at the top with the kinetic energy at the bottom.",
+          "speak": "Compare the energy at the top with the kinetic energy at the bottom."
+        },
+        {
+          "display": "Heat = mgh − ½mv².",
+          "speak": "The heat is m g h minus one half m v squared."
+        },
+        {
+          "display": "200 − 72 = ?",
+          "speak": "The potential energy is two hundred joules and the kinetic energy is seventy two joules. Subtract them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "PE at the top = 4 × 10 × 5 = 200 J",
+          "speak": "The potential energy at the top is two hundred joules."
+        },
+        {
+          "display": "KE at the bottom = ½ × 4 × 6² = 72 J",
+          "speak": "The kinetic energy at the bottom is seventy two joules."
+        },
+        {
+          "display": "heat = 200 − 72 = 128 J",
+          "speak": "The energy changed to heat is one hundred and twenty eight joules."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*h-m*v**2/2",
+        "quantities": {
+          "m": {
+            "value": "4",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "5",
+            "unit": "m"
+          },
+          "v": {
+            "value": "6",
+            "unit": "m/s"
+          }
+        }
+      },
+      "answer": {
+        "value": "128",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 2 kg ball falls from rest from a height of 12 m. Take g = 10 m/s² and ignore air resistance. What is its kinetic energy when it is 5 m above the ground, in J?",
+        "speak": "A two kilogram ball falls from rest from a height of twelve metres. Take g as ten metres per second squared and ignore air resistance. What is its kinetic energy when it is five metres above the ground, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets up an energy balance and solves it for speed, height, kinetic energy or heat."
+      },
+      "hints": [
+        {
+          "display": "The total of potential and kinetic energy stays the same all the way down.",
+          "speak": "The total of potential and kinetic energy stays the same all the way down."
+        },
+        {
+          "display": "Find the total at the top. Then take away the potential energy it still has at five metres.",
+          "speak": "Find the total at the top. Then take away the potential energy it still has at five metres."
+        },
+        {
+          "display": "240 − 100 = ?",
+          "speak": "Work out two hundred and forty minus one hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "total = 2 × 10 × 12 = 240 J",
+          "speak": "The total energy is two hundred and forty joules."
+        },
+        {
+          "display": "PE at 5 m = 2 × 10 × 5 = 100 J",
+          "speak": "At five metres the potential energy is one hundred joules."
+        },
+        {
+          "display": "KE = 240 − 100 = 140 J",
+          "speak": "So the kinetic energy is one hundred and forty joules."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*(a-b)",
+        "quantities": {
+          "m": {
+            "value": "2",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "a": {
+            "value": "12",
+            "unit": "m"
+          },
+          "b": {
+            "value": "5",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "140",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_d1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 50 kg pupil climbs stairs to a height of 4 m in 8 s. Take g = 10 m/s². What is the pupil's average power against gravity?",
+        "speak": "A fifty kilogram pupil climbs stairs to a height of four metres in eight seconds. Take g as ten metres per second squared. What is the pupil's average power against gravity?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses P = W/t or P = Fv to find power or time."
+      },
+      "hints": [
+        {
+          "display": "Find the work done against gravity first.",
+          "speak": "Find the work done against gravity first."
+        },
+        {
+          "display": "Work is m g h. Power is work divided by time.",
+          "speak": "Work is m g h. Power is work divided by time."
+        },
+        {
+          "display": "2000 ÷ 8 = ?",
+          "speak": "The work is two thousand joules. Divide it by eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = mgh = 50 × 10 × 4 = 2000 J",
+          "speak": "The work is fifty times ten times four, which is two thousand joules."
+        },
+        {
+          "display": "P = 2000 ÷ 8 = 250 W",
+          "speak": "The power is two thousand divided by eight, which is two hundred and fifty watts."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*h/t",
+        "quantities": {
+          "m": {
+            "value": "50",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "4",
+            "unit": "m"
+          },
+          "t": {
+            "value": "8",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "250",
+        "unit": "W"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "2000 W",
+          "speak": "two thousand watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the work but did not divide by the time."
+          ],
+          "value": "2000",
+          "unit": "W",
+          "error_expression": "m*g*h"
+        },
+        {
+          "id": "b",
+          "display": "250 W",
+          "speak": "two hundred and fifty watts",
+          "correct": true,
+          "value": "250",
+          "unit": "W"
+        },
+        {
+          "id": "c",
+          "display": "25 W",
+          "speak": "twenty five watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass in place of the weight."
+          ],
+          "value": "25",
+          "unit": "W",
+          "error_expression": "m*h/t"
+        },
+        {
+          "id": "d",
+          "display": "16000 W",
+          "speak": "sixteen thousand watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by the time instead of dividing."
+          ],
+          "value": "16000",
+          "unit": "W",
+          "error_expression": "m*g*h*t"
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A boat moves at a steady 5 m/s. The total resistance on it is 600 N. What useful power drives the boat forward?",
+        "speak": "A boat moves at a steady five metres per second. The total resistance on it is six hundred newtons. What useful power drives the boat forward?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses P = W/t or P = Fv to find power or time."
+      },
+      "hints": [
+        {
+          "display": "At a steady speed, how does the driving force compare with the resistance?",
+          "speak": "At a steady speed, how does the driving force compare with the resistance?"
+        },
+        {
+          "display": "The driving force is six hundred newtons. Power is force times speed.",
+          "speak": "The driving force is six hundred newtons. Power is force times speed."
+        },
+        {
+          "display": "600 × 5 = ?",
+          "speak": "Work out six hundred times five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The speed is steady, so the driving force equals the resistance, six hundred newtons.",
+          "speak": "The speed is steady, so the driving force equals the resistance, six hundred newtons."
+        },
+        {
+          "display": "P = Fv = 600 × 5 = 3000 W",
+          "speak": "The power is six hundred times five, which is three thousand watts."
+        }
+      ],
+      "calculation": {
+        "expression": "F*v",
+        "quantities": {
+          "F": {
+            "value": "600",
+            "unit": "N"
+          },
+          "v": {
+            "value": "5",
+            "unit": "m/s"
+          }
+        }
+      },
+      "answer": {
+        "value": "3000",
+        "unit": "W"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "120 W",
+          "speak": "one hundred and twenty watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided force by speed instead of multiplying."
+          ],
+          "value": "120",
+          "unit": "W",
+          "error_expression": "F/v"
+        },
+        {
+          "id": "b",
+          "display": "0 W",
+          "speak": "zero watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks zero net force at steady speed means the engine gives no power."
+          ],
+          "value": "0",
+          "unit": "W",
+          "error_expression": "F*v*0"
+        },
+        {
+          "id": "c",
+          "display": "30000 W",
+          "speak": "thirty thousand watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treated the force as a mass and multiplied by g."
+          ],
+          "value": "30000",
+          "unit": "W",
+          "error_expression": "F*v*10"
+        },
+        {
+          "id": "d",
+          "display": "3000 W",
+          "speak": "three thousand watts",
+          "correct": true,
+          "value": "3000",
+          "unit": "W"
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A pump raises 90 kg of water through 10 m in 1 min. Take g = 10 m/s². What useful power does the pump supply to the water?",
+        "speak": "A pump raises ninety kilograms of water through ten metres in one minute. Take g as ten metres per second squared. What useful power does the pump supply to the water?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses P = W/t or P = Fv to find power or time."
+      },
+      "hints": [
+        {
+          "display": "Check the unit of the time first.",
+          "speak": "Check the unit of the time first."
+        },
+        {
+          "display": "One minute is sixty seconds. Find the work, then divide by sixty.",
+          "speak": "One minute is sixty seconds. Find the work, then divide by sixty."
+        },
+        {
+          "display": "9000 ÷ 60 = ?",
+          "speak": "The work is nine thousand joules. Divide it by sixty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = mgh = 90 × 10 × 10 = 9000 J",
+          "speak": "The work is ninety times ten times ten, which is nine thousand joules."
+        },
+        {
+          "display": "P = 9000 ÷ 60 = 150 W",
+          "speak": "The power is nine thousand divided by sixty, which is one hundred and fifty watts."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*h/t",
+        "quantities": {
+          "m": {
+            "value": "90",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "10",
+            "unit": "m"
+          },
+          "t": {
+            "value": "1",
+            "unit": "min"
+          }
+        }
+      },
+      "answer": {
+        "value": "150",
+        "unit": "W"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "150 W",
+          "speak": "one hundred and fifty watts",
+          "correct": true,
+          "value": "150",
+          "unit": "W"
+        },
+        {
+          "id": "b",
+          "display": "9000 W",
+          "speak": "nine thousand watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by one minute without changing it to seconds."
+          ],
+          "value": "9000",
+          "unit": "W",
+          "error_expression": "m*g*h/t*60"
+        },
+        {
+          "id": "c",
+          "display": "15 W",
+          "speak": "fifteen watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass in place of the weight."
+          ],
+          "value": "15",
+          "unit": "W",
+          "error_expression": "m*h/t"
+        },
+        {
+          "id": "d",
+          "display": "540000 W",
+          "speak": "five hundred and forty thousand watts",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by the time instead of dividing."
+          ],
+          "value": "540000",
+          "unit": "W",
+          "error_expression": "m*g*h*t"
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A crane has a useful power of 1500 W. It lifts a 300 kg load through 8 m at a steady speed. Take g = 10 m/s². How long does the lift take?",
+        "speak": "A crane has a useful power of one thousand five hundred watts. It lifts a three hundred kilogram load through eight metres at a steady speed. Take g as ten metres per second squared. How long does the lift take?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses P = W/t or P = Fv to find power or time."
+      },
+      "hints": [
+        {
+          "display": "Find the work needed first.",
+          "speak": "Find the work needed first."
+        },
+        {
+          "display": "P = W ÷ t, so t = W ÷ P.",
+          "speak": "Power is work divided by time, so time is work divided by power."
+        },
+        {
+          "display": "24000 ÷ 1500 = ?",
+          "speak": "The work is twenty four thousand joules. Divide it by one thousand five hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = mgh = 300 × 10 × 8 = 24000 J",
+          "speak": "The work is three hundred times ten times eight, which is twenty four thousand joules."
+        },
+        {
+          "display": "t = W ÷ P = 24000 ÷ 1500 = 16 s",
+          "speak": "The time is twenty four thousand divided by one thousand five hundred, which is sixteen seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g*h/P",
+        "quantities": {
+          "m": {
+            "value": "300",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "h": {
+            "value": "8",
+            "unit": "m"
+          },
+          "P": {
+            "value": "1500",
+            "unit": "W"
+          }
+        }
+      },
+      "answer": {
+        "value": "16",
+        "unit": "s"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1.6 s",
+          "speak": "one point six seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass in place of the weight."
+          ],
+          "value": "1.6",
+          "unit": "s",
+          "error_expression": "m*h/P"
+        },
+        {
+          "id": "b",
+          "display": "0.0625 s",
+          "speak": "zero point zero six two five seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided power by work, the wrong way round."
+          ],
+          "value": "0.0625",
+          "unit": "s",
+          "error_expression": "P/(m*g*h)"
+        },
+        {
+          "id": "c",
+          "display": "16 s",
+          "speak": "sixteen seconds",
+          "correct": true,
+          "value": "16",
+          "unit": "s"
+        },
+        {
+          "id": "d",
+          "display": "2 s",
+          "speak": "two seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the height."
+          ],
+          "value": "2",
+          "unit": "s",
+          "error_expression": "m*g/P"
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The graph shows the force on a cart as it moves. The force is 30 N for the first 2 m, then falls steadily to zero at 6 m. How much work does the force do, in J?",
+        "speak": "The graph shows the force on a cart as it moves. The force is thirty newtons for the first two metres, then falls steadily to zero at six metres. How much work does the force do, in joules?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Finds work as the area under a force and distance graph after a delay."
+      },
+      "hints": [
+        {
+          "display": "What does the area under a force and distance graph give?",
+          "speak": "What does the area under a force and distance graph give?"
+        },
+        {
+          "display": "Split the area into a rectangle and a triangle.",
+          "speak": "Split the area into a rectangle and a triangle."
+        },
+        {
+          "display": "2 × 30 + ½ × 4 × 30 = ?",
+          "speak": "The rectangle is two times thirty. The triangle is one half times four times thirty. Add them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "rectangle = 2 × 30 = 60 J",
+          "speak": "The rectangle is two times thirty, which is sixty joules."
+        },
+        {
+          "display": "triangle = ½ × 4 × 30 = 60 J",
+          "speak": "The triangle is one half times four times thirty, which is sixty joules."
+        },
+        {
+          "display": "W = 60 + 60 = 120 J",
+          "speak": "The work done is one hundred and twenty joules."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "distance",
+            "unit": "m",
+            "min": 0,
+            "max": 8
+          },
+          "y_axis": {
+            "label": "force",
+            "unit": "N",
+            "min": 0,
+            "max": 40
+          },
+          "series": [
+            {
+              "id": "force",
+              "points": [
+                [
+                  0,
+                  30
+                ],
+                [
+                  2,
+                  30
+                ],
+                [
+                  6,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "area('force', 0, 6)",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "120",
+        "unit": "J"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "choose_value",
+      "stem": {
+        "display": "At 10 m/s, a car has 50000 J of kinetic energy. What is its kinetic energy at 20 m/s?",
+        "speak": "At ten metres per second, a car has fifty thousand joules of kinetic energy. What is its kinetic energy at twenty metres per second?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Uses the square of the speed when comparing kinetic energies."
+      },
+      "hints": [
+        {
+          "display": "The mass does not change. Only the speed does.",
+          "speak": "The mass does not change. Only the speed does."
+        },
+        {
+          "display": "Kinetic energy depends on the speed squared.",
+          "speak": "Kinetic energy depends on the speed squared."
+        },
+        {
+          "display": "The speed is two times as large. What is two squared?",
+          "speak": "The speed is two times as large. What is two squared?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The speed doubles, and kinetic energy depends on the speed squared.",
+          "speak": "The speed doubles, and kinetic energy depends on the speed squared."
+        },
+        {
+          "display": "KE = 50000 × 2² = 200000 J",
+          "speak": "The kinetic energy is four times as large, which is two hundred thousand joules."
+        }
+      ],
+      "calculation": {
+        "expression": "E*(v/u)**2",
+        "quantities": {
+          "E": {
+            "value": "50000",
+            "unit": "J"
+          },
+          "u": {
+            "value": "10",
+            "unit": "m/s"
+          },
+          "v": {
+            "value": "20",
+            "unit": "m/s"
+          }
+        }
+      },
+      "answer": {
+        "value": "200000",
+        "unit": "J"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "100000 J",
+          "speak": "one hundred thousand joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled the energy because the speed doubled, without squaring."
+          ],
+          "value": "100000",
+          "unit": "J",
+          "error_expression": "E*v/u"
+        },
+        {
+          "id": "b",
+          "display": "50000 J",
+          "speak": "fifty thousand joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks kinetic energy depends on the mass alone."
+          ],
+          "value": "50000",
+          "unit": "J",
+          "error_expression": "E"
+        },
+        {
+          "id": "c",
+          "display": "25000 J",
+          "speak": "twenty five thousand joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: halved the energy instead of increasing it."
+          ],
+          "value": "25000",
+          "unit": "J",
+          "error_expression": "E*u/v"
+        },
+        {
+          "id": "d",
+          "display": "200000 J",
+          "speak": "two hundred thousand joules",
+          "correct": true,
+          "value": "200000",
+          "unit": "J"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A car of mass 800 kg moves at 15 m/s on a level road. The brakes stop it with a constant force of 4500 N. How far does it travel while braking, in m?",
+        "speak": "A car of mass eight hundred kilograms moves at fifteen metres per second on a level road. The brakes stop it with a constant force of four thousand five hundred newtons. How far does it travel while braking, in metres?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Sets the kinetic energy lost equal to force times braking distance."
+      },
+      "hints": [
+        {
+          "display": "What energy does the car have before braking, and where does it go?",
+          "speak": "What energy does the car have before braking, and where does it go?"
+        },
+        {
+          "display": "The brakes change all the KE to heat: F × d = ½mv².",
+          "speak": "The brakes change all the kinetic energy to heat, so force times distance equals one half m v squared."
+        },
+        {
+          "display": "90000 ÷ 4500 = ?",
+          "speak": "The kinetic energy is ninety thousand joules. Divide it by four thousand five hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "KE = ½ × 800 × 15² = 90000 J",
+          "speak": "The kinetic energy is one half times eight hundred times two hundred and twenty five, which is ninety thousand joules."
+        },
+        {
+          "display": "d = 90000 ÷ 4500 = 20 m",
+          "speak": "The distance is ninety thousand divided by four thousand five hundred, which is twenty metres."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/2/F",
+        "quantities": {
+          "m": {
+            "value": "800",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "15",
+            "unit": "m/s"
+          },
+          "F": {
+            "value": "4500",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": "m"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "evaluate",
+      "format": "choose_option",
+      "stem": {
+        "display": "Two traders each lift ten equal bags of rice from the ground onto the same lorry. Ngozi finishes in half the time that Musa takes. Compare the useful work and the power of the two traders.",
+        "speak": "Two traders each lift ten equal bags of rice from the ground onto the same lorry. Ngozi finishes in half the time that Musa takes. Compare the useful work and the power of the two traders."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Separates work from power when only the time differs."
+      },
+      "hints": [
+        {
+          "display": "Are the bags and the height the same for both?",
+          "speak": "Are the bags and the height the same for both?"
+        },
+        {
+          "display": "Useful work here depends on the weight and the height, not on the time.",
+          "speak": "Useful work here depends on the weight and the height, not on the time."
+        },
+        {
+          "display": "Power is work divided by time. Who has the smaller time?",
+          "speak": "Power is work divided by time. Who has the smaller time?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Both raise the same weight through the same height, so the useful work is the same.",
+          "speak": "Both raise the same weight through the same height, so the useful work is the same."
+        },
+        {
+          "display": "Ngozi does it in half the time, so Ngozi's power is twice as large.",
+          "speak": "Ngozi does it in half the time, so Ngozi's power is twice as large."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Ngozi does twice the work, and the power is the same.",
+          "speak": "Ngozi does twice the work, and the power is the same.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: swapped the meanings of work and power."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The work is the same, and Ngozi has twice the power.",
+          "speak": "The work is the same, and Ngozi has twice the power.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Musa does more work, because Musa takes longer.",
+          "speak": "Musa does more work, because Musa takes longer.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks work depends on the time spent."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The work and the power are both the same.",
+          "speak": "The work and the power are both the same.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks power depends only on the work done, not on the time."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Work against gravity depends on weight and height. Power also depends on the time.",
+        "speak": "Work against gravity depends on weight and height. Power also depends on the time."
+      }
+    },
+    {
+      "id": "q_r5",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Kemi holds a heavy school bag still while waiting for a bus. Kemi's arms get tired. Which statement is correct?",
+        "speak": "Kemi holds a heavy school bag still while waiting for a bus. Kemi's arms get tired. Which statement is correct?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses distance moved, not tiredness, to judge whether work is done."
+      },
+      "hints": [
+        {
+          "display": "What two things must you multiply to find work?",
+          "speak": "What two things must you multiply to find work?"
+        },
+        {
+          "display": "How far does the bag move while it is held still?",
+          "speak": "How far does the bag move while it is held still?"
+        },
+        {
+          "display": "If the distance is zero, what is force times distance?",
+          "speak": "If the distance is zero, what is force times distance?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bag does not move, so force times distance is zero.",
+          "speak": "The bag does not move, so force times distance is zero."
+        },
+        {
+          "display": "The arms tire because the muscles use energy inside the body.",
+          "speak": "The arms tire because the muscles use energy inside the body."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Much work is done on the bag, because the arms get tired.",
+          "speak": "Much work is done on the bag, because the arms get tired.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses the everyday meaning of work, effort or tiredness."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Work is done on the bag, because an upward force acts on it.",
+          "speak": "Work is done on the bag, because an upward force acts on it.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a force alone is enough for work."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "No work is done on the bag, because it does not move.",
+          "speak": "No work is done on the bag, because it does not move.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "The longer the bag is held, the more work is done on it.",
+          "speak": "The longer the bag is held, the more work is done on it.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplies force by time instead of distance."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Work on the bag needs movement in the direction of the force. The bag does not move.",
+        "speak": "Work on the bag needs movement in the direction of the force. The bag does not move."
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Work: choose the right force and distance",
+      "stage": 3,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Find the first error in an energy calculation",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Conservation of energy",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Power",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_lift_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_work",
+      "scene": {
+        "id": "sc_rp_lift_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Double the force or double the distance: either one doubles the work.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at three lifts. In the first, one hundred newtons moves two metres. The work is two hundred joules."
+          },
+          {
+            "id": "s2",
+            "speak": "Double the force and keep the distance. The work doubles to four hundred joules. Go back to one hundred newtons but double the distance. The work is again four hundred joules."
+          },
+          {
+            "id": "s3",
+            "speak": "In every row, force times distance gives the work."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_f",
+                "label": "Force"
+              },
+              {
+                "id": "c_d",
+                "label": "Distance"
+              },
+              {
+                "id": "c_w",
+                "label": "Work = F × d"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_one",
+                "cells": [
+                  "100 N",
+                  "2 m",
+                  "100 × 2 = 200 J"
+                ]
+              },
+              {
+                "id": "r_two",
+                "cells": [
+                  "200 N",
+                  "2 m",
+                  "200 × 2 = 400 J"
+                ]
+              },
+              {
+                "id": "r_three",
+                "cells": [
+                  "100 N",
+                  "4 m",
+                  "100 × 4 = 400 J"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_one",
+            "on_word": "first"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_two",
+            "on_word": "Double"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_three",
+            "on_word": "back"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_w",
+            "on_word": "work"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_angle_table",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_angle",
+      "scene": {
+        "id": "sc_rp_angle_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Same pull, same distance, three angles: the work shrinks to zero at 90°.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Keep the pull at fifty newtons and the distance at two metres. Change only the angle between them."
+          },
+          {
+            "id": "s2",
+            "speak": "Along the motion, the whole pull counts, so the work is one hundred joules. At sixty degrees, half of it counts, so the work is fifty joules."
+          },
+          {
+            "id": "s3",
+            "speak": "At ninety degrees, none of the pull is along the motion, so the work is zero."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_a",
+                "label": "Angle θ"
+              },
+              {
+                "id": "c_c",
+                "label": "cos θ"
+              },
+              {
+                "id": "c_w",
+                "label": "W = 50 × 2 × cos θ"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_0",
+                "cells": [
+                  "0°",
+                  "1",
+                  "100 J"
+                ]
+              },
+              {
+                "id": "r_60",
+                "cells": [
+                  "60°",
+                  "0.5",
+                  "50 J"
+                ]
+              },
+              {
+                "id": "r_90",
+                "cells": [
+                  "90°",
+                  "0",
+                  "0 J"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_0",
+            "on_word": "whole"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_60",
+            "on_word": "sixty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_90",
+            "on_word": "ninety"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_two_stages",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_area",
+      "scene": {
+        "id": "sc_rp_two_stages",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Two steady forces, one after the other: find each work, then add.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Push a box with a steady ten newtons for two metres. That is twenty joules of work."
+          },
+          {
+            "id": "s2",
+            "speak": "Then push with a steady thirty newtons for one more metre. That is thirty joules. The total is fifty joules."
+          },
+          {
+            "id": "s3",
+            "speak": "On a graph, each of these is a rectangle, as tall as the force and as wide as the distance. Adding work means adding areas. A sloping line follows the same rule."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "a1",
+                "display": "10 N × 2 m = 20 J",
+                "note": "rectangle: height 10, width 2"
+              },
+              {
+                "id": "a2",
+                "display": "30 N × 1 m = 30 J",
+                "note": "rectangle: height 30, width 1"
+              },
+              {
+                "id": "a3",
+                "display": "total area = 20 + 30 = 50 J",
+                "note": "total work"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "a1",
+            "on_word": "steady"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "a2",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "a3",
+            "on_word": "areas"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_ke_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_ke",
+      "scene": {
+        "id": "sc_rp_ke_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Square the speed first, multiply by the mass, then halve.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take a body of mass one kilogram and try three speeds. Square the speed first. Then multiply by the mass and halve."
+          },
+          {
+            "id": "s2",
+            "speak": "At two metres per second, the square is four, and half of that is two joules. At four, the square is sixteen, which gives eight joules. At six, the square is thirty six, which gives eighteen joules."
+          },
+          {
+            "id": "s3",
+            "speak": "From two to four, the speed doubles, but the energy goes from two to eight."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_v",
+                "label": "Speed v"
+              },
+              {
+                "id": "c_sq",
+                "label": "v²"
+              },
+              {
+                "id": "c_k",
+                "label": "KE = ½ × 1 × v²"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_2",
+                "cells": [
+                  "2 m/s",
+                  "4",
+                  "2 J"
+                ]
+              },
+              {
+                "id": "r_4",
+                "cells": [
+                  "4 m/s",
+                  "16",
+                  "8 J"
+                ]
+              },
+              {
+                "id": "r_6",
+                "cells": [
+                  "6 m/s",
+                  "36",
+                  "18 J"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_sq",
+            "on_word": "Square"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_2",
+            "on_word": "two"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_4",
+            "on_word": "sixteen"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_6",
+            "on_word": "eighteen"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "pulse",
+            "target": "c_k",
+            "on_word": "energy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_two_routes",
+      "representation": "concrete_case",
+      "targets_scene": "sc_pe",
+      "scene": {
+        "id": "sc_rp_two_routes",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Straight up or by the stairs: the same height gives the same potential energy.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A five kilogram bag must go up to a balcony two metres above the ground. One person pulls it straight up on a rope. Another carries it up a long staircase."
+          },
+          {
+            "id": "s2",
+            "speak": "Both bags end two metres higher. Each gains five times ten times two, which is one hundred joules of potential energy."
+          },
+          {
+            "id": "s3",
+            "speak": "The route does not matter. Only the change in vertical height does."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Straight up on a rope: 2 m higher",
+            "right": "Up a long staircase: 2 m higher",
+            "operation": "gain in PE?",
+            "reveal": "both: 5 × 10 × 2 = 100 J"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "straight"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "right",
+            "on_word": "staircase"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "gains"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_swing",
+      "representation": "process_flow",
+      "targets_scene": "sc_conserve",
+      "scene": {
+        "id": "sc_rp_swing",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "A swinging pendulum trades PE for KE and back again.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A pendulum bob is a small mass on a string. Pull it to one side, so it is a little higher, and let go. Say it has one joule of potential energy there."
+          },
+          {
+            "id": "s2",
+            "speak": "At the lowest point that one joule is all kinetic, so the bob is fastest there. Then it climbs the other side and the energy becomes potential again."
+          },
+          {
+            "id": "s3",
+            "speak": "With no air resistance, nothing is added and nothing is taken away, so the bob rises to the same height."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_a",
+                "label": "left, highest: PE 1 J, KE 0"
+              },
+              {
+                "id": "n_b",
+                "label": "lowest: PE 0, KE 1 J"
+              },
+              {
+                "id": "n_c",
+                "label": "right, highest: PE 1 J, KE 0"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e_ab",
+                "from": "n_a",
+                "to": "n_b"
+              },
+              {
+                "id": "e_bc",
+                "from": "n_b",
+                "to": "n_c"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_a",
+            "on_word": "potential"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_b",
+            "on_word": "lowest"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_c",
+            "on_word": "climbs"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "n_c",
+            "on_word": "same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_money",
+      "representation": "analogy",
+      "targets_scene": "sc_loss",
+      "scene": {
+        "id": "sc_rp_money",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Account for energy like money: what is not in one place must be in another.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You leave home with one thousand naira. You come back with four hundred. The other six hundred did not vanish. You spent it, and you can list where it went."
+          },
+          {
+            "id": "s2",
+            "speak": "Energy works the same way. A box starts with one thousand joules at the top of a rough slope and has four hundred joules of kinetic energy at the bottom. The other six hundred became heat."
+          },
+          {
+            "id": "s3",
+            "speak": "The picture has a limit. You choose how to spend money. Friction changes energy to heat without any choice."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_i",
+                "label": "Item"
+              },
+              {
+                "id": "c_m",
+                "label": "Money"
+              },
+              {
+                "id": "c_e",
+                "label": "Energy"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_start",
+                "cells": [
+                  "at the start",
+                  "₦1000",
+                  "1000 J PE"
+                ]
+              },
+              {
+                "id": "r_left",
+                "cells": [
+                  "still in view",
+                  "₦400",
+                  "400 J KE"
+                ]
+              },
+              {
+                "id": "r_gone",
+                "cells": [
+                  "went elsewhere",
+                  "₦600 spent",
+                  "600 J heat"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "c_m",
+            "on_word": "naira"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_start",
+            "on_word": "top"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_left",
+            "on_word": "kinetic"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_gone",
+            "on_word": "heat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_joules_each_second",
+      "representation": "unit_analysis",
+      "targets_scene": "sc_power",
+      "scene": {
+        "id": "sc_rp_joules_each_second",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Watts means joules each second. Share the joules out over the seconds.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The unit tells you what to do. A watt is a joule per second, so power asks, how many joules in each second?"
+          },
+          {
+            "id": "s2",
+            "speak": "A pump does one thousand two hundred joules of work in four seconds. Share it out. That is three hundred joules in each second, so three hundred watts."
+          },
+          {
+            "id": "s3",
+            "speak": "A smaller pump does the same one thousand two hundred joules in twelve seconds. That is one hundred joules in each second, so one hundred watts."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "j1",
+                "display": "W = J ÷ s",
+                "note": "watt = joules each second"
+              },
+              {
+                "id": "j2",
+                "display": "1200 J ÷ 4 s = 300 W"
+              },
+              {
+                "id": "j3",
+                "display": "1200 J ÷ 12 s = 100 W",
+                "note": "same work, longer time, less power"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "j1",
+            "on_word": "watt"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "j2",
+            "on_word": "Share"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "j3",
+            "on_word": "smaller"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_one_second",
+      "representation": "concrete_case",
+      "targets_scene": "sc_fv",
+      "scene": {
+        "id": "sc_rp_one_second",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Look at one second only: the work done in it is the power.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A cyclist pushes forward with two hundred and fifty newtons and rides at a steady four metres per second. Watch for one second only."
+          },
+          {
+            "id": "s2",
+            "speak": "In that second the cyclist moves four metres. The work is two hundred and fifty times four, which is one thousand joules."
+          },
+          {
+            "id": "s3",
+            "speak": "One thousand joules in one second is one thousand watts. That is the same as force times speed."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "o1",
+                "display": "in 1 s: distance = 4 m",
+                "note": "speed 4 m/s"
+              },
+              {
+                "id": "o2",
+                "display": "in 1 s: work = 250 × 4 = 1000 J"
+              },
+              {
+                "id": "o3",
+                "display": "P = 1000 W = F × v"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "o1",
+            "on_word": "moves"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "o2",
+            "on_word": "work"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "o3",
+            "on_word": "watts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_check_back",
+      "representation": "substitution_test",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_check_back",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Test the answer: put the speed back into KE and compare it with the PE.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the speed of twelve metres per second. The block has a mass of three kilograms and fell seven point two metres."
+          },
+          {
+            "id": "s2",
+            "speak": "Potential energy at the top is three times ten times seven point two, which is two hundred and sixteen joules."
+          },
+          {
+            "id": "s3",
+            "speak": "Kinetic energy at twelve metres per second is one half times three times one hundred and forty four. That is also two hundred and sixteen joules. The two match, so the speed is right."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "PE at the top: 3 × 10 × 7.2 = 216 J",
+            "right": "KE at 12 m/s: ½ × 3 × 12² = 216 J",
+            "operation": "do they match?",
+            "reveal": "yes, so v = 12 m/s is right"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "left",
+            "on_word": "Potential"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "right",
+            "on_word": "Kinetic"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "match"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.effort_is_work",
+      "description": "Uses effort or tiredness, or a force alone, as the test for work, so says work is done on a load that is held still.",
+      "status": "candidate",
+      "source": "authoring hypothesis (GLM Physics CDG v0.5.1 lists none for this KC); the GLM Topic 7 study note also raises it"
+    },
+    {
+      "id": "misc.ke_proportional_to_speed",
+      "description": "Treats kinetic energy as proportional to speed, so doubling the speed doubles the energy.",
+      "status": "candidate",
+      "source": "authoring hypothesis (GLM Physics CDG v0.5.1 lists none for this KC)"
+    },
+    {
+      "id": "misc.power_same_as_work",
+      "description": "Treats power as another name for work or energy and ignores the time taken.",
+      "status": "candidate",
+      "source": "authoring hypothesis (GLM Physics CDG v0.5.1 lists none for this KC)"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation, key and error_expression, the first wrong line in slot_b, the graph area in q_r1",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, REVIEW items q_r4 and q_r5",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent physics re-derivation of every calculation, physics facts in narration, alignment",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "All three misconceptions are candidates written by the author, because the CDG lists none for this KC. They need human review.",
+      "Concept items q_r4 and q_r5 are choose_option and show as REVIEW lines. Their keys need the checkers' and a human's confirmation.",
+      "Not taught here, follow-up needed: efficiency, forms of energy and energy transformation chains (kc.energy_sources, kc.simple_machines), elastic potential energy (kc.elasticity_hookes_law), the kilowatt-hour (kc.electrical_energy_power), horsepower, negative work, and the work-energy theorem by name.",
+      "The lesson has 16 main scenes, above the usual 10 to 14, because work, area under a graph, KE, PE, conservation, energy changed to heat and two forms of power each need a scene. Owner to decide whether to split it into two lessons.",
+      "KE = ½mv² is stated, not derived. A derivation from F = ma and v² = u² + 2as could be a later extra scene.",
+      "Only one prereq_detour fits the schema. It points to kc.newtons_laws, but q_p2 tests rates (kc.rate_of_change), which the CDG lists as a cross-subject prerequisite. The app should route a wrong q_p2 there. kc.algebraic_expressions is not probed.",
+      "vector_diagram has no angle convention or motion arrow; this lesson assumes angle_deg is measured anticlockwise from east. In sc_angle, v_along is a component of v_pull, not an extra force, and must look different. The app must confirm.",
+      "xy_graph has no element for a region under a line, so sc_area can only cue the whole series, not the triangle and the rectangle one at a time. The template needs a region element.",
+      "Cue targets inside text_card, symbolic_steps and comparison_pair are not checked by the validator; the app must confirm them.",
+      "No dependency_application items yet: downstream lessons (kc.simple_machines, kc.energy_sources, kc.projectile_motion and others) do not exist."
+    ]
+  }
+}

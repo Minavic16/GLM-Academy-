@@ -1,0 +1,5177 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Arithmetic and geometric progressions",
+ "lesson_id": "lesson.sequences_series",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.sequences_series",
+ "prerequisite_kcs": [
+  "kc.integer_arithmetic",
+  "kc.algebraic_expressions",
+  "kc.indices_laws",
+  "kc.linear_equations_one_var"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM Maths CDG (a7057cfc): kc.sequences_series, method.nth_term_and_sum_formulae and its four prerequisites",
+   "GLM Maths CDG syllabus coverage matrix: Algebra, 'Sequences & series (AP, GP)', J and W, status Partial (WAEC Core includes the sum of an AP and excludes the sum of a GP; JAMB includes both)",
+   "GLM exam-frequency ranking (kc_record.md): JAMB 5 primary items of 176 counted; WAEC 1 of 32"
+  ],
+  "note": "Third-party and internal sources only. The official JAMB and WAEC syllabus documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Decide whether a sequence is an AP or a GP, and find its common difference or common ratio.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Find the nth term of an AP or a GP, and write the rule for the nth term of an AP.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Find the sum of the first n terms of an AP, and find an error in such a sum.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Work back from two known terms to the common difference or common ratio and the first term.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O5",
+   "text": "Find the sum of the first n terms of a GP (JAMB).",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "There is no separate hook scene. The prediction (chairs in row 20) is a predict prompt on sc_ap_nth, shown when both warm-up probes are correct AND the learner has no earlier evidence on this KC.",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and arithmetic progressions",
+    "scene_ids": [
+     "sc_probe",
+     "sc_anchor",
+     "sc_ap_step",
+     "sc_ap_nth"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Two known terms, sums, and geometric progressions",
+    "scene_ids": [
+     "sc_two_terms",
+     "sc_ap_sum",
+     "sc_deanchor",
+     "sc_gp_ratio"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "GP terms, GP sums and worked examples",
+    "scene_ids": [
+     "sc_gp_nth",
+     "sc_gp_sum",
+     "sc_worked",
+     "sc_worked_gp"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Practice and check",
+    "scene_ids": [
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.linear_equations_one_var",
+   "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect should detour to kc.indices_laws; the contract holds one detour, see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2",
+    "O4"
+   ],
+   "caption": "Quick warm-up: one equation and one power.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. One is an equation. The other has a power in it. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "One equation, one power."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Chairs in a school hall: 8 in row 1. Each new row has 3 more chairs than the row in front.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Prefects are setting out chairs in a school hall. The front row has eight chairs."
+    },
+    {
+     "id": "s2",
+     "speak": "Each new row has three more chairs than the row in front of it. So the rows have eight, eleven, fourteen, then seventeen chairs."
+    },
+    {
+     "id": "s3",
+     "speak": "An ordered list of numbers like this is called a sequence. Each number in the list is called a term."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "row",
+       "label": "Row"
+      },
+      {
+       "id": "chairs",
+       "label": "Chairs"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "1",
+        "8"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "2",
+        "11"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "3",
+        "14"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "4",
+        "17"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r1",
+     "on_word": "eight"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r2",
+     "on_word": "eleven"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "r3",
+     "on_word": "fourteen"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "r4",
+     "on_word": "seventeen"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "chairs",
+     "on_word": "term"
+    }
+   ]
+  },
+  {
+   "id": "sc_ap_step",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Arithmetic progression (AP): add the same number each time. That number is the common difference, d.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "In the chair sequence, we add three every time. A sequence made by adding the same number each time is an arithmetic progression, or A P."
+    },
+    {
+     "id": "s2",
+     "speak": "The number we add is the common difference, d. To find it, take any term and subtract the term before it. Eleven minus eight is three. Fourteen minus eleven is three."
+    },
+    {
+     "id": "s3",
+     "speak": "The common difference can be negative. In ten, seven, four, one, each step is negative three."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "s_seq",
+       "display": "8, 11, 14, 17, …"
+      },
+      {
+       "id": "s_d1",
+       "display": "11 − 8 = 3"
+      },
+      {
+       "id": "s_d2",
+       "display": "14 − 11 = 3",
+       "note": "d = 3"
+      },
+      {
+       "id": "s_neg",
+       "display": "10, 7, 4, 1, …",
+       "note": "7 − 10 = −3, so d = −3"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "s_seq",
+     "on_word": "chair"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "s_d1",
+     "on_word": "Eleven"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "s_d2",
+     "on_word": "Fourteen"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "s_neg",
+     "on_word": "negative"
+    }
+   ]
+  },
+  {
+   "id": "sc_ap_nth",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "nth term of an AP: Uₙ = a + (n − 1)d. Term n is n − 1 steps after the first term, a.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Predict: how many chairs are in row twenty?"
+    },
+    {
+     "id": "s2",
+     "speak": "Call the first term a. Row two is one step after the first row. Row three is two steps after it. So row twenty is nineteen steps after it, not twenty."
+    },
+    {
+     "id": "s3",
+     "speak": "Nineteen steps of three is fifty seven. Eight plus fifty seven is sixty five chairs."
+    },
+    {
+     "id": "s4",
+     "speak": "In general, the nth term is a, plus n minus one lots of d. For the chairs, that simplifies to three n plus five."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "n_2",
+       "display": "Row 2 = 8 + 1 × 3 = 11"
+      },
+      {
+       "id": "n_3",
+       "display": "Row 3 = 8 + 2 × 3 = 14"
+      },
+      {
+       "id": "n_20",
+       "display": "Row 20 = 8 + 19 × 3 = 65"
+      },
+      {
+       "id": "n_rule",
+       "display": "Uₙ = a + (n − 1)d"
+      },
+      {
+       "id": "n_chairs",
+       "display": "Uₙ = 8 + (n − 1) × 3 = 3n + 5",
+       "note": "the rule for the chairs"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "n_2",
+     "on_word": "two"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "n_3",
+     "on_word": "three"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "n_20",
+     "on_word": "sixty five"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "n_rule",
+     "on_word": "nth"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "n_chairs",
+     "on_word": "simplifies"
+    }
+   ],
+   "predict": {
+    "prompt": {
+     "display": "Row 1 has 8 chairs. Each new row has 3 more. How many chairs are in row 20?",
+     "speak": "Row one has eight chairs. Each new row has three more. How many chairs are in row twenty?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_two_terms",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Two known terms give d: divide the difference between the terms by the number of steps between them.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Sometimes you know two terms, but not a or d. The fourth term of an A P is nineteen and the tenth term is forty three."
+    },
+    {
+     "id": "s2",
+     "speak": "From term four to term ten is six steps. The change is forty three minus nineteen, which is twenty four. So one step is twenty four over six. d is four."
+    },
+    {
+     "id": "s3",
+     "speak": "Now go back to the first term. Term four is three steps after term one. Nineteen minus three times four is seven. So a is seven."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "t_given",
+       "display": "U₄ = 19, U₁₀ = 43"
+      },
+      {
+       "id": "t_steps",
+       "display": "10 − 4 = 6 steps, 43 − 19 = 24"
+      },
+      {
+       "id": "t_d",
+       "display": "d = 24 ÷ 6 = 4"
+      },
+      {
+       "id": "t_a",
+       "display": "a = 19 − 3 × 4 = 7"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "t_given",
+     "on_word": "nineteen"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "t_steps",
+     "on_word": "six"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "t_d",
+     "on_word": "over"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "t_a",
+     "on_word": "back"
+    }
+   ]
+  },
+  {
+   "id": "sc_ap_sum",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Sum of the first n terms of an AP: Sₙ = n/2 × (a + l), where l is the last term added.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "How many chairs are in all twenty rows? Adding the terms of a sequence gives a series."
+    },
+    {
+     "id": "s2",
+     "speak": "Write the sum forwards. Under it, write the same sum backwards. The first column is eight plus sixty five, seventy three. Every other column is seventy three too."
+    },
+    {
+     "id": "s3",
+     "speak": "Twenty columns of seventy three make one thousand, four hundred and sixty. That counts every chair twice. Half of it is seven hundred and thirty chairs."
+    },
+    {
+     "id": "s4",
+     "speak": "So the sum is half of n, times first term plus last term. The last term is a plus n minus one lots of d, which gives the second form."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "p_f",
+       "display": "S = 8 + 11 + 14 + … + 62 + 65"
+      },
+      {
+       "id": "p_b",
+       "display": "S = 65 + 62 + 59 + … + 11 + 8"
+      },
+      {
+       "id": "p_2s",
+       "display": "2S = 20 × 73 = 1460, so S = 730"
+      },
+      {
+       "id": "p_rule",
+       "display": "Sₙ = n/2 × (a + l)"
+      },
+      {
+       "id": "p_rule2",
+       "display": "Sₙ = n/2 × (2a + (n − 1)d)",
+       "note": "because l = a + (n − 1)d"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "p_f",
+     "on_word": "forwards"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "p_b",
+     "on_word": "backwards"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "p_2s",
+     "on_word": "Twenty"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "p_rule",
+     "on_word": "half"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "p_rule2",
+     "on_word": "second"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Rows of chairs only show whole, positive terms. An AP can also have negative or fractional terms.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The chair picture has limits. A row cannot have negative two chairs. But the A P ten, seven, four, one goes on to negative two, and that is a correct term."
+    },
+    {
+     "id": "s2",
+     "speak": "Terms can be fractions too. Only n, the position in the list, must be a counting number."
+    },
+    {
+     "id": "s3",
+     "speak": "Also, chairs are added row by row. Some sequences do not add at all. Keep the rules, not the chairs."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the picture stops",
+     "lines": [
+      "Terms can be negative: 10, 7, 4, 1, −2, …",
+      "Terms can be fractions; n is always 1, 2, 3, …",
+      "Some sequences multiply instead of add"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "negative"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "fractions"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "sequences"
+    }
+   ]
+  },
+  {
+   "id": "sc_gp_ratio",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Geometric progression (GP): multiply by the same number each time. That number is the common ratio, r.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Look at three, six, twelve, twenty four. The gaps are three, six and twelve, so it is not an A P."
+    },
+    {
+     "id": "s2",
+     "speak": "But each term is two times the term before it. A sequence made by multiplying by the same number each time is a geometric progression, or G P."
+    },
+    {
+     "id": "s3",
+     "speak": "The multiplier is the common ratio, r. To find it, divide any term by the term before it. Six divided by three is two."
+    },
+    {
+     "id": "s4",
+     "speak": "In eighty, forty, twenty, ten, the terms get smaller. The common ratio is one half."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "g_seq",
+       "display": "3, 6, 12, 24, …"
+      },
+      {
+       "id": "g_r1",
+       "display": "6 ÷ 3 = 2,  12 ÷ 6 = 2,  24 ÷ 12 = 2",
+       "note": "r = 2"
+      },
+      {
+       "id": "g_half",
+       "display": "80, 40, 20, 10, …",
+       "note": "40 ÷ 80 = 1/2, so r = 1/2"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "g_seq",
+     "on_word": "three"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "g_r1",
+     "on_word": "divide"
+    },
+    {
+     "id": "c3",
+     "segment": "s4",
+     "action": "show",
+     "target": "g_half",
+     "on_word": "eighty"
+    }
+   ]
+  },
+  {
+   "id": "sc_gp_nth",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "nth term of a GP: Uₙ = arⁿ⁻¹. Work out the power first, then multiply by a.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "In a G P, each step multiplies by r. From term one to term seven there are six steps, so we multiply by two six times."
+    },
+    {
+     "id": "s2",
+     "speak": "Term seven is three times two to the power of six. In general, the nth term is a, times a power of r. The power is one less than n."
+    },
+    {
+     "id": "s3",
+     "speak": "Work out the power first. Two to the power of six is sixty four. Three times sixty four is one hundred and ninety two. Do not multiply three by two before using the power."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "k_seq",
+       "display": "3, 6, 12, 24, …",
+       "note": "a = 3, r = 2"
+      },
+      {
+       "id": "k_u7",
+       "display": "U₇ = 3 × 2⁶"
+      },
+      {
+       "id": "k_rule",
+       "display": "Uₙ = a × rⁿ⁻¹"
+      },
+      {
+       "id": "k_val",
+       "display": "U₇ = 3 × 64 = 192"
+      },
+      {
+       "id": "k_bad",
+       "display": "U₇ = (3 × 2)⁶ ✗",
+       "note": "the power belongs to 2 only"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "k_seq",
+     "on_word": "multiplies"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "k_u7",
+     "on_word": "seven"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "k_rule",
+     "on_word": "general"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "k_val",
+     "on_word": "ninety two"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "k_bad",
+     "on_word": "not"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "strike",
+     "target": "k_bad",
+     "on_word": "before"
+    }
+   ]
+  },
+  {
+   "id": "sc_gp_sum",
+   "kind": "concept",
+   "objective_ids": [
+    "O5"
+   ],
+   "caption": "Sum of the first n terms of a GP: Sₙ = a(rⁿ − 1)/(r − 1), when r is not 1.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Add the first five terms: three, six, twelve, twenty four and forty eight. Call the sum S."
+    },
+    {
+     "id": "s2",
+     "speak": "Multiply every term by two, the common ratio. The new line is two S. It has almost the same terms, but it ends in ninety six."
+    },
+    {
+     "id": "s3",
+     "speak": "Subtract S from two S. The matching terms cancel. Only ninety six minus three is left. So S is ninety three."
+    },
+    {
+     "id": "s4",
+     "speak": "The same steps with letters give the rule. Work out r to the power of n, then take away one. Multiply by a, and divide by r minus one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "h_s",
+       "display": "S = 3 + 6 + 12 + 24 + 48"
+      },
+      {
+       "id": "h_2s",
+       "display": "2S = 6 + 12 + 24 + 48 + 96"
+      },
+      {
+       "id": "h_sub",
+       "display": "2S − S = 96 − 3, so S = 93"
+      },
+      {
+       "id": "h_rule",
+       "display": "Sₙ = a(rⁿ − 1)/(r − 1)"
+      },
+      {
+       "id": "h_test",
+       "display": "S₅ = 3 × (2⁵ − 1)/(2 − 1) = 3 × 31 = 93 ✓"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "h_s",
+     "on_word": "Add"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "h_2s",
+     "on_word": "two"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "h_sub",
+     "on_word": "Subtract"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "h_rule",
+     "on_word": "rule"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "h_test",
+     "on_word": "divide"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O3",
+    "O4"
+   ],
+   "caption": "Worked example: the 3rd term of an AP is 13 and the 7th term is 29. Find the sum of the first 12 terms.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Worked example. The third term of an A P is thirteen and the seventh term is twenty nine. Find the sum of the first twelve terms."
+    },
+    {
+     "id": "s2",
+     "speak": "From term three to term seven is four steps, and the change is sixteen. Four d equals sixteen, like the warm-up equation. So d is four."
+    },
+    {
+     "id": "s3",
+     "speak": "Go back two steps from thirteen. Thirteen minus eight is five. So a is five."
+    },
+    {
+     "id": "s4",
+     "speak": "Now the sum. Half of twelve is six. Two times five plus eleven times four is fifty four. Six times fifty four is three hundred and twenty four."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w_d",
+       "display": "4d = 29 − 13 = 16, so d = 4"
+      },
+      {
+       "id": "w_a",
+       "display": "a = 13 − 2 × 4 = 5"
+      },
+      {
+       "id": "w_s",
+       "display": "S₁₂ = 12/2 × (2 × 5 + 11 × 4)"
+      },
+      {
+       "id": "w_v",
+       "display": "= 6 × 54 = 324"
+      },
+      {
+       "id": "w_c",
+       "display": "check: l = 5 + 11 × 4 = 49, and 6 × (5 + 49) = 324 ✓"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "w_d",
+     "on_word": "sixteen"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "w_a",
+     "on_word": "back"
+    },
+    {
+     "id": "c3",
+     "segment": "s4",
+     "action": "show",
+     "target": "w_s",
+     "on_word": "sum"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w_v",
+     "on_word": "Six"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "w_c",
+     "on_word": "three"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked_gp",
+   "kind": "worked",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Worked example: the 3rd term of a GP is 20 and the 6th term is 160. Find r and a.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Second worked example. The third term of a G P is twenty and the sixth term is one hundred and sixty. Find the common ratio and the first term."
+    },
+    {
+     "id": "s2",
+     "speak": "From term three to term six is three steps. Each step multiplies by r. So divide the terms: one hundred and sixty over twenty is eight. r cubed is eight, so r is two."
+    },
+    {
+     "id": "s3",
+     "speak": "Go back two steps from twenty by dividing by two, twice. Twenty over four is five. So a is five."
+    },
+    {
+     "id": "s4",
+     "speak": "Check: five times two to the power of five is one hundred and sixty."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "v_r3",
+       "display": "r³ = 160 ÷ 20 = 8"
+      },
+      {
+       "id": "v_r",
+       "display": "r = 2",
+       "note": "because 2 × 2 × 2 = 8"
+      },
+      {
+       "id": "v_a",
+       "display": "a = 20 ÷ 2² = 5"
+      },
+      {
+       "id": "v_c",
+       "display": "check: 5 × 2⁵ = 5 × 32 = 160 ✓"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "v_r3",
+     "on_word": "divide"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "v_r",
+     "on_word": "cubed"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "v_a",
+     "on_word": "back"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "v_c",
+     "on_word": "Check"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O5"
+   ],
+   "caption": "Your turn: the first lines are done. You finish.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. First, decide what kind of sequence you have. After that, I have done the first lines and you choose the last line."
+    },
+    {
+     "id": "s2",
+     "speak": "If you are unsure, ask: does each step add the same number, or multiply by the same number?"
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f_ap",
+       "display": "AP: adds d.  Uₙ = a + (n − 1)d"
+      },
+      {
+       "id": "f_gp",
+       "display": "GP: multiplies by r.  Uₙ = a × rⁿ⁻¹"
+      },
+      {
+       "id": "f_in",
+       "display": "Your answer: ?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "f_in",
+     "on_word": "turn"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "f_ap",
+     "on_word": "add"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "f_gp",
+     "on_word": "multiply"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2",
+    "q_f3",
+    "q_f4"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+   ],
+   "caption": "Checked today: AP and GP, the nth term, sums, and working back from two terms.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: an A P adds d each time. A G P multiplies by r each time."
+    },
+    {
+     "id": "s2",
+     "speak": "Two: term n is n minus one steps after the first term. Three: the sum of an A P is half of n, times first plus last."
+    },
+    {
+     "id": "s3",
+     "speak": "Four: for two known terms, count the steps between them. Five: for the sum of a G P, work out r to the power of n, then take away one."
+    },
+    {
+     "id": "s4",
+     "speak": "I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "AP: add d.  GP: multiply by r.",
+      "AP: Uₙ = a + (n − 1)d.  GP: Uₙ = a × rⁿ⁻¹",
+      "AP sum: Sₙ = n/2 × (a + l) = n/2 × (2a + (n − 1)d)",
+      "Two known terms: count the steps between them",
+      "GP sum: Sₙ = a(rⁿ − 1)/(r − 1), r not 1"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "line5",
+     "on_word": "Five"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "solve_equation",
+   "stem": {
+    "display": "Solve 7 + 4d = 35.",
+    "speak": "Solve seven plus four d equals thirty five."
+   },
+   "variables": [
+    "d"
+   ],
+   "equations": [
+    {
+     "display": "7 + 4d = 35",
+     "lhs": "7+4*d",
+     "rhs": "35"
+    }
+   ],
+   "options": [
+    {
+     "id": "o1",
+     "display": "d = 7",
+     "speak": "d equals seven",
+     "correct": true,
+     "solutions": [
+      {
+       "d": "7"
+      }
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "d = 24",
+     "speak": "d equals twenty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took 4 away from 28 instead of dividing by 4."
+     ],
+     "solutions": [
+      {
+       "d": "24"
+      }
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "d = 10.5",
+     "speak": "d equals ten point five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 7 to 35 instead of taking it away."
+     ],
+     "solutions": [
+      {
+       "d": "10.5"
+      }
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Solves a two-step linear equation."
+   },
+   "hints": [
+    {
+     "display": "Undo the + 7 first.",
+     "speak": "Undo the plus seven first."
+    },
+    {
+     "display": "4d = 35 − 7 = 28",
+     "speak": "Four d equals thirty five minus seven, which is twenty eight."
+    },
+    {
+     "display": "Now divide 28 by 4.",
+     "speak": "Now divide twenty eight by four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "4d = 35 − 7 = 28",
+     "speak": "Four d equals twenty eight."
+    },
+    {
+     "display": "d = 28 ÷ 4 = 7",
+     "speak": "d equals twenty eight divided by four, which is seven."
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Work out 5 × 2³.",
+    "speak": "Work out five times two to the power of three."
+   },
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "5 × 2³",
+    "expression": "5*2**3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "40",
+     "speak": "forty",
+     "correct": true,
+     "expression": "40"
+    },
+    {
+     "id": "o2",
+     "display": "1000",
+     "speak": "one thousand",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied 5 by 2 first, then used the power on 10."
+     ],
+     "expression": "1000"
+    },
+    {
+     "id": "o3",
+     "display": "30",
+     "speak": "thirty",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: read 2³ as 2 × 3."
+     ],
+     "expression": "30"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works out the power before multiplying."
+   },
+   "hints": [
+    {
+     "display": "Work out the power first.",
+     "speak": "Work out the power first."
+    },
+    {
+     "display": "2³ = 2 × 2 × 2",
+     "speak": "Two to the power of three is two times two times two."
+    },
+    {
+     "display": "Now work out 5 × 8.",
+     "speak": "Now work out five times eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2³ = 8",
+     "speak": "Two to the power of three is eight."
+    },
+    {
+     "display": "5 × 8 = 40",
+     "speak": "Five times eight is forty."
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 1,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "2, 6, 18, 54, …\nWhat kind of sequence is this?",
+    "speak": "Two, six, eighteen, fifty four, and so on. What kind of sequence is this?"
+   },
+   "rationale": {
+    "display": "6 ÷ 2 = 3, 18 ÷ 6 = 3 and 54 ÷ 18 = 3, so it is a GP with common ratio 3. The differences 4, 12 and 36 are not equal, so it is not an AP.",
+    "speak": "Each term is three times the term before it, so it is a G P with common ratio three. The differences are four, twelve and thirty six. They are not equal, so it is not an A P."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "A GP with common ratio 3",
+     "speak": "A G P with common ratio three",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "An AP with common difference 4",
+     "speak": "An A P with common difference four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: checked only the first two terms, 6 − 2 = 4."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "A GP with common ratio 1/3",
+     "speak": "A G P with common ratio one third",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided each term by the term after it instead of the term before it."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Neither an AP nor a GP",
+     "speak": "Neither an A P nor a G P",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that the differences change and did not test the ratios."
+     ]
+    }
+   ],
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Tests differences and ratios before naming a sequence."
+   },
+   "hints": [
+    {
+     "display": "Test the differences, then test the ratios.",
+     "speak": "Test the differences, then test the ratios."
+    },
+    {
+     "display": "The differences are 4, 12 and 36. Are they equal?",
+     "speak": "The differences are four, twelve and thirty six. Are they equal?"
+    },
+    {
+     "display": "Work out 6 ÷ 2, 18 ÷ 6 and 54 ÷ 18.",
+     "speak": "Work out six divided by two, eighteen divided by six, and fifty four divided by eighteen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Differences: 4, 12, 36. Not equal, so not an AP.",
+     "speak": "The differences are four, twelve and thirty six. They are not equal, so it is not an A P."
+    },
+    {
+     "display": "Ratios: 6 ÷ 2 = 3, 18 ÷ 6 = 3, 54 ÷ 18 = 3. It is a GP with r = 3.",
+     "speak": "Every ratio is three. It is a G P with common ratio three."
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Find a rule for the nth term of the AP 9, 13, 17, 21, …\nLine 1: a = 9, d = 4\nLine 2: Uₙ = 9 + (n − 1) × 4\nLine 3: Uₙ = ?\nChoose line 3.",
+    "speak": "Find a rule for the nth term of the A P nine, thirteen, seventeen, twenty one. Line one: a is nine and d is four. Line two: the nth term is nine plus n minus one lots of four. Line three: what is the nth term, simplified?"
+   },
+   "variables": [
+    "n"
+   ],
+   "target": {
+    "display": "9 + (n − 1) × 4",
+    "expression": "9+(n-1)*4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4n + 5",
+     "speak": "four n plus five",
+     "correct": true,
+     "expression": "4*n+5"
+    },
+    {
+     "id": "o2",
+     "display": "4n + 9",
+     "speak": "four n plus nine",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used n steps instead of n − 1 steps."
+     ],
+     "expression": "4*n+9"
+    },
+    {
+     "id": "o3",
+     "display": "4n + 8",
+     "speak": "four n plus eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took away 1 instead of 4 when opening the bracket."
+     ],
+     "expression": "4*n+8"
+    },
+    {
+     "id": "o4",
+     "display": "13n − 13",
+     "speak": "thirteen n minus thirteen",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 9 and 4 before multiplying the bracket."
+     ],
+     "expression": "13*n-13"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Simplifies the nth term rule of an AP."
+   },
+   "hints": [
+    {
+     "display": "Multiply the bracket by 4 first.",
+     "speak": "Multiply the bracket by four first."
+    },
+    {
+     "display": "(n − 1) × 4 = 4n − 4",
+     "speak": "n minus one, times four, is four n minus four."
+    },
+    {
+     "display": "Now simplify 9 + 4n − 4.",
+     "speak": "Now simplify nine plus four n minus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Uₙ = 9 + 4n − 4 = 4n + 5",
+     "speak": "The nth term is nine plus four n minus four, which is four n plus five."
+    },
+    {
+     "display": "Check: n = 1 gives 9 and n = 2 gives 13 ✓",
+     "speak": "Check. When n is one, the rule gives nine. When n is two, it gives thirteen."
+    }
+   ]
+  },
+  {
+   "id": "q_f3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the sum of the first 10 terms of the AP 6, 11, 16, 21, …\nLine 1: last term l = 6 + 9 × 5 = 51\nLine 2: S₁₀ = ?\nChoose the sum.",
+    "speak": "Find the sum of the first ten terms of the A P six, eleven, sixteen, twenty one. Line one: the last term is six plus nine times five, which is fifty one. Line two: what is the sum? Choose the sum."
+   },
+   "calculation": {
+    "expression": "n/2*(a+l)",
+    "quantities": {
+     "n": {
+      "value": "10"
+     },
+     "a": {
+      "value": "6"
+     },
+     "l": {
+      "value": "51"
+     }
+    }
+   },
+   "answer": {
+    "value": "285"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "285",
+     "speak": "two hundred and eighty five",
+     "correct": true,
+     "value": "285"
+    },
+    {
+     "id": "o2",
+     "display": "570",
+     "speak": "five hundred and seventy",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the half."
+     ],
+     "value": "570",
+     "error_expression": "n*(a+l)"
+    },
+    {
+     "id": "o3",
+     "display": "255",
+     "speak": "two hundred and fifty five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first term."
+     ],
+     "value": "255",
+     "error_expression": "n/2*l"
+    },
+    {
+     "id": "o4",
+     "display": "81",
+     "speak": "eighty one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied only the first term by 5, not the whole bracket."
+     ],
+     "value": "81",
+     "error_expression": "n/2*a+l"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Finishes an AP sum once the last term is shown."
+   },
+   "hints": [
+    {
+     "display": "Use first term plus last term.",
+     "speak": "Use first term plus last term."
+    },
+    {
+     "display": "Sₙ = n/2 × (a + l)",
+     "speak": "The sum is half of n, times first plus last."
+    },
+    {
+     "display": "Work out 5 × (6 + 51).",
+     "speak": "Work out five times the bracket six plus fifty one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 + 51 = 57",
+     "speak": "Six plus fifty one is fifty seven."
+    },
+    {
+     "display": "S₁₀ = 10/2 × 57 = 5 × 57 = 285",
+     "speak": "Half of ten is five. Five times fifty seven is two hundred and eighty five."
+    }
+   ]
+  },
+  {
+   "id": "q_f4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the sum of the first 4 terms of the GP with a = 4 and r = 3.\nLine 1: 3⁴ = 81\nLine 2: S₄ = ?\nChoose the sum.",
+    "speak": "Find the sum of the first four terms of the G P with a equal to four and r equal to three. Line one: three to the power of four is eighty one. Line two: what is the sum? Choose the sum."
+   },
+   "calculation": {
+    "expression": "a*(p-1)/(r-1)",
+    "quantities": {
+     "a": {
+      "value": "4"
+     },
+     "r": {
+      "value": "3"
+     },
+     "p": {
+      "value": "81"
+     }
+    }
+   },
+   "answer": {
+    "value": "160"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "160",
+     "speak": "one hundred and sixty",
+     "correct": true,
+     "value": "160"
+    },
+    {
+     "id": "o2",
+     "display": "320",
+     "speak": "three hundred and twenty",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not divide by r − 1."
+     ],
+     "value": "320",
+     "error_expression": "a*(p-1)"
+    },
+    {
+     "id": "o3",
+     "display": "162",
+     "speak": "one hundred and sixty two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not take away the 1."
+     ],
+     "value": "162",
+     "error_expression": "a*p/(r-1)"
+    },
+    {
+     "id": "o4",
+     "display": "108",
+     "speak": "one hundred and eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the 4th term, not the sum of 4 terms."
+     ],
+     "value": "108",
+     "error_expression": "a*p/r"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Finishes a GP sum once the power is shown."
+   },
+   "hints": [
+    {
+     "display": "Sₙ = a(rⁿ − 1)/(r − 1)",
+     "speak": "Take one away from the power. Multiply by a, and divide by r minus one."
+    },
+    {
+     "display": "81 − 1 = 80 and 3 − 1 = 2",
+     "speak": "Eighty one minus one is eighty. Three minus one is two."
+    },
+    {
+     "display": "Work out 4 × 80 ÷ 2.",
+     "speak": "Work out four times eighty, divided by two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "S₄ = 4 × (81 − 1)/(3 − 1) = 4 × 80/2 = 160",
+     "speak": "The sum is four times eighty over two, which is one hundred and sixty."
+    },
+    {
+     "display": "Check: 4 + 12 + 36 + 108 = 160 ✓",
+     "speak": "Check by adding. Four plus twelve plus thirty six plus one hundred and eight is one hundred and sixty."
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 12th term of the AP 7, 11, 15, 19, …",
+    "speak": "Find the twelfth term of the A P that starts seven, eleven, fifteen, nineteen."
+   },
+   "calculation": {
+    "expression": "a+(n-1)*(b-a)",
+    "quantities": {
+     "a": {
+      "value": "7"
+     },
+     "b": {
+      "value": "11"
+     },
+     "n": {
+      "value": "12"
+     }
+    }
+   },
+   "answer": {
+    "value": "51"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "51",
+     "speak": "fifty one",
+     "correct": true,
+     "value": "51"
+    },
+    {
+     "id": "o2",
+     "display": "55",
+     "speak": "fifty five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 12 steps instead of 11 steps."
+     ],
+     "value": "55",
+     "error_expression": "a+n*(b-a)"
+    },
+    {
+     "id": "o3",
+     "display": "44",
+     "speak": "forty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first term."
+     ],
+     "value": "44",
+     "error_expression": "(n-1)*(b-a)"
+    },
+    {
+     "id": "o4",
+     "display": "22",
+     "speak": "twenty two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 11 and 4 instead of multiplying them."
+     ],
+     "value": "22",
+     "error_expression": "a+(n-1)+(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds d from the list and uses n minus one steps."
+   },
+   "hints": [
+    {
+     "display": "Find the common difference first.",
+     "speak": "Find the common difference first."
+    },
+    {
+     "display": "d = 11 − 7 = 4",
+     "speak": "d is eleven minus seven, which is four."
+    },
+    {
+     "display": "The 12th term is 11 steps after 7.",
+     "speak": "The twelfth term is eleven steps after seven."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = 11 − 7 = 4",
+     "speak": "The common difference is four."
+    },
+    {
+     "display": "U = 7 + 11 × 4 = 51",
+     "speak": "The term is seven plus eleven times four, which is fifty one."
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 20th term of the AP 5, 12, 19, 26, …",
+    "speak": "Find the twentieth term of the A P that starts five, twelve, nineteen, twenty six."
+   },
+   "calculation": {
+    "expression": "a+(n-1)*(b-a)",
+    "quantities": {
+     "a": {
+      "value": "5"
+     },
+     "b": {
+      "value": "12"
+     },
+     "n": {
+      "value": "20"
+     }
+    }
+   },
+   "answer": {
+    "value": "138"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "138",
+     "speak": "one hundred and thirty eight",
+     "correct": true,
+     "value": "138"
+    },
+    {
+     "id": "o2",
+     "display": "145",
+     "speak": "one hundred and forty five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 20 steps instead of 19 steps."
+     ],
+     "value": "145",
+     "error_expression": "a+n*(b-a)"
+    },
+    {
+     "id": "o3",
+     "display": "133",
+     "speak": "one hundred and thirty three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first term."
+     ],
+     "value": "133",
+     "error_expression": "(n-1)*(b-a)"
+    },
+    {
+     "id": "o4",
+     "display": "31",
+     "speak": "thirty one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 19 and 7 instead of multiplying them."
+     ],
+     "value": "31",
+     "error_expression": "a+(n-1)+(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds d from the list and uses n minus one steps."
+   },
+   "hints": [
+    {
+     "display": "Find the common difference first.",
+     "speak": "Find the common difference first."
+    },
+    {
+     "display": "d = 12 − 5 = 7",
+     "speak": "d is twelve minus five, which is seven."
+    },
+    {
+     "display": "The 20th term is 19 steps after 5.",
+     "speak": "The twentieth term is nineteen steps after five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = 12 − 5 = 7",
+     "speak": "The common difference is seven."
+    },
+    {
+     "display": "U = 5 + 19 × 7 = 138",
+     "speak": "The term is five plus nineteen times seven, which is one hundred and thirty eight."
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 16th term of the AP 40, 37, 34, 31, …",
+    "speak": "Find the sixteenth term of the A P that starts forty, thirty seven, thirty four, thirty one."
+   },
+   "calculation": {
+    "expression": "a+(n-1)*(b-a)",
+    "quantities": {
+     "a": {
+      "value": "40"
+     },
+     "b": {
+      "value": "37"
+     },
+     "n": {
+      "value": "16"
+     }
+    }
+   },
+   "answer": {
+    "value": "-5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": true,
+     "value": "-5"
+    },
+    {
+     "id": "o2",
+     "display": "−8",
+     "speak": "negative eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 16 steps instead of 15 steps."
+     ],
+     "value": "-8",
+     "error_expression": "a+n*(b-a)"
+    },
+    {
+     "id": "o3",
+     "display": "−45",
+     "speak": "negative forty five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first term."
+     ],
+     "value": "-45",
+     "error_expression": "(n-1)*(b-a)"
+    },
+    {
+     "id": "o4",
+     "display": "85",
+     "speak": "eighty five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used d = 3 instead of d = −3."
+     ],
+     "value": "85",
+     "error_expression": "a-(n-1)*(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds d from the list and uses n minus one steps."
+   },
+   "hints": [
+    {
+     "display": "Find the common difference first.",
+     "speak": "Find the common difference first."
+    },
+    {
+     "display": "d = 37 − 40 = −3",
+     "speak": "d is thirty seven minus forty, which is negative three."
+    },
+    {
+     "display": "The 16th term is 15 steps after 40.",
+     "speak": "The sixteenth term is fifteen steps after forty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = 37 − 40 = −3",
+     "speak": "The common difference is negative three."
+    },
+    {
+     "display": "U = 40 + 15 × (−3) = −5",
+     "speak": "The term is forty plus fifteen times negative three, which is negative five."
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 25th term of the AP 3, 9, 15, 21, …",
+    "speak": "Find the twenty fifth term of the A P that starts three, nine, fifteen, twenty one."
+   },
+   "calculation": {
+    "expression": "a+(n-1)*(b-a)",
+    "quantities": {
+     "a": {
+      "value": "3"
+     },
+     "b": {
+      "value": "9"
+     },
+     "n": {
+      "value": "25"
+     }
+    }
+   },
+   "answer": {
+    "value": "147"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "147",
+     "speak": "one hundred and forty seven",
+     "correct": true,
+     "value": "147"
+    },
+    {
+     "id": "o2",
+     "display": "153",
+     "speak": "one hundred and fifty three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 25 steps instead of 24 steps."
+     ],
+     "value": "153",
+     "error_expression": "a+n*(b-a)"
+    },
+    {
+     "id": "o3",
+     "display": "144",
+     "speak": "one hundred and forty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the first term."
+     ],
+     "value": "144",
+     "error_expression": "(n-1)*(b-a)"
+    },
+    {
+     "id": "o4",
+     "display": "33",
+     "speak": "thirty three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 24 and 6 instead of multiplying them."
+     ],
+     "value": "33",
+     "error_expression": "a+(n-1)+(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds d from the list and uses n minus one steps."
+   },
+   "hints": [
+    {
+     "display": "Find the common difference first.",
+     "speak": "Find the common difference first."
+    },
+    {
+     "display": "d = 9 − 3 = 6",
+     "speak": "d is nine minus three, which is six."
+    },
+    {
+     "display": "The 25th term is 24 steps after 3.",
+     "speak": "The twenty fifth term is twenty four steps after three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = 9 − 3 = 6",
+     "speak": "The common difference is six."
+    },
+    {
+     "display": "U = 3 + 24 × 6 = 147",
+     "speak": "The term is three plus twenty four times six, which is one hundred and forty seven."
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 7th term of the GP 2, 6, 18, 54, …",
+    "speak": "Find the seventh term of the G P that starts two, six, eighteen, fifty four."
+   },
+   "calculation": {
+    "expression": "a*(b/a)**(n-1)",
+    "quantities": {
+     "a": {
+      "value": "2"
+     },
+     "b": {
+      "value": "6"
+     },
+     "n": {
+      "value": "7"
+     }
+    }
+   },
+   "answer": {
+    "value": "1458"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1458",
+     "speak": "one thousand, four hundred and fifty eight",
+     "correct": true,
+     "value": "1458"
+    },
+    {
+     "id": "o2",
+     "display": "4374",
+     "speak": "four thousand, three hundred and seventy four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the power 7 instead of 6."
+     ],
+     "value": "4374",
+     "error_expression": "a*(b/a)**n"
+    },
+    {
+     "id": "o3",
+     "display": "36",
+     "speak": "thirty six",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 6 instead of using it as a power."
+     ],
+     "value": "36",
+     "error_expression": "a*(b/a)*(n-1)"
+    },
+    {
+     "id": "o4",
+     "display": "26",
+     "speak": "twenty six",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: treated it as an AP and used d = 4."
+     ],
+     "value": "26",
+     "error_expression": "a+(n-1)*(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds r from the list and uses the power n minus one."
+   },
+   "hints": [
+    {
+     "display": "Find the common ratio first.",
+     "speak": "Find the common ratio first."
+    },
+    {
+     "display": "r = 6 ÷ 2 = 3",
+     "speak": "r is six divided by two, which is three."
+    },
+    {
+     "display": "The 7th term is 2 × 3⁶.",
+     "speak": "The seventh term is two times three to the power of six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "r = 6 ÷ 2 = 3",
+     "speak": "The common ratio is three."
+    },
+    {
+     "display": "U = 2 × 3⁶ = 2 × 729 = 1458",
+     "speak": "The term is two times seven hundred and twenty nine, which is one thousand, four hundred and fifty eight."
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 9th term of the GP 5, 10, 20, 40, …",
+    "speak": "Find the ninth term of the G P that starts five, ten, twenty, forty."
+   },
+   "calculation": {
+    "expression": "a*(b/a)**(n-1)",
+    "quantities": {
+     "a": {
+      "value": "5"
+     },
+     "b": {
+      "value": "10"
+     },
+     "n": {
+      "value": "9"
+     }
+    }
+   },
+   "answer": {
+    "value": "1280"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1280",
+     "speak": "one thousand, two hundred and eighty",
+     "correct": true,
+     "value": "1280"
+    },
+    {
+     "id": "o2",
+     "display": "2560",
+     "speak": "two thousand, five hundred and sixty",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the power 9 instead of 8."
+     ],
+     "value": "2560",
+     "error_expression": "a*(b/a)**n"
+    },
+    {
+     "id": "o3",
+     "display": "80",
+     "speak": "eighty",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 8 instead of using it as a power."
+     ],
+     "value": "80",
+     "error_expression": "a*(b/a)*(n-1)"
+    },
+    {
+     "id": "o4",
+     "display": "45",
+     "speak": "forty five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: treated it as an AP and used d = 5."
+     ],
+     "value": "45",
+     "error_expression": "a+(n-1)*(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds r from the list and uses the power n minus one."
+   },
+   "hints": [
+    {
+     "display": "Find the common ratio first.",
+     "speak": "Find the common ratio first."
+    },
+    {
+     "display": "r = 10 ÷ 5 = 2",
+     "speak": "r is ten divided by five, which is two."
+    },
+    {
+     "display": "The 9th term is 5 × 2⁸.",
+     "speak": "The ninth term is five times two to the power of eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "r = 10 ÷ 5 = 2",
+     "speak": "The common ratio is two."
+    },
+    {
+     "display": "U = 5 × 2⁸ = 5 × 256 = 1280",
+     "speak": "The term is five times two hundred and fifty six, which is one thousand, two hundred and eighty."
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 7th term of the GP 3, 12, 48, 192, …",
+    "speak": "Find the seventh term of the G P that starts three, twelve, forty eight, one hundred and ninety two."
+   },
+   "calculation": {
+    "expression": "a*(b/a)**(n-1)",
+    "quantities": {
+     "a": {
+      "value": "3"
+     },
+     "b": {
+      "value": "12"
+     },
+     "n": {
+      "value": "7"
+     }
+    }
+   },
+   "answer": {
+    "value": "12288"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "12288",
+     "speak": "twelve thousand, two hundred and eighty eight",
+     "correct": true,
+     "value": "12288"
+    },
+    {
+     "id": "o2",
+     "display": "49152",
+     "speak": "forty nine thousand, one hundred and fifty two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the power 7 instead of 6."
+     ],
+     "value": "49152",
+     "error_expression": "a*(b/a)**n"
+    },
+    {
+     "id": "o3",
+     "display": "72",
+     "speak": "seventy two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 6 instead of using it as a power."
+     ],
+     "value": "72",
+     "error_expression": "a*(b/a)*(n-1)"
+    },
+    {
+     "id": "o4",
+     "display": "57",
+     "speak": "fifty seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: treated it as an AP and used d = 9."
+     ],
+     "value": "57",
+     "error_expression": "a+(n-1)*(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds r from the list and uses the power n minus one."
+   },
+   "hints": [
+    {
+     "display": "Find the common ratio first.",
+     "speak": "Find the common ratio first."
+    },
+    {
+     "display": "r = 12 ÷ 3 = 4",
+     "speak": "r is twelve divided by three, which is four."
+    },
+    {
+     "display": "The 7th term is 3 × 4⁶.",
+     "speak": "The seventh term is three times four to the power of six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "r = 12 ÷ 3 = 4",
+     "speak": "The common ratio is four."
+    },
+    {
+     "display": "U = 3 × 4⁶ = 3 × 4096 = 12288",
+     "speak": "The term is three times four thousand and ninety six, which is twelve thousand, two hundred and eighty eight."
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the 6th term of the GP 96, 48, 24, 12, …",
+    "speak": "Find the sixth term of the G P that starts ninety six, forty eight, twenty four, twelve."
+   },
+   "calculation": {
+    "expression": "a*(b/a)**(n-1)",
+    "quantities": {
+     "a": {
+      "value": "96"
+     },
+     "b": {
+      "value": "48"
+     },
+     "n": {
+      "value": "6"
+     }
+    }
+   },
+   "answer": {
+    "value": "3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    },
+    {
+     "id": "o2",
+     "display": "1.5",
+     "speak": "one point five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the power 6 instead of 5."
+     ],
+     "value": "1.5",
+     "error_expression": "a*(b/a)**n"
+    },
+    {
+     "id": "o3",
+     "display": "240",
+     "speak": "two hundred and forty",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 5 instead of using it as a power."
+     ],
+     "value": "240",
+     "error_expression": "a*(b/a)*(n-1)"
+    },
+    {
+     "id": "o4",
+     "display": "−144",
+     "speak": "negative one hundred and forty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: treated it as an AP and used d = −48."
+     ],
+     "value": "-144",
+     "error_expression": "a+(n-1)*(b-a)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds r from the list and uses the power n minus one."
+   },
+   "hints": [
+    {
+     "display": "Find the common ratio first.",
+     "speak": "Find the common ratio first."
+    },
+    {
+     "display": "r = 48 ÷ 96 = 1/2",
+     "speak": "r is forty eight divided by ninety six, which is one half."
+    },
+    {
+     "display": "The 6th term is 96 × (1/2)⁵.",
+     "speak": "The sixth term is ninety six times one half to the power of five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "r = 48 ÷ 96 = 1/2",
+     "speak": "The common ratio is one half."
+    },
+    {
+     "display": "U = 96 × (1/2)⁵ = 96 × 1/32 = 3",
+     "speak": "The term is ninety six times one over thirty two, which is three."
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In an AP, the 3rd term is 14 and the 8th term is 34. What is the first term?",
+    "speak": "In an A P, the third term is fourteen and the eighth term is thirty four. What is the first term?"
+   },
+   "calculation": {
+    "expression": "p-(j-1)*(q-p)/(k-j)",
+    "quantities": {
+     "j": {
+      "value": "3"
+     },
+     "p": {
+      "value": "14"
+     },
+     "k": {
+      "value": "8"
+     },
+     "q": {
+      "value": "34"
+     }
+    }
+   },
+   "answer": {
+    "value": "6"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "6",
+     "speak": "six",
+     "correct": true,
+     "value": "6"
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the common difference, not the first term."
+     ],
+     "value": "4",
+     "error_expression": "(q-p)/(k-j)"
+    },
+    {
+     "id": "o3",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: went back 3 steps instead of 2."
+     ],
+     "value": "2",
+     "error_expression": "p-j*(q-p)/(k-j)"
+    },
+    {
+     "id": "o4",
+     "display": "−26",
+     "speak": "negative twenty six",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the whole change as d and did not divide by the number of steps."
+     ],
+     "value": "-26",
+     "error_expression": "p-(j-1)*(q-p)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Finds d from two terms, then steps back to the first term."
+   },
+   "hints": [
+    {
+     "display": "How many steps are there between the two terms?",
+     "speak": "How many steps are there between the two terms?"
+    },
+    {
+     "display": "8 − 3 = 5 steps, and the change is 34 − 14 = 20.",
+     "speak": "There are five steps, and the change is twenty."
+    },
+    {
+     "display": "d = 4. The 3rd term is 2 steps after the first term.",
+     "speak": "d is four. The third term is two steps after the first term."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = (34 − 14) ÷ (8 − 3) = 20 ÷ 5 = 4",
+     "speak": "The change is twenty over five steps, so the common difference is four."
+    },
+    {
+     "display": "a = 14 − 2 × 4 = 6",
+     "speak": "The first term is fourteen minus two times four, which is six."
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In an AP, the 5th term is 27 and the 11th term is 57. What is the first term?",
+    "speak": "In an A P, the fifth term is twenty seven and the eleventh term is fifty seven. What is the first term?"
+   },
+   "calculation": {
+    "expression": "p-(j-1)*(q-p)/(k-j)",
+    "quantities": {
+     "j": {
+      "value": "5"
+     },
+     "p": {
+      "value": "27"
+     },
+     "k": {
+      "value": "11"
+     },
+     "q": {
+      "value": "57"
+     }
+    }
+   },
+   "answer": {
+    "value": "7"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7",
+     "speak": "seven",
+     "correct": true,
+     "value": "7"
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the common difference, not the first term."
+     ],
+     "value": "5",
+     "error_expression": "(q-p)/(k-j)"
+    },
+    {
+     "id": "o3",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: went back 5 steps instead of 4."
+     ],
+     "value": "2",
+     "error_expression": "p-j*(q-p)/(k-j)"
+    },
+    {
+     "id": "o4",
+     "display": "−93",
+     "speak": "negative ninety three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the whole change as d and did not divide by the number of steps."
+     ],
+     "value": "-93",
+     "error_expression": "p-(j-1)*(q-p)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Finds d from two terms, then steps back to the first term."
+   },
+   "hints": [
+    {
+     "display": "How many steps are there between the two terms?",
+     "speak": "How many steps are there between the two terms?"
+    },
+    {
+     "display": "11 − 5 = 6 steps, and the change is 57 − 27 = 30.",
+     "speak": "There are six steps, and the change is thirty."
+    },
+    {
+     "display": "d = 5. The 5th term is 4 steps after the first term.",
+     "speak": "d is five. The fifth term is four steps after the first term."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = (57 − 27) ÷ (11 − 5) = 30 ÷ 6 = 5",
+     "speak": "The change is thirty over six steps, so the common difference is five."
+    },
+    {
+     "display": "a = 27 − 4 × 5 = 7",
+     "speak": "The first term is twenty seven minus four times five, which is seven."
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In an AP, the 4th term is 30 and the 10th term is 12. What is the first term?",
+    "speak": "In an A P, the fourth term is thirty and the tenth term is twelve. What is the first term?"
+   },
+   "calculation": {
+    "expression": "p-(j-1)*(q-p)/(k-j)",
+    "quantities": {
+     "j": {
+      "value": "4"
+     },
+     "p": {
+      "value": "30"
+     },
+     "k": {
+      "value": "10"
+     },
+     "q": {
+      "value": "12"
+     }
+    }
+   },
+   "answer": {
+    "value": "39"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "39",
+     "speak": "thirty nine",
+     "correct": true,
+     "value": "39"
+    },
+    {
+     "id": "o2",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the common difference, not the first term."
+     ],
+     "value": "-3",
+     "error_expression": "(q-p)/(k-j)"
+    },
+    {
+     "id": "o3",
+     "display": "42",
+     "speak": "forty two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: went back 4 steps instead of 3."
+     ],
+     "value": "42",
+     "error_expression": "p-j*(q-p)/(k-j)"
+    },
+    {
+     "id": "o4",
+     "display": "84",
+     "speak": "eighty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the whole change as d and did not divide by the number of steps."
+     ],
+     "value": "84",
+     "error_expression": "p-(j-1)*(q-p)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Finds d from two terms, then steps back to the first term."
+   },
+   "hints": [
+    {
+     "display": "How many steps are there between the two terms?",
+     "speak": "How many steps are there between the two terms?"
+    },
+    {
+     "display": "10 − 4 = 6 steps, and the change is 12 − 30 = −18.",
+     "speak": "There are six steps, and the change is negative eighteen."
+    },
+    {
+     "display": "d = −3. The 4th term is 3 steps after the first term.",
+     "speak": "d is negative three. The fourth term is three steps after the first term."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = (12 − 30) ÷ (10 − 4) = −18 ÷ 6 = −3",
+     "speak": "The change is negative eighteen over six steps, so the common difference is negative three."
+    },
+    {
+     "display": "a = 30 − 3 × (−3) = 39",
+     "speak": "The first term is thirty minus three times negative three, which is thirty nine."
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In an AP, the 6th term is 43 and the 9th term is 64. What is the first term?",
+    "speak": "In an A P, the sixth term is forty three and the ninth term is sixty four. What is the first term?"
+   },
+   "calculation": {
+    "expression": "p-(j-1)*(q-p)/(k-j)",
+    "quantities": {
+     "j": {
+      "value": "6"
+     },
+     "p": {
+      "value": "43"
+     },
+     "k": {
+      "value": "9"
+     },
+     "q": {
+      "value": "64"
+     }
+    }
+   },
+   "answer": {
+    "value": "8"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "8",
+     "speak": "eight",
+     "correct": true,
+     "value": "8"
+    },
+    {
+     "id": "o2",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the common difference, not the first term."
+     ],
+     "value": "7",
+     "error_expression": "(q-p)/(k-j)"
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: went back 6 steps instead of 5."
+     ],
+     "value": "1",
+     "error_expression": "p-j*(q-p)/(k-j)"
+    },
+    {
+     "id": "o4",
+     "display": "−62",
+     "speak": "negative sixty two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the whole change as d and did not divide by the number of steps."
+     ],
+     "value": "-62",
+     "error_expression": "p-(j-1)*(q-p)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Finds d from two terms, then steps back to the first term."
+   },
+   "hints": [
+    {
+     "display": "How many steps are there between the two terms?",
+     "speak": "How many steps are there between the two terms?"
+    },
+    {
+     "display": "9 − 6 = 3 steps, and the change is 64 − 43 = 21.",
+     "speak": "There are three steps, and the change is twenty one."
+    },
+    {
+     "display": "d = 7. The 6th term is 5 steps after the first term.",
+     "speak": "d is seven. The sixth term is five steps after the first term."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "d = (64 − 43) ÷ (9 − 6) = 21 ÷ 3 = 7",
+     "speak": "The change is twenty one over three steps, so the common difference is seven."
+    },
+    {
+     "display": "a = 43 − 5 × 7 = 8",
+     "speak": "The first term is forty three minus five times seven, which is eight."
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "A student adds the first 6 terms of an AP. Line 1 is right. Which line has the first error?",
+    "speak": "A student adds the first six terms of an A P. Line one is right. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "3 + 7 + 11 + 15 + 19 + 23",
+     "speak": "three plus seven plus eleven plus fifteen plus nineteen plus twenty three",
+     "expr": "3 + 7 + 11 + 15 + 19 + 23"
+    },
+    {
+     "display": "= 6/2 × (2 × 3 + 5 × 4)",
+     "speak": "equals six over two times open bracket two times three plus five times four close bracket",
+     "expr": "6/2 * (2 * 3 + 5 * 4)"
+    },
+    {
+     "display": "= 6 × (6 + 20)",
+     "speak": "equals six times open bracket six plus twenty close bracket",
+     "expr": "6 * (6 + 20)"
+    },
+    {
+     "display": "= 6 × 26",
+     "speak": "equals six times twenty six",
+     "expr": "6 * 26"
+    },
+    {
+     "display": "= 156",
+     "speak": "equals one hundred and fifty six",
+     "expr": "156"
+    }
+   ],
+   "first_wrong_step": 3,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks each line of an AP sum against the sum formula."
+   },
+   "hints": [
+    {
+     "display": "Here a = 3, d = 4 and n = 6. Compare each line with the line before it.",
+     "speak": "Here a is three, d is four and n is six. Compare each line with the line before it."
+    },
+    {
+     "display": "Sₙ = n/2 × (2a + (n − 1)d)",
+     "speak": "The sum is half of n, times two a plus n minus one lots of d."
+    },
+    {
+     "display": "What is 6/2?",
+     "speak": "What is six over two?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong: it leaves out the half. 6/2 is 3, not 6.",
+     "speak": "Line three is wrong: it leaves out the half. Six over two is three, not six."
+    },
+    {
+     "display": "Right: S = 6/2 × (2 × 3 + 5 × 4) = 78",
+     "speak": "The right sum is seventy eight."
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "A student adds the first 8 terms of an AP. Line 1 is right. Which line has the first error?",
+    "speak": "A student adds the first eight terms of an A P. Line one is right. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "5 + 8 + 11 + 14 + 17 + 20 + 23 + 26",
+     "speak": "five plus eight plus eleven plus fourteen plus seventeen plus twenty plus twenty three plus twenty six",
+     "expr": "5 + 8 + 11 + 14 + 17 + 20 + 23 + 26"
+    },
+    {
+     "display": "= 8/2 × (2 × 5 + 8 × 3)",
+     "speak": "equals eight over two times open bracket two times five plus eight times three close bracket",
+     "expr": "8/2 * (2 * 5 + 8 * 3)"
+    },
+    {
+     "display": "= 4 × (10 + 24)",
+     "speak": "equals four times open bracket ten plus twenty four close bracket",
+     "expr": "4 * (10 + 24)"
+    },
+    {
+     "display": "= 4 × 34",
+     "speak": "equals four times thirty four",
+     "expr": "4 * 34"
+    },
+    {
+     "display": "= 136",
+     "speak": "equals one hundred and thirty six",
+     "expr": "136"
+    }
+   ],
+   "first_wrong_step": 2,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks each line of an AP sum against the sum formula."
+   },
+   "hints": [
+    {
+     "display": "Here a = 5, d = 3 and n = 8. Compare each line with the line before it.",
+     "speak": "Here a is five, d is three and n is eight. Compare each line with the line before it."
+    },
+    {
+     "display": "Sₙ = n/2 × (2a + (n − 1)d)",
+     "speak": "The sum is half of n, times two a plus n minus one lots of d."
+    },
+    {
+     "display": "How many steps are there from the first term to the 8th term?",
+     "speak": "How many steps are there from the first term to the eighth term?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: 8 terms have 7 steps between first and last, so it should be 7 × 3.",
+     "speak": "Line two is wrong: eight terms have seven steps between first and last, so it should be seven times three."
+    },
+    {
+     "display": "Right: S = 8/2 × (2 × 5 + 7 × 3) = 124",
+     "speak": "The right sum is one hundred and twenty four."
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "A student adds the first 7 terms of an AP. Line 1 is right. Which line has the first error?",
+    "speak": "A student adds the first seven terms of an A P. Line one is right. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "30 + 26 + 22 + 18 + 14 + 10 + 6",
+     "speak": "thirty plus twenty six plus twenty two plus eighteen plus fourteen plus ten plus six",
+     "expr": "30 + 26 + 22 + 18 + 14 + 10 + 6"
+    },
+    {
+     "display": "= 7/2 × (2 × 30 + 6 × (−4))",
+     "speak": "equals seven over two times open bracket two times thirty plus six times negative four close bracket",
+     "expr": "7/2 * (2 * 30 + 6 * (-4))"
+    },
+    {
+     "display": "= 7/2 × (60 + 24)",
+     "speak": "equals seven over two times open bracket sixty plus twenty four close bracket",
+     "expr": "7/2 * (60 + 24)"
+    },
+    {
+     "display": "= 7/2 × 84",
+     "speak": "equals seven over two times eighty four",
+     "expr": "7/2 * 84"
+    },
+    {
+     "display": "= 294",
+     "speak": "equals two hundred and ninety four",
+     "expr": "294"
+    }
+   ],
+   "first_wrong_step": 3,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks each line of an AP sum against the sum formula."
+   },
+   "hints": [
+    {
+     "display": "Here a = 30, d = −4 and n = 7. Compare each line with the line before it.",
+     "speak": "Here a is thirty, d is negative four and n is seven. Compare each line with the line before it."
+    },
+    {
+     "display": "Sₙ = n/2 × (2a + (n − 1)d)",
+     "speak": "The sum is half of n, times two a plus n minus one lots of d."
+    },
+    {
+     "display": "What is 6 × (−4)?",
+     "speak": "What is six times negative four?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong: 6 × (−4) is −24, not 24.",
+     "speak": "Line three is wrong: six times negative four is negative twenty four, not twenty four."
+    },
+    {
+     "display": "Right: S = 7/2 × (2 × 30 + 6 × (−4)) = 126",
+     "speak": "The right sum is one hundred and twenty six."
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "A student adds the first 10 terms of an AP. Line 1 is right. Which line has the first error?",
+    "speak": "A student adds the first ten terms of an A P. Line one is right. Which line has the first error?"
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "4 + 10 + 16 + 22 + 28 + 34 + 40 + 46 + 52 + 58",
+     "speak": "four plus ten plus sixteen plus twenty two plus twenty eight plus thirty four plus forty plus forty six plus fifty two plus fifty eight",
+     "expr": "4 + 10 + 16 + 22 + 28 + 34 + 40 + 46 + 52 + 58"
+    },
+    {
+     "display": "= 10/2 × (2 × 4 + 9 × 6)",
+     "speak": "equals ten over two times open bracket two times four plus nine times six close bracket",
+     "expr": "10/2 * (2 * 4 + 9 * 6)"
+    },
+    {
+     "display": "= 5 × (8 + 54)",
+     "speak": "equals five times open bracket eight plus fifty four close bracket",
+     "expr": "5 * (8 + 54)"
+    },
+    {
+     "display": "= 40 + 54",
+     "speak": "equals forty plus fifty four",
+     "expr": "40 + 54"
+    },
+    {
+     "display": "= 94",
+     "speak": "equals ninety four",
+     "expr": "94"
+    }
+   ],
+   "first_wrong_step": 4,
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks each line of an AP sum against the sum formula."
+   },
+   "hints": [
+    {
+     "display": "Here a = 4, d = 6 and n = 10. Compare each line with the line before it.",
+     "speak": "Here a is four, d is six and n is ten. Compare each line with the line before it."
+    },
+    {
+     "display": "Sₙ = n/2 × (2a + (n − 1)d)",
+     "speak": "The sum is half of n, times two a plus n minus one lots of d."
+    },
+    {
+     "display": "Which numbers in the bracket did the 5 multiply?",
+     "speak": "Which numbers in the bracket did the five multiply?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong: the 5 must multiply the 54 too, not only the 8.",
+     "speak": "Line four is wrong: the five must multiply the fifty four too, not only the eight."
+    },
+    {
+     "display": "Right: S = 10/2 × (2 × 4 + 9 × 6) = 310",
+     "speak": "The right sum is three hundred and ten."
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the sum of the first 16 terms of the AP 6, 10, 14, 18, … Type your answer.",
+    "speak": "Find the sum of the first sixteen terms of the A P that starts six, ten, fourteen, eighteen. Type your answer."
+   },
+   "calculation": {
+    "expression": "n/2*(2*a+(n-1)*(b-a))",
+    "quantities": {
+     "a": {
+      "value": "6"
+     },
+     "b": {
+      "value": "10"
+     },
+     "n": {
+      "value": "16"
+     }
+    }
+   },
+   "answer": {
+    "value": "576"
+   },
+   "input_tolerance": "0",
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds an AP sum after a delay, typing the answer."
+   },
+   "hints": [
+    {
+     "display": "Find a, d and n first.",
+     "speak": "Find a, d and n first."
+    },
+    {
+     "display": "a = 6, d = 4, n = 16",
+     "speak": "a is six, d is four and n is sixteen."
+    },
+    {
+     "display": "Work out 8 × (12 + 60).",
+     "speak": "Work out eight times the bracket twelve plus sixty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "S₁₆ = 16/2 × (2 × 6 + 15 × 4)",
+     "speak": "The sum is half of sixteen, times two sixes plus fifteen fours."
+    },
+    {
+     "display": "= 8 × 72 = 576",
+     "speak": "That is eight times seventy two, which is five hundred and seventy six."
+    }
+   ]
+  },
+  {
+   "id": "q_r2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The 2nd term of a GP is 12 and the 5th term is 324. What is the common ratio?",
+    "speak": "The second term of a G P is twelve and the fifth term is three hundred and twenty four. What is the common ratio?"
+   },
+   "calculation": {
+    "expression": "(q/p)**(1/(k-j))",
+    "quantities": {
+     "j": {
+      "value": "2"
+     },
+     "p": {
+      "value": "12"
+     },
+     "k": {
+      "value": "5"
+     },
+     "q": {
+      "value": "324"
+     }
+    }
+   },
+   "answer": {
+    "value": "3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    },
+    {
+     "id": "o2",
+     "display": "27",
+     "speak": "twenty seven",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave r³ and did not find the cube root."
+     ],
+     "value": "27",
+     "error_expression": "q/p"
+    },
+    {
+     "id": "o3",
+     "display": "9",
+     "speak": "nine",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided 27 by 3 steps instead of finding the cube root."
+     ],
+     "value": "9",
+     "error_expression": "(q/p)/(k-j)"
+    },
+    {
+     "id": "o4",
+     "display": "104",
+     "speak": "one hundred and four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: treated it as an AP and found a common difference."
+     ],
+     "value": "104",
+     "error_expression": "(q-p)/(k-j)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds the common ratio from two terms of a GP after a delay."
+   },
+   "hints": [
+    {
+     "display": "How many times do you multiply by r to go from the 2nd term to the 5th term?",
+     "speak": "How many times do you multiply by r to go from the second term to the fifth term?"
+    },
+    {
+     "display": "r³ = 324 ÷ 12",
+     "speak": "r cubed is three hundred and twenty four divided by twelve."
+    },
+    {
+     "display": "r³ = 27. Which number cubed gives 27?",
+     "speak": "r cubed is twenty seven. Which number cubed gives twenty seven?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3 steps, so r³ = 324 ÷ 12 = 27",
+     "speak": "There are three steps, so r cubed is twenty seven."
+    },
+    {
+     "display": "r = 3, because 3 × 3 × 3 = 27",
+     "speak": "r is three, because three times three times three is twenty seven."
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Ngozi saves ₦500 in the first week. Each week after that, Ngozi saves ₦200 more than the week before. How much does Ngozi save altogether in 10 weeks?",
+    "speak": "Ngozi saves five hundred naira in the first week. Each week after that, Ngozi saves two hundred naira more than the week before. How much does Ngozi save altogether in ten weeks?"
+   },
+   "calculation": {
+    "expression": "n/2*(2*a+(n-1)*d)",
+    "quantities": {
+     "a": {
+      "value": "500"
+     },
+     "d": {
+      "value": "200"
+     },
+     "n": {
+      "value": "10"
+     }
+    }
+   },
+   "answer": {
+    "value": "14000"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "₦14000",
+     "speak": "fourteen thousand naira",
+     "correct": true,
+     "value": "14000"
+    },
+    {
+     "id": "o2",
+     "display": "₦2300",
+     "speak": "two thousand, three hundred naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the savings in week 10, not the total."
+     ],
+     "value": "2300",
+     "error_expression": "a+(n-1)*d"
+    },
+    {
+     "id": "o3",
+     "display": "₦28000",
+     "speak": "twenty eight thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the half."
+     ],
+     "value": "28000",
+     "error_expression": "n*(2*a+(n-1)*d)"
+    },
+    {
+     "id": "o4",
+     "display": "₦15000",
+     "speak": "fifteen thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used 10 steps instead of 9 steps."
+     ],
+     "value": "15000",
+     "error_expression": "n/2*(2*a+n*d)"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Sees weekly savings as an AP and adds the terms."
+   },
+   "hints": [
+    {
+     "display": "Does the weekly amount grow by adding or by multiplying?",
+     "speak": "Does the weekly amount grow by adding or by multiplying?"
+    },
+    {
+     "display": "It is an AP with a = 500, d = 200, n = 10. 'Altogether' means the sum.",
+     "speak": "It is an A P. a is five hundred, d is two hundred and n is ten. Altogether means the sum."
+    },
+    {
+     "display": "Work out 5 × (1000 + 1800).",
+     "speak": "Work out five times the bracket one thousand plus one thousand, eight hundred."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Week 10: 500 + 9 × 200 = ₦2300",
+     "speak": "In week ten, Ngozi saves two thousand, three hundred naira."
+    },
+    {
+     "display": "S₁₀ = 10/2 × (500 + 2300) = 5 × 2800 = ₦14000",
+     "speak": "The total is five times two thousand, eight hundred, which is fourteen thousand naira."
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "On day 1, 3 students hear about a school quiz. Each day after that, the number of students who hear about it for the first time is 2 times the number on the day before. How many students have heard about it altogether by the end of 7 days?",
+    "speak": "On day one, three students hear about a school quiz. Each day after that, the number of students who hear about it for the first time is two times the number on the day before. How many students have heard about it altogether by the end of seven days?"
+   },
+   "calculation": {
+    "expression": "a*(r**n-1)/(r-1)",
+    "quantities": {
+     "a": {
+      "value": "3"
+     },
+     "r": {
+      "value": "2"
+     },
+     "n": {
+      "value": "7"
+     }
+    }
+   },
+   "answer": {
+    "value": "381"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "381",
+     "speak": "three hundred and eighty one",
+     "correct": true,
+     "value": "381"
+    },
+    {
+     "id": "o2",
+     "display": "192",
+     "speak": "one hundred and ninety two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the new students on day 7, not the total."
+     ],
+     "value": "192",
+     "error_expression": "a*r**(n-1)"
+    },
+    {
+     "id": "o3",
+     "display": "384",
+     "speak": "three hundred and eighty four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not take away 1 from the power."
+     ],
+     "value": "384",
+     "error_expression": "a*r**n"
+    },
+    {
+     "id": "o4",
+     "display": "42",
+     "speak": "forty two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 2 and by 7 instead of using a power."
+     ],
+     "value": "42",
+     "error_expression": "a*r*n"
+    }
+   ],
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Sees repeated doubling as a GP and adds the terms."
+   },
+   "hints": [
+    {
+     "display": "Does the daily number grow by adding or by multiplying?",
+     "speak": "Does the daily number grow by adding or by multiplying?"
+    },
+    {
+     "display": "It is a GP with a = 3, r = 2, n = 7. 'Altogether' means the sum.",
+     "speak": "It is a G P. a is three, r is two and n is seven. Altogether means the sum."
+    },
+    {
+     "display": "Work out 3 × (128 − 1) ÷ (2 − 1).",
+     "speak": "Work out three times the bracket one hundred and twenty eight minus one, divided by one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try the next one.",
+     "speak": "Not quite. Look at the walkthrough, then try the next one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "S₇ = 3 × (2⁷ − 1)/(2 − 1) = 3 × 127 = 381",
+     "speak": "The sum is three times one hundred and twenty seven, which is three hundred and eighty one."
+    },
+    {
+     "display": "Check: 3 + 6 + 12 + 24 + 48 + 96 + 192 = 381 ✓",
+     "speak": "Check by adding the seven days. The total is three hundred and eighty one students."
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "nth term of an AP",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "nth term of a GP",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "First term from two known terms",
+   "stage": 6,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "First wrong line in an AP sum",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_step_line",
+   "representation": "number_line",
+   "targets_scene": "sc_ap_step",
+   "scene": {
+    "id": "sc_rp_step_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "On a number line, an AP makes equal jumps. Here every jump is 3, so d = 3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Mark the terms on a number line: eight, eleven, fourteen, seventeen."
+     },
+     {
+      "id": "s2",
+      "speak": "Every jump has the same length, three. Equal jumps mean an A P, and the length of the jump is d."
+     },
+     {
+      "id": "s3",
+      "speak": "If the jumps went to the left, d would be negative."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       5,
+       20
+      ],
+      "elements": [
+       {
+        "id": "j1",
+        "kind": "point",
+        "at": 8,
+        "label": "8"
+       },
+       {
+        "id": "j2",
+        "kind": "point",
+        "at": 11,
+        "label": "11"
+       },
+       {
+        "id": "j3",
+        "kind": "point",
+        "at": 14,
+        "label": "14"
+       },
+       {
+        "id": "j4",
+        "kind": "point",
+        "at": 17,
+        "label": "17"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "j1",
+      "on_word": "eight"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "j2",
+      "on_word": "eleven"
+     },
+     {
+      "id": "c3",
+      "segment": "s1",
+      "action": "show",
+      "target": "j3",
+      "on_word": "fourteen"
+     },
+     {
+      "id": "c4",
+      "segment": "s1",
+      "action": "show",
+      "target": "j4",
+      "on_word": "seventeen"
+     },
+     {
+      "id": "c5",
+      "segment": "s2",
+      "action": "pulse",
+      "target": "j2",
+      "on_word": "same"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_nth_table",
+   "representation": "numbers_first",
+   "targets_scene": "sc_ap_nth",
+   "scene": {
+    "id": "sc_rp_nth_table",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Count the steps: term 2 has 1 step, term 3 has 2 steps, term 20 has 19 steps.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Use a table and count the steps of three."
+     },
+     {
+      "id": "s2",
+      "speak": "Term one has no steps. It is eight. Term two has one step. Term three has two steps."
+     },
+     {
+      "id": "s3",
+      "speak": "The number of steps is always one less than the term number. So term twenty has nineteen steps."
+     },
+     {
+      "id": "s4",
+      "speak": "That is eight plus nineteen threes, which is sixty five."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "term",
+        "label": "Term number"
+       },
+       {
+        "id": "steps",
+        "label": "Steps of 3"
+       },
+       {
+        "id": "value",
+        "label": "Value"
+       }
+      ],
+      "rows": [
+       {
+        "id": "t1",
+        "cells": [
+         "1",
+         "0",
+         "8"
+        ]
+       },
+       {
+        "id": "t2",
+        "cells": [
+         "2",
+         "1",
+         "8 + 3 = 11"
+        ]
+       },
+       {
+        "id": "t3",
+        "cells": [
+         "3",
+         "2",
+         "8 + 6 = 14"
+        ]
+       },
+       {
+        "id": "t20",
+        "cells": [
+         "20",
+         "19",
+         "8 + 57 = 65"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "t1",
+      "on_word": "one"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "t2",
+      "on_word": "two"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "t3",
+      "on_word": "three"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "steps",
+      "on_word": "less"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "show",
+      "target": "t20",
+      "on_word": "nineteen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_two_line",
+   "representation": "number_line",
+   "targets_scene": "sc_two_terms",
+   "scene": {
+    "id": "sc_rp_two_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "From 19 (term 4) to 43 (term 10) there are 6 equal jumps. Each jump is 24 ÷ 6 = 4.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Put term four at nineteen, and term ten at forty three."
+     },
+     {
+      "id": "s2",
+      "speak": "Term five, term six, term seven, term eight and term nine must fit between them, equally spaced. That makes six jumps."
+     },
+     {
+      "id": "s3",
+      "speak": "Six equal jumps cover twenty four, so each jump is four. Three jumps back from nineteen lands on seven, which is term one."
+     }
+    ],
+    "visual": {
+     "template": "number_line",
+     "params": {
+      "range": [
+       5,
+       45
+      ],
+      "elements": [
+       {
+        "id": "u1",
+        "kind": "point",
+        "at": 7,
+        "label": "U₁ = 7"
+       },
+       {
+        "id": "u4",
+        "kind": "point",
+        "at": 19,
+        "label": "U₄ = 19"
+       },
+       {
+        "id": "u5",
+        "kind": "point",
+        "at": 23,
+        "label": "U₅"
+       },
+       {
+        "id": "u6",
+        "kind": "point",
+        "at": 27,
+        "label": "U₆"
+       },
+       {
+        "id": "u7",
+        "kind": "point",
+        "at": 31,
+        "label": "U₇"
+       },
+       {
+        "id": "u8",
+        "kind": "point",
+        "at": 35,
+        "label": "U₈"
+       },
+       {
+        "id": "u9",
+        "kind": "point",
+        "at": 39,
+        "label": "U₉"
+       },
+       {
+        "id": "u10",
+        "kind": "point",
+        "at": 43,
+        "label": "U₁₀ = 43"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "u4",
+      "on_word": "four"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "u10",
+      "on_word": "ten"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "u5",
+      "on_word": "five"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "u6",
+      "on_word": "six"
+     },
+     {
+      "id": "c5",
+      "segment": "s2",
+      "action": "show",
+      "target": "u7",
+      "on_word": "seven"
+     },
+     {
+      "id": "c6",
+      "segment": "s2",
+      "action": "show",
+      "target": "u8",
+      "on_word": "eight"
+     },
+     {
+      "id": "c7",
+      "segment": "s2",
+      "action": "show",
+      "target": "u9",
+      "on_word": "nine"
+     },
+     {
+      "id": "c8",
+      "segment": "s3",
+      "action": "show",
+      "target": "u1",
+      "on_word": "back"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sum_small",
+   "representation": "substitution_test",
+   "targets_scene": "sc_ap_sum",
+   "scene": {
+    "id": "sc_rp_sum_small",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Test the rule on a short sum: 2 + 4 + 6 + 8 + 10 = 30, and 5/2 × (2 + 10) = 30.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Test the rule on a sum you can add by hand. Two plus four plus six plus eight plus ten is thirty."
+     },
+     {
+      "id": "s2",
+      "speak": "Now the rule. There are five terms. The first is two and the last is ten. First plus last is twelve."
+     },
+     {
+      "id": "s3",
+      "speak": "Five over two, times twelve, is thirty. The rule gives the same total. Without the half, it would give sixty, which is too big."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "z1",
+        "display": "2 + 4 + 6 + 8 + 10 = 30"
+       },
+       {
+        "id": "z2",
+        "display": "n = 5, a = 2, l = 10"
+       },
+       {
+        "id": "z3",
+        "display": "5/2 × (2 + 10) = 5/2 × 12 = 30 ✓"
+       },
+       {
+        "id": "z4",
+        "display": "5 × 12 = 60 ✗",
+        "note": "the half is missing"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "z1",
+      "on_word": "thirty"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "z2",
+      "on_word": "five"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "z3",
+      "on_word": "over"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "z4",
+      "on_word": "Without"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "strike",
+      "target": "z4",
+      "on_word": "big"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_sum_yams",
+   "representation": "concrete_case",
+   "targets_scene": "sc_ap_sum",
+   "scene": {
+    "id": "sc_rp_sum_yams",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Two equal piles of yams, one upside down, make 4 rows of 11. One pile is half of 44: 22 yams.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A trader stacks yams in four rows: four, five, six and seven yams."
+     },
+     {
+      "id": "s2",
+      "speak": "Put a second, equal pile beside it, upside down. Now the rows are four plus seven, five plus six, six plus five, and seven plus four. Every row has eleven yams."
+     },
+     {
+      "id": "s3",
+      "speak": "Four rows of eleven make forty four. That is two piles. One pile has half of that, twenty two yams."
+     },
+     {
+      "id": "s4",
+      "speak": "This is why the rule has first plus last, times n, and then a half."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "row",
+        "label": "Row"
+       },
+       {
+        "id": "pile",
+        "label": "Pile"
+       },
+       {
+        "id": "turned",
+        "label": "Turned pile"
+       },
+       {
+        "id": "both",
+        "label": "Together"
+       }
+      ],
+      "rows": [
+       {
+        "id": "y1",
+        "cells": [
+         "1",
+         "4",
+         "7",
+         "11"
+        ]
+       },
+       {
+        "id": "y2",
+        "cells": [
+         "2",
+         "5",
+         "6",
+         "11"
+        ]
+       },
+       {
+        "id": "y3",
+        "cells": [
+         "3",
+         "6",
+         "5",
+         "11"
+        ]
+       },
+       {
+        "id": "y4",
+        "cells": [
+         "4",
+         "7",
+         "4",
+         "11"
+        ]
+       },
+       {
+        "id": "ytot",
+        "cells": [
+         "Total",
+         "22",
+         "22",
+         "44"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "pile",
+      "on_word": "yams"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "turned",
+      "on_word": "second"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "both",
+      "on_word": "eleven"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "ytot",
+      "on_word": "half"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_gp_contrast",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_gp_ratio",
+   "scene": {
+    "id": "sc_rp_gp_contrast",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Both start 3, 6. The AP adds 3 and goes to 9. The GP multiplies by 2 and goes to 12.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Compare two sequences that both start with three, six."
+     },
+     {
+      "id": "s2",
+      "speak": "The first goes on to nine, then twelve. The gaps are all three. It adds, so it is an A P."
+     },
+     {
+      "id": "s3",
+      "speak": "The second goes on to twelve, then twenty four. The gaps change, but each term is two times the one before. It multiplies, so it is a G P."
+     },
+     {
+      "id": "s4",
+      "speak": "Two terms are not enough to decide. Check at least three."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "name",
+        "label": "Type"
+       },
+       {
+        "id": "terms",
+        "label": "Terms"
+       },
+       {
+        "id": "test",
+        "label": "Test"
+       }
+      ],
+      "rows": [
+       {
+        "id": "rap",
+        "cells": [
+         "AP",
+         "3, 6, 9, 12",
+         "6 − 3 = 3 and 9 − 6 = 3"
+        ]
+       },
+       {
+        "id": "rgp",
+        "cells": [
+         "GP",
+         "3, 6, 12, 24",
+         "6 ÷ 3 = 2 and 12 ÷ 6 = 2"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "rap",
+      "on_word": "first"
+     },
+     {
+      "id": "c2",
+      "segment": "s3",
+      "action": "show",
+      "target": "rgp",
+      "on_word": "second"
+     },
+     {
+      "id": "c3",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "test",
+      "on_word": "Check"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_gp_table",
+   "representation": "numbers_first",
+   "targets_scene": "sc_gp_nth",
+   "scene": {
+    "id": "sc_rp_gp_table",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Double from 3: 3, 6, 12, 24, 48, 96, 192. Term 7 comes after 6 doublings.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Start with three and double each time. Count the doublings."
+     },
+     {
+      "id": "s2",
+      "speak": "Three, six, twelve, twenty four, forty eight, ninety six, one hundred and ninety two."
+     },
+     {
+      "id": "s3",
+      "speak": "The seventh term came after six doublings. That is three times two to the power of six. The power is one less than the term number."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "term",
+        "label": "Term number"
+       },
+       {
+        "id": "dbl",
+        "label": "Doublings"
+       },
+       {
+        "id": "val",
+        "label": "Value"
+       }
+      ],
+      "rows": [
+       {
+        "id": "d1",
+        "cells": [
+         "1",
+         "0",
+         "3"
+        ]
+       },
+       {
+        "id": "d2",
+        "cells": [
+         "2",
+         "1",
+         "6"
+        ]
+       },
+       {
+        "id": "d3",
+        "cells": [
+         "3",
+         "2",
+         "12"
+        ]
+       },
+       {
+        "id": "d4",
+        "cells": [
+         "4",
+         "3",
+         "24"
+        ]
+       },
+       {
+        "id": "d5",
+        "cells": [
+         "5",
+         "4",
+         "48"
+        ]
+       },
+       {
+        "id": "d6",
+        "cells": [
+         "6",
+         "5",
+         "96"
+        ]
+       },
+       {
+        "id": "d7",
+        "cells": [
+         "7",
+         "6",
+         "192"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "d1",
+      "on_word": "three"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "d2",
+      "on_word": "six"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "d3",
+      "on_word": "twelve"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "d4",
+      "on_word": "twenty four"
+     },
+     {
+      "id": "c5",
+      "segment": "s2",
+      "action": "show",
+      "target": "d5",
+      "on_word": "forty eight"
+     },
+     {
+      "id": "c6",
+      "segment": "s2",
+      "action": "show",
+      "target": "d6",
+      "on_word": "ninety six"
+     },
+     {
+      "id": "c7",
+      "segment": "s2",
+      "action": "show",
+      "target": "d7",
+      "on_word": "hundred"
+     },
+     {
+      "id": "c8",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "dbl",
+      "on_word": "doublings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_gp_sum_test",
+   "representation": "substitution_test",
+   "targets_scene": "sc_gp_sum",
+   "scene": {
+    "id": "sc_rp_gp_sum_test",
+    "kind": "repair",
+    "objective_ids": [
+     "O5"
+    ],
+    "caption": "Test the rule on 2 + 6 + 18 = 26: a = 2, r = 3, n = 3 gives 2 × 26 ÷ 2 = 26.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Test the rule on a short sum. Two plus six plus eighteen is twenty six."
+     },
+     {
+      "id": "s2",
+      "speak": "Here a is two, r is three and n is three. Three to the power of three is twenty seven. Take away one to get twenty six."
+     },
+     {
+      "id": "s3",
+      "speak": "Two times twenty six is fifty two. Divide by r minus one, which is two. The answer is twenty six, the same total."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "x1",
+        "display": "2 + 6 + 18 = 26"
+       },
+       {
+        "id": "x2",
+        "display": "3³ − 1 = 27 − 1 = 26"
+       },
+       {
+        "id": "x3",
+        "display": "S₃ = 2 × 26/(3 − 1) = 52/2 = 26 ✓"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "x1",
+      "on_word": "eighteen"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "x2",
+      "on_word": "power"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "x3",
+      "on_word": "Divide"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_list",
+   "representation": "numbers_first",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_list",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "List the terms: 5, 9, 13, 17, 21, 25, 29, … Term 3 is 13 and term 7 is 29, as the question says.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Check the worked example by listing. Start at five and add four each time."
+     },
+     {
+      "id": "s2",
+      "speak": "Five, nine, thirteen. The third term is thirteen, as the question says."
+     },
+     {
+      "id": "s3",
+      "speak": "Seventeen, twenty one, twenty five, twenty nine. The seventh term is twenty nine. That fits too."
+     },
+     {
+      "id": "s4",
+      "speak": "Go on to the twelfth term, forty nine. The pairs from the two ends each add up to fifty four, and there are six pairs."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "e1",
+        "display": "5, 9, 13",
+        "note": "3rd term 13 ✓"
+       },
+       {
+        "id": "e2",
+        "display": "17, 21, 25, 29",
+        "note": "7th term 29 ✓"
+       },
+       {
+        "id": "e3",
+        "display": "33, 37, 41, 45, 49",
+        "note": "12th term 49"
+       },
+       {
+        "id": "e4",
+        "display": "5 + 49 = 54, 9 + 45 = 54, … : 6 × 54 = 324"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "e1",
+      "on_word": "Five"
+     },
+     {
+      "id": "c2",
+      "segment": "s3",
+      "action": "show",
+      "target": "e2",
+      "on_word": "Seventeen"
+     },
+     {
+      "id": "c3",
+      "segment": "s4",
+      "action": "show",
+      "target": "e3",
+      "on_word": "twelfth"
+     },
+     {
+      "id": "c4",
+      "segment": "s4",
+      "action": "show",
+      "target": "e4",
+      "on_word": "pairs"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_gp_flow",
+   "representation": "process_flow",
+   "targets_scene": "sc_worked_gp",
+   "scene": {
+    "id": "sc_rp_worked_gp_flow",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "From 20 to 160 in 3 steps of × 2: 20, 40, 80, 160. Going back, divide by 2: 10, then 5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Follow the arrows. Each arrow multiplies by the same number, r."
+     },
+     {
+      "id": "s2",
+      "speak": "From twenty, times two is forty, times two is eighty, times two is one hundred and sixty. Three arrows of times two fit exactly."
+     },
+     {
+      "id": "s3",
+      "speak": "Go back the other way by dividing by two. Twenty becomes ten, then five. So the first term is five."
+     }
+    ],
+    "visual": {
+     "template": "process_flow",
+     "params": {
+      "nodes": [
+       {
+        "id": "n1",
+        "label": "Term 1: 5"
+       },
+       {
+        "id": "n2",
+        "label": "Term 2: 10"
+       },
+       {
+        "id": "n3",
+        "label": "Term 3: 20"
+       },
+       {
+        "id": "n4",
+        "label": "Term 4: 40"
+       },
+       {
+        "id": "n5",
+        "label": "Term 5: 80"
+       },
+       {
+        "id": "n6",
+        "label": "Term 6: 160"
+       }
+      ],
+      "edges": [
+       {
+        "id": "e1",
+        "from": "n1",
+        "to": "n2",
+        "label": "× 2"
+       },
+       {
+        "id": "e2",
+        "from": "n2",
+        "to": "n3",
+        "label": "× 2"
+       },
+       {
+        "id": "e3",
+        "from": "n3",
+        "to": "n4",
+        "label": "× 2"
+       },
+       {
+        "id": "e4",
+        "from": "n4",
+        "to": "n5",
+        "label": "× 2"
+       },
+       {
+        "id": "e5",
+        "from": "n5",
+        "to": "n6",
+        "label": "× 2"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "n3",
+      "on_word": "twenty"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "n4",
+      "on_word": "forty"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "n5",
+      "on_word": "eighty"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "n6",
+      "on_word": "sixty"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "n2",
+      "on_word": "ten"
+     },
+     {
+      "id": "c6",
+      "segment": "s3",
+      "action": "show",
+      "target": "n1",
+      "on_word": "five"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.seq_n_steps_not_n_minus_1",
+   "description": "Uses n steps instead of n − 1 steps: a + nd for an AP, or a × rⁿ for a GP.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG (the CDG lists no misconception for this KC)"
+  },
+  {
+   "id": "misc.seq_gp_treated_as_ap",
+   "description": "Finds the difference of the first two terms of a GP and goes on adding it.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG (the CDG lists no misconception for this KC)"
+  },
+  {
+   "id": "misc.seq_sum_half_or_term_confusion",
+   "description": "Leaves out the half in the AP sum, or gives the nth term when the sum is asked for.",
+   "status": "candidate",
+   "source": "authoring hypothesis, not in the CDG (the CDG lists no misconception for this KC)"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-21"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, speak text, exact re-derivation of every computed key, distractor, error expression and working line (sympy)",
+    "result": "pass",
+    "date": "2026-12-21"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent, the q_f1 key",
+    "result": "pending",
+    "date": "2026-12-21"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-21"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional (internal CDG and third-party sources only).",
+   "GP sum and WAEC: the CDG matrix says WAEC Core excludes the sum of a GP and JAMB includes it. It is taught (sc_gp_sum, objective O5) and practised (q_f4, q_r4) but is NOT in a check slot, so a WAEC-only learner is not failed on it. The contract has no per-exam flag, so the app cannot hide sc_gp_sum, q_f4 or q_r4 for WAEC-only learners. A human should confirm the syllabus split and decide.",
+   "Left for a follow-up lesson (not dropped silently): common ratio of a sequence of surds (one JAMB 2024 item, needs kc.surds); GP terms with unknowns leading to a quadratic (the counted WAEC 2022 item, needs kc.quadratic_by_factorisation); finding n from a term or a sum; arithmetic and geometric means; the sum form a(1 − rⁿ)/(1 − r); negative r. Sum to infinity and general patterns belong to kc.number_patterns_gp_infinity.",
+   "Two values of r: with an even number of steps (for example r² = 4), r can be 2 or −2. Every two-term GP item here has 3 steps, so r is unique, and the lesson does not mention the second value. Add it with negative r in the follow-up.",
+   "Scope is broad for one session: 15 main scenes, 7 of them concept scenes. If learner tests show overload, split into an AP lesson and a GP lesson at sc_deanchor.",
+   "No check slot asks for an AP sum to be produced from nothing: slot D tests it by finding the first wrong line; q_f3 (guided), q_r1 and q_r3 (later checks) ask for the sum itself.",
+   "Misconceptions: the CDG lists none for this KC. All three are authoring candidates and need human review.",
+   "Contract gap: only one prereq_detour is allowed. q_p1 points to kc.linear_equations_one_var; q_p2 should point to kc.indices_laws. The other two prerequisites (kc.integer_arithmetic, kc.algebraic_expressions) are not probed, to keep to two probe questions.",
+   "q_f1 is choose_option (AP or GP?) because no computed format can hold it; its key is asserted in build_lesson.py and appears as the one REVIEW line.",
+   "Contract gap: the validator cannot read '…' or subscripts such as Uₙ and S₁₀, so formulas in captions and visuals are checked by the author's assertions only. Font check needed for Uₙ, rⁿ⁻¹ and S₁₀.",
+   "Working lines in slot D are spoken with the words 'open bracket' and 'close bracket'. A human should hear them once with the chosen voice, and also 'A P', 'G P' and 'nth'.",
+   "step_error_spotting has no place for a hypothesis per wrong choice; the likely reasons are in plan.md only.",
+   "Money is printed without a thousands comma (₦14000) because the validator matches numbers exactly as written. Naira has no unit in the contract, so money is a unitless number.",
+   "q_r1 is typed (exact). The app must accept 576 and 576.0.",
+   "No dependency_application retention item yet: it needs a lesson for kc.number_patterns_gp_infinity.",
+   "Independent checker reviews have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS.",
+   "Diagram templates (table, number_line, symbolic_steps, text_card, process_flow) must be implemented and reviewed in the app."
+  ]
+ }
+}
