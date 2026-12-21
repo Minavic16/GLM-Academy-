@@ -1,0 +1,4621 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Uniform circular motion",
+  "lesson_id": "lesson.circular_motion",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.circular_motion",
+  "prerequisite_kcs": [
+    "kc.newtons_laws",
+    "kc.displacement_velocity"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Motion & mechanics: 'Uniform circular motion', J and W, Covered)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Show the directions of the velocity, the acceleration and the net force on a body in uniform circular motion, and explain why it accelerates at constant speed.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Use period, frequency and angular velocity to find the speed of a body moving in a circle.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Calculate centripetal acceleration and centripetal force.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Name the real force that keeps a body moving in a circle, without adding an outward force.",
+      "bloom": "analyze"
+    }
+  ],
+  "assets": [
+    {
+      "id": "phy.string_breaks",
+      "path": "physics/kc.circular_motion/string_breaks.svg",
+      "sha256": "d667be5b5e14e36941c15d60ddc075083f9cb30a5b8c049a909f6df1e5709c0e",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Keys on a string turn anticlockwise, seen from above. When the string breaks, path A keeps curving round the circle, path B goes straight on along the way the keys were moving, and path C goes directly away from the hand.",
+        "speak": "Keys on a string turn anticlockwise, seen from above. When the string breaks, path A keeps curving round the circle, path B goes straight on along the way the keys were moving, and path C goes directly away from the hand."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.keys_on_string",
+      "path": "physics/kc.circular_motion/keys_on_string.svg",
+      "sha256": "a9d8fbb1db5987ddff204aec2428881336ab7933c5b0d160befdab3e6d01c073",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Keys on a string move in a circle round a hand, seen from above. An arrow on the string shows the pull on the keys, towards the hand.",
+        "speak": "Keys on a string move in a circle round a hand, seen from above. An arrow on the string shows the pull on the keys, towards the hand."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.velocity_teach",
+      "path": "physics/kc.circular_motion/velocity_teach.svg",
+      "sha256": "9d15cc9f2bf934cc028b898cba857e2d12b88944c6dd6c080fbacbed6575350a",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A circle with the velocity arrow drawn at four points. Each arrow touches the circle at one point and points along the motion. All four arrows have the same length, but each points a different way.",
+        "speak": "A circle with the velocity arrow drawn at four points. Each arrow touches the circle at one point and points along the motion. All four arrows have the same length, but each points a different way."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.radian",
+      "path": "physics/kc.circular_motion/radian.svg",
+      "sha256": "210fdb68ba89cdab1dc387bebaac954a444f84163dc0a4bab6213ebdd5bbaded",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A slice of a circle. The curved edge is as long as the radius, so the angle at the centre is 1 radian.",
+        "speak": "A slice of a circle. The curved edge is as long as the radius, so the angle at the centre is one radian."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.accel_teach",
+      "path": "physics/kc.circular_motion/accel_teach.svg",
+      "sha256": "17d03500a1c29914337f3b471d24e477729c22cb93836aa3162e600958726770",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A body at three points on its circle. At each point the velocity arrow v lies along the motion, and the acceleration arrow a points to the centre, at a right angle to v.",
+        "speak": "A body at three points on its circle. At each point the velocity arrow v lies along the motion, and the acceleration arrow a points to the centre, at a right angle to v."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.velocity_change",
+      "path": "physics/kc.circular_motion/velocity_change.svg",
+      "sha256": "a74781255cdfb0bc539eceeeab3d078bcc6e9c204fd2ca7cab22ca7cce60ae4b",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Left: a body moving clockwise passes P then Q near the top of its circle, with velocities v₁ and v₂. Right: the two velocities drawn from one point. The change from v₁ to v₂ points straight down, which is towards the centre.",
+        "speak": "Left: a body moving clockwise passes P then Q near the top of its circle, with velocities v one and v two. Right: the two velocities drawn from one point. The change from v one to v two points straight down, which is towards the centre."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.car_bend",
+      "path": "physics/kc.circular_motion/car_bend.svg",
+      "sha256": "c1d0f901bf475b99fed04b93fed3c7c995a2a6cc554f3ac00f8d25ae2941034e",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A car on a flat bend, seen from above. Its velocity points along the road. The friction of the road on the tyres points to the centre of the bend.",
+        "speak": "A car on a flat bend, seen from above. Its velocity points along the road. The friction of the road on the tyres points to the centre of the bend."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.directions_a1",
+      "path": "physics/kc.circular_motion/directions_a1.svg",
+      "sha256": "0613238cc58ca2acc0b05c3091b127c1d9102c700314072e9fecff4fb167439e",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A body moves anticlockwise in a circle. Four arrows start at the body. Arrow A points towards the centre. Arrow B points straight ahead along the tangent, the way the body is moving. Arrow C points directly away from the centre. Arrow D points along the tangent, against the motion.",
+        "speak": "A body moves anticlockwise in a circle. Four arrows start at the body. Arrow A points towards the centre. Arrow B points straight ahead along the tangent, the way the body is moving. Arrow C points directly away from the centre. Arrow D points along the tangent, against the motion."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.directions_a2",
+      "path": "physics/kc.circular_motion/directions_a2.svg",
+      "sha256": "6c533f36b94dc1fb068ee155f68b946f2ba17d0760ffd1438ffe3b6ed227e5d1",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A body moves clockwise in a circle. Four arrows start at the body. Arrow A points along the tangent, against the motion. Arrow B points directly away from the centre. Arrow C points straight ahead along the tangent, the way the body is moving. Arrow D points towards the centre.",
+        "speak": "A body moves clockwise in a circle. Four arrows start at the body. Arrow A points along the tangent, against the motion. Arrow B points directly away from the centre. Arrow C points straight ahead along the tangent, the way the body is moving. Arrow D points towards the centre."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.directions_a3",
+      "path": "physics/kc.circular_motion/directions_a3.svg",
+      "sha256": "f9aec664a18bf592ed169816c2472a2c06570902215499455423802a12e49d9f",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A body moves clockwise in a circle. Four arrows start at the body. Arrow A points directly away from the centre. Arrow B points along the tangent, against the motion. Arrow C points straight ahead along the tangent, the way the body is moving. Arrow D points towards the centre.",
+        "speak": "A body moves clockwise in a circle. Four arrows start at the body. Arrow A points directly away from the centre. Arrow B points along the tangent, against the motion. Arrow C points straight ahead along the tangent, the way the body is moving. Arrow D points towards the centre."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.directions_a4",
+      "path": "physics/kc.circular_motion/directions_a4.svg",
+      "sha256": "8c40f69fdf5e5baa0821046ffa35d91cc3411c3fa48d7cc973cc3727d2f924ed",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A body moves anticlockwise in a circle. Four arrows start at the body. Arrow A points towards the centre. Arrow B points along the tangent, against the motion. Arrow C points straight ahead along the tangent, the way the body is moving. Arrow D points directly away from the centre.",
+        "speak": "A body moves anticlockwise in a circle. Four arrows start at the body. Arrow A points towards the centre. Arrow B points along the tangent, against the motion. Arrow C points straight ahead along the tangent, the way the body is moving. Arrow D points directly away from the centre."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.label_parts",
+      "path": "physics/kc.circular_motion/label_parts.svg",
+      "sha256": "3cfc4e863ed4ac4ff5e8ee122eb100849bab68edc045e8d11f608bb3d5fd6ad0",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A body moves clockwise in a circle. One arrow from the body lies along the tangent. Another arrow from the body points to the centre. A line joins the centre to the circle.",
+        "speak": "A body moves clockwise in a circle. One arrow from the body lies along the tangent. Another arrow from the body points to the centre. A line joins the centre to the circle."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A net force gives a 4 kg box an acceleration of 3 m/s². Find the net force in newtons.",
+        "speak": "A net force gives a four kilogram box an acceleration of three metres per second squared. Find the net force in newtons."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses F = ma (kc.newtons_laws)."
+      },
+      "hints": [
+        {
+          "display": "Newton's second law links net force, mass and acceleration.",
+          "speak": "Newton's second law links net force, mass and acceleration."
+        },
+        {
+          "display": "Use F = ma.",
+          "speak": "Use F equals m a."
+        },
+        {
+          "display": "F = 4 × 3 = ?",
+          "speak": "Work out four times three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "F = ma",
+          "speak": "Net force equals mass times acceleration."
+        },
+        {
+          "display": "F = 4 × 3 = 12 N",
+          "speak": "Four times three is twelve newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*a",
+        "quantities": {
+          "m": {
+            "value": "4",
+            "unit": "kg"
+          },
+          "a": {
+            "value": "3",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "N"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_p2",
+      "stage": 1,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "A keke moves north at 5 m/s. Later it moves east at 5 m/s. What has changed?",
+        "speak": "A keke moves north at five metres per second. Later it moves east at five metres per second. What has changed?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Knows that velocity includes direction (kc.displacement_velocity)."
+      },
+      "hints": [
+        {
+          "display": "Speed tells you how fast. What does velocity tell you as well?",
+          "speak": "Speed tells you how fast. What does velocity tell you as well?"
+        },
+        {
+          "display": "Compare the two speeds. Then compare the two directions.",
+          "speak": "Compare the two speeds. Then compare the two directions."
+        },
+        {
+          "display": "The speeds are equal, but the directions are different.",
+          "speak": "The speeds are equal, but the directions are different."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Speed: 5 m/s both times, so no change.",
+          "speak": "The speed is five metres per second both times, so it has not changed."
+        },
+        {
+          "display": "Velocity includes direction. North became east, so the velocity changed.",
+          "speak": "Velocity includes direction. North became east, so the velocity changed."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Its speed only",
+          "speak": "Its speed only",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the words speed and velocity."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Its velocity only",
+          "speak": "Its velocity only",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Both its speed and its velocity",
+          "speak": "Both its speed and its velocity",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a new direction must mean a new speed."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Neither its speed nor its velocity",
+          "speak": "Neither its speed nor its velocity",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats velocity as speed without direction."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The speed is the same, but velocity includes direction, and the direction changed.",
+        "speak": "The speed is the same, but velocity includes direction, and the direction changed."
+      }
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The tip of a fan blade is 0.5 m from the centre. The blade turns through 40 rad in 2 s, so ω = 40 ÷ 2 = 20 rad/s. Finish the last step: find the speed of the tip in m/s.",
+        "speak": "The tip of a fan blade is zero point five metres from the centre. The blade turns through forty radians in two seconds, so omega is twenty radians per second. Finish the last step. Find the speed of the tip in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes v = ωr."
+      },
+      "hints": [
+        {
+          "display": "The angular velocity is already found. You need the link between it and the speed.",
+          "speak": "The angular velocity is already found. You need the link between it and the speed."
+        },
+        {
+          "display": "Use v = ωr.",
+          "speak": "Use speed equals omega times r."
+        },
+        {
+          "display": "20 × 0.5 = ?",
+          "speak": "Work out twenty times zero point five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v = ωr",
+          "speak": "Speed equals omega times r."
+        },
+        {
+          "display": "v = 20 × 0.5 = 10 m/s",
+          "speak": "Twenty times zero point five is ten metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "n/t*r",
+        "quantities": {
+          "r": {
+            "value": "0.5",
+            "unit": "m"
+          },
+          "n": {
+            "value": "40",
+            "unit": "1"
+          },
+          "t": {
+            "value": "2",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 0.5 kg ball on a string moves at 6 m/s in a level circle of radius 2 m. Its acceleration is a = 6² ÷ 2 = 18 m/s². Finish the last step: find the centripetal force in N.",
+        "speak": "A zero point five kilogram ball on a string moves at six metres per second in a level circle of radius two metres. Its acceleration is six squared divided by two, which is eighteen metres per second squared. Finish the last step. Find the centripetal force in newtons."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes a centripetal force with F = ma."
+      },
+      "hints": [
+        {
+          "display": "The acceleration is already found. Which law links it to the force?",
+          "speak": "The acceleration is already found. Which law links it to the force?"
+        },
+        {
+          "display": "Use F = ma.",
+          "speak": "Use F equals m a."
+        },
+        {
+          "display": "0.5 × 18 = ?",
+          "speak": "Work out zero point five times eighteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "F = ma",
+          "speak": "Net force equals mass times acceleration."
+        },
+        {
+          "display": "F = 0.5 × 18 = 9 N, towards the centre",
+          "speak": "Zero point five times eighteen is nine newtons, towards the centre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/r",
+        "quantities": {
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "6",
+            "unit": "m/s"
+          },
+          "r": {
+            "value": "2",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "9",
+        "unit": "N"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a stone moving anticlockwise in a circle at constant speed, seen from above. Which arrow shows its velocity?",
+        "speak": "The drawing shows a stone moving anticlockwise in a circle at constant speed, seen from above. Which arrow shows its velocity?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Picks the direction of velocity, acceleration or net force on a drawing of circular motion."
+      },
+      "hints": [
+        {
+          "display": "Velocity points the way the body is moving at that moment.",
+          "speak": "Velocity points the way the body is moving at that moment."
+        },
+        {
+          "display": "The velocity lies along the tangent, so two of the arrows cannot be right.",
+          "speak": "The velocity lies along the tangent, so two of the arrows cannot be right."
+        },
+        {
+          "display": "Two arrows lie along the tangent. The curved arrow shows which way the stone goes round.",
+          "speak": "Two arrows lie along the tangent. The curved arrow shows which way the stone goes round."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The velocity lies along the tangent, at a right angle to the radius.",
+          "speak": "The velocity lies along the tangent, at a right angle to the radius."
+        },
+        {
+          "display": "The stone moves anticlockwise, so arrow B points the way it is moving.",
+          "speak": "The stone moves anticlockwise, so arrow B points the way it is moving."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Arrow A",
+          "speak": "Arrow A",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the direction of the acceleration instead of the velocity."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Arrow B",
+          "speak": "Arrow B",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Arrow C",
+          "speak": "Arrow C",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: expects a circling body to be moving outwards."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Arrow D",
+          "speak": "Arrow D",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the sense of turning the wrong way round."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "At every point the velocity is along the tangent, in the sense of the motion.",
+        "speak": "At every point the velocity is along the tangent, in the sense of the motion."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.directions_a1",
+          "hotspots": [
+            {
+              "id": "arrow_a"
+            },
+            {
+              "id": "arrow_b"
+            },
+            {
+              "id": "arrow_c"
+            },
+            {
+              "id": "arrow_d"
+            },
+            {
+              "id": "body"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "path"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a child on a roundabout moving clockwise at constant speed, seen from above. Which arrow shows the child's acceleration?",
+        "speak": "The drawing shows a child on a roundabout moving clockwise at constant speed, seen from above. Which arrow shows the child's acceleration?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Picks the direction of velocity, acceleration or net force on a drawing of circular motion."
+      },
+      "hints": [
+        {
+          "display": "The speed is constant. So what is changing about the velocity?",
+          "speak": "The speed is constant. So what is changing about the velocity?"
+        },
+        {
+          "display": "The acceleration only turns the velocity, so it is at a right angle to the motion.",
+          "speak": "The acceleration only turns the velocity, so it is at a right angle to the motion."
+        },
+        {
+          "display": "Centripetal means towards the centre.",
+          "speak": "Centripetal means towards the centre."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The velocity changes direction, so there is an acceleration.",
+          "speak": "The velocity changes direction, so there is an acceleration."
+        },
+        {
+          "display": "It points to the centre of the circle. That is arrow D.",
+          "speak": "It points to the centre of the circle. That is arrow D."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Arrow A",
+          "speak": "Arrow A",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links acceleration with slowing down only."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Arrow B",
+          "speak": "Arrow B",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that circular motion throws the acceleration outwards."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Arrow C",
+          "speak": "Arrow C",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: takes acceleration to be along the motion, as in a straight line."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Arrow D",
+          "speak": "Arrow D",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "In uniform circular motion the acceleration points to the centre.",
+        "speak": "In uniform circular motion the acceleration points to the centre."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.directions_a2",
+          "hotspots": [
+            {
+              "id": "arrow_a"
+            },
+            {
+              "id": "arrow_b"
+            },
+            {
+              "id": "arrow_c"
+            },
+            {
+              "id": "arrow_d"
+            },
+            {
+              "id": "body"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "path"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A ball on a string slides clockwise in a circle on a smooth table, seen from above. The string snaps at the point shown. Which arrow shows the way the ball moves just after that?",
+        "speak": "A ball on a string slides clockwise in a circle on a smooth table, seen from above. The string snaps at the point shown. Which arrow shows the way the ball moves just after that?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Picks the direction of velocity, acceleration or net force on a drawing of circular motion."
+      },
+      "hints": [
+        {
+          "display": "When the string snaps, the inward pull is gone.",
+          "speak": "When the string snaps, the inward pull is gone."
+        },
+        {
+          "display": "With no net force, a body keeps the velocity it has at that moment.",
+          "speak": "With no net force, a body keeps the velocity it has at that moment."
+        },
+        {
+          "display": "The velocity at that moment is along the tangent, the way the ball is moving.",
+          "speak": "The velocity at that moment is along the tangent, the way the ball is moving."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "After the string snaps, no horizontal force acts on the ball, so it goes straight on.",
+          "speak": "After the string snaps, no horizontal force acts on the ball, so it goes straight on."
+        },
+        {
+          "display": "It moves along the tangent, in the way it was moving. That is arrow C.",
+          "speak": "It moves along the tangent, in the way it was moving. That is arrow C."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Arrow A",
+          "speak": "Arrow A",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: expects the ball to fly directly away from the centre."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Arrow B",
+          "speak": "Arrow B",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the sense of turning the wrong way round."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Arrow C",
+          "speak": "Arrow C",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Arrow D",
+          "speak": "Arrow D",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that the inward pull goes on after the string snaps."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "By Newton's first law, the ball keeps the velocity it had when the string snapped.",
+        "speak": "By Newton's first law, the ball keeps the velocity it had when the string snapped."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.directions_a3",
+          "hotspots": [
+            {
+              "id": "arrow_a"
+            },
+            {
+              "id": "arrow_b"
+            },
+            {
+              "id": "arrow_c"
+            },
+            {
+              "id": "arrow_d"
+            },
+            {
+              "id": "body"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "path"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a runner going anticlockwise round a circular track at constant speed, seen from above. Which arrow shows the net force on the runner?",
+        "speak": "The drawing shows a runner going anticlockwise round a circular track at constant speed, seen from above. Which arrow shows the net force on the runner?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Picks the direction of velocity, acceleration or net force on a drawing of circular motion."
+      },
+      "hints": [
+        {
+          "display": "The net force points the same way as the acceleration.",
+          "speak": "The net force points the same way as the acceleration."
+        },
+        {
+          "display": "The speed is constant, so the net force has no part along the motion.",
+          "speak": "The speed is constant, so the net force has no part along the motion."
+        },
+        {
+          "display": "Which way must the runner be pushed to keep turning round the centre?",
+          "speak": "Which way must the runner be pushed to keep turning round the centre?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The net force points the same way as the acceleration, by Newton's second law.",
+          "speak": "The net force points the same way as the acceleration, by Newton's second law."
+        },
+        {
+          "display": "In uniform circular motion that is towards the centre. It is arrow A.",
+          "speak": "In uniform circular motion that is towards the centre. It is arrow A."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Arrow A",
+          "speak": "Arrow A",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Arrow B",
+          "speak": "Arrow B",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks only of air resistance against the runner."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Arrow C",
+          "speak": "Arrow C",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumes that a net force must point along the motion."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Arrow D",
+          "speak": "Arrow D",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: adds an outward force on a body that moves in a circle."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The net force on a body in uniform circular motion points to the centre.",
+        "speak": "The net force on a body in uniform circular motion points to the centre."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.directions_a4",
+          "hotspots": [
+            {
+              "id": "arrow_a"
+            },
+            {
+              "id": "arrow_b"
+            },
+            {
+              "id": "arrow_c"
+            },
+            {
+              "id": "arrow_d"
+            },
+            {
+              "id": "body"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "path"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A boy rides a bicycle round a circle of radius 14 m at constant speed. One lap takes 8 s. Take π = 22/7. Find his speed in m/s.",
+        "speak": "A boy rides a bicycle round a circle of radius fourteen metres at constant speed. One lap takes eight seconds. Take pi as twenty two over seven. Find his speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds the speed on a circle from the period, the frequency or the angle turned."
+      },
+      "hints": [
+        {
+          "display": "Speed is distance divided by time. How far does he go in one lap?",
+          "speak": "Speed is distance divided by time. How far does he go in one lap?"
+        },
+        {
+          "display": "One lap is the circumference, two pi r.",
+          "speak": "One lap is the circumference, two pi r."
+        },
+        {
+          "display": "2 × 22/7 × 14 = 88 m. Now divide by the time.",
+          "speak": "The circumference is eighty eight metres. Now divide by the time."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "One lap = 2πr = 2 × 22/7 × 14 = 88 m",
+          "speak": "One lap is two pi r, which is eighty eight metres."
+        },
+        {
+          "display": "v = 88 ÷ 8 = 11 m/s",
+          "speak": "Eighty eight divided by eight is eleven metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*r/T",
+        "quantities": {
+          "r": {
+            "value": "14",
+            "unit": "m"
+          },
+          "T": {
+            "value": "8",
+            "unit": "s"
+          },
+          "p": {
+            "value": "22/7",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "11",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A grinding wheel of radius 0.21 m turns with a frequency of 5 Hz. Take π = 22/7. Find the speed of a point on its rim in m/s.",
+        "speak": "A grinding wheel of radius zero point two one metres turns with a frequency of five hertz. Take pi as twenty two over seven. Find the speed of a point on its rim in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds the speed on a circle from the period, the frequency or the angle turned."
+      },
+      "hints": [
+        {
+          "display": "How far does a point on the rim go in one turn?",
+          "speak": "How far does a point on the rim go in one turn?"
+        },
+        {
+          "display": "One turn is two pi r. A frequency of five hertz means five turns every second.",
+          "speak": "One turn is two pi r. A frequency of five hertz means five turns every second."
+        },
+        {
+          "display": "2 × 22/7 × 0.21 = 1.32 m. Now multiply by 5.",
+          "speak": "One turn is one point three two metres. Now multiply by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "One turn = 2πr = 2 × 22/7 × 0.21 = 1.32 m",
+          "speak": "One turn is two pi r, which is one point three two metres."
+        },
+        {
+          "display": "v = 5 × 1.32 = 6.6 m/s",
+          "speak": "Five turns every second gives six point six metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*r*f",
+        "quantities": {
+          "r": {
+            "value": "0.21",
+            "unit": "m"
+          },
+          "f": {
+            "value": "5",
+            "unit": "Hz"
+          },
+          "p": {
+            "value": "22/7",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "6.6",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A child sits 2.1 m from the centre of a playground roundabout. It makes 15 turns in 1 min at a constant rate. Take π = 22/7. Find the child's speed in m/s.",
+        "speak": "A child sits two point one metres from the centre of a playground roundabout. It makes fifteen turns in one minute at a constant rate. Take pi as twenty two over seven. Find the child's speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds the speed on a circle from the period, the frequency or the angle turned."
+      },
+      "hints": [
+        {
+          "display": "The answer is in metres per second, so change the minute to seconds first.",
+          "speak": "The answer is in metres per second, so change the minute to seconds first."
+        },
+        {
+          "display": "Fifteen turns in sixty seconds means that one turn takes four seconds.",
+          "speak": "Fifteen turns in sixty seconds means that one turn takes four seconds."
+        },
+        {
+          "display": "One turn is 2 × 22/7 × 2.1 = 13.2 m, in 4 s.",
+          "speak": "One turn is thirteen point two metres, and it takes four seconds."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T = 60 ÷ 15 = 4 s",
+          "speak": "One turn takes sixty divided by fifteen, which is four seconds."
+        },
+        {
+          "display": "v = 2πr ÷ T = 13.2 ÷ 4 = 3.3 m/s",
+          "speak": "The speed is thirteen point two divided by four, which is three point three metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*r*n/t",
+        "quantities": {
+          "r": {
+            "value": "2.1",
+            "unit": "m"
+          },
+          "n": {
+            "value": "15",
+            "unit": "1"
+          },
+          "t": {
+            "value": "1",
+            "unit": "min"
+          },
+          "p": {
+            "value": "22/7",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "3.3",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A wheel turns through 45 rad in 3 s at a constant rate. A small stone is stuck in the tyre, 0.4 m from the centre. Find the speed of the stone about the centre in m/s.",
+        "speak": "A wheel turns through forty five radians in three seconds at a constant rate. A small stone is stuck in the tyre, zero point four metres from the centre. Find the speed of the stone about the centre in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds the speed on a circle from the period, the frequency or the angle turned."
+      },
+      "hints": [
+        {
+          "display": "First find the angle turned in each second. That is the angular velocity.",
+          "speak": "First find the angle turned in each second. That is the angular velocity."
+        },
+        {
+          "display": "Then multiply the angular velocity by the radius.",
+          "speak": "Then multiply the angular velocity by the radius."
+        },
+        {
+          "display": "ω = 45 ÷ 3 = 15 rad/s. Now find ωr.",
+          "speak": "Omega is fifteen radians per second. Now multiply by the radius."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ω = 45 ÷ 3 = 15 rad/s",
+          "speak": "Omega is forty five divided by three, which is fifteen radians per second."
+        },
+        {
+          "display": "v = ωr = 15 × 0.4 = 6 m/s",
+          "speak": "Fifteen times zero point four is six metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "n/t*r",
+        "quantities": {
+          "n": {
+            "value": "45",
+            "unit": "1"
+          },
+          "t": {
+            "value": "3",
+            "unit": "s"
+          },
+          "r": {
+            "value": "0.4",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 2 kg toy plane on a string flies at 3 m/s in a level circle of radius 1.5 m. What centripetal force acts on it?",
+        "speak": "A two kilogram toy plane on a string flies at three metres per second in a level circle of radius one point five metres. What centripetal force acts on it?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Calculates a centripetal force from mass, speed and radius."
+      },
+      "hints": [
+        {
+          "display": "You know the mass, the speed and the radius. Which formula joins them to the force?",
+          "speak": "You know the mass, the speed and the radius. Which formula joins them to the force?"
+        },
+        {
+          "display": "Use F = mv² ÷ r.",
+          "speak": "Use F equals m v squared over r."
+        },
+        {
+          "display": "a = 3² ÷ 1.5 = 6 m/s². Now multiply by the mass.",
+          "speak": "The acceleration is three squared divided by one point five, which is six metres per second squared. Now multiply by the mass."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a = v² ÷ r = 9 ÷ 1.5 = 6 m/s²",
+          "speak": "The speed squared is nine. Divide by one point five to get six metres per second squared."
+        },
+        {
+          "display": "F = ma = 2 × 6 = 12 N",
+          "speak": "Multiply by the mass. The force is twelve newtons, towards the centre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/r",
+        "quantities": {
+          "m": {
+            "value": "2",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "3",
+            "unit": "m/s"
+          },
+          "r": {
+            "value": "1.5",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "4 N",
+          "speak": "four newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not square the speed."
+          ],
+          "value": "4",
+          "unit": "N",
+          "error_expression": "m*v/r"
+        },
+        {
+          "id": "b",
+          "display": "18 N",
+          "speak": "eighteen newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the division by the radius."
+          ],
+          "value": "18",
+          "unit": "N",
+          "error_expression": "m*v**2"
+        },
+        {
+          "id": "c",
+          "display": "12 N",
+          "speak": "twelve newtons",
+          "correct": true,
+          "value": "12",
+          "unit": "N"
+        },
+        {
+          "id": "d",
+          "display": "6 N",
+          "speak": "six newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the acceleration and stopped before using the mass."
+          ],
+          "value": "6",
+          "unit": "N",
+          "error_expression": "v**2/r"
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 1000 kg car goes round a flat bend of radius 50 m at 15 m/s. What centripetal force acts on it?",
+        "speak": "A one thousand kilogram car goes round a flat bend of radius fifty metres at fifteen metres per second. What centripetal force acts on it?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Calculates a centripetal force from mass, speed and radius."
+      },
+      "hints": [
+        {
+          "display": "You know the mass, the speed and the radius. Which formula joins them to the force?",
+          "speak": "You know the mass, the speed and the radius. Which formula joins them to the force?"
+        },
+        {
+          "display": "Use F = mv² ÷ r.",
+          "speak": "Use F equals m v squared over r."
+        },
+        {
+          "display": "a = 15² ÷ 50 = 4.5 m/s². Now multiply by the mass.",
+          "speak": "The acceleration is fifteen squared divided by fifty, which is four point five metres per second squared. Now multiply by the mass."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a = v² ÷ r = 225 ÷ 50 = 4.5 m/s²",
+          "speak": "The speed squared is two hundred and twenty five. Divide by fifty to get four point five metres per second squared."
+        },
+        {
+          "display": "F = ma = 1000 × 4.5 = 4500 N",
+          "speak": "Multiply by the mass. The force is four thousand five hundred newtons, towards the centre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/r",
+        "quantities": {
+          "m": {
+            "value": "1000",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "15",
+            "unit": "m/s"
+          },
+          "r": {
+            "value": "50",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "4500",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "300 N",
+          "speak": "three hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not square the speed."
+          ],
+          "value": "300",
+          "unit": "N",
+          "error_expression": "m*v/r"
+        },
+        {
+          "id": "b",
+          "display": "4500 N",
+          "speak": "four thousand five hundred newtons",
+          "correct": true,
+          "value": "4500",
+          "unit": "N"
+        },
+        {
+          "id": "c",
+          "display": "225000 N",
+          "speak": "two hundred and twenty five thousand newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the division by the radius."
+          ],
+          "value": "225000",
+          "unit": "N",
+          "error_expression": "m*v**2"
+        },
+        {
+          "id": "d",
+          "display": "4.5 N",
+          "speak": "four point five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the acceleration and stopped before using the mass."
+          ],
+          "value": "4.5",
+          "unit": "N",
+          "error_expression": "v**2/r"
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A cyclist and bicycle have a total mass of 80 kg. They go round a level circle of radius 40 m at 10 m/s. What centripetal force acts on them together?",
+        "speak": "A cyclist and bicycle have a total mass of eighty kilograms. They go round a level circle of radius forty metres at ten metres per second. What centripetal force acts on them together?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Calculates a centripetal force from mass, speed and radius."
+      },
+      "hints": [
+        {
+          "display": "You know the mass, the speed and the radius. Which formula joins them to the force?",
+          "speak": "You know the mass, the speed and the radius. Which formula joins them to the force?"
+        },
+        {
+          "display": "Use F = mv² ÷ r.",
+          "speak": "Use F equals m v squared over r."
+        },
+        {
+          "display": "a = 10² ÷ 40 = 2.5 m/s². Now multiply by the mass.",
+          "speak": "The acceleration is ten squared divided by forty, which is two point five metres per second squared. Now multiply by the mass."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a = v² ÷ r = 100 ÷ 40 = 2.5 m/s²",
+          "speak": "The speed squared is one hundred. Divide by forty to get two point five metres per second squared."
+        },
+        {
+          "display": "F = ma = 80 × 2.5 = 200 N",
+          "speak": "Multiply by the mass. The force is two hundred newtons, towards the centre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/r",
+        "quantities": {
+          "m": {
+            "value": "80",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "10",
+            "unit": "m/s"
+          },
+          "r": {
+            "value": "40",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "200",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "200 N",
+          "speak": "two hundred newtons",
+          "correct": true,
+          "value": "200",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "20 N",
+          "speak": "twenty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not square the speed."
+          ],
+          "value": "20",
+          "unit": "N",
+          "error_expression": "m*v/r"
+        },
+        {
+          "id": "c",
+          "display": "8000 N",
+          "speak": "eight thousand newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the division by the radius."
+          ],
+          "value": "8000",
+          "unit": "N",
+          "error_expression": "m*v**2"
+        },
+        {
+          "id": "d",
+          "display": "2.5 N",
+          "speak": "two point five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the acceleration and stopped before using the mass."
+          ],
+          "value": "2.5",
+          "unit": "N",
+          "error_expression": "v**2/r"
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 0.2 kg ball on a string moves at 6 m/s in a circle of radius 1.2 m on a smooth level table. What centripetal force acts on it?",
+        "speak": "A zero point two kilogram ball on a string moves at six metres per second in a circle of radius one point two metres on a smooth level table. What centripetal force acts on it?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Calculates a centripetal force from mass, speed and radius."
+      },
+      "hints": [
+        {
+          "display": "You know the mass, the speed and the radius. Which formula joins them to the force?",
+          "speak": "You know the mass, the speed and the radius. Which formula joins them to the force?"
+        },
+        {
+          "display": "Use F = mv² ÷ r.",
+          "speak": "Use F equals m v squared over r."
+        },
+        {
+          "display": "a = 6² ÷ 1.2 = 30 m/s². Now multiply by the mass.",
+          "speak": "The acceleration is six squared divided by one point two, which is thirty metres per second squared. Now multiply by the mass."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a = v² ÷ r = 36 ÷ 1.2 = 30 m/s²",
+          "speak": "The speed squared is thirty six. Divide by one point two to get thirty metres per second squared."
+        },
+        {
+          "display": "F = ma = 0.2 × 30 = 6 N",
+          "speak": "Multiply by the mass. The force is six newtons, towards the centre."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/r",
+        "quantities": {
+          "m": {
+            "value": "0.2",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "6",
+            "unit": "m/s"
+          },
+          "r": {
+            "value": "1.2",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1 N",
+          "speak": "one newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not square the speed."
+          ],
+          "value": "1",
+          "unit": "N",
+          "error_expression": "m*v/r"
+        },
+        {
+          "id": "b",
+          "display": "7.2 N",
+          "speak": "seven point two newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the division by the radius."
+          ],
+          "value": "7.2",
+          "unit": "N",
+          "error_expression": "m*v**2"
+        },
+        {
+          "id": "c",
+          "display": "30 N",
+          "speak": "thirty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the acceleration and stopped before using the mass."
+          ],
+          "value": "30",
+          "unit": "N",
+          "error_expression": "v**2/r"
+        },
+        {
+          "id": "d",
+          "display": "6 N",
+          "speak": "six newtons",
+          "correct": true,
+          "value": "6",
+          "unit": "N"
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A bus goes round a flat, level bend at constant speed. Which force keeps it moving along the curve?",
+        "speak": "A bus goes round a flat, level bend at constant speed. Which force keeps it moving along the curve?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the real inward force on a body moving in a circle in a new setting."
+      },
+      "hints": [
+        {
+          "display": "Centripetal is the name of a job. Look for a real force that does it.",
+          "speak": "Centripetal is the name of a job. Look for a real force that does it."
+        },
+        {
+          "display": "Ask what touches or pulls the body, and which of those forces points to the centre.",
+          "speak": "Ask what touches or pulls the body, and which of those forces points to the centre."
+        },
+        {
+          "display": "The weight points down. What can the road do to the tyres, sideways?",
+          "speak": "The weight points down. What can the road do to the tyres, sideways?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The net force must be level and point to the inside of the bend.",
+          "speak": "The net force must be level and point to the inside of the bend."
+        },
+        {
+          "display": "The weight and the upward push of the road are vertical. Friction of the road on the tyres points inwards.",
+          "speak": "The weight and the upward push of the road are vertical. Friction of the road on the tyres points inwards."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "An outward force on the bus",
+          "speak": "An outward force on the bus",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that an outward force acts on a body moving in a circle."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The weight of the bus",
+          "speak": "The weight of the bus",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: chose a familiar force without checking its direction."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "The force of forward motion",
+          "speak": "The force of forward motion",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that motion itself is a force."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The sideways friction of the road on the tyres",
+          "speak": "The sideways friction of the road on the tyres",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Only friction on the tyres has a part that points to the centre of a flat bend.",
+        "speak": "Only friction on the tyres has a part that points to the centre of a flat bend."
+      }
+    },
+    {
+      "id": "q_d2",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A communications satellite goes round the Earth in a circle, with its engines off. Which force keeps it on the circle?",
+        "speak": "A communications satellite goes round the Earth in a circle, with its engines off. Which force keeps it on the circle?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the real inward force on a body moving in a circle in a new setting."
+      },
+      "hints": [
+        {
+          "display": "Centripetal is the name of a job. Look for a real force that does it.",
+          "speak": "Centripetal is the name of a job. Look for a real force that does it."
+        },
+        {
+          "display": "Ask what touches or pulls the body, and which of those forces points to the centre.",
+          "speak": "Ask what touches or pulls the body, and which of those forces points to the centre."
+        },
+        {
+          "display": "Nothing touches the satellite. Which force can act without contact?",
+          "speak": "Nothing touches the satellite. Which force can act without contact?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The satellite needs a net force towards the centre of its circle, which is the centre of the Earth.",
+          "speak": "The satellite needs a net force towards the centre of its circle, which is the centre of the Earth."
+        },
+        {
+          "display": "Gravity pulls it that way. It is the only force needed.",
+          "speak": "Gravity pulls it that way. It is the only force needed."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The push of its engines",
+          "speak": "The push of its engines",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that a moving body needs a forward push to keep going."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The gravitational pull of the Earth",
+          "speak": "The gravitational pull of the Earth",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "An outward force that balances gravity",
+          "speak": "An outward force that balances gravity",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that an outward force acts on a body moving in a circle."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "No force, because there is no gravity in space",
+          "speak": "No force, because there is no gravity in space",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that gravity stops above the air."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Gravity acts on the satellite and points to the centre of the Earth.",
+        "speak": "Gravity acts on the satellite and points to the centre of the Earth."
+      }
+    },
+    {
+      "id": "q_d3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A puck on a string slides in a circle on a smooth level table. The other end of the string is fixed at the centre. Which force is the centripetal force on the puck?",
+        "speak": "A puck on a string slides in a circle on a smooth level table. The other end of the string is fixed at the centre. Which force is the centripetal force on the puck?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the real inward force on a body moving in a circle in a new setting."
+      },
+      "hints": [
+        {
+          "display": "Centripetal is the name of a job. Look for a real force that does it.",
+          "speak": "Centripetal is the name of a job. Look for a real force that does it."
+        },
+        {
+          "display": "Ask what touches or pulls the body, and which of those forces points to the centre.",
+          "speak": "Ask what touches or pulls the body, and which of those forces points to the centre."
+        },
+        {
+          "display": "Two of the forces are vertical and balance. Which one lies along the table?",
+          "speak": "Two of the forces are vertical and balance. Which one lies along the table?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The weight and the push of the table are vertical, and they balance.",
+          "speak": "The weight and the push of the table are vertical, and they balance."
+        },
+        {
+          "display": "The string pulls the puck towards the centre, so the tension is the centripetal force.",
+          "speak": "The string pulls the puck towards the centre, so the tension is the centripetal force."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The weight of the puck",
+          "speak": "The weight of the puck",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: chose a familiar force without checking its direction."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The upward push of the table",
+          "speak": "The upward push of the table",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: names a contact force without checking its direction."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "The tension in the string",
+          "speak": "The tension in the string",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "An outward force on the puck",
+          "speak": "An outward force on the puck",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that an outward force acts on a body moving in a circle."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The tension is the only force on the puck that points to the centre.",
+        "speak": "The tension is the only force on the puck that points to the centre."
+      }
+    },
+    {
+      "id": "q_d4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Wet clothes spin round against the inside wall of a spin dryer drum. Which force keeps the clothes moving in a circle?",
+        "speak": "Wet clothes spin round against the inside wall of a spin dryer drum. Which force keeps the clothes moving in a circle?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the real inward force on a body moving in a circle in a new setting."
+      },
+      "hints": [
+        {
+          "display": "Centripetal is the name of a job. Look for a real force that does it.",
+          "speak": "Centripetal is the name of a job. Look for a real force that does it."
+        },
+        {
+          "display": "Ask what touches or pulls the body, and which of those forces points to the centre.",
+          "speak": "Ask what touches or pulls the body, and which of those forces points to the centre."
+        },
+        {
+          "display": "The clothes are pressed against the wall. Which way does the wall push them?",
+          "speak": "The clothes are pressed against the wall. Which way does the wall push them?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The force we need acts on the clothes and points to the centre of the drum.",
+          "speak": "The force we need acts on the clothes and points to the centre of the drum."
+        },
+        {
+          "display": "The wall is on the outside, so it pushes the clothes inwards.",
+          "speak": "The wall is on the outside, so it pushes the clothes inwards."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The inward push of the wall on the clothes",
+          "speak": "The inward push of the wall on the clothes",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "The push of the clothes on the wall",
+          "speak": "The push of the clothes on the wall",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: chose the partner force, which acts on the wall and not on the clothes."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "An outward force on the clothes",
+          "speak": "An outward force on the clothes",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that an outward force acts on a body moving in a circle."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The weight of the clothes",
+          "speak": "The weight of the clothes",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: chose a familiar force without checking its direction."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The wall touches the clothes and pushes them towards the centre.",
+        "speak": "The wall touches the clothes and pushes them towards the centre."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A motorcycle goes round a bend of radius 48 m at a constant 12 m/s. Find its centripetal acceleration in m/s².",
+        "speak": "A motorcycle goes round a bend of radius forty eight metres at a constant twelve metres per second. Find its centripetal acceleration in metres per second squared."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls a = v²/r after a delay."
+      },
+      "hints": [
+        {
+          "display": "The acceleration depends on the speed and the radius.",
+          "speak": "The acceleration depends on the speed and the radius."
+        },
+        {
+          "display": "Use a = v² ÷ r.",
+          "speak": "Use a equals v squared over r."
+        },
+        {
+          "display": "12² = 144. Now divide by 48.",
+          "speak": "Twelve squared is one hundred and forty four. Now divide by forty eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a = v² ÷ r = 144 ÷ 48",
+          "speak": "The acceleration is one hundred and forty four divided by forty eight."
+        },
+        {
+          "display": "a = 3 m/s², towards the centre of the bend",
+          "speak": "That is three metres per second squared, towards the centre of the bend."
+        }
+      ],
+      "calculation": {
+        "expression": "v**2/r",
+        "quantities": {
+          "v": {
+            "value": "12",
+            "unit": "m/s"
+          },
+          "r": {
+            "value": "48",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "m/s^2"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A disc turns at 6 rad/s. Tunde finds the centripetal acceleration a, in m/s², of a point 0.5 m from the centre. Which line has the first error?",
+        "speak": "A disc turns at six radians per second. Tunde finds the centripetal acceleration a, in metres per second squared, of a point zero point five metres from the centre. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Spots a slip in a = ω²r after a delay."
+      },
+      "hints": [
+        {
+          "display": "Line 1 uses a = ω²r, which is right.",
+          "speak": "Line one uses omega squared times r, which is right."
+        },
+        {
+          "display": "Check each line against the one before it. Look at the square.",
+          "speak": "Check each line against the one before it. Look at the square."
+        },
+        {
+          "display": "Six squared means six times six.",
+          "speak": "Six squared means six times six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6² = 6 × 6 = 36, not 12",
+          "speak": "Six squared is six times six, which is thirty six, not twelve."
+        },
+        {
+          "display": "Line 2 is wrong. It should be a = 36 × 0.5 = 18 m/s²",
+          "speak": "Line two is wrong. It should be thirty six times zero point five, which gives eighteen metres per second squared."
+        }
+      ],
+      "variables": [
+        "a"
+      ],
+      "step_kind": "equation",
+      "pivot": "a",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "a = 6² × 0.5",
+          "speak": "a equals six squared times zero point five",
+          "lhs": "a",
+          "rhs": "6**2*0.5"
+        },
+        {
+          "display": "a = 12 × 0.5",
+          "speak": "a equals twelve times zero point five",
+          "lhs": "a",
+          "rhs": "12*0.5"
+        },
+        {
+          "display": "a = 6",
+          "speak": "a equals six",
+          "lhs": "a",
+          "rhs": "6"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "label_diagram",
+      "stem": {
+        "display": "A body moves clockwise in a circle at constant speed. Label the parts of the drawing. Two labels are not needed.",
+        "speak": "A body moves clockwise in a circle at constant speed. Label the parts of the drawing. Two labels are not needed."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Labels velocity, centripetal force, radius and centre after a delay."
+      },
+      "hints": [
+        {
+          "display": "One arrow lies along the tangent, and one points to the centre.",
+          "speak": "One arrow lies along the tangent, and one points to the centre."
+        },
+        {
+          "display": "The arrow along the tangent shows which way the body is moving.",
+          "speak": "The arrow along the tangent shows which way the body is moving."
+        },
+        {
+          "display": "The net force on the body points to the centre.",
+          "speak": "The net force on the body points to the centre."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The arrow along the tangent is the velocity. The arrow to the centre is the centripetal force.",
+          "speak": "The arrow along the tangent is the velocity. The arrow to the centre is the centripetal force."
+        },
+        {
+          "display": "The line from the centre to the circle is the radius. No outward force acts on the body.",
+          "speak": "The line from the centre to the circle is the radius. No outward force acts on the body."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.label_parts",
+          "hotspots": [
+            {
+              "id": "arrow_tangent"
+            },
+            {
+              "id": "arrow_centre"
+            },
+            {
+              "id": "radius_line"
+            },
+            {
+              "id": "centre"
+            }
+          ]
+        }
+      },
+      "labels": [
+        {
+          "id": "l1",
+          "hotspot": "arrow_tangent",
+          "display": "Velocity",
+          "speak": "Velocity"
+        },
+        {
+          "id": "l2",
+          "hotspot": "arrow_centre",
+          "display": "Centripetal force",
+          "speak": "Centripetal force"
+        },
+        {
+          "id": "l3",
+          "hotspot": "radius_line",
+          "display": "Radius",
+          "speak": "Radius"
+        },
+        {
+          "id": "l4",
+          "hotspot": "centre",
+          "display": "Centre",
+          "speak": "Centre"
+        }
+      ],
+      "distractor_labels": [
+        {
+          "id": "l5",
+          "display": "Outward force",
+          "speak": "Outward force"
+        },
+        {
+          "id": "l6",
+          "display": "Period",
+          "speak": "Period"
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_value",
+      "stem": {
+        "display": "A car needs a centripetal force of 2000 N to go round a bend at 10 m/s. It comes back later and takes the same bend at 20 m/s. What centripetal force does it need now?",
+        "speak": "A car needs a centripetal force of two thousand newtons to go round a bend at ten metres per second. It comes back later and takes the same bend at twenty metres per second. What centripetal force does it need now?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Reasons that the force grows with the square of the speed."
+      },
+      "hints": [
+        {
+          "display": "The mass and the radius have not changed. Only the speed has.",
+          "speak": "The mass and the radius have not changed. Only the speed has."
+        },
+        {
+          "display": "The force depends on the speed squared.",
+          "speak": "The force depends on the speed squared."
+        },
+        {
+          "display": "The speed is 2 times as large, so v² is 2 × 2 times as large.",
+          "speak": "The speed is two times as large, so the speed squared is two times two times as large."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Speed × 2, so v² × 4",
+          "speak": "The speed doubles, so the speed squared is four times as large."
+        },
+        {
+          "display": "F = 4 × 2000 = 8000 N. This is why fast bends are dangerous.",
+          "speak": "Four times two thousand is eight thousand newtons. This is why taking a bend fast is dangerous."
+        }
+      ],
+      "calculation": {
+        "expression": "F*(w/v)**2",
+        "quantities": {
+          "F": {
+            "value": "2000",
+            "unit": "N"
+          },
+          "v": {
+            "value": "10",
+            "unit": "m/s"
+          },
+          "w": {
+            "value": "20",
+            "unit": "m/s"
+          }
+        }
+      },
+      "answer": {
+        "value": "8000",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "4000 N",
+          "speak": "four thousand newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: doubled the force because the speed doubled."
+          ],
+          "value": "4000",
+          "unit": "N",
+          "error_expression": "F*w/v"
+        },
+        {
+          "id": "b",
+          "display": "2000 N",
+          "speak": "two thousand newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the force depends on the bend and the car only."
+          ],
+          "value": "2000",
+          "unit": "N",
+          "error_expression": "F"
+        },
+        {
+          "id": "c",
+          "display": "8000 N",
+          "speak": "eight thousand newtons",
+          "correct": true,
+          "value": "8000",
+          "unit": "N"
+        },
+        {
+          "id": "d",
+          "display": "1000 N",
+          "speak": "one thousand newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a faster car needs less force."
+          ],
+          "value": "1000",
+          "unit": "N",
+          "error_expression": "F*v/w"
+        }
+      ]
+    },
+    {
+      "id": "q_r5",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A string breaks if its tension goes above 50 N. It holds a 0.5 kg ball that moves in a circle of radius 1 m on a smooth level table. Find the greatest speed the ball can have, in m/s.",
+        "speak": "A string breaks if its tension goes above fifty newtons. It holds a zero point five kilogram ball that moves in a circle of radius one metre on a smooth level table. Find the greatest speed the ball can have, in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Works backwards from the largest force to the speed."
+      },
+      "hints": [
+        {
+          "display": "The tension is the centripetal force here. Its largest value is known.",
+          "speak": "The tension is the centripetal force here. Its largest value is known."
+        },
+        {
+          "display": "Put F = 50 in F = mv² ÷ r, then find v.",
+          "speak": "Put fifty into F equals m v squared over r. Then find v."
+        },
+        {
+          "display": "v² = 50 × 1 ÷ 0.5 = 100. Now take the square root.",
+          "speak": "The speed squared is one hundred. Now take the square root."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v² = Fr ÷ m = 50 × 1 ÷ 0.5 = 100",
+          "speak": "The speed squared is F times r, divided by m, which is one hundred."
+        },
+        {
+          "display": "v = √100 = 10 m/s",
+          "speak": "The square root of one hundred is ten, so the greatest speed is ten metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(F*r/m)",
+        "quantities": {
+          "F": {
+            "value": "50",
+            "unit": "N"
+          },
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "r": {
+            "value": "1",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, a guess and the direction of motion",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_velocity"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Rate of turning and acceleration",
+        "scene_ids": [
+          "sc_period",
+          "sc_angular",
+          "sc_accel_dir",
+          "sc_accel_size"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "The force towards the centre",
+        "scene_ids": [
+          "sc_force",
+          "sc_source",
+          "sc_deanchor",
+          "sc_worked"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.newtons_laws",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Quick warm-up: one question on force, one on velocity.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions, one on force and one on velocity. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions: force and velocity."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Guess first: the string breaks. Which path do the keys take, A, B or C?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Ada ties some keys to a string and whirls them in a circle. We are looking down from above."
+        },
+        {
+          "id": "s2",
+          "speak": "Suddenly the string breaks at the point shown. Path A keeps curving. Path B goes straight on. Path C goes directly away from her hand."
+        },
+        {
+          "id": "s3",
+          "speak": "Which path do the keys take at first, as seen from above? Hold on to your guess. The next pages answer it."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.string_breaks",
+          "hotspots": [
+            {
+              "id": "circle_path"
+            },
+            {
+              "id": "string"
+            },
+            {
+              "id": "path_a"
+            },
+            {
+              "id": "path_b"
+            },
+            {
+              "id": "path_c"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "circle_path",
+          "on_word": "circle"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "string",
+          "on_word": "breaks"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "path_a",
+          "on_word": "curving"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "path_b",
+          "on_word": "straight"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "path_c",
+          "on_word": "away"
+        },
+        {
+          "id": "c6",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "string",
+          "on_word": "answer"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "When the string breaks, which path do the keys take at first: A, B or C?",
+          "speak": "When the string breaks, which path do the keys take at first, A, B or C?"
+        },
+        "reveal_cue": "c6"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1",
+        "O4"
+      ],
+      "caption": "To keep the keys moving in a circle, your hand must keep pulling the string.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of whirling keys on a string. If you try it, use something soft, and keep away from people."
+        },
+        {
+          "id": "s2",
+          "speak": "You feel that you must pull the string all the time. If you stop pulling, the circle ends."
+        },
+        {
+          "id": "s3",
+          "speak": "The string pulls the keys towards your hand, which is the centre of the circle. When the speed stays constant, we call this uniform circular motion."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.keys_on_string",
+          "hotspots": [
+            {
+              "id": "path"
+            },
+            {
+              "id": "string"
+            },
+            {
+              "id": "hand"
+            },
+            {
+              "id": "pull"
+            },
+            {
+              "id": "keys"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "keys",
+          "on_word": "keys"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "string",
+          "on_word": "string"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "pull",
+          "on_word": "pulls"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "path",
+          "on_word": "circular"
+        }
+      ]
+    },
+    {
+      "id": "sc_velocity",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Constant speed, but changing velocity. At each point, velocity points along the tangent.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "In uniform circular motion the speed stays the same. But look at the arrows. The direction changes all the time, so the velocity changes all the time."
+        },
+        {
+          "id": "s2",
+          "speak": "At each point, the velocity points along the tangent. A tangent is a straight line that touches the circle at one point."
+        },
+        {
+          "id": "s3",
+          "speak": "So when the string breaks, nothing bends the path any more. Seen from above, the keys go straight on along the tangent. That is path B."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.velocity_teach",
+          "hotspots": [
+            {
+              "id": "path"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "velocity"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "velocity",
+          "on_word": "arrows"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "velocity",
+          "on_word": "tangent"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "velocity",
+          "on_word": "straight"
+        }
+      ]
+    },
+    {
+      "id": "sc_period",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Period T: time for one turn. Frequency f = 1 ÷ T. Speed v = 2πr ÷ T.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The time for one full turn is the period, T. The number of turns in one second is the frequency, f."
+        },
+        {
+          "id": "s2",
+          "speak": "Suppose the keys make two turns every second. The frequency is two hertz, and each turn takes half a second. Frequency is one divided by period."
+        },
+        {
+          "id": "s3",
+          "speak": "In one turn, the keys travel one circumference, two pi r. With a radius of zero point seven metres, that is four point four metres."
+        },
+        {
+          "id": "s4",
+          "speak": "Speed is distance divided by time. Four point four divided by zero point five is eight point eight metres per second."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "p1",
+              "display": "f = 2 turns each second = 2 Hz",
+              "note": "frequency"
+            },
+            {
+              "id": "p2",
+              "display": "T = 1 ÷ f = 1 ÷ 2 = 0.5 s",
+              "note": "period"
+            },
+            {
+              "id": "p3",
+              "display": "2πr = 2 × 22/7 × 0.7 = 4.4 m",
+              "note": "distance in one turn"
+            },
+            {
+              "id": "p4",
+              "display": "v = 2πr ÷ T = 4.4 ÷ 0.5 = 8.8 m/s",
+              "note": "speed"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "p1",
+          "on_word": "two"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "p2",
+          "on_word": "half"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "p3",
+          "on_word": "circumference"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "p4",
+          "on_word": "Speed"
+        }
+      ]
+    },
+    {
+      "id": "sc_angular",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Angular velocity ω is the angle turned each second, in rad/s. ω = 2π ÷ T, and v = ωr.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "We can also say how fast the angle grows. In physics we measure this angle in radians. One radian is the angle whose arc is as long as the radius."
+        },
+        {
+          "id": "s2",
+          "speak": "One full turn is two pi radians, which is about six point three."
+        },
+        {
+          "id": "s3",
+          "speak": "Angular velocity is the angle turned divided by the time. Its symbol is the Greek letter omega. For one full turn, it is two pi divided by the period."
+        },
+        {
+          "id": "s4",
+          "speak": "Every radian of turn moves the body one radius along the circle. So speed equals omega times r."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.radian",
+          "hotspots": [
+            {
+              "id": "angle"
+            },
+            {
+              "id": "radius"
+            },
+            {
+              "id": "arc"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "angle",
+          "on_word": "radian"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "arc",
+          "on_word": "arc"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "radius",
+          "on_word": "radius"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "pulse",
+          "target": "arc",
+          "on_word": "along"
+        }
+      ]
+    },
+    {
+      "id": "sc_accel_dir",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The velocity keeps changing direction, so the body accelerates. The acceleration points to the centre.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Acceleration is the change in velocity divided by time. Here the velocity changes direction, so there is an acceleration, even though the speed stays constant."
+        },
+        {
+          "id": "s2",
+          "speak": "Which way does it point? Always towards the centre of the circle. We call it centripetal acceleration. Centripetal means towards the centre."
+        },
+        {
+          "id": "s3",
+          "speak": "It is at a right angle to the velocity. So it turns the velocity, but it does not make the body faster or slower."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.accel_teach",
+          "hotspots": [
+            {
+              "id": "path"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "velocity"
+            },
+            {
+              "id": "acceleration"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "velocity",
+          "on_word": "velocity"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "acceleration",
+          "on_word": "centre"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "acceleration",
+          "on_word": "right"
+        }
+      ]
+    },
+    {
+      "id": "sc_accel_size",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Centripetal acceleration: a = v² ÷ r, or a = ω²r.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The size of the centripetal acceleration is the speed squared, divided by the radius."
+        },
+        {
+          "id": "s2",
+          "speak": "A stone moves at four metres per second in a circle of radius two metres. Four squared is sixteen. Sixteen divided by two is eight metres per second squared."
+        },
+        {
+          "id": "s3",
+          "speak": "If you know omega, use omega squared times the radius. Here omega is four divided by two, which is two radians per second. Two squared times two is eight again."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "a1",
+              "display": "a = v² ÷ r",
+              "note": "from the speed"
+            },
+            {
+              "id": "a2",
+              "display": "a = 4² ÷ 2 = 16 ÷ 2 = 8 m/s²",
+              "note": "v = 4 m/s, r = 2 m"
+            },
+            {
+              "id": "a3",
+              "display": "a = ω²r = 2² × 2 = 8 m/s²",
+              "note": "ω = v ÷ r = 2 rad/s"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "a1",
+          "on_word": "squared"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "a2",
+          "on_word": "sixteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "a3",
+          "on_word": "omega"
+        }
+      ]
+    },
+    {
+      "id": "sc_force",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Centripetal force F = ma = mv² ÷ r. It is the net force, and it points to the centre.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Newton's second law says that an acceleration needs a net force in the same direction. So there must be a net force towards the centre. We call it the centripetal force."
+        },
+        {
+          "id": "s2",
+          "speak": "Its size is mass times acceleration, which is m v squared over r."
+        },
+        {
+          "id": "s3",
+          "speak": "Let the stone have a mass of zero point five kilograms. Its acceleration is eight metres per second squared, so the centripetal force is four newtons, towards the centre."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "F = ma, and a = v² ÷ r",
+              "note": "Newton's second law"
+            },
+            {
+              "id": "f2",
+              "display": "F = mv² ÷ r",
+              "note": "centripetal force"
+            },
+            {
+              "id": "f3",
+              "display": "F = 0.5 × 8 = 4 N",
+              "note": "towards the centre"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "second"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f2",
+          "on_word": "squared"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "f3",
+          "on_word": "four"
+        }
+      ]
+    },
+    {
+      "id": "sc_source",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Centripetal force is not an extra force. It is the job done by a real force you can name.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Centripetal is the name of a job, not a new kind of force. Some real force must do the job. Ask: what is pulling or pushing this body towards the centre?"
+        },
+        {
+          "id": "s2",
+          "speak": "For the keys, it is the tension in the string."
+        },
+        {
+          "id": "s3",
+          "speak": "For a car on a flat bend, it is the friction of the road on the tyres, pointing to the inside of the bend."
+        },
+        {
+          "id": "s4",
+          "speak": "For the Moon, it is the gravitational pull of the Earth. No string is needed."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_body",
+              "label": "Body"
+            },
+            {
+              "id": "c_real",
+              "label": "Real force to the centre"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_keys",
+              "cells": [
+                "keys on a string",
+                "tension in the string"
+              ]
+            },
+            {
+              "id": "r_car",
+              "cells": [
+                "car on a flat bend",
+                "friction of the road on the tyres"
+              ]
+            },
+            {
+              "id": "r_moon",
+              "cells": [
+                "Moon round the Earth",
+                "gravity of the Earth"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "c_real",
+          "on_word": "real"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_keys",
+          "on_word": "tension"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_car",
+          "on_word": "friction"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "r_moon",
+          "on_word": "gravitational"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O4"
+      ],
+      "caption": "Where the string picture stops: your hand feels an outward pull, but the keys do not.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Your hand feels an outward pull from the string. That force acts on your hand. By Newton's third law, it is the partner of the pull inwards."
+        },
+        {
+          "id": "s2",
+          "speak": "On the keys, the string pulls inwards only. Seen from the ground, no outward force acts on them."
+        },
+        {
+          "id": "s3",
+          "speak": "Also, most circles have no string. Friction, gravity or a wall can do the same job. And a real string hangs a little below level, because it must also hold up the weight."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "on your hand: outward pull",
+            "on the keys: inward pull only",
+            "no string? look for friction, gravity or a wall"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "outward"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "inwards"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Friction"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Worked example: speed first, then centripetal force, then name the real force.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A toy car of mass one point four kilograms runs round a post at constant speed, held by a level string three point five metres long. One lap takes four point four seconds. Ignore friction from the floor."
+        },
+        {
+          "id": "s2",
+          "speak": "First find the speed. One lap is two pi r, which is twenty two metres. Divide by four point four seconds. The speed is five metres per second."
+        },
+        {
+          "id": "s3",
+          "speak": "Next, use F equals m a, as in the warm-up, with a equal to v squared over r. One point four times twenty five, divided by three point five, is ten newtons."
+        },
+        {
+          "id": "s4",
+          "speak": "Last, name the real force. The string pulls the car towards the post, so the tension is ten newtons."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "m = 1.4 kg, r = 3.5 m, T = 4.4 s"
+            },
+            {
+              "id": "w1",
+              "display": "v = 2πr ÷ T = 22 ÷ 4.4 = 5 m/s",
+              "note": "speed"
+            },
+            {
+              "id": "w2",
+              "display": "F = mv² ÷ r = 1.4 × 25 ÷ 3.5 = 10 N",
+              "note": "centripetal force"
+            },
+            {
+              "id": "w3",
+              "display": "tension = 10 N",
+              "note": "the real force"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "mass"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "speed"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "squared"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3",
+          "on_word": "tension"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "The first asks for the speed of a fan blade tip. The second asks for a centripetal force."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "ω = 20 rad/s, r = 0.5 m → v = ? m/s",
+            "m = 0.5 kg, a = 18 m/s² → F = ? N"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "force"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: velocity along the tangent; acceleration and net force to the centre.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: the speed is constant, but the velocity keeps turning, so there is an acceleration towards the centre. Two: speed is two pi r over the period, or omega times r."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: centripetal force is m v squared over r. Four: a real force does this job, such as tension, friction or gravity."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "velocity: along the tangent; acceleration: to the centre",
+            "v = 2πr ÷ T = ωr",
+            "a = v² ÷ r = ω²r and F = mv² ÷ r",
+            "name the real force: tension, friction, gravity"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Directions of velocity, acceleration and net force on a drawing",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Speed from period, frequency or angle turned",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Centripetal force from mass, speed and radius",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "The real force that does the job",
+      "stage": 7,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_compass",
+      "representation": "concrete_case",
+      "targets_scene": "sc_velocity",
+      "scene": {
+        "id": "sc_rp_compass",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Same speedometer reading, new compass direction: the velocity changed.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "An okada goes round a large roundabout. The speedometer shows five metres per second all the way."
+          },
+          {
+            "id": "s2",
+            "speak": "Now imagine a compass on it. At one point it is heading north. A quarter of the way round it is heading west. Halfway round it is heading south."
+          },
+          {
+            "id": "s3",
+            "speak": "The speed never changed, but the heading did. Velocity is speed together with direction, so the velocity changed at every point."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_p",
+                "label": "Place"
+              },
+              {
+                "id": "c_s",
+                "label": "Speed"
+              },
+              {
+                "id": "c_h",
+                "label": "Heading"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_start",
+                "cells": [
+                  "start",
+                  "5 m/s",
+                  "north"
+                ]
+              },
+              {
+                "id": "r_quarter",
+                "cells": [
+                  "quarter way",
+                  "5 m/s",
+                  "west"
+                ]
+              },
+              {
+                "id": "r_half",
+                "cells": [
+                  "halfway",
+                  "5 m/s",
+                  "south"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_s",
+            "on_word": "speedometer"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_start",
+            "on_word": "north"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_quarter",
+            "on_word": "west"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_half",
+            "on_word": "south"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_h",
+            "on_word": "heading"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_count",
+      "representation": "numbers_first",
+      "targets_scene": "sc_period",
+      "scene": {
+        "id": "sc_rp_count",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Count turns and time them. Seconds for each turn is T. Turns each second is f.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Watch a slow ceiling fan. You count ten turns in twenty seconds."
+          },
+          {
+            "id": "s2",
+            "speak": "Seconds for each turn: twenty divided by ten is two. The period is two seconds."
+          },
+          {
+            "id": "s3",
+            "speak": "Turns in each second: ten divided by twenty is one half. The frequency is zero point five hertz."
+          },
+          {
+            "id": "s4",
+            "speak": "For the speed of a point on the blade, use one turn only: once round the circle, in two seconds."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "What"
+              },
+              {
+                "id": "c_h",
+                "label": "How"
+              },
+              {
+                "id": "c_v",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_t",
+                "cells": [
+                  "period T",
+                  "20 s ÷ 10 turns",
+                  "2 s"
+                ]
+              },
+              {
+                "id": "r_f",
+                "cells": [
+                  "frequency f",
+                  "10 turns ÷ 20 s",
+                  "0.5 Hz"
+                ]
+              },
+              {
+                "id": "r_v",
+                "cells": [
+                  "speed v",
+                  "one circumference ÷ T",
+                  "2πr ÷ 2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_t",
+            "on_word": "period"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_f",
+            "on_word": "frequency"
+          },
+          {
+            "id": "c3",
+            "segment": "s4",
+            "action": "show",
+            "target": "r_v",
+            "on_word": "speed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_two_children",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_angular",
+      "scene": {
+        "id": "sc_rp_two_children",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Same roundabout, same ω. The child further out has the larger speed.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Two children sit on one roundabout. Ngozi is one metre from the centre. Emeka is two metres from the centre."
+          },
+          {
+            "id": "s2",
+            "speak": "They go round together, so both turn through two radians every second. Their angular velocity is the same."
+          },
+          {
+            "id": "s3",
+            "speak": "But Emeka's circle is larger. Ngozi's speed is two times one, which is two metres per second. Emeka's speed is two times two, which is four metres per second."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_n",
+                "label": "Child"
+              },
+              {
+                "id": "c_w",
+                "label": "ω (rad/s)"
+              },
+              {
+                "id": "c_r",
+                "label": "r (m)"
+              },
+              {
+                "id": "c_v",
+                "label": "v = ωr (m/s)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_ngozi",
+                "cells": [
+                  "Ngozi",
+                  "2",
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "r_emeka",
+                "cells": [
+                  "Emeka",
+                  "2",
+                  "2",
+                  "4"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_ngozi",
+            "on_word": "Ngozi"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_emeka",
+            "on_word": "Emeka"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "c_w",
+            "on_word": "angular"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_v",
+            "on_word": "speed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_change",
+      "representation": "diagram",
+      "targets_scene": "sc_accel_dir",
+      "scene": {
+        "id": "sc_rp_change",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Draw both velocities from one point. The change between them points to the centre.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A body passes point P, then point Q, near the top of its circle. The two velocity arrows have the same length but different directions."
+          },
+          {
+            "id": "s2",
+            "speak": "Now draw both arrows from one point. The change in velocity goes from the tip of the first arrow to the tip of the second."
+          },
+          {
+            "id": "s3",
+            "speak": "The change points down. From the top of the circle, down is towards the centre. Acceleration points the same way as the change in velocity."
+          }
+        ],
+        "visual": {
+          "template": "labelled_diagram",
+          "params": {
+            "asset": "phy.velocity_change",
+            "hotspots": [
+              {
+                "id": "path"
+              },
+              {
+                "id": "two_points"
+              },
+              {
+                "id": "tail_to_tail"
+              },
+              {
+                "id": "change"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "two_points",
+            "on_word": "velocity"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "tail_to_tail",
+            "on_word": "both"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "change",
+            "on_word": "change"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "change",
+            "on_word": "down"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_try_numbers",
+      "representation": "substitution_test",
+      "targets_scene": "sc_accel_size",
+      "scene": {
+        "id": "sc_rp_try_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Try numbers: double the speed and a is 4 times larger. Double the radius and a halves.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with a speed of two and a radius of four. Two squared is four. Four divided by four is one. The acceleration is one."
+          },
+          {
+            "id": "s2",
+            "speak": "Double the speed to four. Four squared is sixteen. Sixteen divided by four is four. The acceleration is four times as large."
+          },
+          {
+            "id": "s3",
+            "speak": "Now double the radius to eight as well. Sixteen divided by eight is two. A gentler curve needs less acceleration."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_v",
+                "label": "v (m/s)"
+              },
+              {
+                "id": "c_r",
+                "label": "r (m)"
+              },
+              {
+                "id": "c_a",
+                "label": "a = v² ÷ r (m/s²)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_1",
+                "cells": [
+                  "2",
+                  "4",
+                  "4 ÷ 4 = 1"
+                ]
+              },
+              {
+                "id": "r_2",
+                "cells": [
+                  "4",
+                  "4",
+                  "16 ÷ 4 = 4"
+                ]
+              },
+              {
+                "id": "r_3",
+                "cells": [
+                  "4",
+                  "8",
+                  "16 ÷ 8 = 2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_1",
+            "on_word": "Start"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_2",
+            "on_word": "Double"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_3",
+            "on_word": "radius"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_units",
+      "representation": "unit_analysis",
+      "targets_scene": "sc_force",
+      "scene": {
+        "id": "sc_rp_units",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Check the units: only m × v² ÷ r gives newtons.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can test the force formula with units. A newton is a kilogram metre per second squared."
+          },
+          {
+            "id": "s2",
+            "speak": "Try mass times speed divided by radius. The metres cancel and leave kilograms per second. That is not a force."
+          },
+          {
+            "id": "s3",
+            "speak": "Now square the speed. Metres squared divided by metres leaves metres, over seconds squared. With the kilograms, that is a newton. So the speed must be squared."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n1",
+                "display": "1 N = 1 kg m/s²",
+                "note": "the target"
+              },
+              {
+                "id": "n2",
+                "display": "mv ÷ r:  kg × m/s ÷ m = kg/s",
+                "note": "not newtons"
+              },
+              {
+                "id": "n3",
+                "display": "mv² ÷ r:  kg × m²/s² ÷ m = kg m/s² = N",
+                "note": "newtons"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "newton"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "cancel"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "square"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_bend",
+      "representation": "diagram",
+      "targets_scene": "sc_source",
+      "scene": {
+        "id": "sc_rp_bend",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Take the force away and see what happens. On oil, friction is small and the car goes nearly straight.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a car on a flat bend, seen from above. Its velocity points along the road."
+          },
+          {
+            "id": "s2",
+            "speak": "Two forces are vertical: the weight, and the upward push of the road. They balance, so they cannot turn the car."
+          },
+          {
+            "id": "s3",
+            "speak": "Friction on the tyres points to the inside of the bend. It is the force that turns the car."
+          },
+          {
+            "id": "s4",
+            "speak": "Test it. If there is oil on the road, friction is small, and the car slides nearly straight on. So friction was doing the job."
+          }
+        ],
+        "visual": {
+          "template": "labelled_diagram",
+          "params": {
+            "asset": "phy.car_bend",
+            "hotspots": [
+              {
+                "id": "road"
+              },
+              {
+                "id": "centre"
+              },
+              {
+                "id": "velocity"
+              },
+              {
+                "id": "friction"
+              },
+              {
+                "id": "car"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "car",
+            "on_word": "car"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "velocity",
+            "on_word": "velocity"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "friction",
+            "on_word": "Friction"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "pulse",
+            "target": "friction",
+            "on_word": "oil"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_bus_seat",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_deanchor",
+      "scene": {
+        "id": "sc_rp_bus_seat",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "In a turning bus you feel thrown outwards. From the roadside, you were going straight on.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You sit in a bus that turns left. You feel thrown to the right, so it seems that an outward force pushes you."
+          },
+          {
+            "id": "s2",
+            "speak": "Now watch from the roadside. Your body was going straight on, and the bus turned left under you."
+          },
+          {
+            "id": "s3",
+            "speak": "The bus wall and the seat then push you to the left, towards the centre. That inward push is the real force on you."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "Where you watch"
+              },
+              {
+                "id": "c_s",
+                "label": "What you say"
+              },
+              {
+                "id": "c_f",
+                "label": "Real level force on you"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_in",
+                "cells": [
+                  "inside the bus",
+                  "I am thrown to the right",
+                  "push to the left"
+                ]
+              },
+              {
+                "id": "r_out",
+                "cells": [
+                  "at the roadside",
+                  "you were going straight on",
+                  "push to the left"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_in",
+            "on_word": "thrown"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_out",
+            "on_word": "roadside"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_f",
+            "on_word": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_path",
+      "representation": "process_flow",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_path",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3",
+          "O4"
+        ],
+        "caption": "The same path each time: speed, acceleration, force, name.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Every circular motion problem follows one path. Start with the speed. If it is not given, find it from the period or from omega."
+          },
+          {
+            "id": "s2",
+            "speak": "Then find the acceleration, v squared over r."
+          },
+          {
+            "id": "s3",
+            "speak": "Then multiply by the mass to get the force."
+          },
+          {
+            "id": "s4",
+            "speak": "Last, look at the body and name the real force that points to the centre."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_v",
+                "label": "speed: v = 2πr ÷ T or ωr"
+              },
+              {
+                "id": "n_a",
+                "label": "acceleration: a = v² ÷ r"
+              },
+              {
+                "id": "n_f",
+                "label": "force: F = ma"
+              },
+              {
+                "id": "n_name",
+                "label": "name the real force"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n_v",
+                "to": "n_a"
+              },
+              {
+                "id": "e2",
+                "from": "n_a",
+                "to": "n_f"
+              },
+              {
+                "id": "e3",
+                "from": "n_f",
+                "to": "n_name"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_v",
+            "on_word": "speed"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_a",
+            "on_word": "acceleration"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n_f",
+            "on_word": "force"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "n_name",
+            "on_word": "name"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.outward_force_on_circling_body",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.circular_motion",
+      "description": "Adds an outward (centrifugal) force on a body in circular motion, seen from the ground."
+    },
+    {
+      "id": "misc.constant_speed_no_acceleration",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.circular_motion",
+      "description": "Believes that a body moving at constant speed cannot be accelerating, even when its direction changes."
+    },
+    {
+      "id": "misc.released_body_flies_outward",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.circular_motion",
+      "description": "Expects a body to move directly away from the centre, or to keep curving, when the inward force stops."
+    },
+    {
+      "id": "misc.centripetal_is_extra_force",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.circular_motion",
+      "description": "Treats centripetal force as one more force beside tension, friction or gravity, and not as the net force."
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation and error_expression, SVG hashes and hotspots",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item, the drawings",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-derivation of every calculation, wording of definitions, alignment",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "The CDG lists no misconception for this KC. The four in this lesson are candidates written by the author and need human review.",
+      "Centrifugal force: the lesson says that, seen from the ground, no outward force acts on the circling body, and never uses the word centrifugal with the learner. Some textbooks and past questions name a centrifugal force. A reviewer should decide whether to add one line about the word.",
+      "Not taught here, follow-up needed: motion in a vertical circle (tension at top and bottom), banked roads, the conical pendulum, the greatest safe speed on a bend from the coefficient of friction, centrifuges, and converting between degrees and radians.",
+      "a = v²/r is stated and supported by a diagram of its direction, but it is not derived.",
+      "The unit rad/s is not known to the validator. Questions with angular velocity therefore give an angle in rad and a time in s, and q_r2 uses plain numbers with the units in the stem. No question asks for ω as the final answer. Adding rad to the contract would allow that.",
+      "Formulas for ω and a = ω²r are checked only through q_f1, q_b4 and q_r2. A learner may pass the session without meeting a = ω²r in a check question.",
+      "Slot A, sc_hook, sc_anchor, sc_velocity, sc_angular, sc_accel_dir, two repairs and q_r3 need the app to draw SVG assets, which CONTRACT_V1_1 says it does not do yet. The drawings need a human's visual check.",
+      "The alt text of the slot A drawings says where each arrow points, so a learner using a screen reader still has to know which direction is right.",
+      "Slot A, slot D, q_p2 and q_r3 show as REVIEW lines. The key arrow in slot A is computed in build_lesson.py from the angle and the sense of turning.",
+      "Idealisations: level circles, a level string, constant speed and no air resistance. sc_deanchor says that a real string hangs below level. It also calls the pull on the hand the third-law partner of the pull on the keys, which treats the string as massless. For the runner in q_a4, small forward and backward forces are taken to balance.",
+      "One detour only is allowed by the contract. It goes to kc.newtons_laws, although q_p2 tests kc.displacement_velocity.",
+      "15 main scenes, one more than the usual 10 to 14, because of the optional hook.",
+      "text_card, symbolic_steps and comparison_pair are v1 app-registry templates, so the validator does not check their cue targets; the app must confirm them.",
+      "No dependency_application items yet: they belong with kc.gravitation and kc.simple_harmonic_motion, which have no lessons."
+    ]
+  }
+}
