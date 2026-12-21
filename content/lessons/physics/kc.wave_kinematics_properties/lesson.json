@@ -1,0 +1,4797 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Mechanical waves and the wave equation",
+  "lesson_id": "lesson.wave_kinematics_properties",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.wave_kinematics_properties",
+  "prerequisite_kcs": [
+    "kc.simple_harmonic_motion",
+    "kc.displacement_velocity"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Waves, sound and light: 'Wave motion and the wave equation', J and W, Covered)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain that a wave carries energy without carrying the material along, and tell transverse waves from longitudinal waves by the direction of vibration.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Read amplitude, wavelength and period from displacement graphs.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Use f = 1/T and v = fλ to solve problems on waves.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Read amplitude, frequency and wavelength from the equation of a progressive wave, and find its speed.",
+      "bloom": "apply"
+    }
+  ],
+  "assets": [
+    {
+      "id": "phy.pond_leaf",
+      "path": "physics/kc.wave_kinematics_properties/pond_leaf.svg",
+      "sha256": "b23a1019085a631febf6bcd06ed8f7e43b8ae6393ae89ca796606dd8aa29cd5e",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Side view of a pond. A stone has been dropped at the left. Ripples travel to the right, towards the bank. A leaf floats halfway between the stone and the bank.",
+        "speak": "Side view of a pond. A stone has been dropped at the left. Ripples travel to the right, towards the bank. A leaf floats halfway between the stone and the bank."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.rope_hump",
+      "path": "physics/kc.wave_kinematics_properties/rope_hump.svg",
+      "sha256": "f6bb15524894a1c16975d14d6dbccad76064c9b66078dc2db7816e77117bb424",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A rope tied to a post, drawn at two times. Earlier, the hump is near the hand and the ribbon is low. Later, the hump has moved to the ribbon. The ribbon has risen, but it is still the same distance from the post.",
+        "speak": "A rope tied to a post, drawn at two times. Earlier, the hump is near the hand and the ribbon is low. Later, the hump has moved to the ribbon. The ribbon has risen, but it is still the same distance from the post."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.transverse_teach",
+      "path": "physics/kc.wave_kinematics_properties/transverse_teach.svg",
+      "sha256": "83ad4d292d2daa572bbeaf76869b24b75027ac74b9dc9a1d265c9699d1df78de",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A wave on a rope travels to the right. The top of the wave is a crest and the bottom is a trough. A double arrow shows a piece of rope moving up and down, at a right angle to the way the wave travels.",
+        "speak": "A wave on a rope travels to the right. The top of the wave is a crest and the bottom is a trough. A double arrow shows a piece of rope moving up and down, at a right angle to the way the wave travels."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.longitudinal_teach",
+      "path": "physics/kc.wave_kinematics_properties/longitudinal_teach.svg",
+      "sha256": "a051d916a8347696d37b27f2433bd488b02a4d1570d0325a3dad3086fc650095",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A wave on a spring travels to the right. In a compression the coils are close together. In a rarefaction they are spread out. A double arrow shows one coil moving back and forth along the spring. One wavelength is the distance from a compression to the next compression.",
+        "speak": "A wave on a spring travels to the right. In a compression the coils are close together. In a rarefaction they are spread out. A double arrow shows one coil moving back and forth along the spring. One wavelength is the distance from a compression to the next compression."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.snapshot_teach",
+      "path": "physics/kc.wave_kinematics_properties/snapshot_teach.svg",
+      "sha256": "d80d1a90cc42af97597328c07c218f8b243b0103ad3d0c6bef72ea89a676c6f0",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Graph of displacement in centimetres against distance in metres. The first crest is at 1 metre and the next is at 5 metres. The crests are 3 centimetres above the rest line. The wavelength is marked from crest to crest, and the amplitude from the rest line to a crest.",
+        "speak": "Graph of displacement in centimetres against distance in metres. The first crest is at one metre and the next is at five metres. The crests are three centimetres above the rest line. The wavelength is marked from crest to crest, and the amplitude from the rest line to a crest."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.time_teach",
+      "path": "physics/kc.wave_kinematics_properties/time_teach.svg",
+      "sha256": "8f2d3b686da03463e8b47fcbf2fe55f1a4aed00c12eea914a29ef7c9db4604ad",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Graph of displacement in centimetres against time in seconds, for one ribbon on the rope. The first crest is at 0.05 seconds and the next is at 0.25 seconds. The period is marked from crest to crest.",
+        "speak": "Graph of displacement in centimetres against time in seconds, for one ribbon on the rope. The first crest is at zero point zero five seconds and the next is at zero point two five seconds. The period is marked from crest to crest."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.one_period",
+      "path": "physics/kc.wave_kinematics_properties/one_period.svg",
+      "sha256": "107cedac2e068ed93e1a5e180e3c719ed6fabed6cbf3913ee9a0288d85982d77",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "The same wave at two times. One period later, crest P has moved forward by exactly one wavelength.",
+        "speak": "The same wave at two times. One period later, crest P has moved forward by exactly one wavelength."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.same_rope",
+      "path": "physics/kc.wave_kinematics_properties/same_rope.svg",
+      "sha256": "32c4983a50e5ead1989f8aa1ea389eb29ca77ca0e6768c575e7505f92c7ec514",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Two waves on the same rope. At 2 hertz the wavelength is 3 metres. At 4 hertz the wavelength is 1.5 metres. The speed is 6 metres per second in both.",
+        "speak": "Two waves on the same rope. At two hertz the wavelength is three metres. At four hertz the wavelength is one point five metres. The speed is six metres per second in both."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.marked_a1",
+      "path": "physics/kc.wave_kinematics_properties/marked_a1.svg",
+      "sha256": "c0d63f3c8e06dce849146647f8cf05f383195ff6499780727078368978a4a939",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A long stretched spring. The coils are close together in some places and spread out in others. The marked piece is P. An arrow shows that the wave travels to the right.",
+        "speak": "A long stretched spring. The coils are close together in some places and spread out in others. The marked piece is P. An arrow shows that the wave travels to the right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.marked_a2",
+      "path": "physics/kc.wave_kinematics_properties/marked_a2.svg",
+      "sha256": "5c72e1feef6d29c54f0816d662de211982a882506cee84e4eeedb4132e328fba",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A long rope with crests and troughs along it. The marked piece is P. An arrow shows that the wave travels to the right.",
+        "speak": "A long rope with crests and troughs along it. The marked piece is P. An arrow shows that the wave travels to the right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.marked_a3",
+      "path": "physics/kc.wave_kinematics_properties/marked_a3.svg",
+      "sha256": "64ecc34b17bad9cf6d6c3ab6e39709826c3700a60c4314334df4f82239648bf5",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A drum stands at the left, with its skin upright. Dots show the air in front of it. The dots are crowded in some places and spread out in others. The marked piece is P. An arrow shows that the wave travels to the right.",
+        "speak": "A drum stands at the left, with its skin upright. Dots show the air in front of it. The dots are crowded in some places and spread out in others. The marked piece is P. An arrow shows that the wave travels to the right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.marked_a4",
+      "path": "physics/kc.wave_kinematics_properties/marked_a4.svg",
+      "sha256": "a3e4fd986e7e5d0a51a35bb4c0afc119f811ba7da173916ef3e6af006be8ce4e",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A long spring on a smooth floor, seen from above. The spring bends to one side and then to the other along its length. The marked piece is P. An arrow shows that the wave travels to the right.",
+        "speak": "A long spring on a smooth floor, seen from above. The spring bends to one side and then to the other along its length. The marked piece is P. An arrow shows that the wave travels to the right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.stand_sit",
+      "path": "physics/kc.wave_kinematics_properties/stand_sit.svg",
+      "sha256": "aca5dcd94babfb6c5216216b4442baa3a1900108630429dd65a2b2739357d77c",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A row of seven students, drawn at two times. First, the second student is standing tallest. A moment later, the fifth student is standing tallest. Every student is still at the same seat.",
+        "speak": "A row of seven students, drawn at two times. First, the second student is standing tallest. A moment later, the fifth student is standing tallest. Every student is still at the same seat."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.air_particles",
+      "path": "physics/kc.wave_kinematics_properties/air_particles.svg",
+      "sha256": "393b6af806fa00338ccaaed2ce41fea104d3bd4a65c79412c864c1869bf02e98",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Air particles in a sound wave at two times, half a period apart. The crowded places have moved along. One marked particle is on one side of its rest place first, and on the other side later.",
+        "speak": "Air particles in a sound wave at two times, half a period apart. The crowded places have moved along. One marked particle is on one side of its rest place first, and on the other side later."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.label_wave",
+      "path": "physics/kc.wave_kinematics_properties/label_wave.svg",
+      "sha256": "0717d48aba90001098eaf53d0b27dc26f328cd6a7db31536f0ec3fa8e2180bf4",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A wave drawn about its rest line. A dot marks a highest point. A dot marks a lowest point. One double arrow joins two highest points that are next to each other. Another double arrow joins the rest line and a lowest point.",
+        "speak": "A wave drawn about its rest line. A dot marks a highest point. A dot marks a lowest point. One double arrow joins two highest points that are next to each other. Another double arrow joins the rest line and a lowest point."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.graph_b1",
+      "path": "physics/kc.wave_kinematics_properties/graph_b1.svg",
+      "sha256": "d3981f37a41f81d1b4b8003cf565beb9acf523a8c1f73232bd426442edf1d090",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Graph of displacement in centimetres against distance in metres. The highest points are at 0.5 and 2.5 metres. They are 3 centimetres above the zero line. The distance axis runs from 0 to 4 metres.",
+        "speak": "Graph of displacement in centimetres against distance in metres. The highest points are at zero point five and two point five metres. They are three centimetres above the zero line. The distance axis runs from zero to four metres."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.graph_b2",
+      "path": "physics/kc.wave_kinematics_properties/graph_b2.svg",
+      "sha256": "15654c806774ec226ff4e685f9d26ef4ec83634269b405150f16253c4e663941",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Graph of displacement in centimetres against time in seconds. The highest points are at 0.1 and 0.5 seconds. They are 2 centimetres above the zero line. The time axis runs from 0 to 0.8 seconds.",
+        "speak": "Graph of displacement in centimetres against time in seconds. The highest points are at zero point one and zero point five seconds. They are two centimetres above the zero line. The time axis runs from zero to zero point eight seconds."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.graph_b3",
+      "path": "physics/kc.wave_kinematics_properties/graph_b3.svg",
+      "sha256": "2415f7f2c9159a0a4709995fca1991a1d2ce3cbd447755679178a1149fb9395d",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Graph of displacement in metres against distance in metres. The highest points are at 0 and 12 metres. They are 0.5 metres above the zero line. The distance axis runs from 0 to 18 metres.",
+        "speak": "Graph of displacement in metres against distance in metres. The highest points are at zero and twelve metres. They are zero point five metres above the zero line. The distance axis runs from zero to eighteen metres."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.graph_b4",
+      "path": "physics/kc.wave_kinematics_properties/graph_b4.svg",
+      "sha256": "bc2c1eba583038d54f198b0a1845b4f337b64d93bee5c88f697ea8f1dd85f768",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Graph of displacement in metres against time in seconds. The highest points are at 4 and 12 seconds. They are 1.5 metres above the zero line. The time axis runs from 0 to 12 seconds.",
+        "speak": "Graph of displacement in metres against time in seconds. The highest points are at four and twelve seconds. They are one point five metres above the zero line. The time axis runs from zero to twelve seconds."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "An okada travels 60 m in 5 s at a constant speed. Find its speed in m/s.",
+        "speak": "An okada travels sixty metres in five seconds at a constant speed. Find its speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses speed = distance ÷ time (kc.displacement_velocity)."
+      },
+      "hints": [
+        {
+          "display": "Speed tells you the distance covered in each second.",
+          "speak": "Speed tells you the distance covered in each second."
+        },
+        {
+          "display": "Divide the distance by the time.",
+          "speak": "Divide the distance by the time."
+        },
+        {
+          "display": "60 ÷ 5 = ?",
+          "speak": "Work out sixty divided by five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Speed is distance divided by time.",
+          "speak": "Speed is distance divided by time."
+        },
+        {
+          "display": "60 ÷ 5 = 12 m/s",
+          "speak": "Sixty divided by five is twelve metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "d/t",
+        "quantities": {
+          "d": {
+            "value": "60",
+            "unit": "m"
+          },
+          "t": {
+            "value": "5",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A pendulum makes 20 complete swings in 10 s. Find its frequency in Hz.",
+        "speak": "A pendulum makes twenty complete swings in ten seconds. Find its frequency in hertz."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds a frequency from a count and a time (kc.simple_harmonic_motion)."
+      },
+      "hints": [
+        {
+          "display": "Frequency is the number of complete swings in one second.",
+          "speak": "Frequency is the number of complete swings in one second."
+        },
+        {
+          "display": "Divide the number of swings by the time.",
+          "speak": "Divide the number of swings by the time."
+        },
+        {
+          "display": "20 ÷ 10 = ?",
+          "speak": "Work out twenty divided by ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Frequency is the number of swings divided by the time.",
+          "speak": "Frequency is the number of swings divided by the time."
+        },
+        {
+          "display": "20 ÷ 10 = 2 Hz",
+          "speak": "Twenty divided by ten is two hertz."
+        }
+      ],
+      "calculation": {
+        "expression": "n/t",
+        "quantities": {
+          "n": {
+            "value": "20",
+            "unit": "1"
+          },
+          "t": {
+            "value": "10",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "Hz"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A dipper makes 8 ripples each second in a tray of water, so f = 8 Hz. 5 complete waves cover 20 cm, so λ = 20 ÷ 5 = 4 cm. Finish the last step: find the speed of the ripples in cm/s.",
+        "speak": "A dipper makes eight ripples each second in a tray of water, so the frequency is eight hertz. Five complete waves cover twenty centimetres, so the wavelength is four centimetres. Finish the last step. Find the speed of the ripples in centimetres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes v = fλ."
+      },
+      "hints": [
+        {
+          "display": "The frequency and the wavelength are already found.",
+          "speak": "The frequency and the wavelength are already found."
+        },
+        {
+          "display": "Use v = fλ.",
+          "speak": "Use speed equals frequency times wavelength."
+        },
+        {
+          "display": "8 × 4 = ?",
+          "speak": "Work out eight times four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v = fλ",
+          "speak": "Speed equals frequency times wavelength."
+        },
+        {
+          "display": "v = 8 × 4 = 32 cm/s",
+          "speak": "Eight times four is thirty two centimetres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "f*d/n",
+        "quantities": {
+          "f": {
+            "value": "8",
+            "unit": "Hz"
+          },
+          "d": {
+            "value": "20",
+            "unit": "cm"
+          },
+          "n": {
+            "value": "5",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "32",
+        "unit": "cm/s",
+        "accept_units": [
+          "m/s"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A wave is y = 0.3 sin(10πt − 4πx), with y and x in m and t in s. Taking out 2π gives y = 0.3 sin 2π(5t − 2x), so f = 5 Hz and λ = 1 ÷ 2 = 0.5 m. Finish the last step: find the speed in m/s.",
+        "speak": "A wave is y equals zero point three sine of ten pi t minus four pi x, with y and x in metres and t in seconds. Taking out two pi gives five t minus two x in the bracket. So the frequency is five hertz and the wavelength is zero point five metres. Finish the last step. Find the speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the speed after reading a wave equation."
+      },
+      "hints": [
+        {
+          "display": "The frequency and the wavelength have been read from the equation.",
+          "speak": "The frequency and the wavelength have been read from the equation."
+        },
+        {
+          "display": "Use v = fλ.",
+          "speak": "Use speed equals frequency times wavelength."
+        },
+        {
+          "display": "5 × 0.5 = ?",
+          "speak": "Work out five times zero point five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v = fλ",
+          "speak": "Speed equals frequency times wavelength."
+        },
+        {
+          "display": "v = 5 × 0.5 = 2.5 m/s",
+          "speak": "Five times zero point five is two point five metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "f*L",
+        "quantities": {
+          "f": {
+            "value": "5",
+            "unit": "Hz"
+          },
+          "L": {
+            "value": "0.5",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "2.5",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A hand pushes and pulls the end of a stretched spring along its length. The wave travels to the right. How does the marked coil P move while the wave passes?",
+        "speak": "A hand pushes and pulls the end of a stretched spring along its length. The wave travels to the right. How does the marked coil P move while the wave passes?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts how one marked piece of the medium moves as a wave passes."
+      },
+      "hints": [
+        {
+          "display": "What is not carried along by a wave?",
+          "speak": "What is not carried along by a wave?"
+        },
+        {
+          "display": "Look at the way the hand moves. The coils copy the hand.",
+          "speak": "Look at the way the hand moves. The coils copy the hand."
+        },
+        {
+          "display": "The hand moves left and right, along the spring.",
+          "speak": "The hand moves left and right, along the spring."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The hand moves along the spring, so each coil moves along the spring too.",
+          "speak": "The hand moves along the spring, so each coil moves along the spring too."
+        },
+        {
+          "display": "P moves left and right about its rest place. This is a longitudinal wave.",
+          "speak": "P moves left and right about its rest place. This is a longitudinal wave."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "To the right all the way, with the wave",
+          "speak": "To the right all the way, with the wave",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that a wave carries the material along with it."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Up and down on the drawing, about its rest place",
+          "speak": "Up and down on the drawing, about its rest place",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: takes the rope picture for every wave."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Left and right, about its rest place",
+          "speak": "Left and right, about its rest place",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "It does not move at all",
+          "speak": "It does not move at all",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows that the material is not carried along, and concludes that it stays still."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "In a longitudinal wave the material vibrates along the line of travel, and it is not carried along.",
+        "speak": "In a longitudinal wave the material vibrates along the line of travel, and it is not carried along."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.marked_a1",
+          "hotspots": [
+            {
+              "id": "travel"
+            },
+            {
+              "id": "medium"
+            },
+            {
+              "id": "piece_p"
+            },
+            {
+              "id": "hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A hand shakes the end of a rope up and down. The wave travels to the right. How does the marked piece P move while the wave passes?",
+        "speak": "A hand shakes the end of a rope up and down. The wave travels to the right. How does the marked piece P move while the wave passes?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts how one marked piece of the medium moves as a wave passes."
+      },
+      "hints": [
+        {
+          "display": "What is not carried along by a wave?",
+          "speak": "What is not carried along by a wave?"
+        },
+        {
+          "display": "Look at the way the hand moves. Each piece of rope copies the hand.",
+          "speak": "Look at the way the hand moves. Each piece of rope copies the hand."
+        },
+        {
+          "display": "The hand moves up and down, at right angles to the rope.",
+          "speak": "The hand moves up and down, at right angles to the rope."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The hand moves up and down, so each piece of rope moves up and down too.",
+          "speak": "The hand moves up and down, so each piece of rope moves up and down too."
+        },
+        {
+          "display": "P moves up and down about its rest place. This is a transverse wave.",
+          "speak": "P moves up and down about its rest place. This is a transverse wave."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Up and down on the drawing, about its rest place",
+          "speak": "Up and down on the drawing, about its rest place",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Left and right, about its rest place",
+          "speak": "Left and right, about its rest place",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that the material vibrates along the line of travel in every wave."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "It does not move at all",
+          "speak": "It does not move at all",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows that the material is not carried along, and concludes that it stays still."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "To the right all the way, with the wave",
+          "speak": "To the right all the way, with the wave",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that a wave carries the material along with it."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "In a transverse wave the material vibrates at right angles to the line of travel, and it is not carried along.",
+        "speak": "In a transverse wave the material vibrates at right angles to the line of travel, and it is not carried along."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.marked_a2",
+          "hotspots": [
+            {
+              "id": "travel"
+            },
+            {
+              "id": "medium"
+            },
+            {
+              "id": "piece_p"
+            },
+            {
+              "id": "hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A drum is beaten, and sound travels to the right through still air. P is one tiny bit of the air. How does P move while the sound passes?",
+        "speak": "A drum is beaten, and sound travels to the right through still air. P is one tiny bit of the air. How does P move while the sound passes?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts how one marked piece of the medium moves as a wave passes."
+      },
+      "hints": [
+        {
+          "display": "Sound is a wave. Does a wave carry the air along with it?",
+          "speak": "Sound is a wave. Does a wave carry the air along with it?"
+        },
+        {
+          "display": "The drum skin moves left and right. It pushes and pulls the air.",
+          "speak": "The drum skin moves left and right. It pushes and pulls the air."
+        },
+        {
+          "display": "Sound in air is a longitudinal wave.",
+          "speak": "Sound in air is a longitudinal wave."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The drum skin pushes and pulls the air, so the air vibrates along the line of travel.",
+          "speak": "The drum skin pushes and pulls the air, so the air vibrates along the line of travel."
+        },
+        {
+          "display": "P moves left and right about its rest place. The air is not carried along.",
+          "speak": "P moves left and right about its rest place. The air is not carried along."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "It does not move at all",
+          "speak": "It does not move at all",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows that the material is not carried along, and concludes that it stays still."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Left and right, about its rest place",
+          "speak": "Left and right, about its rest place",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "To the right all the way, with the wave",
+          "speak": "To the right all the way, with the wave",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that a wave carries the material along with it."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Up and down on the drawing, about its rest place",
+          "speak": "Up and down on the drawing, about its rest place",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: takes the rope picture for every wave."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Sound in air is longitudinal, so the air vibrates along the line of travel.",
+        "speak": "Sound in air is longitudinal, so the air vibrates along the line of travel."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.marked_a3",
+          "hotspots": [
+            {
+              "id": "travel"
+            },
+            {
+              "id": "medium"
+            },
+            {
+              "id": "piece_p"
+            },
+            {
+              "id": "drum"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A long spring lies on a smooth floor, seen from above. A hand shakes its end from side to side, which is up and down on the drawing. The wave travels to the right. How does the marked coil P move while the wave passes?",
+        "speak": "A long spring lies on a smooth floor, seen from above. A hand shakes its end from side to side, which is up and down on the drawing. The wave travels to the right. How does the marked coil P move while the wave passes?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts how one marked piece of the medium moves as a wave passes."
+      },
+      "hints": [
+        {
+          "display": "Do not go by the word spring. Go by the way the hand moves.",
+          "speak": "Do not go by the word spring. Go by the way the hand moves."
+        },
+        {
+          "display": "Each coil copies the movement of the hand.",
+          "speak": "Each coil copies the movement of the hand."
+        },
+        {
+          "display": "The hand moves at right angles to the line of travel.",
+          "speak": "The hand moves at right angles to the line of travel."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The hand moves at right angles to the spring, so each coil does the same.",
+          "speak": "The hand moves at right angles to the spring, so each coil does the same."
+        },
+        {
+          "display": "P moves up and down on the drawing. This is a transverse wave, although it is on a spring.",
+          "speak": "P moves up and down on the drawing. This is a transverse wave, although it is on a spring."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "To the right all the way, with the wave",
+          "speak": "To the right all the way, with the wave",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: believes that a wave carries the material along with it."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "It does not move at all",
+          "speak": "It does not move at all",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows that the material is not carried along, and concludes that it stays still."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Left and right, about its rest place",
+          "speak": "Left and right, about its rest place",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that every wave on a spring is longitudinal."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Up and down on the drawing, about its rest place",
+          "speak": "Up and down on the drawing, about its rest place",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "The direction of vibration decides the type of wave. A spring can carry both types.",
+        "speak": "The direction of vibration decides the type of wave. A spring can carry both types."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.marked_a4",
+          "hotspots": [
+            {
+              "id": "travel"
+            },
+            {
+              "id": "medium"
+            },
+            {
+              "id": "piece_p"
+            },
+            {
+              "id": "hand"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The graph shows the displacement of a rope at different distances along it, at one moment. What is the wavelength of the wave?",
+        "speak": "The graph shows the displacement of a rope at different distances along it, at one moment. What is the wavelength of the wave?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Reads a wavelength or a period from a displacement graph with the right axis."
+      },
+      "hints": [
+        {
+          "display": "Read the bottom axis first. Does it show distance or time?",
+          "speak": "Read the bottom axis first. Does it show distance or time?"
+        },
+        {
+          "display": "One complete wave along this axis is the wavelength. Find two crests that are next to each other.",
+          "speak": "One complete wave along this axis is the wavelength. Find two crests that are next to each other."
+        },
+        {
+          "display": "The crests are at 0.5 m and 2.5 m.",
+          "speak": "The crests are at zero point five and two point five metres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom axis shows distance, so crest to crest is the wavelength.",
+          "speak": "The bottom axis shows distance, so crest to crest is the wavelength."
+        },
+        {
+          "display": "2.5 − 0.5 = 2 m",
+          "speak": "Two point five minus zero point five is two metres."
+        }
+      ],
+      "calculation": {
+        "expression": "L",
+        "quantities": {
+          "L": {
+            "value": "2",
+            "unit": "m",
+            "shown": false
+          },
+          "A": {
+            "value": "3",
+            "unit": "cm",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1 m",
+          "speak": "one metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: measured from a crest to the next trough, which is half a wavelength."
+          ],
+          "value": "1",
+          "unit": "m",
+          "error_expression": "L/2"
+        },
+        {
+          "id": "b",
+          "display": "2 m",
+          "speak": "two metres",
+          "correct": true,
+          "value": "2",
+          "unit": "m"
+        },
+        {
+          "id": "c",
+          "display": "4 m",
+          "speak": "four metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the full length of the axis, not one complete wave."
+          ],
+          "value": "4",
+          "unit": "m",
+          "error_expression": "L*2"
+        },
+        {
+          "id": "d",
+          "display": "3 cm",
+          "speak": "three centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the amplitude instead of the wavelength."
+          ],
+          "value": "3",
+          "unit": "cm",
+          "error_expression": "A"
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.graph_b1",
+          "hotspots": [
+            {
+              "id": "grid"
+            },
+            {
+              "id": "axes"
+            },
+            {
+              "id": "wave"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_b2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The graph shows how the displacement of one coil of a spring changes with time as a wave passes. What is the period of the wave?",
+        "speak": "The graph shows how the displacement of one coil of a spring changes with time as a wave passes. What is the period of the wave?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Reads a wavelength or a period from a displacement graph with the right axis."
+      },
+      "hints": [
+        {
+          "display": "Read the bottom axis first. Does it show distance or time?",
+          "speak": "Read the bottom axis first. Does it show distance or time?"
+        },
+        {
+          "display": "One complete wave along this axis is the period. Find two crests that are next to each other.",
+          "speak": "One complete wave along this axis is the period. Find two crests that are next to each other."
+        },
+        {
+          "display": "The crests are at 0.1 s and 0.5 s.",
+          "speak": "The crests are at zero point one and zero point five seconds."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom axis shows time, so crest to crest is the period.",
+          "speak": "The bottom axis shows time, so crest to crest is the period."
+        },
+        {
+          "display": "0.5 − 0.1 = 0.4 s",
+          "speak": "Zero point five minus zero point one is zero point four seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "L",
+        "quantities": {
+          "L": {
+            "value": "0.4",
+            "unit": "s",
+            "shown": false
+          },
+          "A": {
+            "value": "2",
+            "unit": "cm",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "0.4",
+        "unit": "s"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "0.2 s",
+          "speak": "zero point two seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: measured from a crest to the next trough, which is half a period."
+          ],
+          "value": "0.2",
+          "unit": "s",
+          "error_expression": "L/2"
+        },
+        {
+          "id": "b",
+          "display": "0.8 s",
+          "speak": "zero point eight seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the full length of the axis, not one complete wave."
+          ],
+          "value": "0.8",
+          "unit": "s",
+          "error_expression": "L*2"
+        },
+        {
+          "id": "c",
+          "display": "0.4 s",
+          "speak": "zero point four seconds",
+          "correct": true,
+          "value": "0.4",
+          "unit": "s"
+        },
+        {
+          "id": "d",
+          "display": "2 cm",
+          "speak": "two centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the amplitude instead of the period."
+          ],
+          "value": "2",
+          "unit": "cm",
+          "error_expression": "A"
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.graph_b2",
+          "hotspots": [
+            {
+              "id": "grid"
+            },
+            {
+              "id": "axes"
+            },
+            {
+              "id": "wave"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_b3",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The graph shows the height of the sea surface at different distances from a jetty, at one moment. What is the wavelength of the wave?",
+        "speak": "The graph shows the height of the sea surface at different distances from a jetty, at one moment. What is the wavelength of the wave?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Reads a wavelength or a period from a displacement graph with the right axis."
+      },
+      "hints": [
+        {
+          "display": "Read the bottom axis first. Does it show distance or time?",
+          "speak": "Read the bottom axis first. Does it show distance or time?"
+        },
+        {
+          "display": "One complete wave along this axis is the wavelength. Find two crests that are next to each other.",
+          "speak": "One complete wave along this axis is the wavelength. Find two crests that are next to each other."
+        },
+        {
+          "display": "The crests are at 0 m and 12 m.",
+          "speak": "The crests are at zero and twelve metres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom axis shows distance, so crest to crest is the wavelength.",
+          "speak": "The bottom axis shows distance, so crest to crest is the wavelength."
+        },
+        {
+          "display": "12 − 0 = 12 m",
+          "speak": "Twelve minus zero is twelve metres."
+        }
+      ],
+      "calculation": {
+        "expression": "L",
+        "quantities": {
+          "L": {
+            "value": "12",
+            "unit": "m",
+            "shown": false
+          },
+          "A": {
+            "value": "0.5",
+            "unit": "m",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "6 m",
+          "speak": "six metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: measured from a crest to the next trough, which is half a wavelength."
+          ],
+          "value": "6",
+          "unit": "m",
+          "error_expression": "L/2"
+        },
+        {
+          "id": "b",
+          "display": "18 m",
+          "speak": "eighteen metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the full length of the axis, not one complete wave."
+          ],
+          "value": "18",
+          "unit": "m",
+          "error_expression": "L*1.5"
+        },
+        {
+          "id": "c",
+          "display": "0.5 m",
+          "speak": "zero point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the amplitude instead of the wavelength."
+          ],
+          "value": "0.5",
+          "unit": "m",
+          "error_expression": "A"
+        },
+        {
+          "id": "d",
+          "display": "12 m",
+          "speak": "twelve metres",
+          "correct": true,
+          "value": "12",
+          "unit": "m"
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.graph_b3",
+          "hotspots": [
+            {
+              "id": "grid"
+            },
+            {
+              "id": "axes"
+            },
+            {
+              "id": "wave"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_b4",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The graph shows how the height of a floating drum on the sea changes with time as waves pass. What is the period of the wave?",
+        "speak": "The graph shows how the height of a floating drum on the sea changes with time as waves pass. What is the period of the wave?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Reads a wavelength or a period from a displacement graph with the right axis."
+      },
+      "hints": [
+        {
+          "display": "Read the bottom axis first. Does it show distance or time?",
+          "speak": "Read the bottom axis first. Does it show distance or time?"
+        },
+        {
+          "display": "One complete wave along this axis is the period. Find two crests that are next to each other.",
+          "speak": "One complete wave along this axis is the period. Find two crests that are next to each other."
+        },
+        {
+          "display": "The crests are at 4 s and 12 s.",
+          "speak": "The crests are at four and twelve seconds."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom axis shows time, so crest to crest is the period.",
+          "speak": "The bottom axis shows time, so crest to crest is the period."
+        },
+        {
+          "display": "12 − 4 = 8 s",
+          "speak": "Twelve minus four is eight seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "L",
+        "quantities": {
+          "L": {
+            "value": "8",
+            "unit": "s",
+            "shown": false
+          },
+          "A": {
+            "value": "1.5",
+            "unit": "m",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": "s"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "8 s",
+          "speak": "eight seconds",
+          "correct": true,
+          "value": "8",
+          "unit": "s"
+        },
+        {
+          "id": "b",
+          "display": "4 s",
+          "speak": "four seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: measured from a crest to the next trough, which is half a period."
+          ],
+          "value": "4",
+          "unit": "s",
+          "error_expression": "L/2"
+        },
+        {
+          "id": "c",
+          "display": "12 s",
+          "speak": "twelve seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the full length of the axis, not one complete wave."
+          ],
+          "value": "12",
+          "unit": "s",
+          "error_expression": "L*1.5"
+        },
+        {
+          "id": "d",
+          "display": "1.5 m",
+          "speak": "one point five metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read the amplitude instead of the period."
+          ],
+          "value": "1.5",
+          "unit": "m",
+          "error_expression": "A"
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.graph_b4",
+          "hotspots": [
+            {
+              "id": "grid"
+            },
+            {
+              "id": "axes"
+            },
+            {
+              "id": "wave"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "15 complete waves pass a fixed pole in 30 s. The distance from one crest to the next is 4 m. Find the speed of the waves in m/s.",
+        "speak": "Fifteen complete waves pass a fixed pole in thirty seconds. The distance from one crest to the next is four metres. Find the speed of the waves in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds f or λ from the facts given, then uses v = fλ."
+      },
+      "hints": [
+        {
+          "display": "First find how many waves pass in one second.",
+          "speak": "First find how many waves pass in one second."
+        },
+        {
+          "display": "Then use v = fλ.",
+          "speak": "Then use speed equals frequency times wavelength."
+        },
+        {
+          "display": "f = 15 ÷ 30 = 0.5 Hz. Now multiply by 4 m.",
+          "speak": "The frequency is zero point five hertz. Now multiply by four metres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "f = 15 ÷ 30 = 0.5 Hz",
+          "speak": "Fifteen divided by thirty is zero point five hertz."
+        },
+        {
+          "display": "v = fλ = 0.5 × 4 = 2 m/s",
+          "speak": "Zero point five times four is two metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "n/t*L",
+        "quantities": {
+          "n": {
+            "value": "15",
+            "unit": "1"
+          },
+          "t": {
+            "value": "30",
+            "unit": "s"
+          },
+          "L": {
+            "value": "4",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A dipper vibrates at 4 Hz in a tray of water. 5 complete waves cover a distance of 30 cm. Find the speed of the ripples in cm/s.",
+        "speak": "A dipper vibrates at four hertz in a tray of water. Five complete waves cover a distance of thirty centimetres. Find the speed of the ripples in centimetres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds f or λ from the facts given, then uses v = fλ."
+      },
+      "hints": [
+        {
+          "display": "First find the length of one wave.",
+          "speak": "First find the length of one wave."
+        },
+        {
+          "display": "Then use v = fλ.",
+          "speak": "Then use speed equals frequency times wavelength."
+        },
+        {
+          "display": "λ = 30 ÷ 5 = 6 cm. Now multiply by 4 Hz.",
+          "speak": "The wavelength is six centimetres. Now multiply by four hertz."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "λ = 30 ÷ 5 = 6 cm",
+          "speak": "Thirty divided by five is six centimetres."
+        },
+        {
+          "display": "v = fλ = 4 × 6 = 24 cm/s",
+          "speak": "Four times six is twenty four centimetres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "f*d/n",
+        "quantities": {
+          "f": {
+            "value": "4",
+            "unit": "Hz"
+          },
+          "d": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "n": {
+            "value": "5",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "24",
+        "unit": "cm/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The coils of a spring vibrate with a period of 0.2 s. The distance from one compression to the next is 0.6 m. Find the speed of the wave in m/s.",
+        "speak": "The coils of a spring vibrate with a period of zero point two seconds. The distance from one compression to the next is zero point six metres. Find the speed of the wave in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds f or λ from the facts given, then uses v = fλ."
+      },
+      "hints": [
+        {
+          "display": "First find the frequency. f = 1 ÷ T.",
+          "speak": "First find the frequency. It is one divided by the period."
+        },
+        {
+          "display": "Then use v = fλ.",
+          "speak": "Then use speed equals frequency times wavelength."
+        },
+        {
+          "display": "f = 1 ÷ 0.2 = 5 Hz. Now multiply by 0.6 m.",
+          "speak": "The frequency is five hertz. Now multiply by zero point six metres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "f = 1 ÷ 0.2 = 5 Hz",
+          "speak": "One divided by zero point two is five hertz."
+        },
+        {
+          "display": "v = fλ = 5 × 0.6 = 3 m/s",
+          "speak": "Five times zero point six is three metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "L/T",
+        "quantities": {
+          "L": {
+            "value": "0.6",
+            "unit": "m"
+          },
+          "T": {
+            "value": "0.2",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A rope is shaken at 2 Hz. The distance along the rope from a crest to the next trough is 0.8 m. Find the speed of the wave in m/s.",
+        "speak": "A rope is shaken at two hertz. The distance along the rope from a crest to the next trough is zero point eight metres. Find the speed of the wave in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds f or λ from the facts given, then uses v = fλ."
+      },
+      "hints": [
+        {
+          "display": "Is the distance from a crest to the next trough a whole wavelength?",
+          "speak": "Is the distance from a crest to the next trough a whole wavelength?"
+        },
+        {
+          "display": "It is half a wavelength. Find the whole one first.",
+          "speak": "It is half a wavelength. Find the whole one first."
+        },
+        {
+          "display": "λ = 2 × 0.8 = 1.6 m. Now multiply by 2 Hz.",
+          "speak": "The wavelength is one point six metres. Now multiply by two hertz."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "λ = 2 × 0.8 = 1.6 m",
+          "speak": "Crest to trough is half a wavelength, so the wavelength is one point six metres."
+        },
+        {
+          "display": "v = fλ = 2 × 1.6 = 3.2 m/s",
+          "speak": "Two times one point six is three point two metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "f*2*h",
+        "quantities": {
+          "f": {
+            "value": "2",
+            "unit": "Hz"
+          },
+          "h": {
+            "value": "0.8",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "3.2",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A wave on a rope is y = 0.02 sin(50πt − 10πx), with y and x in m and t in s. Find the speed of the wave in m/s.",
+        "speak": "A wave on a rope is y equals zero point zero two sine of fifty pi t minus ten pi x, with y and x in metres and t in seconds. Find the speed of the wave in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Takes 2π out of a progressive wave equation, reads f and λ, and finds the speed."
+      },
+      "hints": [
+        {
+          "display": "Take 2π out of the bracket first.",
+          "speak": "Take two pi out of the bracket first."
+        },
+        {
+          "display": "2π(25t − 5x). The number beside t is f. The number beside x is 1/λ.",
+          "speak": "The bracket becomes twenty five t minus five x. The number beside t is the frequency. The number beside x is one divided by the wavelength."
+        },
+        {
+          "display": "f = 25 Hz and λ = 1 ÷ 5 = 0.2 m. Now use v = fλ.",
+          "speak": "The frequency is twenty five hertz and the wavelength is zero point two metres. Now multiply them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 0.02 sin 2π(25t − 5x)",
+          "speak": "Taking out two pi leaves twenty five t minus five x."
+        },
+        {
+          "display": "f = 25 Hz, λ = 1 ÷ 5 = 0.2 m",
+          "speak": "The frequency is twenty five hertz. The wavelength is one divided by five, which is zero point two metres."
+        },
+        {
+          "display": "v = fλ = 25 × 0.2 = 5 m/s",
+          "speak": "The speed is twenty five times zero point two, which is five metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "(a/2)*(1/(b/2))",
+        "quantities": {
+          "a": {
+            "value": "50",
+            "unit": "Hz",
+            "shown": false
+          },
+          "b": {
+            "value": "10",
+            "unit": "1/m",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "5",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A wave on a string is y = 0.01 sin(80πt − 8πx), with y and x in m and t in s. Find the speed of the wave in m/s.",
+        "speak": "A wave on a string is y equals zero point zero one sine of eighty pi t minus eight pi x, with y and x in metres and t in seconds. Find the speed of the wave in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Takes 2π out of a progressive wave equation, reads f and λ, and finds the speed."
+      },
+      "hints": [
+        {
+          "display": "Take 2π out of the bracket first.",
+          "speak": "Take two pi out of the bracket first."
+        },
+        {
+          "display": "2π(40t − 4x). The number beside t is f. The number beside x is 1/λ.",
+          "speak": "The bracket becomes forty t minus four x. The number beside t is the frequency. The number beside x is one divided by the wavelength."
+        },
+        {
+          "display": "f = 40 Hz and λ = 1 ÷ 4 = 0.25 m. Now use v = fλ.",
+          "speak": "The frequency is forty hertz and the wavelength is zero point two five metres. Now multiply them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 0.01 sin 2π(40t − 4x)",
+          "speak": "Taking out two pi leaves forty t minus four x."
+        },
+        {
+          "display": "f = 40 Hz, λ = 1 ÷ 4 = 0.25 m",
+          "speak": "The frequency is forty hertz. The wavelength is one divided by four, which is zero point two five metres."
+        },
+        {
+          "display": "v = fλ = 40 × 0.25 = 10 m/s",
+          "speak": "The speed is forty times zero point two five, which is ten metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "(a/2)*(1/(b/2))",
+        "quantities": {
+          "a": {
+            "value": "80",
+            "unit": "Hz",
+            "shown": false
+          },
+          "b": {
+            "value": "8",
+            "unit": "1/m",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A wave on a spring is y = 0.04 sin(40πt − 16πx), with y and x in m and t in s. Find the speed of the wave in m/s.",
+        "speak": "A wave on a spring is y equals zero point zero four sine of forty pi t minus sixteen pi x, with y and x in metres and t in seconds. Find the speed of the wave in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Takes 2π out of a progressive wave equation, reads f and λ, and finds the speed."
+      },
+      "hints": [
+        {
+          "display": "Take 2π out of the bracket first.",
+          "speak": "Take two pi out of the bracket first."
+        },
+        {
+          "display": "2π(20t − 8x). The number beside t is f. The number beside x is 1/λ.",
+          "speak": "The bracket becomes twenty t minus eight x. The number beside t is the frequency. The number beside x is one divided by the wavelength."
+        },
+        {
+          "display": "f = 20 Hz and λ = 1 ÷ 8 = 0.125 m. Now use v = fλ.",
+          "speak": "The frequency is twenty hertz and the wavelength is zero point one two five metres. Now multiply them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 0.04 sin 2π(20t − 8x)",
+          "speak": "Taking out two pi leaves twenty t minus eight x."
+        },
+        {
+          "display": "f = 20 Hz, λ = 1 ÷ 8 = 0.125 m",
+          "speak": "The frequency is twenty hertz. The wavelength is one divided by eight, which is zero point one two five metres."
+        },
+        {
+          "display": "v = fλ = 20 × 0.125 = 2.5 m/s",
+          "speak": "The speed is twenty times zero point one two five, which is two point five metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "(a/2)*(1/(b/2))",
+        "quantities": {
+          "a": {
+            "value": "40",
+            "unit": "Hz",
+            "shown": false
+          },
+          "b": {
+            "value": "16",
+            "unit": "1/m",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "2.5",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A water wave is y = 0.1 sin(8πt − 5πx), with y and x in m and t in s. Find the speed of the wave in m/s.",
+        "speak": "A water wave is y equals zero point one sine of eight pi t minus five pi x, with y and x in metres and t in seconds. Find the speed of the wave in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Takes 2π out of a progressive wave equation, reads f and λ, and finds the speed."
+      },
+      "hints": [
+        {
+          "display": "Take 2π out of the bracket first.",
+          "speak": "Take two pi out of the bracket first."
+        },
+        {
+          "display": "2π(4t − 2.5x). The number beside t is f. The number beside x is 1/λ.",
+          "speak": "The bracket becomes four t minus two point five x. The number beside t is the frequency. The number beside x is one divided by the wavelength."
+        },
+        {
+          "display": "f = 4 Hz and λ = 1 ÷ 2.5 = 0.4 m. Now use v = fλ.",
+          "speak": "The frequency is four hertz and the wavelength is zero point four metres. Now multiply them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "y = 0.1 sin 2π(4t − 2.5x)",
+          "speak": "Taking out two pi leaves four t minus two point five x."
+        },
+        {
+          "display": "f = 4 Hz, λ = 1 ÷ 2.5 = 0.4 m",
+          "speak": "The frequency is four hertz. The wavelength is one divided by two point five, which is zero point four metres."
+        },
+        {
+          "display": "v = fλ = 4 × 0.4 = 1.6 m/s",
+          "speak": "The speed is four times zero point four, which is one point six metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "(a/2)*(1/(b/2))",
+        "quantities": {
+          "a": {
+            "value": "8",
+            "unit": "Hz",
+            "shown": false
+          },
+          "b": {
+            "value": "5",
+            "unit": "1/m",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "1.6",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_r1",
+      "stage": 3,
+      "bloom": "remember",
+      "format": "label_diagram",
+      "stem": {
+        "display": "Label the parts of this wave on a rope. Two labels are not needed.",
+        "speak": "Label the parts of this wave on a rope. Two labels are not needed."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Labels crest, trough, wavelength and amplitude after a delay."
+      },
+      "hints": [
+        {
+          "display": "Two of the parts are points on the rope. Two are distances.",
+          "speak": "Two of the parts are points on the rope. Two are distances."
+        },
+        {
+          "display": "The dashed line is the rest line.",
+          "speak": "The dashed line is the rest line."
+        },
+        {
+          "display": "The long arrow goes from crest to crest. The short arrow starts at the rest line.",
+          "speak": "The long arrow goes from crest to crest. The short arrow starts at the rest line."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The highest point is a crest, and the lowest point is a trough.",
+          "speak": "The highest point is a crest, and the lowest point is a trough."
+        },
+        {
+          "display": "Crest to crest is the wavelength. Rest line to trough is the amplitude, the same size as rest line to crest.",
+          "speak": "Crest to crest is the wavelength. Rest line to trough is the amplitude, the same size as rest line to crest."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.label_wave",
+          "hotspots": [
+            {
+              "id": "part_top"
+            },
+            {
+              "id": "part_bottom"
+            },
+            {
+              "id": "part_across"
+            },
+            {
+              "id": "part_height"
+            }
+          ]
+        }
+      },
+      "labels": [
+        {
+          "id": "l1",
+          "hotspot": "part_top",
+          "display": "Crest",
+          "speak": "Crest"
+        },
+        {
+          "id": "l2",
+          "hotspot": "part_bottom",
+          "display": "Trough",
+          "speak": "Trough"
+        },
+        {
+          "id": "l3",
+          "hotspot": "part_across",
+          "display": "Wavelength",
+          "speak": "Wavelength"
+        },
+        {
+          "id": "l4",
+          "hotspot": "part_height",
+          "display": "Amplitude",
+          "speak": "Amplitude"
+        }
+      ],
+      "distractor_labels": [
+        {
+          "id": "l5",
+          "display": "Compression",
+          "speak": "Compression"
+        },
+        {
+          "id": "l6",
+          "display": "Period",
+          "speak": "Period"
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A wave has a speed of 8 m/s and a frequency of 20 Hz. Bola writes w for the wavelength in metres. Which line has the first error?",
+        "speak": "A wave has a speed of eight metres per second and a frequency of twenty hertz. Bola writes w for the wavelength in metres. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Spots a slip in rearranging v = fλ after a delay."
+      },
+      "hints": [
+        {
+          "display": "Line 1 puts the numbers into v = fλ, with w for λ, which is right.",
+          "speak": "Line one puts the numbers into v equals f lambda, with w for lambda, which is right."
+        },
+        {
+          "display": "How do you get w alone? Look at what multiplies it.",
+          "speak": "How do you get w alone? Look at what multiplies it."
+        },
+        {
+          "display": "Divide both sides by twenty.",
+          "speak": "Divide both sides by twenty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "8 = 20 × w, so w = 8 ÷ 20",
+          "speak": "Divide both sides by twenty. So w equals eight divided by twenty."
+        },
+        {
+          "display": "Line 2 is wrong. The right answer is w = 0.4 m",
+          "speak": "Line two is wrong. The right answer is zero point four metres."
+        }
+      ],
+      "variables": [
+        "w"
+      ],
+      "step_kind": "equation",
+      "pivot": "w",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "8 = 20 × w",
+          "speak": "eight equals twenty times w",
+          "lhs": "8",
+          "rhs": "20*w"
+        },
+        {
+          "display": "w = 20 ÷ 8",
+          "speak": "w equals twenty divided by eight",
+          "lhs": "w",
+          "rhs": "20/8"
+        },
+        {
+          "display": "w = 2.5",
+          "speak": "w equals two point five",
+          "lhs": "w",
+          "rhs": "2.5"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Waves travel along a string at 12 m/s. Their wavelength is 0.3 m. Find the frequency in Hz.",
+        "speak": "Waves travel along a string at twelve metres per second. Their wavelength is zero point three metres. Find the frequency in hertz."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Works backwards from v and λ to f after a delay."
+      },
+      "hints": [
+        {
+          "display": "Which equation joins speed, frequency and wavelength?",
+          "speak": "Which equation joins speed, frequency and wavelength?"
+        },
+        {
+          "display": "v = fλ, so f = v ÷ λ.",
+          "speak": "Frequency equals speed divided by wavelength."
+        },
+        {
+          "display": "12 ÷ 0.3 = ?",
+          "speak": "Work out twelve divided by zero point three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "f = v ÷ λ",
+          "speak": "Frequency is speed divided by wavelength."
+        },
+        {
+          "display": "f = 12 ÷ 0.3 = 40 Hz",
+          "speak": "Twelve divided by zero point three is forty hertz."
+        }
+      ],
+      "calculation": {
+        "expression": "v/L",
+        "quantities": {
+          "v": {
+            "value": "12",
+            "unit": "m/s"
+          },
+          "L": {
+            "value": "0.3",
+            "unit": "m"
+          }
+        }
+      },
+      "answer": {
+        "value": "40",
+        "unit": "Hz"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_value",
+      "stem": {
+        "display": "Ngozi shakes a rope at 2 Hz and the wavelength is 1.2 m. She then shakes the same rope at 3 Hz. The rope is stretched just as tightly as before. What is the new wavelength?",
+        "speak": "Ngozi shakes a rope at two hertz and the wavelength is one point two metres. She then shakes the same rope at three hertz. The rope is stretched just as tightly as before. What is the new wavelength?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses the fixed speed in a medium to find a new wavelength."
+      },
+      "hints": [
+        {
+          "display": "The rope is the medium, and it has not changed. What stays the same?",
+          "speak": "The rope is the medium, and it has not changed. What stays the same?"
+        },
+        {
+          "display": "Find the speed from the first shaking.",
+          "speak": "Find the speed from the first shaking."
+        },
+        {
+          "display": "v = 2 × 1.2 = 2.4 m/s both times. Now divide by 3.",
+          "speak": "The speed is two point four metres per second both times. Now divide by three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v = fλ = 2 × 1.2 = 2.4 m/s",
+          "speak": "The speed is two times one point two, which is two point four metres per second."
+        },
+        {
+          "display": "λ = v ÷ f = 2.4 ÷ 3 = 0.8 m",
+          "speak": "The new wavelength is two point four divided by three, which is zero point eight metres."
+        }
+      ],
+      "calculation": {
+        "expression": "f*L/g",
+        "quantities": {
+          "f": {
+            "value": "2",
+            "unit": "Hz"
+          },
+          "L": {
+            "value": "1.2",
+            "unit": "m"
+          },
+          "g": {
+            "value": "3",
+            "unit": "Hz"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.8",
+        "unit": "m"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1.8 m",
+          "speak": "one point eight metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that a higher frequency gives a longer wavelength."
+          ],
+          "value": "1.8",
+          "unit": "m",
+          "error_expression": "L*g/f"
+        },
+        {
+          "id": "b",
+          "display": "1.2 m",
+          "speak": "one point two metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that the wavelength belongs to the rope and never changes."
+          ],
+          "value": "1.2",
+          "unit": "m",
+          "error_expression": "L"
+        },
+        {
+          "id": "c",
+          "display": "0.8 m",
+          "speak": "zero point eight metres",
+          "correct": true,
+          "value": "0.8",
+          "unit": "m"
+        },
+        {
+          "id": "d",
+          "display": "0.4 m",
+          "speak": "zero point four metres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the old wavelength by the new frequency, without finding the speed."
+          ],
+          "value": "0.4",
+          "unit": "m",
+          "error_expression": "L*(g-f)/g"
+        }
+      ]
+    },
+    {
+      "id": "q_r5",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Sea waves have a wavelength of 20 m and a period of 8 s. How many seconds does one crest take to travel 500 m to the beach? Take the speed as constant.",
+        "speak": "Sea waves have a wavelength of twenty metres and a period of eight seconds. How many seconds does one crest take to travel five hundred metres to the beach? Take the speed as constant."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Finds a wave speed, then uses it to find a travel time in a new setting."
+      },
+      "hints": [
+        {
+          "display": "You need the speed of the waves first.",
+          "speak": "You need the speed of the waves first."
+        },
+        {
+          "display": "The waves move one wavelength in one period.",
+          "speak": "The waves move one wavelength in one period."
+        },
+        {
+          "display": "v = 20 ÷ 8 = 2.5 m/s. Now find the time for 500 m.",
+          "speak": "The speed is two point five metres per second. Now find the time for five hundred metres."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "v = λ ÷ T = 20 ÷ 8 = 2.5 m/s",
+          "speak": "Twenty divided by eight is two point five metres per second."
+        },
+        {
+          "display": "t = 500 ÷ 2.5 = 200 s",
+          "speak": "Five hundred divided by two point five is two hundred seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "d/(L/T)",
+        "quantities": {
+          "d": {
+            "value": "500",
+            "unit": "m"
+          },
+          "L": {
+            "value": "20",
+            "unit": "m"
+          },
+          "T": {
+            "value": "8",
+            "unit": "s"
+          }
+        }
+      },
+      "answer": {
+        "value": "200",
+        "unit": "s",
+        "accept_units": [
+          "min"
+        ]
+      },
+      "input_tolerance": "0.01"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, a guess and what a wave is",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_transverse"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Types of wave and wave graphs",
+        "scene_ids": [
+          "sc_longitudinal",
+          "sc_snapshot",
+          "sc_time",
+          "sc_speed"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Speed, frequency and the wave equation",
+        "scene_ids": [
+          "sc_source",
+          "sc_equation",
+          "sc_deanchor",
+          "sc_worked"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_worked_eq",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.simple_harmonic_motion",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Quick warm-up: one question on speed, one on frequency.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions, one on speed and one on frequency. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions: speed and frequency."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Guess first: the ripples reach the bank. Do they carry the leaf to the bank?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A leaf floats on a still pond. You drop a stone into the water, and ripples spread out."
+        },
+        {
+          "id": "s2",
+          "speak": "The ripples pass the leaf and reach the bank."
+        },
+        {
+          "id": "s3",
+          "speak": "There is no wind. Do the ripples carry the leaf to the bank with them? Hold on to your guess. The next page answers it."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.pond_leaf",
+          "hotspots": [
+            {
+              "id": "bank"
+            },
+            {
+              "id": "ripples"
+            },
+            {
+              "id": "leaf"
+            },
+            {
+              "id": "travel"
+            },
+            {
+              "id": "stone"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "leaf",
+          "on_word": "leaf"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "stone",
+          "on_word": "stone"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "ripples",
+          "on_word": "ripples"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "bank",
+          "on_word": "bank"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "leaf",
+          "on_word": "carry"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Do the ripples carry the leaf to the bank?",
+          "speak": "Do the ripples carry the leaf to the bank?"
+        },
+        "reveal_cue": "c5"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "The hump travels along the rope. The ribbon only moves up and down.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Tie a rope to a post, and tie a ribbon round the middle. Flick the free end once. A hump runs along the rope to the post."
+        },
+        {
+          "id": "s2",
+          "speak": "Watch the ribbon. It rises, then falls back to its place. It does not travel to the post."
+        },
+        {
+          "id": "s3",
+          "speak": "A wave is a disturbance that travels and carries energy. The material itself is not carried along."
+        },
+        {
+          "id": "s4",
+          "speak": "The leaf does the same. It bobs as the ripples pass, but it does not go to the bank with them."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.rope_hump",
+          "hotspots": [
+            {
+              "id": "rope_earlier"
+            },
+            {
+              "id": "rope_later"
+            },
+            {
+              "id": "hump"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "rope_earlier",
+          "on_word": "rope"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "hump",
+          "on_word": "hump"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "rope_later",
+          "on_word": "rises"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "hump",
+          "on_word": "travels"
+        }
+      ]
+    },
+    {
+      "id": "sc_transverse",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Transverse wave: the material vibrates at right angles to the way the wave travels.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Shake the end of the rope up and down again and again. Now a train of humps and dips travels along it."
+        },
+        {
+          "id": "s2",
+          "speak": "The wave travels to the right. But each piece of rope moves up and down. The two directions are at right angles. This is a transverse wave."
+        },
+        {
+          "id": "s3",
+          "speak": "The highest points are called crests. The lowest points are called troughs."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.transverse_teach",
+          "hotspots": [
+            {
+              "id": "travel"
+            },
+            {
+              "id": "wave"
+            },
+            {
+              "id": "crest"
+            },
+            {
+              "id": "trough"
+            },
+            {
+              "id": "vibration"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "wave",
+          "on_word": "travels"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "travel",
+          "on_word": "right"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "vibration",
+          "on_word": "piece"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "crest",
+          "on_word": "crests"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "trough",
+          "on_word": "troughs"
+        }
+      ]
+    },
+    {
+      "id": "sc_longitudinal",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Longitudinal wave: the material vibrates along the same line as the wave travels.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now stretch a long spring, and push and pull one end along its length. Again a wave travels to the right."
+        },
+        {
+          "id": "s2",
+          "speak": "This time each coil moves back and forth along the spring, on the same line as the wave. This is a longitudinal wave. Sound in air is one too."
+        },
+        {
+          "id": "s3",
+          "speak": "Where the coils crowd together, we have a compression. Where they spread out, we have a rarefaction."
+        },
+        {
+          "id": "s4",
+          "speak": "Compression to next compression is one full wave."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.longitudinal_teach",
+          "hotspots": [
+            {
+              "id": "travel"
+            },
+            {
+              "id": "coils"
+            },
+            {
+              "id": "compression"
+            },
+            {
+              "id": "rarefaction"
+            },
+            {
+              "id": "wavelength"
+            },
+            {
+              "id": "vibration"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "coils",
+          "on_word": "spring"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "travel",
+          "on_word": "right"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "vibration",
+          "on_word": "forth"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "compression",
+          "on_word": "compression"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "rarefaction",
+          "on_word": "rarefaction"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "wavelength",
+          "on_word": "full"
+        }
+      ]
+    },
+    {
+      "id": "sc_snapshot",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Graph against distance: one full wave is the wavelength λ. Rest line to crest is the amplitude.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Take a photograph of the rope. It gives a graph of displacement against distance."
+        },
+        {
+          "id": "s2",
+          "speak": "The distance from one crest to the next is the wavelength. Its symbol is the Greek letter lambda. Here it goes from one metre to five metres, so the wavelength is four metres."
+        },
+        {
+          "id": "s3",
+          "speak": "From a crest to the next trough is only half a wavelength."
+        },
+        {
+          "id": "s4",
+          "speak": "The amplitude is the greatest displacement from the rest line. Here it is three centimetres. Do not measure it from trough to crest."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.snapshot_teach",
+          "hotspots": [
+            {
+              "id": "grid"
+            },
+            {
+              "id": "axes"
+            },
+            {
+              "id": "wave"
+            },
+            {
+              "id": "wavelength"
+            },
+            {
+              "id": "amplitude"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "wave",
+          "on_word": "graph"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "wavelength",
+          "on_word": "wavelength"
+        },
+        {
+          "id": "c3",
+          "segment": "s4",
+          "action": "show",
+          "target": "amplitude",
+          "on_word": "amplitude"
+        }
+      ]
+    },
+    {
+      "id": "sc_time",
+      "kind": "concept",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Graph against time: one full wave is the period T. Then f = 1 ÷ T.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now watch only the ribbon, and plot its displacement against time. The graph has the same shape, but the bottom axis shows seconds."
+        },
+        {
+          "id": "s2",
+          "speak": "So crest to crest is now a time. It is the period, the time for one complete vibration. Here it goes from zero point zero five to zero point two five seconds. The period is zero point two seconds."
+        },
+        {
+          "id": "s3",
+          "speak": "Frequency is one divided by the period. One divided by zero point two is five hertz. Five waves pass the ribbon every second."
+        },
+        {
+          "id": "s4",
+          "speak": "So always read the bottom axis first. Distance gives a wavelength. Time gives a period."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.time_teach",
+          "hotspots": [
+            {
+              "id": "grid"
+            },
+            {
+              "id": "axes"
+            },
+            {
+              "id": "wave"
+            },
+            {
+              "id": "period"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "wave",
+          "on_word": "graph"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "axes",
+          "on_word": "bottom"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "period",
+          "on_word": "period"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "pulse",
+          "target": "axes",
+          "on_word": "axis"
+        }
+      ]
+    },
+    {
+      "id": "sc_speed",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "In one period the wave moves one wavelength. So v = λ ÷ T, and v = fλ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Follow crest P. After one period, the wave has moved forward by one wavelength."
+        },
+        {
+          "id": "s2",
+          "speak": "Speed is distance divided by time. So the speed of the wave is the wavelength divided by the period."
+        },
+        {
+          "id": "s3",
+          "speak": "One divided by the period is the frequency. So speed equals frequency times wavelength. We write v equals f lambda."
+        },
+        {
+          "id": "s4",
+          "speak": "Suppose the wavelength is two metres and the period is zero point five seconds. The frequency is two hertz. Two times two is four metres per second."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.one_period",
+          "hotspots": [
+            {
+              "id": "start"
+            },
+            {
+              "id": "later"
+            },
+            {
+              "id": "moved"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "start",
+          "on_word": "crest"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "later",
+          "on_word": "period"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "moved",
+          "on_word": "wavelength"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "moved",
+          "on_word": "distance"
+        }
+      ]
+    },
+    {
+      "id": "sc_source",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "The source sets the frequency. The medium sets the speed. Shake faster, and the wavelength gets shorter.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "What happens if you shake the same rope faster? You change the frequency, because the source sets the frequency."
+        },
+        {
+          "id": "s2",
+          "speak": "But the speed depends on the rope, which is the medium. The rope has not changed, so the speed stays the same."
+        },
+        {
+          "id": "s3",
+          "speak": "So the wavelength must change. At two hertz it is three metres. At four hertz it is one point five metres. Both give six metres per second."
+        },
+        {
+          "id": "s4",
+          "speak": "In the same medium, double the frequency means half the wavelength."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.same_rope",
+          "hotspots": [
+            {
+              "id": "slow_shake"
+            },
+            {
+              "id": "fast_shake"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "slow_shake",
+          "on_word": "rope"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "slow_shake",
+          "on_word": "two"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "fast_shake",
+          "on_word": "four"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "pulse",
+          "target": "fast_shake",
+          "on_word": "half"
+        }
+      ]
+    },
+    {
+      "id": "sc_equation",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "y = A sin 2π(ft − x/λ). The number beside t is f. The number beside x is 1/λ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One equation can describe a wave at every place and time. A wave that keeps moving forward is called a progressive wave."
+        },
+        {
+          "id": "s2",
+          "speak": "Here y is the displacement, x is the distance along the wave, and t is the time. The number in front of sine is the amplitude."
+        },
+        {
+          "id": "s3",
+          "speak": "With two pi outside the bracket, the number beside t is the frequency. Here it is five hertz."
+        },
+        {
+          "id": "s4",
+          "speak": "The number beside x is one divided by the wavelength. Here it is two, so the wavelength is one half of a metre."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "e1",
+              "display": "y = A sin 2π(ft − x/λ)",
+              "note": "minus sign: the wave moves towards +x"
+            },
+            {
+              "id": "e2",
+              "display": "y = 0.1 sin 2π(5t − 2x)",
+              "note": "y and x in m, t in s; A = 0.1 m"
+            },
+            {
+              "id": "e3",
+              "display": "beside t: f = 5 Hz",
+              "note": "frequency"
+            },
+            {
+              "id": "e4",
+              "display": "beside x: 1/λ = 2, so λ = 1 ÷ 2 = 0.5 m",
+              "note": "wavelength"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "e1",
+          "on_word": "equation"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "e2",
+          "on_word": "amplitude"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "e3",
+          "on_word": "five"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "e4",
+          "on_word": "half"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the rope picture stops: other waves vibrate differently, and light needs no material at all.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The rope is a good picture, but it is not every wave. In sound, the air vibrates along the line of travel, not across it."
+        },
+        {
+          "id": "s2",
+          "speak": "Water at the surface moves in small loops, so a leaf moves forward and back a little as it bobs."
+        },
+        {
+          "id": "s3",
+          "speak": "On a real rope, energy is lost, so the humps get smaller as they travel."
+        },
+        {
+          "id": "s4",
+          "speak": "Rope, water and sound waves are mechanical waves. They need a material. Light and radio waves can travel through empty space."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "sound: air vibrates along the line of travel",
+            "water surface: small loops",
+            "real rope: humps get smaller",
+            "light and radio: no material needed"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "sound"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "loops"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "smaller"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Light"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Worked example: count the waves to get f, then use v = fλ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A boat is held still by its anchor in the lagoon. Twelve complete waves pass it in thirty seconds. The crests are five metres apart. Find the speed of the waves."
+        },
+        {
+          "id": "s2",
+          "speak": "First find the frequency, as in the warm-up. Twelve waves divided by thirty seconds is zero point four hertz."
+        },
+        {
+          "id": "s3",
+          "speak": "The distance from crest to crest is the wavelength, so it is five metres."
+        },
+        {
+          "id": "s4",
+          "speak": "Now multiply. Zero point four times five is two metres per second."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "12 waves in 30 s, crests 5 m apart"
+            },
+            {
+              "id": "w1",
+              "display": "f = 12 ÷ 30 = 0.4 Hz",
+              "note": "frequency"
+            },
+            {
+              "id": "w2",
+              "display": "λ = 5 m",
+              "note": "wavelength"
+            },
+            {
+              "id": "w3",
+              "display": "v = fλ = 0.4 × 5 = 2 m/s",
+              "note": "speed"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "waves"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "frequency"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "wavelength"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3",
+          "on_word": "multiply"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked_eq",
+      "kind": "worked",
+      "objective_ids": [
+        "O4",
+        "O3"
+      ],
+      "caption": "Worked example: take out 2π first. Then read f and λ, and use v = fλ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Many exam questions hide the two pi inside the bracket. Here is one. We want the speed of this wave."
+        },
+        {
+          "id": "s2",
+          "speak": "Take two pi out of the bracket. Twenty pi is two pi times ten. Four pi is two pi times two."
+        },
+        {
+          "id": "s3",
+          "speak": "Now read the numbers. Beside t is ten, so the frequency is ten hertz. Beside x is two, so the wavelength is one divided by two, which is zero point five metres."
+        },
+        {
+          "id": "s4",
+          "speak": "Speed is frequency times wavelength. Ten times zero point five is five metres per second."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "x0",
+              "display": "y = 0.05 sin(20πt − 4πx)",
+              "note": "y and x in m, t in s"
+            },
+            {
+              "id": "x1",
+              "display": "y = 0.05 sin 2π(10t − 2x)",
+              "note": "take out 2π"
+            },
+            {
+              "id": "x2",
+              "display": "f = 10 Hz,  λ = 1 ÷ 2 = 0.5 m",
+              "note": "read the numbers"
+            },
+            {
+              "id": "x3",
+              "display": "v = fλ = 10 × 0.5 = 5 m/s",
+              "note": "speed"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "x0",
+          "on_word": "one"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "x1",
+          "on_word": "out"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "x2",
+          "on_word": "read"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "x3",
+          "on_word": "Speed"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "The first is about ripples in a tray. The second starts from a wave equation."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "f = 8 Hz, λ = 4 cm → v = ? cm/s",
+            "f = 5 Hz, λ = 0.5 m → v = ? m/s"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "equation"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: the wave travels, the material vibrates, and v = fλ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: a wave carries energy, not the material. Vibration across the line of travel is transverse. Vibration along it is longitudinal."
+        },
+        {
+          "id": "s2",
+          "speak": "Two: on a graph against distance, one full wave is the wavelength. Against time, it is the period."
+        },
+        {
+          "id": "s3",
+          "speak": "Three: speed is frequency times wavelength. Four: in a wave equation, take out two pi, then read the numbers beside t and x."
+        },
+        {
+          "id": "s4",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "across: transverse; along: longitudinal",
+            "distance axis: λ; time axis: T",
+            "f = 1 ÷ T and v = fλ",
+            "y = A sin 2π(ft − x/λ)"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "transverse"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "wavelength"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "How one marked piece of the medium moves",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Wavelength or period from a graph",
+      "stage": 3,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Wave speed in two steps",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Wave speed from a progressive wave equation",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_push",
+      "representation": "concrete_case",
+      "targets_scene": "sc_anchor",
+      "scene": {
+        "id": "sc_rp_push",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "A push travels down a queue. The people stay in their places.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of students standing close together in a queue. The last student gives a gentle push to the one in front."
+          },
+          {
+            "id": "s2",
+            "speak": "That student rocks forward, pushes the next one, and rocks back. The push goes all the way to the front."
+          },
+          {
+            "id": "s3",
+            "speak": "The front student feels it, so energy has arrived. But nobody has walked from the back to the front."
+          },
+          {
+            "id": "s4",
+            "speak": "The push is like the wave. The students are like the material."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "What"
+              },
+              {
+                "id": "c_t",
+                "label": "Does it travel along?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_push",
+                "cells": [
+                  "the push (the wave)",
+                  "yes, with its energy"
+                ]
+              },
+              {
+                "id": "r_people",
+                "cells": [
+                  "the students (the material)",
+                  "no, they rock and return"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_push",
+            "on_word": "push"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_people",
+            "on_word": "nobody"
+          },
+          {
+            "id": "c3",
+            "segment": "s4",
+            "action": "highlight",
+            "target": "r_push",
+            "on_word": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_stand",
+      "representation": "analogy",
+      "targets_scene": "sc_transverse",
+      "scene": {
+        "id": "sc_rp_stand",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Students stand and sit in turn. The wave runs along the row. Each student only goes up and down.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A row of students stand up and sit down, one after the other. Here is the row at two times."
+          },
+          {
+            "id": "s2",
+            "speak": "The place where someone is standing tallest moves along the row, from left to right."
+          },
+          {
+            "id": "s3",
+            "speak": "Now watch the red student. That student goes up and down at one seat, and never moves along the row."
+          },
+          {
+            "id": "s4",
+            "speak": "The wave goes across. The movement is up and down. That is a transverse wave."
+          }
+        ],
+        "visual": {
+          "template": "labelled_diagram",
+          "params": {
+            "asset": "phy.stand_sit",
+            "hotspots": [
+              {
+                "id": "first"
+              },
+              {
+                "id": "next"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "first",
+            "on_word": "row"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "next",
+            "on_word": "moves"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "pulse",
+            "target": "next",
+            "on_word": "red"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_air",
+      "representation": "particle_view",
+      "targets_scene": "sc_longitudinal",
+      "scene": {
+        "id": "sc_rp_air",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "In sound, crowded places move along. Each air particle only moves back and forth.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at the air in a sound wave at two times. The dots are air particles."
+          },
+          {
+            "id": "s2",
+            "speak": "The crowded places are compressions. Half a period later, they have moved along by half a wavelength."
+          },
+          {
+            "id": "s3",
+            "speak": "Now find the ringed particle. First it is on one side of its rest place. Later it is on the other side."
+          },
+          {
+            "id": "s4",
+            "speak": "It moves back and forth along the line of travel. So the wave is longitudinal."
+          }
+        ],
+        "visual": {
+          "template": "labelled_diagram",
+          "params": {
+            "asset": "phy.air_particles",
+            "hotspots": [
+              {
+                "id": "air_first"
+              },
+              {
+                "id": "air_later"
+              },
+              {
+                "id": "speck_first"
+              },
+              {
+                "id": "speck_later"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "air_first",
+            "on_word": "air"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "air_later",
+            "on_word": "later"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "speck_first",
+            "on_word": "First"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "speck_later",
+            "on_word": "Later"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_measure",
+      "representation": "numbers_first",
+      "targets_scene": "sc_snapshot",
+      "scene": {
+        "id": "sc_rp_measure",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Trough to crest, up: 2 amplitudes. Crest to next trough, along: half a wavelength.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take the same rope, with numbers. The top of a crest is three centimetres above the rest line. The bottom of a trough is three centimetres below it."
+          },
+          {
+            "id": "s2",
+            "speak": "So the full height from trough to crest is six centimetres. That is two amplitudes. Half of it, three centimetres, is the amplitude."
+          },
+          {
+            "id": "s3",
+            "speak": "Along the rope, a crest is at one metre and the next trough is at three metres. That is two metres, half a wavelength. Double it to get four metres."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "You measure"
+              },
+              {
+                "id": "c_v",
+                "label": "You get"
+              },
+              {
+                "id": "c_m",
+                "label": "So"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_up",
+                "cells": [
+                  "trough up to crest",
+                  "6 cm = 2 amplitudes",
+                  "amplitude = 3 cm"
+                ]
+              },
+              {
+                "id": "r_along",
+                "cells": [
+                  "crest along to next trough",
+                  "2 m = half a wavelength",
+                  "λ = 4 m"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_up",
+            "on_word": "height"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_along",
+            "on_word": "Along"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_axis",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_time",
+      "scene": {
+        "id": "sc_rp_axis",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3"
+        ],
+        "caption": "Same shape, different bottom axis: metres give λ, seconds give T.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Two graphs can look exactly the same. In both, the crests are at two and at six on the bottom axis."
+          },
+          {
+            "id": "s2",
+            "speak": "On the first graph the axis is distance in metres. Six minus two is four metres. That is a wavelength."
+          },
+          {
+            "id": "s3",
+            "speak": "On the second graph the axis is time in seconds. Six minus two is four seconds. That is a period."
+          },
+          {
+            "id": "s4",
+            "speak": "Only the second graph can give you a frequency. One divided by four is zero point two five hertz."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_a",
+                "label": "Bottom axis"
+              },
+              {
+                "id": "c_d",
+                "label": "Crest to crest"
+              },
+              {
+                "id": "c_n",
+                "label": "Name"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_dist",
+                "cells": [
+                  "distance (m)",
+                  "6 − 2 = 4 m",
+                  "wavelength λ"
+                ]
+              },
+              {
+                "id": "r_time",
+                "cells": [
+                  "time (s)",
+                  "6 − 2 = 4 s",
+                  "period T"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_dist",
+            "on_word": "distance"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_time",
+            "on_word": "time"
+          },
+          {
+            "id": "c3",
+            "segment": "s4",
+            "action": "highlight",
+            "target": "r_time",
+            "on_word": "frequency"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_train",
+      "representation": "analogy",
+      "targets_scene": "sc_speed",
+      "scene": {
+        "id": "sc_rp_train",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Count coaches: 2 coaches each second, each 10 m long, means 20 m each second.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Stand beside a railway line while a long train passes. Each coach is ten metres long."
+          },
+          {
+            "id": "s2",
+            "speak": "Two coaches pass you every second. So in one second, twenty metres of train go by. The speed is twenty metres per second."
+          },
+          {
+            "id": "s3",
+            "speak": "A wave is the same. The length of one coach is like the wavelength. The number of coaches each second is like the frequency."
+          },
+          {
+            "id": "s4",
+            "speak": "Multiply them to get the speed."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "Train"
+              },
+              {
+                "id": "c_n",
+                "label": "Number"
+              },
+              {
+                "id": "c_s",
+                "label": "Wave"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_len",
+                "cells": [
+                  "length of one coach",
+                  "10 m",
+                  "wavelength λ"
+                ]
+              },
+              {
+                "id": "r_num",
+                "cells": [
+                  "coaches each second",
+                  "2",
+                  "frequency f"
+                ]
+              },
+              {
+                "id": "r_v",
+                "cells": [
+                  "speed",
+                  "2 × 10 = 20 m/s",
+                  "v = fλ"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_len",
+            "on_word": "coach"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_num",
+            "on_word": "Two"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_v",
+            "on_word": "speed"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_s",
+            "on_word": "wave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_try",
+      "representation": "substitution_test",
+      "targets_scene": "sc_source",
+      "scene": {
+        "id": "sc_rp_try",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Keep v at 12 m/s and try numbers: as f goes up, λ goes down.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Suppose waves on one rope always travel at twelve metres per second. Frequency times wavelength must always give twelve."
+          },
+          {
+            "id": "s2",
+            "speak": "Try two hertz. Two times six is twelve, so the wavelength is six metres."
+          },
+          {
+            "id": "s3",
+            "speak": "Try three hertz. Now the wavelength is four metres. Try six hertz. Now it is two metres."
+          },
+          {
+            "id": "s4",
+            "speak": "The frequency went up and the wavelength went down. The speed did not change."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_f",
+                "label": "f (Hz)"
+              },
+              {
+                "id": "c_l",
+                "label": "λ (m)"
+              },
+              {
+                "id": "c_v",
+                "label": "v = fλ (m/s)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_1",
+                "cells": [
+                  "2",
+                  "6",
+                  "2 × 6 = 12"
+                ]
+              },
+              {
+                "id": "r_2",
+                "cells": [
+                  "3",
+                  "4",
+                  "3 × 4 = 12"
+                ]
+              },
+              {
+                "id": "r_3",
+                "cells": [
+                  "6",
+                  "2",
+                  "6 × 2 = 12"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_v",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_1",
+            "on_word": "two"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_2",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_3",
+            "on_word": "six"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_bracket",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_equation",
+      "scene": {
+        "id": "sc_rp_bracket",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "One full wave is done each time the bracket changes by 1.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take the bracket five t minus two x. Sine of two pi times a number repeats each time that number changes by one."
+          },
+          {
+            "id": "s2",
+            "speak": "Stay at one place, where x is zero. The bracket is five t. It grows by one when t grows by one fifth of a second. That is the period, so the frequency is five hertz."
+          },
+          {
+            "id": "s3",
+            "speak": "Now freeze the time at zero. The part with x changes by one when x grows by one half of a metre. That is the wavelength."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "b1",
+                "display": "y = 0.1 sin 2π(5t − 2x)",
+                "note": "repeats when the bracket changes by 1"
+              },
+              {
+                "id": "b2",
+                "display": "x = 0:  5t = 1  →  t = 0.2 s = T,  so f = 5 Hz",
+                "note": "stay at one place"
+              },
+              {
+                "id": "b3",
+                "display": "t = 0:  2x = 1  →  x = 0.5 m = λ",
+                "note": "freeze the time"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "b1",
+            "on_word": "bracket"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "b2",
+            "on_word": "zero"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "b3",
+            "on_word": "freeze"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_path",
+      "representation": "process_flow",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_path",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Find f, find λ, then multiply.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Most wave problems follow one path. First ask for the frequency. It may be given, or it is waves divided by seconds, or one divided by the period."
+          },
+          {
+            "id": "s2",
+            "speak": "Next ask for the wavelength. It may be given as the distance from crest to crest, or as the length of several waves."
+          },
+          {
+            "id": "s3",
+            "speak": "Last, multiply them to get the speed. If the speed is given, divide it by the one you know."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_f",
+                "label": "f: given, or waves ÷ seconds, or 1 ÷ T"
+              },
+              {
+                "id": "n_l",
+                "label": "λ: crest to crest, or length ÷ number of waves"
+              },
+              {
+                "id": "n_v",
+                "label": "v = fλ"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n_f",
+                "to": "n_l"
+              },
+              {
+                "id": "e2",
+                "from": "n_l",
+                "to": "n_v"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_f",
+            "on_word": "frequency"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_l",
+            "on_word": "wavelength"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n_v",
+            "on_word": "multiply"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_divide",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_worked_eq",
+      "scene": {
+        "id": "sc_rp_divide",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Another way to the speed: number beside t ÷ number beside x.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is a shorter way to check a speed. Take the equation with twelve pi t minus three pi x."
+          },
+          {
+            "id": "s2",
+            "speak": "The speed is the number beside t divided by the number beside x. The pi cancels, so it is twelve divided by three, which is four metres per second."
+          },
+          {
+            "id": "s3",
+            "speak": "It works because speed is frequency times wavelength. The number beside x holds one over the wavelength, so dividing by it multiplies by the wavelength."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "d1",
+                "display": "y = 0.2 sin(12πt − 3πx)",
+                "note": "y and x in m, t in s"
+              },
+              {
+                "id": "d2",
+                "display": "v = 12π ÷ 3π = 4 m/s",
+                "note": "beside t ÷ beside x"
+              },
+              {
+                "id": "d3",
+                "display": "check: f = 6 Hz, λ = 1 ÷ 1.5 m, v = 6 ÷ 1.5 = 4 m/s",
+                "note": "the long way agrees"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "d1",
+            "on_word": "equation"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "d2",
+            "on_word": "speed"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "d3",
+            "on_word": "works"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.wave_carries_matter",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.wave_kinematics_properties",
+      "description": "Believes that a wave carries the material of the medium along with it."
+    },
+    {
+      "id": "misc.higher_frequency_faster_wave",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.wave_kinematics_properties",
+      "description": "Believes that shaking faster makes the wave travel faster in the same medium."
+    },
+    {
+      "id": "misc.time_graph_gives_wavelength",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.wave_kinematics_properties",
+      "description": "Reads crest to crest as a wavelength on every graph, even when the horizontal axis is time."
+    },
+    {
+      "id": "misc.amplitude_trough_to_crest",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.wave_kinematics_properties",
+      "description": "Measures the amplitude from trough to crest, or the wavelength from a crest to the next trough."
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation and error_expression, SVG hashes and hotspots",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item, the drawings",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-derivation of every calculation, wording of definitions, alignment",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "The CDG lists no misconception for this KC. The four in this lesson are candidates written by the author and need human review.",
+      "Not taught here, follow-up needed: phase and phase difference, wavefronts and rays, stationary waves, the forms y = A sin(ωt − kx) and y = A sin (2π/λ)(vt − x) as named formulas, the greatest speed of a particle in the wave, and the speed of a wave on a string from its tension. Reflection, refraction, diffraction, interference and polarisation belong to later KCs in the CDG.",
+      "The minus sign for travel towards positive x is only a note on one step in sc_equation. No question tests it, and a plus sign is not shown.",
+      "The statement that the medium sets the speed is the usual school model. The speed of water waves (and of light in glass) also depends on frequency. The lesson uses only a rope or string for this idea and does not mention the exception.",
+      "Units in slot D and slot B: the numbers are printed in the equation or on the graph without a unit beside them, so the calculation marks them shown: false. build_lesson.py makes the equation, the graph and the key from the same values.",
+      "Amplitude is taught and appears in distractors and in q_r1, but no check question asks for it on its own.",
+      "Teaching drawings, slots A and B, two repairs and q_r1 need the app to draw SVG assets, which CONTRACT_V1_1 says it does not do yet. The drawings need a human's visual check.",
+      "The alt text of the slot B graphs gives the positions of the crests, so a learner using a screen reader can still answer.",
+      "Idealisations: no energy loss in the calculations, a boat and a pole that stay still, still air for sound, and constant speed near the beach in q_r5 (real waves slow down in shallow water).",
+      "One detour only is allowed by the contract. It goes to kc.simple_harmonic_motion, although q_p1 tests kc.displacement_velocity.",
+      "16 main scenes, two more than the usual 10 to 14, because of the optional hook and a second worked example for the wave equation.",
+      "text_card and symbolic_steps are v1 app-registry templates, so the validator does not check their cue targets; the app must confirm them.",
+      "No dependency_application items yet: they belong with kc.sound_propagation_echoes, kc.refraction_tir_prisms and kc.em_spectrum."
+    ]
+  }
+}

@@ -1,0 +1,5603 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Simple harmonic motion",
+  "lesson_id": "lesson.simple_harmonic_motion",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.simple_harmonic_motion",
+  "prerequisite_kcs": [
+    "kc.circular_motion",
+    "kc.work_energy_power"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Motion & mechanics: 'Simple harmonic motion', J and W, Covered)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Say what makes a motion simple harmonic, and find where the speed and the acceleration are zero or greatest.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Find the amplitude, the period and the frequency of an oscillation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Calculate the acceleration and the speed of a body at any point of simple harmonic motion.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Calculate the period of a load on a spring and of a simple pendulum, and say what does not change it.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O5",
+      "text": "Use the exchange of kinetic and potential energy to solve problems on oscillations.",
+      "bloom": "analyze"
+    }
+  ],
+  "assets": [
+    {
+      "id": "phy.swing",
+      "path": "physics/kc.simple_harmonic_motion/swing.svg",
+      "sha256": "02ea4c3fb1b336e44b8f939d1a704cbec9fe80035b54ea440a9d84517ea37f5d",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A swing seen from the side. It hangs straight down at the centre O. It moves between the end P on the left and the end Q on the right.",
+        "speak": "A swing seen from the side. It hangs straight down at the centre O. It moves between the end P on the left and the end Q on the right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.restoring",
+      "path": "physics/kc.simple_harmonic_motion/restoring.svg",
+      "sha256": "1048af6147abedfffb29946804bc809ae4555bcf8a0a3cbc0a5916e4eb7ffa3f",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "One trolley on a spring, drawn in four positions. Half a metre to the right, the acceleration arrow is long and points left. A quarter of a metre to the right, it is half as long and points left. At the centre there is no arrow. A quarter of a metre to the left, the arrow points right.",
+        "speak": "One trolley on a spring, drawn in four positions. Half a metre to the right, the acceleration arrow is long and points left. A quarter of a metre to the right, it is half as long and points left. At the centre there is no arrow. A quarter of a metre to the left, the arrow points right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.ends_centre",
+      "path": "physics/kc.simple_harmonic_motion/ends_centre.svg",
+      "sha256": "51b70f40b272016f42da4d3c039211196d6d32f2dc0a5de2e3f10d4cf0b2b853",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A straight path from P to Q with centre O. At P and Q the speed is zero and the acceleration is greatest, pointing to O. At O the speed is greatest and the acceleration is zero.",
+        "speak": "A straight path from P to Q with centre O. At P and Q the speed is zero and the acceleration is greatest, pointing to O. At O the speed is greatest and the acceleration is zero."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.circle_shadow",
+      "path": "physics/kc.simple_harmonic_motion/circle_shadow.svg",
+      "sha256": "f7d6389a79c2c93610f694260a0dffcfdf1fba7b98e2538224fa0497ae3df4a9",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A knob on a turning wheel, seen side on, with light shining down from above. The shadow of the knob lies on a line below. The shadow moves from side to side about the centre, by as much as the radius of the circle, marked A.",
+        "speak": "A knob on a turning wheel, seen side on, with light shining down from above. The shadow of the knob lies on a line below. The shadow moves from side to side about the centre, by as much as the radius of the circle, marked A."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.pendulum",
+      "path": "physics/kc.simple_harmonic_motion/pendulum.svg",
+      "sha256": "675ed4d9889daa3123df0e747e1ea341386a6f360335ff022322607a1c09f530",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A pendulum: a bob on a string from a fixed support, with small swings to each side. The length l is measured from the support to the centre of the bob.",
+        "speak": "A pendulum: a bob on a string from a fixed support, with small swings to each side. The length l is measured from the support to the centre of the bob."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.shm_a1",
+      "path": "physics/kc.simple_harmonic_motion/shm_a1.svg",
+      "sha256": "4bb9b6bb539cdbdc9ed0e28d5675e4df0a4e696eb9174ca1c6847b307dac0c24",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A trolley on a spring moves along a straight line. Five points are marked at equal spaces from left to right: P, Q, R, S, T.",
+        "speak": "A trolley on a spring moves along a straight line. Five points are marked at equal spaces from left to right: P, Q, R, S, T."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.shm_a3",
+      "path": "physics/kc.simple_harmonic_motion/shm_a3.svg",
+      "sha256": "d37e10ab292d9fad8a649c4ab1f5aa9c2fb8baa01d756ca480049e66543b2fed",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A trolley on a spring is at the point S and is moving to the right. Five points are marked at equal spaces from left to right: P, Q, R, S, T.",
+        "speak": "A trolley on a spring is at the point S and is moving to the right. Five points are marked at equal spaces from left to right: P, Q, R, S, T."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.shm_a2",
+      "path": "physics/kc.simple_harmonic_motion/shm_a2.svg",
+      "sha256": "23deaef446a03789a8891c8ee3827f73062ff42c8ddd03192df2a1c40a6ba7cd",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A pendulum bob is drawn at three points: K at the left end of its swing, L straight below the support, and M at the right end.",
+        "speak": "A pendulum bob is drawn at three points: K at the left end of its swing, L straight below the support, and M at the right end."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.shm_a4",
+      "path": "physics/kc.simple_harmonic_motion/shm_a4.svg",
+      "sha256": "7aa42f958b50d5de7590de1a20cf944a5dc52907a32659e6430df88330f00824",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A load hangs on a vertical spring. Three levels are marked: X at the top of its motion, Y at the middle, and Z at the bottom.",
+        "speak": "A load hangs on a vertical spring. Three levels are marked: X at the top of its motion, Y at the middle, and Z at the bottom."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A stone moves in a circle of radius 0.5 m at constant speed. One turn takes 3.14 s. Take π = 3.14. Find its speed in m/s.",
+        "speak": "A stone moves in a circle of radius zero point five metres at constant speed. One turn takes three point one four seconds. Take pi as three point one four. Find its speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses v = 2πr/T (kc.circular_motion)."
+      },
+      "hints": [
+        {
+          "display": "How far does the stone go in one turn?",
+          "speak": "How far does the stone go in one turn?"
+        },
+        {
+          "display": "Use v = 2πr ÷ T.",
+          "speak": "Use speed equals two pi r divided by the period."
+        },
+        {
+          "display": "2 × 3.14 × 0.5 = 3.14 m. Now divide by the time.",
+          "speak": "One turn is three point one four metres. Now divide by the time."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2πr = 2 × 3.14 × 0.5 = 3.14 m",
+          "speak": "One turn is two pi r, which is three point one four metres."
+        },
+        {
+          "display": "v = 3.14 ÷ 3.14 = 1 m/s",
+          "speak": "Divide by three point one four seconds. The speed is one metre per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*r/T",
+        "quantities": {
+          "r": {
+            "value": "0.5",
+            "unit": "m"
+          },
+          "T": {
+            "value": "3.14",
+            "unit": "s"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "1",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 2 kg ball moves at 3 m/s. What is its kinetic energy?",
+        "speak": "A two kilogram ball moves at three metres per second. What is its kinetic energy?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses KE = ½mv² (kc.work_energy_power)."
+      },
+      "hints": [
+        {
+          "display": "Kinetic energy depends on the mass and the speed squared.",
+          "speak": "Kinetic energy depends on the mass and the speed squared."
+        },
+        {
+          "display": "Use KE = ½mv².",
+          "speak": "Use one half m v squared."
+        },
+        {
+          "display": "½ × 2 × 3² = ?",
+          "speak": "Work out one half times two times three squared."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "KE = ½mv² = ½ × 2 × 9",
+          "speak": "One half times two times nine."
+        },
+        {
+          "display": "KE = 9 J",
+          "speak": "The kinetic energy is nine joules."
+        }
+      ],
+      "calculation": {
+        "expression": "m*v**2/2",
+        "quantities": {
+          "m": {
+            "value": "2",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "3",
+            "unit": "m/s"
+          }
+        }
+      },
+      "answer": {
+        "value": "9",
+        "unit": "J"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "3 J",
+          "speak": "three joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: did not square the speed."
+          ],
+          "value": "3",
+          "unit": "J",
+          "error_expression": "m*v/2"
+        },
+        {
+          "id": "b",
+          "display": "9 J",
+          "speak": "nine joules",
+          "correct": true,
+          "value": "9",
+          "unit": "J"
+        },
+        {
+          "id": "c",
+          "display": "6 J",
+          "speak": "six joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied mass by speed, which gives momentum."
+          ],
+          "value": "6",
+          "unit": "J",
+          "error_expression": "m*v"
+        },
+        {
+          "id": "d",
+          "display": "18 J",
+          "speak": "eighteen joules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the one half."
+          ],
+          "value": "18",
+          "unit": "J",
+          "error_expression": "m*v**2"
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A body in simple harmonic motion has period 1.57 s. Take π = 3.14, so ω = 6.28 ÷ 1.57 = 4 rad/s. Finish the last step: find the size of its acceleration in m/s² when it is 0.05 m from the centre.",
+        "speak": "A body in simple harmonic motion has a period of one point five seven seconds. Take pi as three point one four, so omega is four radians per second. Finish the last step. Find the size of its acceleration, in metres per second squared, when it is zero point zero five metres from the centre."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes a = ω²x."
+      },
+      "hints": [
+        {
+          "display": "Omega is already found. Which formula joins it to the acceleration?",
+          "speak": "Omega is already found. Which formula joins it to the acceleration?"
+        },
+        {
+          "display": "Use a = ω²x.",
+          "speak": "Use omega squared times x."
+        },
+        {
+          "display": "4² × 0.05 = 16 × 0.05 = ?",
+          "speak": "Work out sixteen times zero point zero five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a = ω²x = 4² × 0.05",
+          "speak": "The acceleration is four squared times zero point zero five."
+        },
+        {
+          "display": "a = 16 × 0.05 = 0.8 m/s², towards the centre",
+          "speak": "That is zero point eight metres per second squared, towards the centre."
+        }
+      ],
+      "calculation": {
+        "expression": "(2*p/T)**2*x",
+        "quantities": {
+          "T": {
+            "value": "1.57",
+            "unit": "s"
+          },
+          "x": {
+            "value": "0.05",
+            "unit": "m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.8",
+        "unit": "m/s^2"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_f2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A simple pendulum is 0.625 m long. Take g = 10 m/s² and π = 3.14. l ÷ g = 0.0625, and √0.0625 = 0.25. Finish the last step: find the period in s.",
+        "speak": "A simple pendulum is zero point six two five metres long. Take g as ten metres per second squared, and pi as three point one four. The square root of l over g is zero point two five. Finish the last step. Find the period in seconds."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes T = 2π√(l/g)."
+      },
+      "hints": [
+        {
+          "display": "The square root is already found. What must it be multiplied by?",
+          "speak": "The square root is already found. What must it be multiplied by?"
+        },
+        {
+          "display": "Use T = 2π√(l ÷ g).",
+          "speak": "The period is two pi times the root."
+        },
+        {
+          "display": "2 × 3.14 × 0.25 = ?",
+          "speak": "Work out two times three point one four times zero point two five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T = 2π√(l ÷ g) = 6.28 × 0.25",
+          "speak": "The period is six point two eight times zero point two five."
+        },
+        {
+          "display": "T = 1.57 s",
+          "speak": "That is one point five seven seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*sqrt(l/g)",
+        "quantities": {
+          "l": {
+            "value": "0.625",
+            "unit": "m"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "1.57",
+        "unit": "s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_a1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The trolley moves in simple harmonic motion between P and T. R is midway. At which point is its acceleration zero?",
+        "speak": "The trolley moves in simple harmonic motion between P and T. R is midway. At which point is its acceleration zero?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Places zero and greatest speed or acceleration on a drawing of an oscillation."
+      },
+      "hints": [
+        {
+          "display": "The acceleration is proportional to the displacement from the centre.",
+          "speak": "The acceleration is proportional to the displacement from the centre."
+        },
+        {
+          "display": "Where is the displacement zero?",
+          "speak": "Where is the displacement zero?"
+        },
+        {
+          "display": "The centre is midway between the two ends.",
+          "speak": "The centre is midway between the two ends."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The ends are P and T, so the centre is R.",
+          "speak": "The ends are P and T, so the centre is R."
+        },
+        {
+          "display": "At R the displacement is zero, so the acceleration is zero.",
+          "speak": "At R the displacement is zero, so the acceleration is zero."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "At P and at T",
+          "speak": "At P and at T",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that zero speed must mean zero acceleration."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "At Q and at S",
+          "speak": "At Q and at S",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: guesses points between the centre and the ends."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "At R only",
+          "speak": "At R only",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "At no point",
+          "speak": "At no point",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that a moving body on a spring is always being pulled."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The acceleration is proportional to the displacement, so it is zero only at the centre.",
+        "speak": "The acceleration is proportional to the displacement, so it is zero only at the centre."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.shm_a1",
+          "hotspots": [
+            {
+              "id": "trolley"
+            },
+            {
+              "id": "pt_p"
+            },
+            {
+              "id": "pt_q"
+            },
+            {
+              "id": "pt_r"
+            },
+            {
+              "id": "pt_s"
+            },
+            {
+              "id": "pt_t"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A pendulum bob makes small swings between K and M. L is the lowest point. At which point is its speed greatest?",
+        "speak": "A pendulum bob makes small swings between K and M. L is the lowest point. At which point is its speed greatest?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Places zero and greatest speed or acceleration on a drawing of an oscillation."
+      },
+      "hints": [
+        {
+          "display": "What does the bob do at each end before it turns back?",
+          "speak": "What does the bob do at each end before it turns back?"
+        },
+        {
+          "display": "It speeds up on the way in and slows down on the way out.",
+          "speak": "It speeds up on the way in and slows down on the way out."
+        },
+        {
+          "display": "The speed is greatest at the centre of the motion.",
+          "speak": "The speed is greatest at the centre of the motion."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "At K and M the bob stops for an instant, so its speed is zero there.",
+          "speak": "At K and M the bob stops for an instant, so its speed is zero there."
+        },
+        {
+          "display": "It speeds up until it reaches the centre, L.",
+          "speak": "It speeds up until it reaches the centre, L."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "At L",
+          "speak": "At L",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "At K and at M",
+          "speak": "At K and at M",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up greatest displacement and greatest speed."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "At M only",
+          "speak": "At M only",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the bob keeps gaining speed until it reaches the end."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The speed is the same at all three points",
+          "speak": "The speed is the same at all three points",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the motion as constant speed."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The speed is zero at the ends and greatest at the centre.",
+        "speak": "The speed is zero at the ends and greatest at the centre."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.shm_a2",
+          "hotspots": [
+            {
+              "id": "path"
+            },
+            {
+              "id": "pt_k"
+            },
+            {
+              "id": "pt_l"
+            },
+            {
+              "id": "pt_m"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The trolley moves in simple harmonic motion between P and T, with centre R. It is now at S and is moving to the right. Which way does its acceleration point?",
+        "speak": "The trolley moves in simple harmonic motion between P and T, with centre R. It is now at S and is moving to the right. Which way does its acceleration point?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Places zero and greatest speed or acceleration on a drawing of an oscillation."
+      },
+      "hints": [
+        {
+          "display": "The acceleration does not depend on which way the trolley is moving.",
+          "speak": "The acceleration does not depend on which way the trolley is moving."
+        },
+        {
+          "display": "In this motion the acceleration always points to one place.",
+          "speak": "In this motion the acceleration always points to one place."
+        },
+        {
+          "display": "It points to the centre. On which side of S is the centre?",
+          "speak": "It points to the centre. On which side of S is the centre?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The acceleration points towards the centre, R, wherever the trolley is.",
+          "speak": "The acceleration points towards the centre, R, wherever the trolley is."
+        },
+        {
+          "display": "S is to the right of R, so the acceleration points left. The trolley is slowing down.",
+          "speak": "S is to the right of R, so the acceleration points left. The trolley is slowing down."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "To the right, towards T",
+          "speak": "To the right, towards T",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that acceleration must point the way the body moves."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Straight down",
+          "speak": "Straight down",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks only of the weight of the trolley."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "It has no acceleration at S",
+          "speak": "It has no acceleration at S",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks there is acceleration only at the ends."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "To the left, towards R",
+          "speak": "To the left, towards R",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "In simple harmonic motion the acceleration always points to the centre.",
+        "speak": "In simple harmonic motion the acceleration always points to the centre."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.shm_a3",
+          "hotspots": [
+            {
+              "id": "trolley"
+            },
+            {
+              "id": "pt_p"
+            },
+            {
+              "id": "pt_q"
+            },
+            {
+              "id": "pt_r"
+            },
+            {
+              "id": "pt_s"
+            },
+            {
+              "id": "pt_t"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A load on a vertical spring moves up and down in simple harmonic motion between X and Z, with centre Y. At which point is its acceleration greatest and pointing upwards?",
+        "speak": "A load on a vertical spring moves up and down in simple harmonic motion between X and Z, with centre Y. At which point is its acceleration greatest and pointing upwards?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Places zero and greatest speed or acceleration on a drawing of an oscillation."
+      },
+      "hints": [
+        {
+          "display": "Where is the size of the acceleration greatest?",
+          "speak": "Where is the size of the acceleration greatest?"
+        },
+        {
+          "display": "It is greatest at the two ends. Now look at its direction.",
+          "speak": "It is greatest at the two ends. Now look at its direction."
+        },
+        {
+          "display": "It points to the centre, Y. From which end is that upwards?",
+          "speak": "It points to the centre, Y. From which end is that upwards?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The acceleration is greatest at the ends, X and Z.",
+          "speak": "The acceleration is greatest at the ends, X and Z."
+        },
+        {
+          "display": "It points towards Y. That is down from X and up from Z. So the answer is Z.",
+          "speak": "It points towards Y. That is down from X and up from Z. So the answer is Z."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "At X",
+          "speak": "At X",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows it is an end, but takes the direction away from the centre."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "At Z",
+          "speak": "At Z",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "At Y",
+          "speak": "At Y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links the greatest acceleration with the greatest speed."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "At no point, because gravity pulls down",
+          "speak": "At no point, because gravity pulls down",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: looks at the weight alone and not at the net force."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "At the bottom, the displacement is greatest and the centre is above the load.",
+        "speak": "At the bottom, the displacement is greatest and the centre is above the load."
+      },
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.shm_a4",
+          "hotspots": [
+            {
+              "id": "spring"
+            },
+            {
+              "id": "load"
+            },
+            {
+              "id": "pt_x"
+            },
+            {
+              "id": "pt_y"
+            },
+            {
+              "id": "pt_z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A pendulum bob moves in simple harmonic motion with amplitude 0.1 m and period 3.14 s. Take π = 3.14. Find its speed in m/s when it is 0.06 m from the centre.",
+        "speak": "A pendulum bob moves in simple harmonic motion with an amplitude of zero point one metres and a period of three point one four seconds. Take pi as three point one four. Find its speed in metres per second when it is zero point zero six metres from the centre."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds ω from the period, then the speed at a given displacement."
+      },
+      "hints": [
+        {
+          "display": "First find ω from the period.",
+          "speak": "First find omega from the period."
+        },
+        {
+          "display": "Use v = ω√(A² − x²).",
+          "speak": "Speed is omega times the square root of A squared minus x squared."
+        },
+        {
+          "display": "ω = 6.28 ÷ 3.14 = 2 rad/s, and A² − x² = 0.01 − 0.0036.",
+          "speak": "Omega is two radians per second. A squared minus x squared is zero point zero one minus zero point zero zero three six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ω = 2π ÷ T = 6.28 ÷ 3.14 = 2 rad/s",
+          "speak": "Omega is two pi over the period, which is two radians per second."
+        },
+        {
+          "display": "√(0.01 − 0.0036) = 0.08 m",
+          "speak": "The square root of zero point zero one minus zero point zero zero three six is zero point zero eight."
+        },
+        {
+          "display": "v = 2 × 0.08 = 0.16 m/s",
+          "speak": "Two times zero point zero eight is zero point one six metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p/T*sqrt(A**2-x**2)",
+        "quantities": {
+          "T": {
+            "value": "3.14",
+            "unit": "s"
+          },
+          "A": {
+            "value": "0.1",
+            "unit": "m"
+          },
+          "x": {
+            "value": "0.06",
+            "unit": "m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.16",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A trolley on a spring moves in simple harmonic motion with amplitude 0.13 m and period 1.57 s. Take π = 3.14. Find its speed in m/s when it is 0.05 m from the centre.",
+        "speak": "A trolley on a spring moves in simple harmonic motion with an amplitude of zero point one three metres and a period of one point five seven seconds. Take pi as three point one four. Find its speed in metres per second when it is zero point zero five metres from the centre."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds ω from the period, then the speed at a given displacement."
+      },
+      "hints": [
+        {
+          "display": "First find ω from the period.",
+          "speak": "First find omega from the period."
+        },
+        {
+          "display": "Use v = ω√(A² − x²).",
+          "speak": "Speed is omega times the square root of A squared minus x squared."
+        },
+        {
+          "display": "ω = 6.28 ÷ 1.57 = 4 rad/s, and A² − x² = 0.0169 − 0.0025.",
+          "speak": "Omega is four radians per second. A squared minus x squared is zero point zero one six nine minus zero point zero zero two five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ω = 2π ÷ T = 6.28 ÷ 1.57 = 4 rad/s",
+          "speak": "Omega is two pi over the period, which is four radians per second."
+        },
+        {
+          "display": "√(0.0169 − 0.0025) = 0.12 m",
+          "speak": "The square root of zero point zero one six nine minus zero point zero zero two five is zero point one two."
+        },
+        {
+          "display": "v = 4 × 0.12 = 0.48 m/s",
+          "speak": "Four times zero point one two is zero point four eight metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p/T*sqrt(A**2-x**2)",
+        "quantities": {
+          "T": {
+            "value": "1.57",
+            "unit": "s"
+          },
+          "A": {
+            "value": "0.13",
+            "unit": "m"
+          },
+          "x": {
+            "value": "0.05",
+            "unit": "m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.48",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A load on a spring moves in simple harmonic motion with amplitude 0.05 m and period 0.628 s. Take π = 3.14. Find its speed in m/s when it is 0.03 m from the centre.",
+        "speak": "A load on a spring moves in simple harmonic motion with an amplitude of zero point zero five metres and a period of zero point six two eight seconds. Take pi as three point one four. Find its speed in metres per second when it is zero point zero three metres from the centre."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds ω from the period, then the speed at a given displacement."
+      },
+      "hints": [
+        {
+          "display": "First find ω from the period.",
+          "speak": "First find omega from the period."
+        },
+        {
+          "display": "Use v = ω√(A² − x²).",
+          "speak": "Speed is omega times the square root of A squared minus x squared."
+        },
+        {
+          "display": "ω = 6.28 ÷ 0.628 = 10 rad/s, and A² − x² = 0.0025 − 0.0009.",
+          "speak": "Omega is ten radians per second. A squared minus x squared is zero point zero zero two five minus zero point zero zero zero nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ω = 2π ÷ T = 6.28 ÷ 0.628 = 10 rad/s",
+          "speak": "Omega is two pi over the period, which is ten radians per second."
+        },
+        {
+          "display": "√(0.0025 − 0.0009) = 0.04 m",
+          "speak": "The square root of zero point zero zero two five minus zero point zero zero zero nine is zero point zero four."
+        },
+        {
+          "display": "v = 10 × 0.04 = 0.4 m/s",
+          "speak": "Ten times zero point zero four is zero point four metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p/T*sqrt(A**2-x**2)",
+        "quantities": {
+          "T": {
+            "value": "0.628",
+            "unit": "s"
+          },
+          "A": {
+            "value": "0.05",
+            "unit": "m"
+          },
+          "x": {
+            "value": "0.03",
+            "unit": "m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.4",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A floating drum moves up and down in simple harmonic motion with amplitude 1.7 m and period 6.28 s. Take π = 3.14. Find its speed in m/s when it is 0.8 m from the centre.",
+        "speak": "A floating drum moves up and down in simple harmonic motion with an amplitude of one point seven metres and a period of six point two eight seconds. Take pi as three point one four. Find its speed in metres per second when it is zero point eight metres from the centre."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds ω from the period, then the speed at a given displacement."
+      },
+      "hints": [
+        {
+          "display": "First find ω from the period.",
+          "speak": "First find omega from the period."
+        },
+        {
+          "display": "Use v = ω√(A² − x²).",
+          "speak": "Speed is omega times the square root of A squared minus x squared."
+        },
+        {
+          "display": "ω = 6.28 ÷ 6.28 = 1 rad/s, and A² − x² = 2.89 − 0.64.",
+          "speak": "Omega is one radians per second. A squared minus x squared is two point eight nine minus zero point six four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ω = 2π ÷ T = 6.28 ÷ 6.28 = 1 rad/s",
+          "speak": "Omega is two pi over the period, which is one radians per second."
+        },
+        {
+          "display": "√(2.89 − 0.64) = 1.5 m",
+          "speak": "The square root of two point eight nine minus zero point six four is one point five."
+        },
+        {
+          "display": "v = 1 × 1.5 = 1.5 m/s",
+          "speak": "One times one point five is one point five metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p/T*sqrt(A**2-x**2)",
+        "quantities": {
+          "T": {
+            "value": "6.28",
+            "unit": "s"
+          },
+          "A": {
+            "value": "1.7",
+            "unit": "m"
+          },
+          "x": {
+            "value": "0.8",
+            "unit": "m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "1.5",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 0.5 kg load on a spring moves in simple harmonic motion. The spring constant is 50 N/m. Take π = 3.14. What is the period, to 3 significant figures?",
+        "speak": "A zero point five kilogram load on a spring moves in simple harmonic motion. The spring constant is fifty newtons per metre. Take pi as three point one four. What is the period, to three significant figures?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Chooses and uses the right period formula for a spring or a pendulum."
+      },
+      "hints": [
+        {
+          "display": "The body is on a spring. Which two quantities set its period?",
+          "speak": "The body is on a spring. Which two quantities set its period?"
+        },
+        {
+          "display": "Use T = 2π√(m ÷ k).",
+          "speak": "Use the period equals two pi times the square root of m over k."
+        },
+        {
+          "display": "0.5 ÷ 50 = 0.01, and √0.01 = 0.1.",
+          "speak": "The number under the root is zero point zero one. Its square root is zero point one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T = 2π√(m ÷ k) = 2 × 3.14 × √(0.5 ÷ 50)",
+          "speak": "The period is two pi times the square root of m over k."
+        },
+        {
+          "display": "T = 6.28 × 0.1 = 0.628 s",
+          "speak": "Six point two eight times zero point one is zero point six two eight seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*sqrt(m/k)",
+        "quantities": {
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "k": {
+            "value": "50",
+            "unit": "N/m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.628",
+        "unit": "s",
+        "round_to": {
+          "sig_figs": 3
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "62.8 s",
+          "speak": "sixty two point eight seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the fraction under the root upside down."
+          ],
+          "value": "62.8",
+          "unit": "s",
+          "error_expression": "2*p*sqrt(k/m)"
+        },
+        {
+          "id": "b",
+          "display": "0.628 s",
+          "speak": "zero point six two eight seconds",
+          "correct": true,
+          "value": "0.628",
+          "unit": "s"
+        },
+        {
+          "id": "c",
+          "display": "0.0628 s",
+          "speak": "zero point zero six two eight seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the square root."
+          ],
+          "value": "0.0628",
+          "unit": "s",
+          "error_expression": "2*p*m/k"
+        },
+        {
+          "id": "d",
+          "display": "0.314 s",
+          "speak": "zero point three one four seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used pi in place of two pi."
+          ],
+          "value": "0.314",
+          "unit": "s",
+          "error_expression": "p*sqrt(m/k)"
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A simple pendulum of length 1.6 m makes small swings. Take g = 10 m/s². Take π = 3.14. What is the period, to 3 significant figures?",
+        "speak": "A simple pendulum of length one point six metres makes small swings. Take g as ten metres per second squared. Take pi as three point one four. What is the period, to three significant figures?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Chooses and uses the right period formula for a spring or a pendulum."
+      },
+      "hints": [
+        {
+          "display": "The body is a pendulum. Which two quantities set its period?",
+          "speak": "The body is a pendulum. Which two quantities set its period?"
+        },
+        {
+          "display": "Use T = 2π√(l ÷ g).",
+          "speak": "Use the period equals two pi times the square root of l over g."
+        },
+        {
+          "display": "1.6 ÷ 10 = 0.16, and √0.16 = 0.4.",
+          "speak": "The number under the root is zero point one six. Its square root is zero point four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T = 2π√(l ÷ g) = 2 × 3.14 × √(1.6 ÷ 10)",
+          "speak": "The period is two pi times the square root of l over g."
+        },
+        {
+          "display": "T = 6.28 × 0.4 = 2.512 s ≈ 2.51 s",
+          "speak": "Six point two eight times zero point four is two point five one seconds, to three significant figures."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*sqrt(l/g)",
+        "quantities": {
+          "l": {
+            "value": "1.6",
+            "unit": "m"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "2.51",
+        "unit": "s",
+        "round_to": {
+          "sig_figs": 3
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "15.7 s",
+          "speak": "fifteen point seven seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the fraction under the root upside down."
+          ],
+          "value": "15.7",
+          "unit": "s",
+          "error_expression": "2*p*sqrt(g/l)"
+        },
+        {
+          "id": "b",
+          "display": "1.00 s",
+          "speak": "one point zero zero seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the square root."
+          ],
+          "value": "1.00",
+          "unit": "s",
+          "error_expression": "2*p*l/g"
+        },
+        {
+          "id": "c",
+          "display": "1.26 s",
+          "speak": "one point two six seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used pi in place of two pi."
+          ],
+          "value": "1.26",
+          "unit": "s",
+          "error_expression": "p*sqrt(l/g)"
+        },
+        {
+          "id": "d",
+          "display": "2.51 s",
+          "speak": "two point five one seconds",
+          "correct": true,
+          "value": "2.51",
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A 4 kg trolley on a spring moves in simple harmonic motion on a smooth table. The spring constant is 64 N/m. Take π = 3.14. What is the period, to 3 significant figures?",
+        "speak": "A four kilogram trolley on a spring moves in simple harmonic motion on a smooth table. The spring constant is sixty four newtons per metre. Take pi as three point one four. What is the period, to three significant figures?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Chooses and uses the right period formula for a spring or a pendulum."
+      },
+      "hints": [
+        {
+          "display": "The body is on a spring. Which two quantities set its period?",
+          "speak": "The body is on a spring. Which two quantities set its period?"
+        },
+        {
+          "display": "Use T = 2π√(m ÷ k).",
+          "speak": "Use the period equals two pi times the square root of m over k."
+        },
+        {
+          "display": "4 ÷ 64 = 0.0625, and √0.0625 = 0.25.",
+          "speak": "The number under the root is zero point zero six two five. Its square root is zero point two five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T = 2π√(m ÷ k) = 2 × 3.14 × √(4 ÷ 64)",
+          "speak": "The period is two pi times the square root of m over k."
+        },
+        {
+          "display": "T = 6.28 × 0.25 = 1.57 s",
+          "speak": "Six point two eight times zero point two five is one point five seven seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*sqrt(m/k)",
+        "quantities": {
+          "m": {
+            "value": "4",
+            "unit": "kg"
+          },
+          "k": {
+            "value": "64",
+            "unit": "N/m"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "1.57",
+        "unit": "s",
+        "round_to": {
+          "sig_figs": 3
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1.57 s",
+          "speak": "one point five seven seconds",
+          "correct": true,
+          "value": "1.57",
+          "unit": "s"
+        },
+        {
+          "id": "b",
+          "display": "25.1 s",
+          "speak": "twenty five point one seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the fraction under the root upside down."
+          ],
+          "value": "25.1",
+          "unit": "s",
+          "error_expression": "2*p*sqrt(k/m)"
+        },
+        {
+          "id": "c",
+          "display": "0.393 s",
+          "speak": "zero point three nine three seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the square root."
+          ],
+          "value": "0.393",
+          "unit": "s",
+          "error_expression": "2*p*m/k"
+        },
+        {
+          "id": "d",
+          "display": "0.785 s",
+          "speak": "zero point seven eight five seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used pi in place of two pi."
+          ],
+          "value": "0.785",
+          "unit": "s",
+          "error_expression": "p*sqrt(m/k)"
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "On the Moon, a simple pendulum of length 0.9 m makes small swings. Take g = 1.6 m/s² there. Take π = 3.14. What is the period, to 3 significant figures?",
+        "speak": "On the Moon, a simple pendulum of length zero point nine metres makes small swings. Take g as one point six metres per second squared there. Take pi as three point one four. What is the period, to three significant figures?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Chooses and uses the right period formula for a spring or a pendulum."
+      },
+      "hints": [
+        {
+          "display": "The body is a pendulum. Which two quantities set its period?",
+          "speak": "The body is a pendulum. Which two quantities set its period?"
+        },
+        {
+          "display": "Use T = 2π√(l ÷ g).",
+          "speak": "Use the period equals two pi times the square root of l over g."
+        },
+        {
+          "display": "0.9 ÷ 1.6 = 0.5625, and √0.5625 = 0.75.",
+          "speak": "The number under the root is zero point five six two five. Its square root is zero point seven five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T = 2π√(l ÷ g) = 2 × 3.14 × √(0.9 ÷ 1.6)",
+          "speak": "The period is two pi times the square root of l over g."
+        },
+        {
+          "display": "T = 6.28 × 0.75 = 4.71 s",
+          "speak": "Six point two eight times zero point seven five is four point seven one seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "2*p*sqrt(l/g)",
+        "quantities": {
+          "l": {
+            "value": "0.9",
+            "unit": "m"
+          },
+          "g": {
+            "value": "1.6",
+            "unit": "m/s^2"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "4.71",
+        "unit": "s",
+        "round_to": {
+          "sig_figs": 3
+        }
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "8.37 s",
+          "speak": "eight point three seven seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: turned the fraction under the root upside down."
+          ],
+          "value": "8.37",
+          "unit": "s",
+          "error_expression": "2*p*sqrt(g/l)"
+        },
+        {
+          "id": "b",
+          "display": "3.53 s",
+          "speak": "three point five three seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the square root."
+          ],
+          "value": "3.53",
+          "unit": "s",
+          "error_expression": "2*p*l/g"
+        },
+        {
+          "id": "c",
+          "display": "4.71 s",
+          "speak": "four point seven one seconds",
+          "correct": true,
+          "value": "4.71",
+          "unit": "s"
+        },
+        {
+          "id": "d",
+          "display": "2.36 s",
+          "speak": "two point three six seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used pi in place of two pi."
+          ],
+          "value": "2.36",
+          "unit": "s",
+          "error_expression": "p*sqrt(l/g)"
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 0.5 kg trolley on a spring moves with amplitude 0.1 m on a smooth table. The spring constant is 200 N/m. Use energy to find its greatest speed in m/s.",
+        "speak": "A zero point five kilogram trolley on a spring moves with an amplitude of zero point one metres on a smooth table. The spring constant is two hundred newtons per metre. Use energy to find its greatest speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Sets the total energy at one point equal to the total at another and solves."
+      },
+      "hints": [
+        {
+          "display": "At an end all the energy is potential. At the centre it is all kinetic.",
+          "speak": "At an end all the energy is potential. At the centre it is all kinetic."
+        },
+        {
+          "display": "Put ½kA² = ½mv².",
+          "speak": "Put one half k A squared equal to one half m v squared."
+        },
+        {
+          "display": "½ × 200 × 0.1² = 1 J. So ½ × 0.5 × v² = 1.",
+          "speak": "The total energy is one joule. So one half times zero point five times v squared is one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "At an end: ½kA² = ½ × 200 × 0.01 = 1 J",
+          "speak": "At an end the energy stored is one joule."
+        },
+        {
+          "display": "At the centre: ½ × 0.5 × v² = 1, so v² = 4",
+          "speak": "At the centre it is all kinetic, so v squared is four."
+        },
+        {
+          "display": "v = 2 m/s",
+          "speak": "The greatest speed is two metres per second."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(k*A**2/m)",
+        "quantities": {
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "A": {
+            "value": "0.1",
+            "unit": "m"
+          },
+          "k": {
+            "value": "200",
+            "unit": "N/m"
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A pendulum bob is let go from a point 0.05 m higher than its lowest point. Take g = 10 m/s² and ignore air resistance. Find its greatest speed in m/s.",
+        "speak": "A pendulum bob is let go from a point zero point zero five metres higher than its lowest point. Take g as ten metres per second squared, and ignore air resistance. Find its greatest speed in metres per second."
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Sets the total energy at one point equal to the total at another and solves."
+      },
+      "hints": [
+        {
+          "display": "Where is the bob moving fastest, and what kind of energy does it have there?",
+          "speak": "Where is the bob moving fastest, and what kind of energy does it have there?"
+        },
+        {
+          "display": "Put ½mv² = mgh. The mass cancels.",
+          "speak": "Put one half m v squared equal to m g h. The mass cancels."
+        },
+        {
+          "display": "v² = 2 × 10 × 0.05 = ?",
+          "speak": "The speed squared is two times ten times zero point zero five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "½mv² = mgh, so v² = 2gh",
+          "speak": "The potential energy at the end becomes kinetic at the lowest point. So v squared is two g h."
+        },
+        {
+          "display": "v² = 2 × 10 × 0.05 = 1, so v = 1 m/s",
+          "speak": "That is one, so the greatest speed is one metre per second."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(2*g*h)",
+        "quantities": {
+          "h": {
+            "value": "0.05",
+            "unit": "m"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "1",
+        "unit": "m/s"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A load on a spring moves with amplitude 0.2 m on a smooth table. The spring constant is 100 N/m. Find its kinetic energy in J when it is 0.1 m from the centre.",
+        "speak": "A load on a spring moves with an amplitude of zero point two metres on a smooth table. The spring constant is one hundred newtons per metre. Find its kinetic energy in joules when it is zero point one metres from the centre."
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Sets the total energy at one point equal to the total at another and solves."
+      },
+      "hints": [
+        {
+          "display": "Find the total energy first. It is the potential energy at an end.",
+          "speak": "Find the total energy first. It is the potential energy at an end."
+        },
+        {
+          "display": "Then find the potential energy at the given point, and take it away from the total.",
+          "speak": "Then find the potential energy at the given point, and take it away from the total."
+        },
+        {
+          "display": "Total = ½ × 100 × 0.2² = 2 J. At 0.1 m, ½ × 100 × 0.1² = 0.5 J is potential.",
+          "speak": "The total is two joules. At zero point one metres, zero point five joules is potential."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Total = ½kA² = ½ × 100 × 0.04 = 2 J",
+          "speak": "The total energy is two joules."
+        },
+        {
+          "display": "Potential at 0.1 m = ½ × 100 × 0.01 = 0.5 J",
+          "speak": "The potential energy at that point is zero point five joules."
+        },
+        {
+          "display": "Kinetic = 2 − 0.5 = 1.5 J",
+          "speak": "The rest is kinetic, which is one point five joules."
+        }
+      ],
+      "calculation": {
+        "expression": "k*A**2/2-k*x**2/2",
+        "quantities": {
+          "A": {
+            "value": "0.2",
+            "unit": "m"
+          },
+          "x": {
+            "value": "0.1",
+            "unit": "m"
+          },
+          "k": {
+            "value": "100",
+            "unit": "N/m"
+          }
+        }
+      },
+      "answer": {
+        "value": "1.5",
+        "unit": "J"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 0.4 kg trolley on a spring passes the centre of its motion at 3 m/s. The spring constant is 360 N/m and there is no friction. Find the amplitude in m.",
+        "speak": "A zero point four kilogram trolley on a spring passes the centre of its motion at three metres per second. The spring constant is three hundred and sixty newtons per metre, and there is no friction. Find the amplitude in metres."
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Sets the total energy at one point equal to the total at another and solves."
+      },
+      "hints": [
+        {
+          "display": "At the centre all the energy is kinetic. Where is it all potential?",
+          "speak": "At the centre all the energy is kinetic. Where is it all potential?"
+        },
+        {
+          "display": "Put ½kA² = ½mv².",
+          "speak": "Put one half k A squared equal to one half m v squared."
+        },
+        {
+          "display": "½ × 0.4 × 3² = 1.8 J. So ½ × 360 × A² = 1.8.",
+          "speak": "The energy is one point eight joules. So one half times three hundred and sixty times A squared is one point eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "At the centre: ½mv² = ½ × 0.4 × 9 = 1.8 J",
+          "speak": "At the centre the energy is one point eight joules, all kinetic."
+        },
+        {
+          "display": "At an end: 180 × A² = 1.8, so A² = 0.01",
+          "speak": "At an end it is all potential, so A squared is zero point zero one."
+        },
+        {
+          "display": "A = 0.1 m",
+          "speak": "The amplitude is zero point one metres."
+        }
+      ],
+      "calculation": {
+        "expression": "sqrt(m*v**2/k)",
+        "quantities": {
+          "m": {
+            "value": "0.4",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "3",
+            "unit": "m/s"
+          },
+          "k": {
+            "value": "360",
+            "unit": "N/m"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.1",
+        "unit": "m"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_r1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_value",
+      "stem": {
+        "display": "The graph shows the displacement of a pendulum bob as time passes. What is the frequency of the bob?",
+        "speak": "The graph shows the displacement of a pendulum bob as time passes. What is the frequency of the bob?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Reads a period from a graph and turns it into a frequency."
+      },
+      "hints": [
+        {
+          "display": "First read the time for one complete oscillation.",
+          "speak": "First read the time for one complete oscillation."
+        },
+        {
+          "display": "One oscillation goes from one peak to the next peak. Frequency is one divided by that time.",
+          "speak": "One oscillation goes from one peak to the next peak. Frequency is one divided by that time."
+        },
+        {
+          "display": "The peaks are at 0 s and 4 s, so T = 4 s.",
+          "speak": "The peaks are at zero and four seconds, so the period is four seconds."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "From peak to peak, T = 4 s",
+          "speak": "From one peak to the next peak is four seconds."
+        },
+        {
+          "display": "f = 1 ÷ T = 1 ÷ 4 = 0.25 Hz",
+          "speak": "The frequency is one divided by four, which is zero point two five hertz."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "time",
+            "unit": "s",
+            "min": 0,
+            "max": 8
+          },
+          "y_axis": {
+            "label": "displacement",
+            "unit": "cm",
+            "min": -8,
+            "max": 8
+          },
+          "series": [
+            {
+              "id": "bob",
+              "points": [
+                [
+                  0.0,
+                  6.0
+                ],
+                [
+                  0.2,
+                  5.706
+                ],
+                [
+                  0.4,
+                  4.854
+                ],
+                [
+                  0.6,
+                  3.527
+                ],
+                [
+                  0.8,
+                  1.854
+                ],
+                [
+                  1.0,
+                  0.0
+                ],
+                [
+                  1.2,
+                  -1.854
+                ],
+                [
+                  1.4,
+                  -3.527
+                ],
+                [
+                  1.6,
+                  -4.854
+                ],
+                [
+                  1.8,
+                  -5.706
+                ],
+                [
+                  2.0,
+                  -6.0
+                ],
+                [
+                  2.2,
+                  -5.706
+                ],
+                [
+                  2.4,
+                  -4.854
+                ],
+                [
+                  2.6,
+                  -3.527
+                ],
+                [
+                  2.8,
+                  -1.854
+                ],
+                [
+                  3.0,
+                  0.0
+                ],
+                [
+                  3.2,
+                  1.854
+                ],
+                [
+                  3.4,
+                  3.527
+                ],
+                [
+                  3.6,
+                  4.854
+                ],
+                [
+                  3.8,
+                  5.706
+                ],
+                [
+                  4.0,
+                  6.0
+                ],
+                [
+                  4.2,
+                  5.706
+                ],
+                [
+                  4.4,
+                  4.854
+                ],
+                [
+                  4.6,
+                  3.527
+                ],
+                [
+                  4.8,
+                  1.854
+                ],
+                [
+                  5.0,
+                  0.0
+                ],
+                [
+                  5.2,
+                  -1.854
+                ],
+                [
+                  5.4,
+                  -3.527
+                ],
+                [
+                  5.6,
+                  -4.854
+                ],
+                [
+                  5.8,
+                  -5.706
+                ],
+                [
+                  6.0,
+                  -6.0
+                ],
+                [
+                  6.2,
+                  -5.706
+                ],
+                [
+                  6.4,
+                  -4.854
+                ],
+                [
+                  6.6,
+                  -3.527
+                ],
+                [
+                  6.8,
+                  -1.854
+                ],
+                [
+                  7.0,
+                  0.0
+                ],
+                [
+                  7.2,
+                  1.854
+                ],
+                [
+                  7.4,
+                  3.527
+                ],
+                [
+                  7.6,
+                  4.854
+                ],
+                [
+                  7.8,
+                  5.706
+                ],
+                [
+                  8.0,
+                  6.0
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "1/T",
+        "quantities": {
+          "T": {
+            "value": "4",
+            "unit": "s",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "0.25",
+        "unit": "Hz"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "0.5 Hz",
+          "speak": "zero point five hertz",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: read only half an oscillation as the period."
+          ],
+          "value": "0.5",
+          "unit": "Hz",
+          "error_expression": "2/T"
+        },
+        {
+          "id": "b",
+          "display": "4 Hz",
+          "speak": "four hertz",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the period in place of the frequency."
+          ],
+          "value": "4",
+          "unit": "Hz"
+        },
+        {
+          "id": "c",
+          "display": "0.25 Hz",
+          "speak": "zero point two five hertz",
+          "correct": true,
+          "value": "0.25",
+          "unit": "Hz"
+        },
+        {
+          "id": "d",
+          "display": "0.125 Hz",
+          "speak": "zero point one two five hertz",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the whole width of the graph, which holds two oscillations."
+          ],
+          "value": "0.125",
+          "unit": "Hz",
+          "error_expression": "1/(2*T)"
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The needle of a sewing machine moves up and down in simple harmonic motion with amplitude 0.02 m and period 0.628 s. Take π = 3.14. Find its greatest acceleration in m/s².",
+        "speak": "The needle of a sewing machine moves up and down in simple harmonic motion with an amplitude of zero point zero two metres and a period of zero point six two eight seconds. Take pi as three point one four. Find its greatest acceleration in metres per second squared."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Uses a = ω²x at x = A after a delay."
+      },
+      "hints": [
+        {
+          "display": "Where in the motion is the acceleration greatest?",
+          "speak": "Where in the motion is the acceleration greatest?"
+        },
+        {
+          "display": "At an end, x = A. Use a = ω²A.",
+          "speak": "At an end, x equals A. Use omega squared times A."
+        },
+        {
+          "display": "ω = 6.28 ÷ 0.628 = 10 rad/s. Now find 10² × 0.02.",
+          "speak": "Omega is ten radians per second. Now find ten squared times zero point zero two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "ω = 2π ÷ T = 6.28 ÷ 0.628 = 10 rad/s",
+          "speak": "Omega is two pi over the period, which is ten radians per second."
+        },
+        {
+          "display": "a = ω²A = 100 × 0.02 = 2 m/s²",
+          "speak": "One hundred times zero point zero two is two metres per second squared, at each end."
+        }
+      ],
+      "calculation": {
+        "expression": "(2*p/T)**2*A",
+        "quantities": {
+          "A": {
+            "value": "0.02",
+            "unit": "m"
+          },
+          "T": {
+            "value": "0.628",
+            "unit": "s"
+          },
+          "p": {
+            "value": "3.14",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "m/s^2"
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_r3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Bisi uses energy to find v, the greatest speed of a load of mass m on a spring of constant k. The amplitude is written as r. Which line has the first error?",
+        "speak": "Bisi uses energy to find v, the greatest speed of a load of mass m on a spring of constant k. The amplitude is written as r. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Spots a slip when finding the greatest speed from the energy."
+      },
+      "hints": [
+        {
+          "display": "Line one says that the greatest kinetic energy equals the energy stored at an end. That is right.",
+          "speak": "Line one says that the greatest kinetic energy equals the energy stored at an end. That is right."
+        },
+        {
+          "display": "Compare each line with the one before it. What must be done to remove the square from v?",
+          "speak": "Compare each line with the one before it. What must be done to remove the square from v?"
+        },
+        {
+          "display": "The square root must be taken of every part, also of k over m.",
+          "speak": "The square root must be taken of every part, also of k over m."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is right: v² = kr²/m",
+          "speak": "Line two is right. Multiply both sides by two and divide by m."
+        },
+        {
+          "display": "Line 3 is wrong. The root gives v = r√(k/m), which is ωr",
+          "speak": "Line three is wrong. The square root gives v equals r times the square root of k over m, which is omega times r."
+        }
+      ],
+      "variables": [
+        "m",
+        "v",
+        "k",
+        "r"
+      ],
+      "step_kind": "equation",
+      "pivot": "v",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "mv²/2 = kr²/2",
+          "speak": "m v squared over two equals k r squared over two",
+          "lhs": "m*v**2/2",
+          "rhs": "k*r**2/2"
+        },
+        {
+          "display": "v² = kr²/m",
+          "speak": "v squared equals k r squared over m",
+          "lhs": "v**2",
+          "rhs": "k*r**2/m"
+        },
+        {
+          "display": "v = kr/m",
+          "speak": "v equals k r over m",
+          "lhs": "v",
+          "rhs": "k*r/m"
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_value",
+      "stem": {
+        "display": "A lamp hangs on a long wire in a hall and swings gently with a period of 1.5 s. The wire is changed so that the pendulum is 4 times as long. What is the new period?",
+        "speak": "A lamp hangs on a long wire in a hall and swings gently with a period of one point five seconds. The wire is changed so that the pendulum is four times as long. What is the new period?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Reasons that the period grows with the square root of the length."
+      },
+      "hints": [
+        {
+          "display": "Treat the lamp as a simple pendulum. Only the length has changed.",
+          "speak": "Treat the lamp as a simple pendulum. Only the length has changed."
+        },
+        {
+          "display": "The period is proportional to the square root of the length.",
+          "speak": "The period is proportional to the square root of the length."
+        },
+        {
+          "display": "√4 = 2, so the period is 2 times as long.",
+          "speak": "The square root of four is two, so the period is two times as long."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "T is proportional to √l, and √4 = 2",
+          "speak": "The period is proportional to the square root of the length, and the root of four is two."
+        },
+        {
+          "display": "New T = 2 × 1.5 = 3 s",
+          "speak": "Two times one point five is three seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "T*sqrt(n)",
+        "quantities": {
+          "T": {
+            "value": "1.5",
+            "unit": "s"
+          },
+          "n": {
+            "value": "4",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "s"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "3 s",
+          "speak": "three seconds",
+          "correct": true,
+          "value": "3",
+          "unit": "s"
+        },
+        {
+          "id": "b",
+          "display": "6 s",
+          "speak": "six seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: made the period four times as long because the length is."
+          ],
+          "value": "6",
+          "unit": "s",
+          "error_expression": "T*n"
+        },
+        {
+          "id": "c",
+          "display": "0.75 s",
+          "speak": "zero point seven five seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a longer pendulum is quicker."
+          ],
+          "value": "0.75",
+          "unit": "s",
+          "error_expression": "T/sqrt(n)"
+        },
+        {
+          "id": "d",
+          "display": "1.5 s",
+          "speak": "one point five seconds",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the length does not matter."
+          ],
+          "value": "1.5",
+          "unit": "s",
+          "error_expression": "T"
+        }
+      ]
+    },
+    {
+      "id": "q_r5",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Four bodies move along a line. x is the displacement from a fixed point and a is the acceleration. Which one moves in simple harmonic motion?",
+        "speak": "Four bodies move along a line. x is the displacement from a fixed point and a is the acceleration. Which one moves in simple harmonic motion?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Tests a relation between a and x against the definition."
+      },
+      "hints": [
+        {
+          "display": "Two things must be true: one about size, one about direction.",
+          "speak": "Two things must be true: one about size, one about direction."
+        },
+        {
+          "display": "The acceleration must be proportional to x, and it must point back to the fixed point.",
+          "speak": "The acceleration must be proportional to x, and it must point back to the fixed point."
+        },
+        {
+          "display": "Look for a number times x, with a minus sign.",
+          "speak": "Look for a number times x, with a minus sign."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "a must be proportional to x, so a = −9 and a = −9x² are out.",
+          "speak": "The acceleration must be proportional to x. A constant acceleration and one with x squared are out."
+        },
+        {
+          "display": "a must point back to the fixed point, so it needs the minus sign: a = −9x.",
+          "speak": "It must point back to the fixed point, so it needs the minus sign. The answer is minus nine x."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "a = 9x",
+          "speak": "a equals nine x",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checks the size and misses the direction."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "a = −9",
+          "speak": "a equals minus nine",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks any acceleration with a minus sign will do."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "a = −9x²",
+          "speak": "a equals minus nine x squared",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts the square on x and not on omega."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "a = −9x",
+          "speak": "a equals minus nine x",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "a = −9x is a = −ω²x with ω² = 9. The others are not proportional to x or point away from the centre.",
+        "speak": "Minus nine x fits minus omega squared x, with omega squared equal to nine. The others are not proportional to x, or point away from the centre."
+      }
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "never: this lesson has no hook scene",
+      "skip_when": "always"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "What makes it simple harmonic",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_restoring",
+          "sc_ends"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Describing the motion",
+        "scene_ids": [
+          "sc_graph",
+          "sc_circle",
+          "sc_accel",
+          "sc_speed"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Springs, pendulums and energy",
+        "scene_ids": [
+          "sc_spring",
+          "sc_pendulum",
+          "sc_energy",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_worked",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.circular_motion",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O3",
+        "O5"
+      ],
+      "caption": "Quick warm-up: one question on circular motion, one on energy.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions, one on motion in a circle and one on energy. This lesson uses both ideas."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions: circular motion and energy."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A swing moves to and fro about its centre O. One oscillation: O to Q, back to P, and back to O.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Think of a child on a playground swing. Left alone, the swing hangs straight down at O. That is the centre of the motion."
+        },
+        {
+          "id": "s2",
+          "speak": "Once it is moving, it goes to the end Q, back through the centre to the end P, and back to O again."
+        },
+        {
+          "id": "s3",
+          "speak": "That complete journey is one oscillation. Going from one end to the other is only half of one."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.swing",
+          "hotspots": [
+            {
+              "id": "frame"
+            },
+            {
+              "id": "path"
+            },
+            {
+              "id": "end_p"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "end_q"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "centre",
+          "on_word": "O"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "end_q",
+          "on_word": "Q"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "end_p",
+          "on_word": "P"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "trace",
+          "target": "path",
+          "on_word": "oscillation"
+        }
+      ]
+    },
+    {
+      "id": "sc_restoring",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Simple harmonic motion: acceleration points to the centre and is proportional to the displacement.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "This trolley is fixed to a spring. Move it to the right, and the spring pulls it left. Move it to the left, and the spring pushes it right. The acceleration always points to the centre."
+        },
+        {
+          "id": "s2",
+          "speak": "Displacement is the distance from the centre, with its direction. Halve the displacement, and the acceleration halves. At the centre, both are zero."
+        },
+        {
+          "id": "s3",
+          "speak": "When both facts are true, we call the motion simple harmonic motion. The acceleration is proportional to the displacement from a fixed point, and always points towards that point."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.restoring",
+          "hotspots": [
+            {
+              "id": "centre_line"
+            },
+            {
+              "id": "row_far"
+            },
+            {
+              "id": "row_half"
+            },
+            {
+              "id": "row_centre"
+            },
+            {
+              "id": "row_left"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "row_far",
+          "on_word": "right"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "row_left",
+          "on_word": "left"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "row_half",
+          "on_word": "Halve"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "row_centre",
+          "on_word": "zero"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "centre_line",
+          "on_word": "fixed"
+        }
+      ]
+    },
+    {
+      "id": "sc_ends",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "At the ends: speed zero, acceleration greatest. At the centre: speed greatest, acceleration zero.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "At an end, the body stops for an instant before it turns back. Its speed is zero. But its displacement is greatest, so its acceleration is greatest too."
+        },
+        {
+          "id": "s2",
+          "speak": "On the way in, the acceleration points along the motion, so the body speeds up all the way to the centre."
+        },
+        {
+          "id": "s3",
+          "speak": "At the centre the speed is greatest, and the acceleration is zero. The body does not stop there. It carries on, and then slows down towards the other end."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.ends_centre",
+          "hotspots": [
+            {
+              "id": "path"
+            },
+            {
+              "id": "end_p"
+            },
+            {
+              "id": "centre"
+            },
+            {
+              "id": "end_q"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "end_p",
+          "on_word": "end"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "end_q",
+          "on_word": "greatest"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "trace",
+          "target": "path",
+          "on_word": "motion"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "centre",
+          "on_word": "centre"
+        }
+      ]
+    },
+    {
+      "id": "sc_graph",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Amplitude A: greatest distance from the centre. Period T: time for one oscillation. Frequency f = 1 ÷ T.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "This graph shows the displacement of a load on a spring as time passes. It rises and falls about zero, which is the centre."
+        },
+        {
+          "id": "s2",
+          "speak": "The amplitude is the greatest distance from the centre. Here it is four centimetres. Measure from the middle line, not from the bottom to the top."
+        },
+        {
+          "id": "s3",
+          "speak": "The period is the time for one complete oscillation, from one peak to the next peak. Here it is two seconds."
+        },
+        {
+          "id": "s4",
+          "speak": "The frequency is one divided by the period. One divided by two is zero point five hertz."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "time",
+            "unit": "s",
+            "min": 0,
+            "max": 4
+          },
+          "y_axis": {
+            "label": "displacement",
+            "unit": "cm",
+            "min": -5,
+            "max": 5
+          },
+          "series": [
+            {
+              "id": "load",
+              "points": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.1,
+                  3.804
+                ],
+                [
+                  0.2,
+                  3.236
+                ],
+                [
+                  0.3,
+                  2.351
+                ],
+                [
+                  0.4,
+                  1.236
+                ],
+                [
+                  0.5,
+                  0.0
+                ],
+                [
+                  0.6,
+                  -1.236
+                ],
+                [
+                  0.7,
+                  -2.351
+                ],
+                [
+                  0.8,
+                  -3.236
+                ],
+                [
+                  0.9,
+                  -3.804
+                ],
+                [
+                  1.0,
+                  -4.0
+                ],
+                [
+                  1.1,
+                  -3.804
+                ],
+                [
+                  1.2,
+                  -3.236
+                ],
+                [
+                  1.3,
+                  -2.351
+                ],
+                [
+                  1.4,
+                  -1.236
+                ],
+                [
+                  1.5,
+                  0.0
+                ],
+                [
+                  1.6,
+                  1.236
+                ],
+                [
+                  1.7,
+                  2.351
+                ],
+                [
+                  1.8,
+                  3.236
+                ],
+                [
+                  1.9,
+                  3.804
+                ],
+                [
+                  2.0,
+                  4.0
+                ],
+                [
+                  2.1,
+                  3.804
+                ],
+                [
+                  2.2,
+                  3.236
+                ],
+                [
+                  2.3,
+                  2.351
+                ],
+                [
+                  2.4,
+                  1.236
+                ],
+                [
+                  2.5,
+                  0.0
+                ],
+                [
+                  2.6,
+                  -1.236
+                ],
+                [
+                  2.7,
+                  -2.351
+                ],
+                [
+                  2.8,
+                  -3.236
+                ],
+                [
+                  2.9,
+                  -3.804
+                ],
+                [
+                  3.0,
+                  -4.0
+                ],
+                [
+                  3.1,
+                  -3.804
+                ],
+                [
+                  3.2,
+                  -3.236
+                ],
+                [
+                  3.3,
+                  -2.351
+                ],
+                [
+                  3.4,
+                  -1.236
+                ],
+                [
+                  3.5,
+                  0.0
+                ],
+                [
+                  3.6,
+                  1.236
+                ],
+                [
+                  3.7,
+                  2.351
+                ],
+                [
+                  3.8,
+                  3.236
+                ],
+                [
+                  3.9,
+                  3.804
+                ],
+                [
+                  4.0,
+                  4.0
+                ]
+              ]
+            }
+          ],
+          "markers": [
+            {
+              "id": "peak1",
+              "x": 0,
+              "y": 4,
+              "label": "A = 4 cm"
+            },
+            {
+              "id": "peak2",
+              "x": 2,
+              "y": 4,
+              "label": "T = 2 s"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "load",
+          "on_word": "graph"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "peak1",
+          "on_word": "four"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "peak2",
+          "on_word": "next"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "pulse",
+          "target": "peak2",
+          "on_word": "frequency"
+        }
+      ]
+    },
+    {
+      "id": "sc_circle",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "The shadow of a body in uniform circular motion moves in simple harmonic motion. So ω = 2π ÷ T.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here a wheel turns at a constant rate, with light shining from above. Watch the shadow of the knob on the line below."
+        },
+        {
+          "id": "s2",
+          "speak": "The knob goes round in a circle. Its shadow moves to and fro, in simple harmonic motion. The radius of the circle is the amplitude, A."
+        },
+        {
+          "id": "s3",
+          "speak": "One turn of the knob gives one oscillation of the shadow. So we can use omega from circular motion. Omega is two pi divided by the period."
+        },
+        {
+          "id": "s4",
+          "speak": "Nothing has to turn in the real oscillation. Omega is a way to say how fast it repeats. We call it the angular frequency."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.circle_shadow",
+          "hotspots": [
+            {
+              "id": "light"
+            },
+            {
+              "id": "circle"
+            },
+            {
+              "id": "knob"
+            },
+            {
+              "id": "shadow"
+            },
+            {
+              "id": "amplitude"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "light",
+          "on_word": "light"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "shadow",
+          "on_word": "shadow"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "trace",
+          "target": "circle",
+          "on_word": "circle"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "amplitude",
+          "on_word": "amplitude"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "knob",
+          "on_word": "turn"
+        }
+      ]
+    },
+    {
+      "id": "sc_accel",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Acceleration a = ω²x, towards the centre. Books write a = −ω²x to show the direction.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The size of the acceleration is omega squared times the displacement, x."
+        },
+        {
+          "id": "s2",
+          "speak": "Suppose the period is three point one four seconds. Omega is two pi divided by that, which is two radians per second."
+        },
+        {
+          "id": "s3",
+          "speak": "Now take a displacement of zero point three metres. Two squared is four. Four times zero point three is one point two metres per second squared."
+        },
+        {
+          "id": "s4",
+          "speak": "Books often write a minus sign. It says that the acceleration is opposite to the displacement, back towards the centre."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "a1",
+              "display": "size of a = ω²x",
+              "note": "x = displacement"
+            },
+            {
+              "id": "a2",
+              "display": "ω = 2π ÷ T = 6.28 ÷ 3.14 = 2 rad/s",
+              "note": "T = 3.14 s"
+            },
+            {
+              "id": "a3",
+              "display": "a = 2² × 0.3 = 1.2 m/s²",
+              "note": "x = 0.3 m"
+            },
+            {
+              "id": "a4",
+              "display": "a = −ω²x",
+              "note": "minus: towards the centre"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "a1",
+          "on_word": "squared"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "a2",
+          "on_word": "Omega"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "a3",
+          "on_word": "Four"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "a4",
+          "on_word": "minus"
+        }
+      ]
+    },
+    {
+      "id": "sc_speed",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Speed at displacement x: v = ω√(A² − x²). Greatest speed, at the centre: v = ωA.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The speed depends on where the body is. It is omega times the square root of A squared minus x squared."
+        },
+        {
+          "id": "s2",
+          "speak": "Take the same motion, with omega two and an amplitude of zero point five metres. Find the speed at zero point three metres from the centre."
+        },
+        {
+          "id": "s3",
+          "speak": "Zero point two five minus zero point zero nine is zero point one six. Its square root is zero point four. Times two gives zero point eight metres per second."
+        },
+        {
+          "id": "s4",
+          "speak": "At the centre, x is zero, so the speed is omega times A. That is the greatest speed. Here it is one metre per second."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "v1",
+              "display": "v = ω√(A² − x²)",
+              "note": "speed at x"
+            },
+            {
+              "id": "v2",
+              "display": "A = 0.5 m, x = 0.3 m, ω = 2 rad/s"
+            },
+            {
+              "id": "v3",
+              "display": "v = 2 × √(0.25 − 0.09) = 2 × 0.4 = 0.8 m/s"
+            },
+            {
+              "id": "v4",
+              "display": "greatest v = ωA = 2 × 0.5 = 1 m/s",
+              "note": "at the centre"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "v1",
+          "on_word": "root"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "v2",
+          "on_word": "amplitude"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "v3",
+          "on_word": "eight"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "v4",
+          "on_word": "greatest"
+        }
+      ]
+    },
+    {
+      "id": "sc_spring",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Load on a spring: T = 2π√(m ÷ k). A heavier load is slower. A stiffer spring is quicker.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The spring constant, k, is the force needed for each metre of stretch. A stiff spring has a large k."
+        },
+        {
+          "id": "s2",
+          "speak": "The spring force is k x, so the acceleration is k x over m. Compare that with omega squared x. Omega squared must be k over m."
+        },
+        {
+          "id": "s3",
+          "speak": "This gives the period: two pi times the square root of m over k."
+        },
+        {
+          "id": "s4",
+          "speak": "Our trolley has a mass of two kilograms, and k is eight newtons per metre. Two over eight is zero point two five. Its root is zero point five. The period is three point one four seconds."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k1",
+              "display": "F = kx",
+              "note": "k in N/m"
+            },
+            {
+              "id": "k2",
+              "display": "a = kx ÷ m, so ω² = k ÷ m",
+              "note": "compare a = ω²x"
+            },
+            {
+              "id": "k3",
+              "display": "T = 2π√(m ÷ k)",
+              "note": "period"
+            },
+            {
+              "id": "k4",
+              "display": "T = 2 × 3.14 × √(2 ÷ 8) = 6.28 × 0.5 = 3.14 s",
+              "note": "m = 2 kg, k = 8 N/m"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k1",
+          "on_word": "force"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "Compare"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "period"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "k4",
+          "on_word": "trolley"
+        }
+      ]
+    },
+    {
+      "id": "sc_pendulum",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Simple pendulum, small swings: T = 2π√(l ÷ g). Mass and amplitude do not change the period.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A pendulum bob makes small swings. Now you pull it back a little further, but still make small swings. Will each oscillation take longer? Make a guess."
+        },
+        {
+          "id": "s2",
+          "speak": "It takes the same time. The bob has further to go, but it also moves faster. The mass of the bob makes no difference either."
+        },
+        {
+          "id": "s3",
+          "speak": "For small swings, the period is two pi times the square root of l over g. The length, l, goes from the support to the centre of the bob."
+        },
+        {
+          "id": "s4",
+          "speak": "With a length of two point five metres and g equal to ten, l over g is zero point two five. The period is three point one four seconds."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.pendulum",
+          "hotspots": [
+            {
+              "id": "support"
+            },
+            {
+              "id": "swing_path"
+            },
+            {
+              "id": "string"
+            },
+            {
+              "id": "bob"
+            },
+            {
+              "id": "length"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "swing_path",
+          "on_word": "swings"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "swing_path",
+          "on_word": "same"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "bob",
+          "on_word": "mass"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "length",
+          "on_word": "length"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "The bob is pulled back a little further, but the swings are still small. Does one oscillation take longer, less time, or the same time?",
+          "speak": "The bob is pulled back a little further, but the swings are still small. Does one oscillation take longer, less time, or the same time?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_energy",
+      "kind": "concept",
+      "objective_ids": [
+        "O5"
+      ],
+      "caption": "Energy changes form: all potential at the ends, all kinetic at the centre. The total stays the same.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A stretched or squeezed spring stores potential energy. It is one half k x squared."
+        },
+        {
+          "id": "s2",
+          "speak": "At an end, the trolley is at rest, so all the energy is potential. With k equal to eight and an amplitude of zero point five metres, that is one joule."
+        },
+        {
+          "id": "s3",
+          "speak": "At the centre, x is zero, so the potential energy is zero. Now all of the one joule is kinetic."
+        },
+        {
+          "id": "s4",
+          "speak": "In between, there is some of each. With no friction, the total is one joule everywhere. So one half k A squared equals the greatest kinetic energy."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "displacement",
+            "unit": "m",
+            "min": -0.5,
+            "max": 0.5
+          },
+          "y_axis": {
+            "label": "energy",
+            "unit": "J",
+            "min": 0,
+            "max": 1.2
+          },
+          "series": [
+            {
+              "id": "potential",
+              "points": [
+                [
+                  -0.5,
+                  1.0
+                ],
+                [
+                  -0.45,
+                  0.81
+                ],
+                [
+                  -0.4,
+                  0.64
+                ],
+                [
+                  -0.35,
+                  0.49
+                ],
+                [
+                  -0.3,
+                  0.36
+                ],
+                [
+                  -0.25,
+                  0.25
+                ],
+                [
+                  -0.2,
+                  0.16
+                ],
+                [
+                  -0.15,
+                  0.09
+                ],
+                [
+                  -0.1,
+                  0.04
+                ],
+                [
+                  -0.05,
+                  0.01
+                ],
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.05,
+                  0.01
+                ],
+                [
+                  0.1,
+                  0.04
+                ],
+                [
+                  0.15,
+                  0.09
+                ],
+                [
+                  0.2,
+                  0.16
+                ],
+                [
+                  0.25,
+                  0.25
+                ],
+                [
+                  0.3,
+                  0.36
+                ],
+                [
+                  0.35,
+                  0.49
+                ],
+                [
+                  0.4,
+                  0.64
+                ],
+                [
+                  0.45,
+                  0.81
+                ],
+                [
+                  0.5,
+                  1.0
+                ]
+              ]
+            },
+            {
+              "id": "kinetic",
+              "points": [
+                [
+                  -0.5,
+                  0.0
+                ],
+                [
+                  -0.45,
+                  0.19
+                ],
+                [
+                  -0.4,
+                  0.36
+                ],
+                [
+                  -0.35,
+                  0.51
+                ],
+                [
+                  -0.3,
+                  0.64
+                ],
+                [
+                  -0.25,
+                  0.75
+                ],
+                [
+                  -0.2,
+                  0.84
+                ],
+                [
+                  -0.15,
+                  0.91
+                ],
+                [
+                  -0.1,
+                  0.96
+                ],
+                [
+                  -0.05,
+                  0.99
+                ],
+                [
+                  0.0,
+                  1.0
+                ],
+                [
+                  0.05,
+                  0.99
+                ],
+                [
+                  0.1,
+                  0.96
+                ],
+                [
+                  0.15,
+                  0.91
+                ],
+                [
+                  0.2,
+                  0.84
+                ],
+                [
+                  0.25,
+                  0.75
+                ],
+                [
+                  0.3,
+                  0.64
+                ],
+                [
+                  0.35,
+                  0.51
+                ],
+                [
+                  0.4,
+                  0.36
+                ],
+                [
+                  0.45,
+                  0.19
+                ],
+                [
+                  0.5,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "id": "total",
+              "points": [
+                [
+                  -0.5,
+                  1
+                ],
+                [
+                  0.5,
+                  1
+                ]
+              ]
+            }
+          ],
+          "markers": [
+            {
+              "id": "m_pe",
+              "x": 0.4,
+              "y": 0.64,
+              "label": "potential"
+            },
+            {
+              "id": "m_ke",
+              "x": 0,
+              "y": 1,
+              "label": "kinetic"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "trace",
+          "target": "potential",
+          "on_word": "potential"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "m_pe",
+          "on_word": "end"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "trace",
+          "target": "kinetic",
+          "on_word": "kinetic"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "m_ke",
+          "on_word": "joule"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "total",
+          "on_word": "total"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the swing picture stops: real swings die away, and not every repeated motion is simple harmonic.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A real swing loses energy to the air and to friction, so its amplitude gets smaller unless someone pushes. Our formulas leave that out."
+        },
+        {
+          "id": "s2",
+          "speak": "Also, the pendulum formula is for small swings. When the swing goes very wide, each oscillation takes a little longer."
+        },
+        {
+          "id": "s3",
+          "speak": "And some motions repeat but are not simple harmonic. A ball bouncing on the ground is one. In the air its acceleration is constant. It does not grow with displacement."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "real swing: friction makes the amplitude smaller",
+            "very wide swings: formula not exact",
+            "bouncing ball: repeats, but not simple harmonic"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "smaller"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "wide"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "ball"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Worked example: find ω first. Then the period and the speeds follow.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here is a new trolley on a spring. Its mass, spring constant and amplitude are on the screen. There is no friction."
+        },
+        {
+          "id": "s2",
+          "speak": "First, omega squared is k over m, which is one hundred. So omega is ten radians per second. The period is two pi over ten, which is zero point six two eight seconds."
+        },
+        {
+          "id": "s3",
+          "speak": "The greatest speed is omega times A, like omega times the radius on a circle. That is one metre per second."
+        },
+        {
+          "id": "s4",
+          "speak": "Last, find the speed at zero point zero six metres. The square root part comes to zero point zero eight metres. Times ten gives zero point eight metres per second."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "m = 0.5 kg, k = 50 N/m, A = 0.1 m"
+            },
+            {
+              "id": "w1",
+              "display": "ω = √(k ÷ m) = √100 = 10 rad/s",
+              "note": "find ω first"
+            },
+            {
+              "id": "w2",
+              "display": "T = 2π ÷ ω = 6.28 ÷ 10 = 0.628 s",
+              "note": "period"
+            },
+            {
+              "id": "w3",
+              "display": "greatest v = ωA = 10 × 0.1 = 1 m/s",
+              "note": "at the centre"
+            },
+            {
+              "id": "w4",
+              "display": "v = 10 × √(0.1² − 0.06²) = 10 × 0.08 = 0.8 m/s",
+              "note": "at x = 0.06 m"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "trolley"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "omega"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "period"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "greatest"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "Last"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "The first asks for an acceleration. The second asks for the period of a pendulum."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "ω = 4 rad/s, x = 0.05 m → a = ? m/s²",
+            "√(l ÷ g) = 0.25 → T = ? s"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "pendulum"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "caption": "Remember: acceleration is proportional to displacement and points to the centre.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: in simple harmonic motion, the acceleration is proportional to the displacement and points to the centre. Two: the speed is greatest at the centre and zero at the ends."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: find omega from the period, then the acceleration and the speed. Four: a spring uses m over k. A pendulum uses l over g. Five: the total energy stays the same."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "a = −ω²x, towards the centre",
+            "centre: v = ωA, a = 0; ends: v = 0, a greatest",
+            "ω = 2π ÷ T and v = ω√(A² − x²)",
+            "T = 2π√(m ÷ k) or T = 2π√(l ÷ g)",
+            "kinetic + potential = constant"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "line5",
+          "on_word": "Five"
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Where speed and acceleration are zero or greatest, on a drawing",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Speed at a point from period and amplitude",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Period of a load on a spring or a pendulum",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Energy exchange between the ends and the centre",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_pull_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_restoring",
+      "scene": {
+        "id": "sc_rp_pull_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Read the table: half the displacement, half the acceleration, always back to the centre.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Let us put numbers on the trolley. Its mass is two kilograms, and the spring pulls with eight newtons for each metre."
+          },
+          {
+            "id": "s2",
+            "speak": "At zero point five metres right, the pull is four newtons, and the acceleration is two. At zero point two five metres, the pull is two newtons, and the acceleration is one."
+          },
+          {
+            "id": "s3",
+            "speak": "On the left side, the force points right. At the centre there is no force. The numbers keep in step, and the direction is always inwards."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_x",
+                "label": "Displacement"
+              },
+              {
+                "id": "c_f",
+                "label": "Spring force"
+              },
+              {
+                "id": "c_a",
+                "label": "Acceleration"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_far",
+                "cells": [
+                  "0.5 m right",
+                  "4 N left",
+                  "2 m/s² left"
+                ]
+              },
+              {
+                "id": "r_half",
+                "cells": [
+                  "0.25 m right",
+                  "2 N left",
+                  "1 m/s² left"
+                ]
+              },
+              {
+                "id": "r_zero",
+                "cells": [
+                  "0",
+                  "0",
+                  "0"
+                ]
+              },
+              {
+                "id": "r_left",
+                "cells": [
+                  "0.25 m left",
+                  "2 N right",
+                  "1 m/s² right"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_f",
+            "on_word": "spring"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_far",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_half",
+            "on_word": "one"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_left",
+            "on_word": "left"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_zero",
+            "on_word": "centre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_journey",
+      "representation": "process_flow",
+      "targets_scene": "sc_ends",
+      "scene": {
+        "id": "sc_rp_journey",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Follow one trip: rest, speeding up, fastest, slowing down, rest.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Ride with the trolley. At the left end you are at rest, and the push to the right is strongest."
+          },
+          {
+            "id": "s2",
+            "speak": "You move right and gain speed. The push gets weaker, but it still helps you."
+          },
+          {
+            "id": "s3",
+            "speak": "At the centre the push is zero. You have gained all the speed you can, so you are fastest here."
+          },
+          {
+            "id": "s4",
+            "speak": "Past the centre the pull is backwards. It slows you down until you stop at the right end. Then the trip starts again, the other way."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n1",
+                "label": "left end: at rest, strongest push"
+              },
+              {
+                "id": "n2",
+                "label": "moving in: speeding up"
+              },
+              {
+                "id": "n3",
+                "label": "centre: fastest, no push"
+              },
+              {
+                "id": "n4",
+                "label": "moving out: slowing down"
+              },
+              {
+                "id": "n5",
+                "label": "right end: at rest, strongest pull back"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n1",
+                "to": "n2"
+              },
+              {
+                "id": "e2",
+                "from": "n2",
+                "to": "n3"
+              },
+              {
+                "id": "e3",
+                "from": "n3",
+                "to": "n4"
+              },
+              {
+                "id": "e4",
+                "from": "n4",
+                "to": "n5"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "left"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "gain"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "centre"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "n4",
+            "on_word": "slows"
+          },
+          {
+            "id": "c5",
+            "segment": "s4",
+            "action": "show",
+            "target": "n5",
+            "on_word": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_count",
+      "representation": "concrete_case",
+      "targets_scene": "sc_graph",
+      "scene": {
+        "id": "sc_rp_count",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Use a ruler and a watch: half of end to end is A; time ÷ number of oscillations is T.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Hang a small stone on a thread and let it swing. Put a ruler behind it. From end to end is eight centimetres. Half of that is four centimetres, so that is the amplitude."
+          },
+          {
+            "id": "s2",
+            "speak": "Now count twenty complete oscillations. The watch shows forty seconds."
+          },
+          {
+            "id": "s3",
+            "speak": "Forty divided by twenty is two seconds for each oscillation. That is the period. Twenty divided by forty is zero point five oscillations each second. That is the frequency."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_w",
+                "label": "What"
+              },
+              {
+                "id": "c_h",
+                "label": "How"
+              },
+              {
+                "id": "c_v",
+                "label": "Value"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_a",
+                "cells": [
+                  "amplitude A",
+                  "8 cm ÷ 2",
+                  "4 cm"
+                ]
+              },
+              {
+                "id": "r_t",
+                "cells": [
+                  "period T",
+                  "40 s ÷ 20",
+                  "2 s"
+                ]
+              },
+              {
+                "id": "r_f",
+                "cells": [
+                  "frequency f",
+                  "20 ÷ 40 s",
+                  "0.5 Hz"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_a",
+            "on_word": "Half"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_t",
+            "on_word": "period"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_f",
+            "on_word": "frequency"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_match",
+      "representation": "analogy",
+      "targets_scene": "sc_circle",
+      "scene": {
+        "id": "sc_rp_match",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Match them up: radius is amplitude, one turn is one oscillation, speed on the rim is the greatest speed.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Turn the pedal of a bicycle on its stand, and look from the side. The pedal goes round. Now watch only its left and right position. It goes to and fro."
+          },
+          {
+            "id": "s2",
+            "speak": "Match the two motions. The radius of the circle is the amplitude. One turn is one oscillation, so the period is the same."
+          },
+          {
+            "id": "s3",
+            "speak": "When the pedal is at the very top or bottom, all of its speed is sideways. That is when the to and fro motion passes the centre, at its greatest speed, omega times A."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_c",
+                "label": "On the circle"
+              },
+              {
+                "id": "c_s",
+                "label": "To and fro"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_r",
+                "cells": [
+                  "radius r",
+                  "amplitude A"
+                ]
+              },
+              {
+                "id": "r_t",
+                "cells": [
+                  "time for one turn, T",
+                  "period T"
+                ]
+              },
+              {
+                "id": "r_w",
+                "cells": [
+                  "ω = 2π ÷ T",
+                  "ω = 2π ÷ T"
+                ]
+              },
+              {
+                "id": "r_v",
+                "cells": [
+                  "speed ωr",
+                  "greatest speed ωA"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_s",
+            "on_word": "fro"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_r",
+            "on_word": "radius"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_t",
+            "on_word": "turn"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_v",
+            "on_word": "greatest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_units",
+      "representation": "unit_analysis",
+      "targets_scene": "sc_accel",
+      "scene": {
+        "id": "sc_rp_units",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Check the units: only ω² × x gives an acceleration.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can test this formula with units. A radian is one length divided by another, so it adds no unit. Omega counts as one over seconds."
+          },
+          {
+            "id": "s2",
+            "speak": "Omega times x is metres per second. That is a speed. It matches the greatest speed, omega times A."
+          },
+          {
+            "id": "s3",
+            "speak": "Omega squared times x is metres per second squared. That is an acceleration. So the square belongs on omega, not on x."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "n1",
+                "display": "ω: 1/s",
+                "note": "a radian adds no unit"
+              },
+              {
+                "id": "n2",
+                "display": "ωx: 1/s × m = m/s",
+                "note": "a speed"
+              },
+              {
+                "id": "n3",
+                "display": "ω²x: 1/s² × m = m/s²",
+                "note": "an acceleration"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "omega"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "speed"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "acceleration"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_try_x",
+      "representation": "substitution_test",
+      "targets_scene": "sc_speed",
+      "scene": {
+        "id": "sc_rp_try_x",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Try values of x: fastest at x = 0, and at rest when x = A.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test the speed formula with an amplitude of zero point five metres and omega equal to two."
+          },
+          {
+            "id": "s2",
+            "speak": "Put x equal to zero. The root is zero point five, and the speed is one. Put x equal to zero point three. The speed is zero point eight."
+          },
+          {
+            "id": "s3",
+            "speak": "Put x equal to zero point five, which is the end. Now A squared minus x squared is zero, so the speed is zero."
+          },
+          {
+            "id": "s4",
+            "speak": "The formula agrees with what you see. The body is fastest at the centre and stops at the ends."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_x",
+                "label": "x (m)"
+              },
+              {
+                "id": "c_r",
+                "label": "√(A² − x²)"
+              },
+              {
+                "id": "c_v",
+                "label": "v = 2 × root (m/s)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_0",
+                "cells": [
+                  "0",
+                  "0.5",
+                  "1"
+                ]
+              },
+              {
+                "id": "r_1",
+                "cells": [
+                  "0.3",
+                  "0.4",
+                  "0.8"
+                ]
+              },
+              {
+                "id": "r_2",
+                "cells": [
+                  "0.4",
+                  "0.3",
+                  "0.6"
+                ]
+              },
+              {
+                "id": "r_3",
+                "cells": [
+                  "0.5",
+                  "0",
+                  "0"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_0",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_1",
+            "on_word": "eight"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_3",
+            "on_word": "end"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "highlight",
+            "target": "c_v",
+            "on_word": "fastest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_change_one",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_spring",
+      "scene": {
+        "id": "sc_rp_change_one",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Change one thing: 4 times the mass doubles T; 4 times the k halves T.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with two kilograms on a spring of eight newtons per metre. The period is three point one four seconds."
+          },
+          {
+            "id": "s2",
+            "speak": "Change only the mass. With eight kilograms, the period is six point two eight seconds. A larger mass is harder to speed up, so each oscillation is slower."
+          },
+          {
+            "id": "s3",
+            "speak": "Go back, and change only the spring. With thirty two newtons per metre, the period is one point five seven seconds. A stiffer spring pulls harder, so each oscillation is quicker."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_m",
+                "label": "m (kg)"
+              },
+              {
+                "id": "c_k",
+                "label": "k (N/m)"
+              },
+              {
+                "id": "c_t",
+                "label": "T (s)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_start",
+                "cells": [
+                  "2",
+                  "8",
+                  "3.14"
+                ]
+              },
+              {
+                "id": "r_mass",
+                "cells": [
+                  "8",
+                  "8",
+                  "6.28"
+                ]
+              },
+              {
+                "id": "r_stiff",
+                "cells": [
+                  "2",
+                  "32",
+                  "1.57"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_start",
+            "on_word": "Start"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_mass",
+            "on_word": "mass"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_stiff",
+            "on_word": "spring"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_t_squared",
+      "representation": "graph",
+      "targets_scene": "sc_pendulum",
+      "scene": {
+        "id": "sc_rp_t_squared",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Plot T² against length l: a straight line through zero. The mass is nowhere on the graph.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "In the school laboratory you can test the pendulum. Time it at different lengths, and square each period."
+          },
+          {
+            "id": "s2",
+            "speak": "Plot the square of the period against the length. You get a straight line through zero. A length of one metre gives nearly four on the vertical axis, so the period is about two seconds."
+          },
+          {
+            "id": "s3",
+            "speak": "Change the bob for a heavier one and repeat. The points fall on the same line. Only the length and gravity set the period."
+          }
+        ],
+        "visual": {
+          "template": "xy_graph",
+          "params": {
+            "x_axis": {
+              "label": "length",
+              "unit": "m",
+              "min": 0,
+              "max": 1.2
+            },
+            "y_axis": {
+              "label": "period squared",
+              "unit": "s^2",
+              "min": 0,
+              "max": 5
+            },
+            "series": [
+              {
+                "id": "line",
+                "points": [
+                  [
+                    0,
+                    0.0
+                  ],
+                  [
+                    0.2,
+                    0.789
+                  ],
+                  [
+                    0.4,
+                    1.578
+                  ],
+                  [
+                    0.6,
+                    2.366
+                  ],
+                  [
+                    0.8,
+                    3.155
+                  ],
+                  [
+                    1.0,
+                    3.944
+                  ],
+                  [
+                    1.2,
+                    4.733
+                  ]
+                ]
+              }
+            ],
+            "markers": [
+              {
+                "id": "one_metre",
+                "x": 1,
+                "y": 3.94,
+                "label": "1 m, T ≈ 2 s"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "trace",
+            "target": "line",
+            "on_word": "straight"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "one_metre",
+            "on_word": "metre"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "line",
+            "on_word": "same"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_energy_rows",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_energy",
+      "scene": {
+        "id": "sc_rp_energy_rows",
+        "kind": "repair",
+        "objective_ids": [
+          "O5"
+        ],
+        "caption": "Work out both energies at three places. Each time they add up to 1 J.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take the same trolley, with a mass of two kilograms and k equal to eight. Work out both energies at three places."
+          },
+          {
+            "id": "s2",
+            "speak": "At the end, the stored energy is one joule, and the speed is zero, so there is no kinetic energy."
+          },
+          {
+            "id": "s3",
+            "speak": "At zero point three metres, the stored energy is zero point three six joules. The speed there is zero point eight, so the kinetic energy is zero point six four joules. Together they make one joule."
+          },
+          {
+            "id": "s4",
+            "speak": "At the centre, nothing is stored, and all of the one joule is kinetic."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_x",
+                "label": "x (m)"
+              },
+              {
+                "id": "c_p",
+                "label": "½kx² (J)"
+              },
+              {
+                "id": "c_k",
+                "label": "½mv² (J)"
+              },
+              {
+                "id": "c_t",
+                "label": "Total (J)"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_0",
+                "cells": [
+                  "0.5",
+                  "1",
+                  "0",
+                  "1"
+                ]
+              },
+              {
+                "id": "r_1",
+                "cells": [
+                  "0.3",
+                  "0.36",
+                  "0.64",
+                  "1"
+                ]
+              },
+              {
+                "id": "r_2",
+                "cells": [
+                  "0",
+                  "0",
+                  "1",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_0",
+            "on_word": "end"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_1",
+            "on_word": "stored"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_t",
+            "on_word": "Together"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "r_2",
+            "on_word": "centre"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_ball",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_deanchor",
+      "scene": {
+        "id": "sc_rp_ball",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Ask two questions: does it point to a centre, and does it grow with distance?",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare three motions that repeat. Ask whether the acceleration points to a fixed centre, and whether it grows in step with the distance."
+          },
+          {
+            "id": "s2",
+            "speak": "For a load on a spring, both answers are yes. It is simple harmonic."
+          },
+          {
+            "id": "s3",
+            "speak": "For a small swing of a pendulum, both are yes, very nearly."
+          },
+          {
+            "id": "s4",
+            "speak": "For a bouncing ball, the acceleration in the air is always about ten metres per second squared, downwards. It does not grow with distance, so the motion is not simple harmonic."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_m",
+                "label": "Motion"
+              },
+              {
+                "id": "c_c",
+                "label": "To a centre?"
+              },
+              {
+                "id": "c_g",
+                "label": "Grows with distance?"
+              },
+              {
+                "id": "c_s",
+                "label": "Simple harmonic?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_s",
+                "cells": [
+                  "load on a spring",
+                  "yes",
+                  "yes",
+                  "yes"
+                ]
+              },
+              {
+                "id": "r_p",
+                "cells": [
+                  "small pendulum swing",
+                  "yes",
+                  "yes, very nearly",
+                  "very nearly"
+                ]
+              },
+              {
+                "id": "r_b",
+                "cells": [
+                  "bouncing ball",
+                  "no",
+                  "no",
+                  "no"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_s",
+            "on_word": "spring"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_p",
+            "on_word": "pendulum"
+          },
+          {
+            "id": "c3",
+            "segment": "s4",
+            "action": "show",
+            "target": "r_b",
+            "on_word": "ball"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_check_back",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_check_back",
+        "kind": "repair",
+        "objective_ids": [
+          "O3",
+          "O5"
+        ],
+        "caption": "Check the greatest speed by a second route: energy.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can check the worked example in another way, with energy."
+          },
+          {
+            "id": "s2",
+            "speak": "At the end, the stored energy is one half times fifty times zero point one squared. That is zero point two five joules."
+          },
+          {
+            "id": "s3",
+            "speak": "At the centre, all of it is kinetic. One half times zero point five times v squared is zero point two five. So v squared is one."
+          },
+          {
+            "id": "s4",
+            "speak": "The speed is one metre per second, the same as omega times A. Two routes agree."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "e1",
+                "display": "½kA² = ½ × 50 × 0.1² = 0.25 J",
+                "note": "at an end"
+              },
+              {
+                "id": "e2",
+                "display": "½ × 0.5 × v² = 0.25, so v² = 1",
+                "note": "at the centre"
+              },
+              {
+                "id": "e3",
+                "display": "v = 1 m/s = ωA",
+                "note": "same answer"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "e1",
+            "on_word": "stored"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "e2",
+            "on_word": "kinetic"
+          },
+          {
+            "id": "c3",
+            "segment": "s4",
+            "action": "show",
+            "target": "e3",
+            "on_word": "agree"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.shm_zero_speed_zero_acceleration",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.simple_harmonic_motion",
+      "description": "Believes that the acceleration is zero at the ends because the body is at rest there."
+    },
+    {
+      "id": "misc.shm_acceleration_along_motion",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.simple_harmonic_motion",
+      "description": "Expects the acceleration to point the way the body is moving, also when it moves away from the centre."
+    },
+    {
+      "id": "misc.period_depends_on_amplitude",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.simple_harmonic_motion",
+      "description": "Thinks that a larger amplitude, or a heavier pendulum bob, gives a longer period."
+    },
+    {
+      "id": "misc.half_oscillation_is_period",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.simple_harmonic_motion",
+      "description": "Counts the time from one end to the other as a full period, or end to end as the amplitude."
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation and error_expression, SVG hashes and hotspots",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item, the drawings",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-derivation of every calculation, wording of definitions, alignment",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "The CDG lists no misconception for this KC. The four in this lesson are candidates written by the author and need human review.",
+      "Not taught here, follow-up needed: x = A sin ωt and phase, the derivation of the pendulum formula, the extension of a vertical spring at rest (T from the static extension), finding g in a full pendulum practical, springs in series and parallel, a floating test tube, and a liquid in a U-tube.",
+      "Damping is mentioned in one line only. Forced vibration and resonance belong to kc.forced_vibration_resonance.",
+      "v = ω√(A² − x²) and T = 2π√(l/g) are stated, not derived. T = 2π√(m/k) is derived in one line. That the shadow of circular motion is simple harmonic is stated, not proved.",
+      "Pi is 3.14 throughout, stated in each stem, so that answers come out exact. Many past questions use 22/7 or leave π in the answer.",
+      "The unit rad/s is not known to the validator, so no question asks for ω as an answer; stems give the period instead.",
+      "Hooke's law (kc.elasticity_hookes_law) is not a listed prerequisite. sc_spring defines the spring constant and sc_energy states ½kx². A reviewer may want to add that KC as a prerequisite in the CDG.",
+      "Amplitude, period and frequency (O2) are tested only by q_r1, after a delay. No check slot tests them; a fifth slot could be added.",
+      "9 original SVG drawings need the app to draw SVG assets, which CONTRACT_V1_1 says it does not do yet. They need a human's visual check.",
+      "Idealisations: light springs, no friction, small pendulum swings, and a floating drum in q_b4 and a sewing machine needle in q_r2 treated as exact simple harmonic motion.",
+      "In q_r1 the period is read from the graph, so it is marked as not printed in the stem. The 4 Hz distractor has no error_expression because its slip is in the unit.",
+      "One detour only is allowed by the contract. It goes to kc.circular_motion, although q_p2 tests kc.work_energy_power.",
+      "16 main scenes, two more than the usual 10 to 14, because the KC joins description, formulas, two systems and energy. A reviewer may prefer to split it into two sessions after batch two.",
+      "text_card and symbolic_steps are v1 app-registry templates, so the validator does not check their cue targets; the app must confirm them.",
+      "No dependency_application items yet: they belong with kc.wave_kinematics_properties and kc.forced_vibration_resonance."
+    ]
+  }
+}
