@@ -1,0 +1,4192 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "physics",
+ "title": "Displacement, velocity and acceleration",
+ "lesson_id": "lesson.displacement_velocity",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.displacement_velocity",
+ "prerequisite_kcs": [
+  "kc.measurement_units_dimensions",
+  "kc.scalar_vector_quantities",
+  "kc.integer_arithmetic"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "jambsyllabus.com/physics",
+   "waecsyllabus.com/physics",
+   "GLM Physics CDG syllabus coverage matrix ('Position, distance, displacement', J and W, Partial; 'Speed, velocity, acceleration; motion graphs', J and W, Covered; New School Physics Book 1, ch. 2 Motion)"
+  ],
+  "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "bloom": "understand",
+   "text": "Tell distance (the total path, a scalar that is never negative) from displacement (final position minus starting position along a line, with a sign for its direction)."
+  },
+  {
+   "id": "O2",
+   "bloom": "apply",
+   "text": "Calculate average speed as total distance over total time and average velocity as displacement over time, and tell instantaneous speed from average speed."
+  },
+  {
+   "id": "O3",
+   "bloom": "apply",
+   "text": "Calculate average acceleration a = (v − u) ÷ t in m/s², converting km/h to m/s first, and interpret a negative acceleration as the velocity getting smaller (deceleration)."
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a picture",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Displacement, speed and velocity",
+    "scene_ids": [
+     "sc_position",
+     "sc_dist_disp",
+     "sc_speed",
+     "sc_velocity"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Instant, limits and acceleration",
+    "scene_ids": [
+     "sc_instant",
+     "sc_deanchor",
+     "sc_accel",
+     "sc_decel"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Example and check",
+    "scene_ids": [
+     "sc_worked",
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.measurement_units_dimensions",
+   "trigger": "warm-up probe q_p2 incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1",
+    "O3"
+   ],
+   "caption": "Quick warm-up: two short questions.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. One is about negative numbers and one is about units. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions: negative numbers and units."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Predict first: Amaka runs one lap and stops where she started. What is her average velocity?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Amaka runs once round a four hundred metre school track in eighty seconds. She stops exactly where she started."
+    },
+    {
+     "id": "s2",
+     "speak": "Her average speed is five metres per second. What do you think her average velocity is? Make a guess before we go on."
+    },
+    {
+     "id": "s3",
+     "speak": "Her average velocity is zero. The next scenes show why."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "One lap of the track",
+     "lines": [
+      "Distance: 400 m",
+      "Time: 80 s",
+      "Average speed: 400 m ÷ 80 s = 5 m/s",
+      "Average velocity: ?"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "track"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "seconds"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "speed"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "velocity"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "line4",
+     "on_word": "zero"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "What is Amaka's average velocity for the lap?",
+     "speak": "What is Amaka's average velocity for the lap?"
+    },
+    "reveal_cue": "c5"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Shop 300 m away and back. How far did you walk? 600 m. How far from home now? 0 m.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Your mother sends you to a shop three hundred metres down your street. You walk there, then you walk back home."
+    },
+    {
+     "id": "s2",
+     "speak": "Two questions. How far did you walk? Six hundred metres. How far are you from home now? Zero metres. You are back home."
+    },
+    {
+     "id": "s3",
+     "speak": "Both answers are true. They answer different questions, and physics gives each one its own name."
+    }
+   ],
+   "visual": {
+    "template": "comparison_pair",
+    "params": {
+     "left": "How far did you walk? 600 m",
+     "right": "How far from home now? 0 m",
+     "operation": "two different questions",
+     "reveal": "Both are true. Each gets its own name."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "left",
+     "on_word": "walk"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "right",
+     "on_word": "now"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "reveal",
+     "on_word": "name"
+    }
+   ]
+  },
+  {
+   "id": "sc_position",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Displacement = final position − starting position. Choose one direction as positive; the sign shows the direction.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Picture your street as a straight number line. Put home at zero. Choose one direction as positive. Let east, towards the shop, be positive."
+    },
+    {
+     "id": "s2",
+     "speak": "Your position tells where you are. The shop is at plus three hundred metres."
+    },
+    {
+     "id": "s3",
+     "speak": "Displacement is the change in position: final position minus starting position. Home to shop is three hundred minus zero, plus three hundred metres. Shop back home is zero minus three hundred, negative three hundred metres."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -100,
+      400
+     ],
+     "elements": [
+      {
+       "id": "home",
+       "kind": "point",
+       "at": "0",
+       "label": "home 0 m"
+      },
+      {
+       "id": "shop",
+       "kind": "point",
+       "at": "300",
+       "label": "shop +300 m"
+      },
+      {
+       "id": "relation",
+       "kind": "relation",
+       "display": "displacement = 300 m − 0 m = +300 m",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "home",
+     "on_word": "zero"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "shop",
+     "on_word": "shop"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "relation",
+     "on_word": "Displacement"
+    }
+   ]
+  },
+  {
+   "id": "sc_dist_disp",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Distance counts every metre (scalar, never negative). Displacement compares start and finish only, with a sign.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "You walk three hundred metres east to the shop, then five hundred metres west to the bus stop."
+    },
+    {
+     "id": "s2",
+     "speak": "Distance counts every metre your feet covered: three hundred plus five hundred, which is eight hundred metres. Distance is a scalar, so it is never negative."
+    },
+    {
+     "id": "s3",
+     "speak": "Displacement compares only the start and the finish. The bus stop is at negative two hundred metres, so your displacement is negative two hundred metres. That means two hundred metres west of home."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      -300,
+      400
+     ],
+     "elements": [
+      {
+       "id": "home",
+       "kind": "point",
+       "at": "0",
+       "label": "home 0 m"
+      },
+      {
+       "id": "shop",
+       "kind": "point",
+       "at": "300",
+       "label": "shop +300 m"
+      },
+      {
+       "id": "stop",
+       "kind": "point",
+       "at": "-200",
+       "label": "bus stop −200 m"
+      },
+      {
+       "id": "relation",
+       "kind": "relation",
+       "display": "distance = 800 m;  displacement = −200 m",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "shop",
+     "on_word": "shop"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "stop",
+     "on_word": "stop"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "shop",
+     "on_word": "Distance"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "relation",
+     "on_word": "Displacement"
+    }
+   ]
+  },
+  {
+   "id": "sc_speed",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Average speed = total distance ÷ total time. Use the whole time, stops included: 800 m ÷ 400 s = 2 m/s.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Speed tells how fast distance is covered. Average speed is the total distance divided by the total time."
+    },
+    {
+     "id": "s2",
+     "speak": "Your walk of eight hundred metres took four hundred seconds, including a short stop at the shop. Average speed is eight hundred divided by four hundred, which is two metres per second."
+    },
+    {
+     "id": "s3",
+     "speak": "Use the total time, with the stops included. Speed is a scalar, like distance."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "s1",
+       "display": "average speed = total distance ÷ total time"
+      },
+      {
+       "id": "s2",
+       "display": "= 800 m ÷ 400 s"
+      },
+      {
+       "id": "s3",
+       "display": "= 2 m/s",
+       "note": "stops are part of the total time"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "s1",
+     "on_word": "total"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "s2",
+     "on_word": "divided"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "s3",
+     "on_word": "two"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "s3",
+     "on_word": "stops"
+    }
+   ]
+  },
+  {
+   "id": "sc_velocity",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Average velocity = displacement ÷ time. Same walk: −200 m ÷ 400 s = −0.5 m/s, that is 0.5 m/s west.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Velocity is speed in a stated direction. Average velocity is the displacement divided by the time taken."
+    },
+    {
+     "id": "s2",
+     "speak": "For the same walk, the displacement is negative two hundred metres in four hundred seconds. Average velocity is negative nought point five metres per second. That means nought point five metres per second towards the west."
+    },
+    {
+     "id": "s3",
+     "speak": "Now back to Amaka on the track. Her displacement is zero, so her average velocity is zero, although her average speed is five metres per second."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "v1",
+       "display": "average velocity = displacement ÷ time"
+      },
+      {
+       "id": "v2",
+       "display": "= −200 m ÷ 400 s = −0.5 m/s",
+       "note": "0.5 m/s west"
+      },
+      {
+       "id": "v3",
+       "display": "Amaka: 0 m ÷ 80 s = 0 m/s"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "v1",
+     "on_word": "displacement"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "v2",
+     "on_word": "negative"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "v3",
+     "on_word": "Amaka"
+    }
+   ]
+  },
+  {
+   "id": "sc_instant",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Instantaneous speed: the speed at one moment, as a speedometer shows. Average speed: one number for the whole trip.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A bus speedometer shows the speed at each moment. This is called the instantaneous speed."
+    },
+    {
+     "id": "s2",
+     "speak": "On a trip of thirty kilometres in one hour, the reading changes all the time. At one moment it shows sixty kilometres per hour. At a junction it shows zero. The average speed is thirty kilometres per hour."
+    },
+    {
+     "id": "s3",
+     "speak": "When a body moves at a steady speed in a straight line, its velocity is uniform. Then the instantaneous velocity and the average velocity are the same."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Instantaneous or average?",
+     "lines": [
+      "At one moment: speedometer reads 60 km/h (instantaneous)",
+      "At the junction: 0 km/h (instantaneous)",
+      "Whole trip: 30 km ÷ 1 h = 30 km/h (average)",
+      "Uniform velocity: the two are the same"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "speedometer"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "junction"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "average"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "uniform"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Real roads bend. Displacement is the straight line from start to finish, with a direction you state and keep.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Our street was a straight line. Real roads bend and turn, and distance is measured along the road you used."
+    },
+    {
+     "id": "s2",
+     "speak": "Displacement is always the straight line from start to finish, with its direction, even when the road curves. Which direction counts as positive is your choice. State it at the start, then keep to it."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the street picture stops",
+     "lines": [
+      "Distance: along the road, bends and all",
+      "Displacement: straight from start to finish, with a direction",
+      "State which direction is positive, then keep to it"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "road"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "straight"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "positive"
+    }
+   ]
+  },
+  {
+   "id": "sc_accel",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Acceleration = change in velocity ÷ time: a = (v − u) ÷ t. Okada: (12 − 0) ÷ 4 = 3 m/s².",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Acceleration tells how fast velocity changes. It is the change in velocity divided by the time taken."
+    },
+    {
+     "id": "s2",
+     "speak": "We write a equals v minus u, all divided by t. Here u is the starting velocity and v is the final velocity."
+    },
+    {
+     "id": "s3",
+     "speak": "An okada starts from rest and reaches twelve metres per second in four seconds. The acceleration is twelve minus zero, divided by four, which is three metres per second squared."
+    },
+    {
+     "id": "s4",
+     "speak": "Three metres per second squared means the velocity grows by three metres per second every second."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "a1",
+       "display": "a = (v − u) ÷ t",
+       "note": "u: starting velocity, v: final velocity"
+      },
+      {
+       "id": "a2",
+       "display": "a = (12 m/s − 0 m/s) ÷ 4 s"
+      },
+      {
+       "id": "a3",
+       "display": "= 3 m/s²",
+       "note": "velocity grows 3 m/s every second"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "a1",
+     "on_word": "minus"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "a2",
+     "on_word": "okada"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "a3",
+     "on_word": "squared"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "highlight",
+     "target": "a3",
+     "on_word": "every"
+    }
+   ]
+  },
+  {
+   "id": "sc_decel",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Slowing down gives a negative acceleration (deceleration or retardation). The bus still moves forwards.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A bus moving east at twenty metres per second brakes and stops in five seconds. East is positive."
+    },
+    {
+     "id": "s2",
+     "speak": "The acceleration is zero minus twenty, divided by five, which is negative four metres per second squared."
+    },
+    {
+     "id": "s3",
+     "speak": "The minus sign means the velocity is getting smaller. We call this a deceleration, or a retardation, of four metres per second squared."
+    },
+    {
+     "id": "s4",
+     "speak": "The bus keeps moving east while it slows down. A negative acceleration does not mean moving backwards."
+    }
+   ],
+   "visual": {
+    "template": "vector_diagram",
+    "params": {
+     "vectors": [
+      {
+       "id": "vel",
+       "magnitude": 20,
+       "unit": "m/s",
+       "angle_deg": 0,
+       "label": "velocity 20 m/s east"
+      },
+      {
+       "id": "acc",
+       "magnitude": 4,
+       "unit": "m/s²",
+       "angle_deg": 180,
+       "label": "acceleration 4 m/s² west"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "vel",
+     "on_word": "east"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "acc",
+     "on_word": "negative"
+    },
+    {
+     "id": "c3",
+     "segment": "s4",
+     "action": "pulse",
+     "target": "vel",
+     "on_word": "moving"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Worked example: a keke goes from rest to 54 km/h in 10 s. Convert to m/s first, then a = 1.5 m/s².",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A keke starts from rest and reaches fifty four kilometres per hour in ten seconds. Find its acceleration."
+    },
+    {
+     "id": "s2",
+     "speak": "First change the speed to metres per second, as in the warm-up. Fifty four divided by three point six is fifteen metres per second."
+    },
+    {
+     "id": "s3",
+     "speak": "Now use a equals v minus u, over t. Fifteen minus zero, divided by ten, is one point five metres per second squared."
+    },
+    {
+     "id": "s4",
+     "speak": "Check: growing by one point five metres per second every second for ten seconds gives fifteen metres per second. That matches."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w1",
+       "display": "u = 0, v = 54 km/h, t = 10 s"
+      },
+      {
+       "id": "w2",
+       "display": "v = 54 ÷ 3.6 = 15 m/s",
+       "note": "same step as the warm-up"
+      },
+      {
+       "id": "w3",
+       "display": "a = (15 − 0) ÷ 10 = 1.5 m/s²"
+      },
+      {
+       "id": "w4",
+       "display": "Check: 1.5 × 10 = 15 m/s ✓"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w1",
+     "on_word": "rest"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w2",
+     "on_word": "divided"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "minus"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w4",
+     "on_word": "Check"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Your turn: finish the last step of each example.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here are two examples with the working started. Finish the last step of each one. Hints are there if you need them."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Finish the last step",
+     "lines": [
+      "average velocity = 80 m ÷ 80 s = ?",
+      "a = (10 − 25) ÷ 5 = −15 ÷ 5 = ?"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "examples"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Check: four questions on your own, no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now four questions on your own, one from each part of the lesson. Hints are off for this part. After each answer, say how sure you were."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions. No hints."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "own"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Checked today: distance and displacement, speed and velocity, acceleration with its sign.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is what to remember. Distance counts every metre. Displacement is final position minus starting position, with a sign for direction."
+    },
+    {
+     "id": "s2",
+     "speak": "Average speed is total distance over total time. Average velocity is displacement over time."
+    },
+    {
+     "id": "s3",
+     "speak": "Acceleration is v minus u, over t, in metres per second squared. A negative value means the velocity is getting smaller."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Checked today",
+     "lines": [
+      "Distance: every metre (scalar). Displacement: final − start position, with a sign.",
+      "Average speed = total distance ÷ total time. Average velocity = displacement ÷ time.",
+      "a = (v − u) ÷ t in m/s². Negative a: velocity getting smaller."
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "Distance"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "speed"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Acceleration"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out −3 − 5.",
+    "speak": "Work out negative three minus five."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Subtracts a positive number from a negative number."
+   },
+   "hints": [
+    {
+     "display": "Picture a number line and start at −3.",
+     "speak": "Picture a number line and start at negative three."
+    },
+    {
+     "display": "Subtracting five means moving five places to the left.",
+     "speak": "Subtracting five means moving five places to the left."
+    },
+    {
+     "display": "Five places left of negative three is negative eight.",
+     "speak": "Five places left of negative three is negative eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−3 − 5: start at −3 and move 5 to the left.",
+     "speak": "Start at negative three and move five places to the left."
+    },
+    {
+     "display": "−3 − 5 = −8",
+     "speak": "Negative three minus five is negative eight."
+    }
+   ],
+   "calculation": {
+    "expression": "b - a",
+    "quantities": {
+     "a": {
+      "value": "5",
+      "unit": ""
+     },
+     "b": {
+      "value": "-3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-8",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted in the reverse order, five minus negative three."
+     ],
+     "value": "8",
+     "unit": "",
+     "error_expression": "a - b"
+    },
+    {
+     "id": "o2",
+     "display": "−8",
+     "speak": "negative eight",
+     "correct": true,
+     "value": "-8",
+     "unit": ""
+    },
+    {
+     "id": "o3",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added five to negative three instead of subtracting."
+     ],
+     "value": "2",
+     "unit": "",
+     "error_expression": "a + b"
+    },
+    {
+     "id": "o4",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the gap between five and three and kept the minus sign."
+     ],
+     "value": "-2",
+     "unit": "",
+     "error_expression": "-(a + b)"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Convert 36 km/h to m/s.",
+    "speak": "Convert thirty six kilometres per hour to metres per second."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Converts kilometres per hour to metres per second (divide by 3.6)."
+   },
+   "hints": [
+    {
+     "display": "One kilometre is a thousand metres. One hour is three thousand six hundred seconds.",
+     "speak": "One kilometre is a thousand metres. One hour is three thousand six hundred seconds."
+    },
+    {
+     "display": "Multiply by 1000, then divide by 3600. That is the same as dividing by 3.6.",
+     "speak": "Multiply by one thousand, then divide by three thousand six hundred. That is the same as dividing by three point six."
+    },
+    {
+     "display": "36 ÷ 3.6 = ?",
+     "speak": "Thirty six divided by three point six is how much?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "36 km/h = 36 × 1000 m ÷ 3600 s",
+     "speak": "Thirty six kilometres per hour is thirty six thousand metres in three thousand six hundred seconds."
+    },
+    {
+     "display": "= 36 ÷ 3.6 = 10 m/s",
+     "speak": "That is thirty six divided by three point six, which is ten metres per second."
+    }
+   ],
+   "calculation": {
+    "expression": "v",
+    "quantities": {
+     "v": {
+      "value": "36",
+      "unit": "km/h"
+     }
+    }
+   },
+   "answer": {
+    "value": "10",
+    "unit": "m/s"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "36 m/s",
+     "speak": "thirty six metres per second",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: changed the unit but not the number."
+     ],
+     "value": "36",
+     "unit": "m/s",
+     "error_expression": "v*3.6"
+    },
+    {
+     "id": "o2",
+     "display": "129.6 m/s",
+     "speak": "one hundred and twenty nine point six metres per second",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by 3.6 instead of dividing."
+     ],
+     "value": "129.6",
+     "unit": "m/s",
+     "error_expression": "v*3.6*3.6"
+    },
+    {
+     "id": "o3",
+     "display": "10 m/s",
+     "speak": "ten metres per second",
+     "correct": true,
+     "value": "10",
+     "unit": "m/s"
+    },
+    {
+     "id": "o4",
+     "display": "0.6 m/s",
+     "speak": "nought point six metres per second",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by 60 instead of 3.6, mixing up the hour with sixty seconds."
+     ],
+     "value": "0.6",
+     "unit": "m/s",
+     "error_expression": "v*3.6/60"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Chika walks 120 m east, then 40 m west, in 80 s. Take east as positive.\nDisplacement = 120 − 40 = 80 m\nAverage velocity = 80 m ÷ 80 s = ? (in m/s)",
+    "speak": "Chika walks one hundred and twenty metres east, then forty metres west, in eighty seconds. Take east as positive. Her displacement is one hundred and twenty minus forty, which is eighty metres. Her average velocity is eighty metres divided by eighty seconds. What is it, in metres per second?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Finishes average velocity as displacement divided by time."
+   },
+   "hints": [
+    {
+     "display": "The displacement is already found. What do you divide it by?",
+     "speak": "The displacement is already found. What do you divide it by?"
+    },
+    {
+     "display": "Average velocity is displacement divided by time.",
+     "speak": "Average velocity is displacement divided by time."
+    },
+    {
+     "display": "80 ÷ 80 = ?",
+     "speak": "Eighty divided by eighty is how much?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = 120 m − 40 m = 80 m east",
+     "speak": "The displacement is eighty metres east."
+    },
+    {
+     "display": "Average velocity = 80 m ÷ 80 s = 1 m/s east",
+     "speak": "Average velocity is eighty divided by eighty, one metre per second, east."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 - d2)/t",
+    "quantities": {
+     "d1": {
+      "value": "120",
+      "unit": "m"
+     },
+     "d2": {
+      "value": "40",
+      "unit": "m"
+     },
+     "t": {
+      "value": "80",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "1",
+    "unit": "m/s"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_f2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A car slows from 25 m/s to 10 m/s in 5 s.\na = (10 − 25) ÷ 5 = −15 ÷ 5 = ?",
+    "speak": "A car slows from twenty five metres per second to ten metres per second in five seconds. a equals ten minus twenty five, divided by five, which is negative fifteen divided by five. What is it?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes (v − u) ÷ t and keeps the negative sign."
+   },
+   "hints": [
+    {
+     "display": "The working is done up to −15 ÷ 5.",
+     "speak": "The working is done up to negative fifteen divided by five."
+    },
+    {
+     "display": "A negative number divided by a positive number is negative.",
+     "speak": "A negative number divided by a positive number is negative."
+    },
+    {
+     "display": "15 ÷ 5 = 3, so −15 ÷ 5 = ?",
+     "speak": "Fifteen divided by five is three. So negative fifteen divided by five is how much?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "a = (10 − 25) ÷ 5 = −15 ÷ 5 = −3 m/s²",
+     "speak": "a is negative fifteen divided by five, which is negative three metres per second squared."
+    },
+    {
+     "display": "The car is slowing down, so the acceleration is negative.",
+     "speak": "The car is slowing down, so the acceleration is negative."
+    }
+   ],
+   "calculation": {
+    "expression": "(v - u)/t",
+    "quantities": {
+     "u": {
+      "value": "25",
+      "unit": "m/s"
+     },
+     "v": {
+      "value": "10",
+      "unit": "m/s"
+     },
+     "t": {
+      "value": "5",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "-3",
+    "unit": "m/s²"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3 m/s²",
+     "speak": "three metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: dropped the negative sign."
+     ],
+     "value": "3",
+     "unit": "m/s²",
+     "error_expression": "(u - v)/t"
+    },
+    {
+     "id": "o2",
+     "display": "−3 m/s²",
+     "speak": "negative three metres per second squared",
+     "correct": true,
+     "value": "-3",
+     "unit": "m/s²"
+    },
+    {
+     "id": "o3",
+     "display": "7 m/s²",
+     "speak": "seven metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two velocities instead of subtracting."
+     ],
+     "value": "7",
+     "unit": "m/s²",
+     "error_expression": "(u + v)/t"
+    },
+    {
+     "id": "o4",
+     "display": "−75 m/s²",
+     "speak": "negative seventy five metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied by the time instead of dividing."
+     ],
+     "value": "-75",
+     "unit": "m/s²",
+     "error_expression": "(v - u)*t"
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A trader walks 250 m east to a shop, then 400 m west to the bus stop. Take east as positive. Find her displacement from the start.",
+    "speak": "A trader walks two hundred and fifty metres east to a shop, then four hundred metres west to the bus stop. Take east as positive. Find her displacement from the start."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Combines opposite displacements with signs and states the result west of the start."
+   },
+   "hints": [
+    {
+     "display": "Displacement compares only where the trip starts and where it ends.",
+     "speak": "Displacement compares only where the trip starts and where it ends."
+    },
+    {
+     "display": "Give the positive direction a plus sign and the other direction a minus sign, then add.",
+     "speak": "Give the positive direction a plus sign and the other direction a minus sign, then add."
+    },
+    {
+     "display": "Distance would add both parts. Displacement lets the opposite part cancel some of the first.",
+     "speak": "Distance would add both parts. Displacement lets the opposite part cancel some of the first."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = +250 m − 400 m = −150 m",
+     "speak": "Displacement is plus two hundred and fifty minus four hundred, negative one hundred and fifty metres."
+    },
+    {
+     "display": "The minus sign means 150 m west of the start. The distance walked, 650 m, is a different quantity.",
+     "speak": "The minus sign means one hundred and fifty metres west of the start. The distance walked, six hundred and fifty metres, is a different quantity."
+    }
+   ],
+   "calculation": {
+    "expression": "d1 - d2",
+    "quantities": {
+     "d1": {
+      "value": "250",
+      "unit": "m"
+     },
+     "d2": {
+      "value": "400",
+      "unit": "m"
+     }
+    }
+   },
+   "answer": {
+    "value": "-150",
+    "unit": "m"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "+650 m (650 m east)",
+     "speak": "plus six hundred and fifty metres, that is six hundred and fifty metres east",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts, which gives the distance, not the displacement."
+     ],
+     "value": "650",
+     "unit": "m",
+     "error_expression": "d1 + d2"
+    },
+    {
+     "id": "o2",
+     "display": "−150 m (150 m west)",
+     "speak": "negative one hundred and fifty metres, that is one hundred and fifty metres west",
+     "correct": true,
+     "value": "-150",
+     "unit": "m"
+    },
+    {
+     "id": "o3",
+     "display": "+150 m (150 m east)",
+     "speak": "plus one hundred and fifty metres, that is one hundred and fifty metres east",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the second part from the first in the wrong order, so the direction is reversed."
+     ],
+     "value": "150",
+     "unit": "m",
+     "error_expression": "d2 - d1"
+    },
+    {
+     "id": "o4",
+     "display": "−650 m (650 m west)",
+     "speak": "negative six hundred and fifty metres, that is six hundred and fifty metres west",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts and then gave the total a direction."
+     ],
+     "value": "-650",
+     "unit": "m",
+     "error_expression": "-(d1 + d2)"
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A bus travels 6 km north, then 2 km south along the same road. Take north as positive. Find its displacement from the start.",
+    "speak": "A bus travels six kilometres north, then two kilometres south along the same road. Take north as positive. Find its displacement from the start."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Combines opposite displacements with signs; the result is north of the start."
+   },
+   "hints": [
+    {
+     "display": "Displacement compares only where the trip starts and where it ends.",
+     "speak": "Displacement compares only where the trip starts and where it ends."
+    },
+    {
+     "display": "Give the positive direction a plus sign and the other direction a minus sign, then add.",
+     "speak": "Give the positive direction a plus sign and the other direction a minus sign, then add."
+    },
+    {
+     "display": "Distance would add both parts. Displacement lets the opposite part cancel some of the first.",
+     "speak": "Distance would add both parts. Displacement lets the opposite part cancel some of the first."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = +6 km − 2 km = +4 km",
+     "speak": "Displacement is plus six minus two, plus four kilometres."
+    },
+    {
+     "display": "So the bus ends 4 km north of the start. The distance is 8 km.",
+     "speak": "So the bus ends four kilometres north of the start. The distance is eight kilometres."
+    }
+   ],
+   "calculation": {
+    "expression": "d1 - d2",
+    "quantities": {
+     "d1": {
+      "value": "6",
+      "unit": "km"
+     },
+     "d2": {
+      "value": "2",
+      "unit": "km"
+     }
+    }
+   },
+   "answer": {
+    "value": "4",
+    "unit": "km"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "+4 km (4 km north)",
+     "speak": "plus four kilometres, that is four kilometres north",
+     "correct": true,
+     "value": "4",
+     "unit": "km"
+    },
+    {
+     "id": "o2",
+     "display": "−8 km (8 km south)",
+     "speak": "negative eight kilometres, that is eight kilometres south",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts and then gave the total a direction."
+     ],
+     "value": "-8",
+     "unit": "km",
+     "error_expression": "-(d1 + d2)"
+    },
+    {
+     "id": "o3",
+     "display": "+8 km (8 km north)",
+     "speak": "plus eight kilometres, that is eight kilometres north",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts, which gives the distance, not the displacement."
+     ],
+     "value": "8",
+     "unit": "km",
+     "error_expression": "d1 + d2"
+    },
+    {
+     "id": "o4",
+     "display": "−4 km (4 km south)",
+     "speak": "negative four kilometres, that is four kilometres south",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the second part from the first in the wrong order, so the direction is reversed."
+     ],
+     "value": "-4",
+     "unit": "km",
+     "error_expression": "d2 - d1"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A car moves 30 m forwards, then reverses 45 m along the same straight line. Take forwards as positive. Find its displacement from the start.",
+    "speak": "A car moves thirty metres forwards, then reverses forty five metres along the same straight line. Take forwards as positive. Find its displacement from the start."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Combines opposite displacements when the second part is larger."
+   },
+   "hints": [
+    {
+     "display": "Displacement compares only where the trip starts and where it ends.",
+     "speak": "Displacement compares only where the trip starts and where it ends."
+    },
+    {
+     "display": "Give the positive direction a plus sign and the other direction a minus sign, then add.",
+     "speak": "Give the positive direction a plus sign and the other direction a minus sign, then add."
+    },
+    {
+     "display": "Distance would add both parts. Displacement lets the opposite part cancel some of the first.",
+     "speak": "Distance would add both parts. Displacement lets the opposite part cancel some of the first."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = +30 m − 45 m = −15 m",
+     "speak": "Displacement is plus thirty minus forty five, negative fifteen metres."
+    },
+    {
+     "display": "So the car ends 15 m behind its starting point. The distance is 75 m.",
+     "speak": "So the car ends fifteen metres behind its starting point. The distance is seventy five metres."
+    }
+   ],
+   "calculation": {
+    "expression": "d1 - d2",
+    "quantities": {
+     "d1": {
+      "value": "30",
+      "unit": "m"
+     },
+     "d2": {
+      "value": "45",
+      "unit": "m"
+     }
+    }
+   },
+   "answer": {
+    "value": "-15",
+    "unit": "m"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "+15 m (15 m forwards)",
+     "speak": "plus fifteen metres, that is fifteen metres forwards",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the second part from the first in the wrong order, so the direction is reversed."
+     ],
+     "value": "15",
+     "unit": "m",
+     "error_expression": "d2 - d1"
+    },
+    {
+     "id": "o2",
+     "display": "+75 m (75 m forwards)",
+     "speak": "plus seventy five metres, that is seventy five metres forwards",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts, which gives the distance, not the displacement."
+     ],
+     "value": "75",
+     "unit": "m",
+     "error_expression": "d1 + d2"
+    },
+    {
+     "id": "o3",
+     "display": "−75 m (75 m backwards)",
+     "speak": "negative seventy five metres, that is seventy five metres backwards",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts and then gave the total a direction."
+     ],
+     "value": "-75",
+     "unit": "m",
+     "error_expression": "-(d1 + d2)"
+    },
+    {
+     "id": "o4",
+     "display": "−15 m (15 m backwards)",
+     "speak": "negative fifteen metres, that is fifteen metres backwards",
+     "correct": true,
+     "value": "-15",
+     "unit": "m"
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A lizard climbs 3 m up a wall, then slides 1 m down. Take up as positive. Find its displacement from the start.",
+    "speak": "A lizard climbs three metres up a wall, then slides one metre down. Take up as positive. Find its displacement from the start."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Applies signed displacement to vertical motion."
+   },
+   "hints": [
+    {
+     "display": "Displacement compares only where the trip starts and where it ends.",
+     "speak": "Displacement compares only where the trip starts and where it ends."
+    },
+    {
+     "display": "Give the positive direction a plus sign and the other direction a minus sign, then add.",
+     "speak": "Give the positive direction a plus sign and the other direction a minus sign, then add."
+    },
+    {
+     "display": "Distance would add both parts. Displacement lets the opposite part cancel some of the first.",
+     "speak": "Distance would add both parts. Displacement lets the opposite part cancel some of the first."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = +3 m − 1 m = +2 m",
+     "speak": "Displacement is plus three minus one, plus two metres."
+    },
+    {
+     "display": "So the lizard ends 2 m above its start. The distance is 4 m.",
+     "speak": "So the lizard ends two metres above its start. The distance is four metres."
+    }
+   ],
+   "calculation": {
+    "expression": "d1 - d2",
+    "quantities": {
+     "d1": {
+      "value": "3",
+      "unit": "m"
+     },
+     "d2": {
+      "value": "1",
+      "unit": "m"
+     }
+    }
+   },
+   "answer": {
+    "value": "2",
+    "unit": "m"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−4 m (4 m down)",
+     "speak": "negative four metres, that is four metres down",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts and then gave the total a direction."
+     ],
+     "value": "-4",
+     "unit": "m",
+     "error_expression": "-(d1 + d2)"
+    },
+    {
+     "id": "o2",
+     "display": "−2 m (2 m down)",
+     "speak": "negative two metres, that is two metres down",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the second part from the first in the wrong order, so the direction is reversed."
+     ],
+     "value": "-2",
+     "unit": "m",
+     "error_expression": "d2 - d1"
+    },
+    {
+     "id": "o3",
+     "display": "+2 m (2 m up)",
+     "speak": "plus two metres, that is two metres up",
+     "correct": true,
+     "value": "2",
+     "unit": "m"
+    },
+    {
+     "id": "o4",
+     "display": "+4 m (4 m up)",
+     "speak": "plus four metres, that is four metres up",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two parts, which gives the distance, not the displacement."
+     ],
+     "value": "4",
+     "unit": "m",
+     "error_expression": "d1 + d2"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Ada walks 400 m in 300 s, rests for 100 s, then walks 200 m in 200 s. Find her average speed for the whole trip, in m/s.",
+    "speak": "Ada walks four hundred metres in three hundred seconds, rests for one hundred seconds, then walks two hundred metres in two hundred seconds. Find her average speed for the whole trip, in metres per second."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses total distance over total time, with the rest time included."
+   },
+   "hints": [
+    {
+     "display": "Average speed uses the whole trip, not the speed of each part.",
+     "speak": "Average speed uses the whole trip, not the speed of each part."
+    },
+    {
+     "display": "Add all the distances. Add all the times, including any rest.",
+     "speak": "Add all the distances. Add all the times, including any rest."
+    },
+    {
+     "display": "Then divide the total distance by the total time.",
+     "speak": "Then divide the total distance by the total time."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total distance = 400 m + 200 m = 600 m",
+     "speak": "Total distance is six hundred metres."
+    },
+    {
+     "display": "Total time = 300 s + 100 s + 200 s = 600 s",
+     "speak": "Total time, with the rest, is six hundred seconds."
+    },
+    {
+     "display": "Average speed = 600 m ÷ 600 s = 1 m/s",
+     "speak": "Average speed is six hundred divided by six hundred, one metre per second."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 + d2)/(t1 + tr + t2)",
+    "quantities": {
+     "d1": {
+      "value": "400",
+      "unit": "m"
+     },
+     "t1": {
+      "value": "300",
+      "unit": "s"
+     },
+     "tr": {
+      "value": "100",
+      "unit": "s"
+     },
+     "d2": {
+      "value": "200",
+      "unit": "m"
+     },
+     "t2": {
+      "value": "200",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "1",
+    "unit": "m/s",
+    "accept_units": [
+     "km/h"
+    ]
+   },
+   "input_tolerance": "0.01"
+  },
+  {
+   "id": "q_b2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A car travels 60 km in 1 h, then 40 km in 1.5 h. Find its average speed for the whole journey, in km/h.",
+    "speak": "A car travels sixty kilometres in one hour, then forty kilometres in one and a half hours. Find its average speed for the whole journey, in kilometres per hour."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses total distance over total time instead of averaging the two speeds."
+   },
+   "hints": [
+    {
+     "display": "Average speed uses the whole trip, not the speed of each part.",
+     "speak": "Average speed uses the whole trip, not the speed of each part."
+    },
+    {
+     "display": "Add all the distances. Add all the times, including any rest.",
+     "speak": "Add all the distances. Add all the times, including any rest."
+    },
+    {
+     "display": "Then divide the total distance by the total time.",
+     "speak": "Then divide the total distance by the total time."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total distance = 60 km + 40 km = 100 km",
+     "speak": "Total distance is one hundred kilometres."
+    },
+    {
+     "display": "Total time = 1 h + 1.5 h = 2.5 h",
+     "speak": "Total time is two and a half hours."
+    },
+    {
+     "display": "Average speed = 100 km ÷ 2.5 h = 40 km/h",
+     "speak": "Average speed is one hundred divided by two and a half, forty kilometres per hour."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 + d2)/(t1 + t2)",
+    "quantities": {
+     "d1": {
+      "value": "60",
+      "unit": "km"
+     },
+     "t1": {
+      "value": "1",
+      "unit": "h"
+     },
+     "d2": {
+      "value": "40",
+      "unit": "km"
+     },
+     "t2": {
+      "value": "1.5",
+      "unit": "h"
+     }
+    }
+   },
+   "answer": {
+    "value": "40",
+    "unit": "km/h",
+    "accept_units": [
+     "m/s"
+    ]
+   },
+   "input_tolerance": "0.01"
+  },
+  {
+   "id": "q_b3",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A cyclist rides 3 km in 10 min, then 2 km in 15 min. Find the average speed for the whole ride, in km/h.",
+    "speak": "A cyclist rides three kilometres in ten minutes, then two kilometres in fifteen minutes. Find the average speed for the whole ride, in kilometres per hour."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses total distance over total time and converts minutes to hours."
+   },
+   "hints": [
+    {
+     "display": "Average speed uses the whole trip, not the speed of each part.",
+     "speak": "Average speed uses the whole trip, not the speed of each part."
+    },
+    {
+     "display": "Add all the distances. Add all the times, including any rest.",
+     "speak": "Add all the distances. Add all the times, including any rest."
+    },
+    {
+     "display": "Then divide the total distance by the total time.",
+     "speak": "Then divide the total distance by the total time."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total distance = 3 km + 2 km = 5 km; total time = 10 min + 15 min = 25 min",
+     "speak": "Total distance is five kilometres. Total time is twenty five minutes."
+    },
+    {
+     "display": "25 min = 25 ÷ 60 h",
+     "speak": "Twenty five minutes is twenty five sixtieths of an hour."
+    },
+    {
+     "display": "Average speed = 5 km ÷ (25 ÷ 60) h = 12 km/h",
+     "speak": "Average speed is five divided by twenty five sixtieths, which is twelve kilometres per hour."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 + d2)/(t1 + t2)",
+    "quantities": {
+     "d1": {
+      "value": "3",
+      "unit": "km"
+     },
+     "t1": {
+      "value": "10",
+      "unit": "min"
+     },
+     "d2": {
+      "value": "2",
+      "unit": "km"
+     },
+     "t2": {
+      "value": "15",
+      "unit": "min"
+     }
+    }
+   },
+   "answer": {
+    "value": "12",
+    "unit": "km/h",
+    "accept_units": [
+     "m/s"
+    ]
+   },
+   "input_tolerance": "0.01"
+  },
+  {
+   "id": "q_b4",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A boy walks 150 m in 120 s, then runs 250 m in 40 s. Find his average speed for the whole trip, in m/s.",
+    "speak": "A boy walks one hundred and fifty metres in one hundred and twenty seconds, then runs two hundred and fifty metres in forty seconds. Find his average speed for the whole trip, in metres per second."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses total distance over total time for a trip with two speeds."
+   },
+   "hints": [
+    {
+     "display": "Average speed uses the whole trip, not the speed of each part.",
+     "speak": "Average speed uses the whole trip, not the speed of each part."
+    },
+    {
+     "display": "Add all the distances. Add all the times, including any rest.",
+     "speak": "Add all the distances. Add all the times, including any rest."
+    },
+    {
+     "display": "Then divide the total distance by the total time.",
+     "speak": "Then divide the total distance by the total time."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total distance = 150 m + 250 m = 400 m; total time = 120 s + 40 s = 160 s",
+     "speak": "Total distance is four hundred metres. Total time is one hundred and sixty seconds."
+    },
+    {
+     "display": "Average speed = 400 m ÷ 160 s = 2.5 m/s",
+     "speak": "Average speed is four hundred divided by one hundred and sixty, two point five metres per second."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 + d2)/(t1 + t2)",
+    "quantities": {
+     "d1": {
+      "value": "150",
+      "unit": "m"
+     },
+     "t1": {
+      "value": "120",
+      "unit": "s"
+     },
+     "d2": {
+      "value": "250",
+      "unit": "m"
+     },
+     "t2": {
+      "value": "40",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "2.5",
+    "unit": "m/s",
+    "accept_units": [
+     "km/h"
+    ]
+   },
+   "input_tolerance": "0.01"
+  },
+  {
+   "id": "q_c1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A car speeds up from 5 m/s to 25 m/s in 4 s. Find its acceleration.",
+    "speak": "A car speeds up from five metres per second to twenty five metres per second in four seconds. Find its acceleration."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses (v − u) ÷ t for a body speeding up."
+   },
+   "hints": [
+    {
+     "display": "Acceleration is the change in velocity divided by the time.",
+     "speak": "Acceleration is the change in velocity divided by the time."
+    },
+    {
+     "display": "a = (v − u) ÷ t: final velocity minus starting velocity.",
+     "speak": "a equals v minus u, over t. Final velocity minus starting velocity."
+    },
+    {
+     "display": "If the body slows down, the answer must be negative.",
+     "speak": "If the body slows down, the answer must be negative."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "a = (25 − 5) ÷ 4 = 20 ÷ 4 = 5 m/s²",
+     "speak": "a is twenty five minus five, over four, which is five metres per second squared."
+    }
+   ],
+   "calculation": {
+    "expression": "(v - u)/t",
+    "quantities": {
+     "u": {
+      "value": "5",
+      "unit": "m/s"
+     },
+     "v": {
+      "value": "25",
+      "unit": "m/s"
+     },
+     "t": {
+      "value": "4",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "5",
+    "unit": "m/s²"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−5 m/s²",
+     "speak": "negative five metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked out starting velocity minus final velocity."
+     ],
+     "value": "-5",
+     "unit": "m/s²",
+     "error_expression": "(u - v)/t"
+    },
+    {
+     "id": "o2",
+     "display": "7.5 m/s²",
+     "speak": "seven point five metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two velocities instead of subtracting."
+     ],
+     "value": "7.5",
+     "unit": "m/s²",
+     "error_expression": "(u + v)/t"
+    },
+    {
+     "id": "o3",
+     "display": "5 m/s²",
+     "speak": "five metres per second squared",
+     "correct": true,
+     "value": "5",
+     "unit": "m/s²"
+    },
+    {
+     "id": "o4",
+     "display": "80 m/s²",
+     "speak": "eighty metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the change in velocity by the time."
+     ],
+     "value": "80",
+     "unit": "m/s²",
+     "error_expression": "(v - u)*t"
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A bus slows down from 18 m/s to 6 m/s in 3 s. Find its acceleration.",
+    "speak": "A bus slows down from eighteen metres per second to six metres per second in three seconds. Find its acceleration."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses (v − u) ÷ t for a body slowing down and keeps the negative sign."
+   },
+   "hints": [
+    {
+     "display": "Acceleration is the change in velocity divided by the time.",
+     "speak": "Acceleration is the change in velocity divided by the time."
+    },
+    {
+     "display": "a = (v − u) ÷ t: final velocity minus starting velocity.",
+     "speak": "a equals v minus u, over t. Final velocity minus starting velocity."
+    },
+    {
+     "display": "If the body slows down, the answer must be negative.",
+     "speak": "If the body slows down, the answer must be negative."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "a = (6 − 18) ÷ 3 = −12 ÷ 3 = −4 m/s²",
+     "speak": "a is six minus eighteen, over three, which is negative four metres per second squared."
+    },
+    {
+     "display": "The bus is slowing down, so the acceleration is negative.",
+     "speak": "The bus is slowing down, so the acceleration is negative."
+    }
+   ],
+   "calculation": {
+    "expression": "(v - u)/t",
+    "quantities": {
+     "u": {
+      "value": "18",
+      "unit": "m/s"
+     },
+     "v": {
+      "value": "6",
+      "unit": "m/s"
+     },
+     "t": {
+      "value": "3",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "-4",
+    "unit": "m/s²"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4 m/s²",
+     "speak": "four metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: dropped the negative sign, or took u minus v."
+     ],
+     "value": "4",
+     "unit": "m/s²",
+     "error_expression": "(u - v)/t"
+    },
+    {
+     "id": "o2",
+     "display": "−4 m/s²",
+     "speak": "negative four metres per second squared",
+     "correct": true,
+     "value": "-4",
+     "unit": "m/s²"
+    },
+    {
+     "id": "o3",
+     "display": "8 m/s²",
+     "speak": "eight metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two velocities instead of subtracting."
+     ],
+     "value": "8",
+     "unit": "m/s²",
+     "error_expression": "(u + v)/t"
+    },
+    {
+     "id": "o4",
+     "display": "2 m/s²",
+     "speak": "two metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided the final velocity by the time and ignored the starting velocity."
+     ],
+     "value": "2",
+     "unit": "m/s²",
+     "error_expression": "v/t"
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A lorry speeds up from 10 m/s to 16 m/s in 4 s. Find its acceleration.",
+    "speak": "A lorry speeds up from ten metres per second to sixteen metres per second in four seconds. Find its acceleration."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses (v − u) ÷ t when the body does not start from rest."
+   },
+   "hints": [
+    {
+     "display": "Acceleration is the change in velocity divided by the time.",
+     "speak": "Acceleration is the change in velocity divided by the time."
+    },
+    {
+     "display": "a = (v − u) ÷ t: final velocity minus starting velocity.",
+     "speak": "a equals v minus u, over t. Final velocity minus starting velocity."
+    },
+    {
+     "display": "If the body slows down, the answer must be negative.",
+     "speak": "If the body slows down, the answer must be negative."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "a = (16 − 10) ÷ 4 = 6 ÷ 4 = 1.5 m/s²",
+     "speak": "a is sixteen minus ten, over four, which is one point five metres per second squared."
+    }
+   ],
+   "calculation": {
+    "expression": "(v - u)/t",
+    "quantities": {
+     "u": {
+      "value": "10",
+      "unit": "m/s"
+     },
+     "v": {
+      "value": "16",
+      "unit": "m/s"
+     },
+     "t": {
+      "value": "4",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "1.5",
+    "unit": "m/s²"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4 m/s²",
+     "speak": "four metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided the final velocity by the time and ignored the starting velocity."
+     ],
+     "value": "4",
+     "unit": "m/s²",
+     "error_expression": "v/t"
+    },
+    {
+     "id": "o2",
+     "display": "24 m/s²",
+     "speak": "twenty four metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the change in velocity by the time."
+     ],
+     "value": "24",
+     "unit": "m/s²",
+     "error_expression": "(v - u)*t"
+    },
+    {
+     "id": "o3",
+     "display": "−1.5 m/s²",
+     "speak": "negative one point five metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked out starting velocity minus final velocity."
+     ],
+     "value": "-1.5",
+     "unit": "m/s²",
+     "error_expression": "(u - v)/t"
+    },
+    {
+     "id": "o4",
+     "display": "1.5 m/s²",
+     "speak": "one point five metres per second squared",
+     "correct": true,
+     "value": "1.5",
+     "unit": "m/s²"
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A ball rolling at 8 m/s comes to rest (0 m/s) in 4 s. Find its acceleration.",
+    "speak": "A ball rolling at eight metres per second comes to rest, zero metres per second, in four seconds. Find its acceleration."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses v = 0 for coming to rest and keeps the negative sign."
+   },
+   "hints": [
+    {
+     "display": "Acceleration is the change in velocity divided by the time.",
+     "speak": "Acceleration is the change in velocity divided by the time."
+    },
+    {
+     "display": "a = (v − u) ÷ t: final velocity minus starting velocity.",
+     "speak": "a equals v minus u, over t. Final velocity minus starting velocity."
+    },
+    {
+     "display": "If the body slows down, the answer must be negative.",
+     "speak": "If the body slows down, the answer must be negative."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Coming to rest means v = 0 m/s.",
+     "speak": "Coming to rest means v is zero."
+    },
+    {
+     "display": "a = (0 − 8) ÷ 4 = −2 m/s²",
+     "speak": "a is zero minus eight, over four, which is negative two metres per second squared."
+    }
+   ],
+   "calculation": {
+    "expression": "(v - u)/t",
+    "quantities": {
+     "u": {
+      "value": "8",
+      "unit": "m/s"
+     },
+     "v": {
+      "value": "0",
+      "unit": "m/s"
+     },
+     "t": {
+      "value": "4",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "-2",
+    "unit": "m/s²"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−2 m/s²",
+     "speak": "negative two metres per second squared",
+     "correct": true,
+     "value": "-2",
+     "unit": "m/s²"
+    },
+    {
+     "id": "o2",
+     "display": "2 m/s²",
+     "speak": "two metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: dropped the negative sign, or took u minus v."
+     ],
+     "value": "2",
+     "unit": "m/s²",
+     "error_expression": "(u - v)/t"
+    },
+    {
+     "id": "o3",
+     "display": "−0.5 m/s²",
+     "speak": "negative nought point five metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided the time by the change in velocity, the wrong way up."
+     ],
+     "value": "-0.5",
+     "unit": "m/s²",
+     "error_expression": "t/(v - u)"
+    },
+    {
+     "id": "o4",
+     "display": "−32 m/s²",
+     "speak": "negative thirty two metres per second squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the change in velocity by the time."
+     ],
+     "value": "-32",
+     "unit": "m/s²",
+     "error_expression": "(v - u)*t"
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tolu finds the acceleration of a car that slows from 25 m/s to 10 m/s in 5 s. The lines are in m/s². Which line has the first error?",
+    "speak": "Tolu finds the acceleration of a car that slows from twenty five metres per second to ten metres per second in five seconds. The lines are in metres per second squared. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Spots the step where the negative sign of a deceleration is lost."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the one before it.",
+     "speak": "Check each line against the one before it."
+    },
+    {
+     "display": "Work out each line yourself and compare the numbers.",
+     "speak": "Work out each line yourself and compare the numbers."
+    },
+    {
+     "display": "Look out for a lost minus sign, a missing time, or multiplying where you should divide.",
+     "speak": "Look out for a lost minus sign, a missing time, or multiplying where you should divide."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Lines 1 and 2 are correct: 10 − 25 = −15.",
+     "speak": "Lines one and two are correct. Ten minus twenty five is negative fifteen."
+    },
+    {
+     "display": "Line 3 is wrong: −15 ÷ 5 = −3, so a = −3 m/s².",
+     "speak": "Line three is wrong. Negative fifteen divided by five is negative three, so the acceleration is negative three metres per second squared."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "(10 − 25) ÷ 5",
+     "speak": "ten minus twenty five, all divided by five",
+     "expr": "(10-25)/5"
+    },
+    {
+     "display": "= −15 ÷ 5",
+     "speak": "equals negative fifteen divided by five",
+     "expr": "-15/5"
+    },
+    {
+     "display": "= 3",
+     "speak": "equals three",
+     "expr": "3"
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Ada walks 400 m in 300 s, rests for 100 s, then walks 200 m in 200 s. Emeka finds her average speed. The lines are in m/s. Which line has the first error?",
+    "speak": "Ada walks four hundred metres in three hundred seconds, rests for one hundred seconds, then walks two hundred metres in two hundred seconds. Emeka finds her average speed. The lines are in metres per second. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Spots the rest time being left out of the total time."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the one before it.",
+     "speak": "Check each line against the one before it."
+    },
+    {
+     "display": "Work out each line yourself and compare the numbers.",
+     "speak": "Work out each line yourself and compare the numbers."
+    },
+    {
+     "display": "Look out for a lost minus sign, a missing time, or multiplying where you should divide.",
+     "speak": "Look out for a lost minus sign, a missing time, or multiplying where you should divide."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: 300 + 100 + 200 = 600, not 500. The rest time was left out.",
+     "speak": "Line two is wrong. Three hundred plus one hundred plus two hundred is six hundred, not five hundred. The rest time was left out."
+    },
+    {
+     "display": "Correct: 600 ÷ 600 = 1 m/s.",
+     "speak": "The correct working gives six hundred divided by six hundred, one metre per second."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "(400 + 200) ÷ (300 + 100 + 200)",
+     "speak": "four hundred plus two hundred, divided by three hundred plus one hundred plus two hundred",
+     "expr": "(400+200)/(300+100+200)"
+    },
+    {
+     "display": "= 600 ÷ 500",
+     "speak": "equals six hundred divided by five hundred",
+     "expr": "600/500"
+    },
+    {
+     "display": "= 1.2",
+     "speak": "equals one point two",
+     "expr": "1.2"
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Bisi walks 250 m east, then 400 m west, in 500 s. East is positive. Musa finds her average velocity. The lines are in m/s. Which line has the first error?",
+    "speak": "Bisi walks two hundred and fifty metres east, then four hundred metres west, in five hundred seconds. East is positive. Musa finds her average velocity. The lines are in metres per second. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Spots distances being added where the displacement needs the signed parts."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the one before it.",
+     "speak": "Check each line against the one before it."
+    },
+    {
+     "display": "Work out each line yourself and compare the numbers.",
+     "speak": "Work out each line yourself and compare the numbers."
+    },
+    {
+     "display": "Look out for a lost minus sign, a missing time, or multiplying where you should divide.",
+     "speak": "Look out for a lost minus sign, a missing time, or multiplying where you should divide."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: 250 − 400 = −150, not 650. Adding gives the distance, not the displacement.",
+     "speak": "Line two is wrong. Two hundred and fifty minus four hundred is negative one hundred and fifty, not six hundred and fifty. Adding gives the distance, not the displacement."
+    },
+    {
+     "display": "Correct: −150 ÷ 500 = −0.3 m/s, that is 0.3 m/s west.",
+     "speak": "The correct average velocity is negative nought point three metres per second, that is nought point three metres per second west."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "(250 − 400) ÷ 500",
+     "speak": "two hundred and fifty minus four hundred, all divided by five hundred",
+     "expr": "(250-400)/500"
+    },
+    {
+     "display": "= 650 ÷ 500",
+     "speak": "equals six hundred and fifty divided by five hundred",
+     "expr": "650/500"
+    },
+    {
+     "display": "= 1.3",
+     "speak": "equals one point three",
+     "expr": "1.3"
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Ngozi finds the acceleration of an okada that goes from rest to 54 km/h in 6 s. The lines are in m/s². Which line has the first error?",
+    "speak": "Ngozi finds the acceleration of an okada that goes from rest to fifty four kilometres per hour in six seconds. The lines are in metres per second squared. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Spots multiplying by the time where the change in velocity must be divided by it."
+   },
+   "hints": [
+    {
+     "display": "Check each line against the one before it.",
+     "speak": "Check each line against the one before it."
+    },
+    {
+     "display": "Work out each line yourself and compare the numbers.",
+     "speak": "Work out each line yourself and compare the numbers."
+    },
+    {
+     "display": "Look out for a lost minus sign, a missing time, or multiplying where you should divide.",
+     "speak": "Look out for a lost minus sign, a missing time, or multiplying where you should divide."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Lines 1 and 2 are correct: 54 km/h = 15 m/s.",
+     "speak": "Lines one and two are correct. Fifty four kilometres per hour is fifteen metres per second."
+    },
+    {
+     "display": "Line 3 is wrong: divide by the time, do not multiply. 15 ÷ 6 = 2.5 m/s².",
+     "speak": "Line three is wrong. Divide by the time, do not multiply. Fifteen divided by six is two point five metres per second squared."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 3,
+   "steps": [
+    {
+     "display": "(54 ÷ 3.6 − 0) ÷ 6",
+     "speak": "fifty four divided by three point six, minus zero, all divided by six",
+     "expr": "(54/3.6-0)/6"
+    },
+    {
+     "display": "= (15 − 0) ÷ 6",
+     "speak": "equals fifteen minus zero, all divided by six",
+     "expr": "(15-0)/6"
+    },
+    {
+     "display": "= 15 × 6",
+     "speak": "equals fifteen times six",
+     "expr": "15*6"
+    },
+    {
+     "display": "= 90",
+     "speak": "equals ninety",
+     "expr": "90"
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A boy walks 180 m east from his house to a shop, then 60 m west to a friend's house. The whole trip takes 150 s. Take east as positive. Find his average velocity, in m/s.",
+    "speak": "A boy walks one hundred and eighty metres east from his house to a shop, then sixty metres west to a friend's house. The whole trip takes one hundred and fifty seconds. Take east as positive. Find his average velocity, in metres per second."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds a signed displacement, then divides by time, later in time."
+   },
+   "hints": [
+    {
+     "display": "First find the displacement, not the distance.",
+     "speak": "First find the displacement, not the distance."
+    },
+    {
+     "display": "Displacement = +180 m − 60 m.",
+     "speak": "Displacement is plus one hundred and eighty minus sixty metres."
+    },
+    {
+     "display": "Divide the displacement by the time.",
+     "speak": "Divide the displacement by the time."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = 180 m − 60 m = 120 m east",
+     "speak": "The displacement is one hundred and twenty metres east."
+    },
+    {
+     "display": "Average velocity = 120 m ÷ 150 s = 0.8 m/s east",
+     "speak": "Average velocity is one hundred and twenty divided by one hundred and fifty, nought point eight metres per second, east."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 - d2)/t",
+    "quantities": {
+     "d1": {
+      "value": "180",
+      "unit": "m"
+     },
+     "d2": {
+      "value": "60",
+      "unit": "m"
+     },
+     "t": {
+      "value": "150",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.8",
+    "unit": "m/s"
+   },
+   "input_tolerance": "0.01"
+  },
+  {
+   "id": "q_r2",
+   "stage": 2,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "A bus is moving north. North is positive. Its acceleration is −2 m/s². What is happening to the bus?",
+    "speak": "A bus is moving north. North is positive. Its acceleration is negative two metres per second squared. What is happening to the bus?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Reads a negative acceleration as slowing down, not as moving backwards."
+   },
+   "hints": [
+    {
+     "display": "The sign of the velocity tells the direction of motion. The bus is moving north.",
+     "speak": "The sign of the velocity tells the direction of motion. The bus is moving north."
+    },
+    {
+     "display": "A negative acceleration means the velocity is getting smaller.",
+     "speak": "A negative acceleration means the velocity is getting smaller."
+    },
+    {
+     "display": "Is the bus going faster or slower, and which way is it still moving?",
+     "speak": "Is the bus going faster or slower, and which way is it still moving?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The bus moves north, so its velocity is positive.",
+     "speak": "The bus moves north, so its velocity is positive."
+    },
+    {
+     "display": "a = −2 m/s² means the velocity falls by 2 m/s every second. The bus is still moving north, but slowing down.",
+     "speak": "Negative two metres per second squared means the velocity falls by two metres per second every second. The bus is still moving north, but slowing down."
+    }
+   ],
+   "rationale": {
+    "display": "A negative acceleration while the velocity is positive means the bus is slowing down. It still moves north.",
+    "speak": "A negative acceleration while the velocity is positive means the bus is slowing down. It still moves north."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "It is moving south.",
+     "speak": "It is moving south.",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: reads a negative acceleration as motion in the negative direction."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "It is moving north and slowing down.",
+     "speak": "It is moving north and slowing down.",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "It is moving north and speeding up.",
+     "speak": "It is moving north and speeding up.",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: takes the size of the acceleration and ignores its sign."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "It is standing still.",
+     "speak": "It is standing still.",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks a negative acceleration means there is no motion."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A football moving at 30 m/s hits a goalkeeper's hands and is stopped (0 m/s) in 0.05 s. Find the size of its deceleration, in m/s².",
+    "speak": "A football moving at thirty metres per second hits a goalkeeper's hands and is stopped, zero metres per second, in nought point nought five seconds. Find the size of its deceleration, in metres per second squared."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Applies (v − u) ÷ t over a very short time in a new setting."
+   },
+   "hints": [
+    {
+     "display": "Stopped means the final velocity is zero.",
+     "speak": "Stopped means the final velocity is zero."
+    },
+    {
+     "display": "a = (0 − 30) ÷ 0.05.",
+     "speak": "a equals zero minus thirty, divided by nought point nought five."
+    },
+    {
+     "display": "The size of the deceleration is the number without the minus sign.",
+     "speak": "The size of the deceleration is the number without the minus sign."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "a = (0 − 30) ÷ 0.05 = −600 m/s²",
+     "speak": "a is zero minus thirty, over nought point nought five, which is negative six hundred metres per second squared."
+    },
+    {
+     "display": "So the deceleration is 600 m/s².",
+     "speak": "So the deceleration is six hundred metres per second squared."
+    }
+   ],
+   "calculation": {
+    "expression": "(u - v)/t",
+    "quantities": {
+     "u": {
+      "value": "30",
+      "unit": "m/s"
+     },
+     "v": {
+      "value": "0",
+      "unit": "m/s"
+     },
+     "t": {
+      "value": "0.05",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "600",
+    "unit": "m/s²"
+   },
+   "input_tolerance": "0.01"
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A lift in a Lagos office building goes up 30 m, then down 12 m, in 24 s in all. Take up as positive. Find the lift's average velocity.",
+    "speak": "A lift in a Lagos office building goes up thirty metres, then down twelve metres, in twenty four seconds in all. Take up as positive. Find the lift's average velocity."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Uses signed vertical displacement over time, not distance over time."
+   },
+   "hints": [
+    {
+     "display": "Velocity uses displacement, not distance.",
+     "speak": "Velocity uses displacement, not distance."
+    },
+    {
+     "display": "Displacement = +30 m − 12 m.",
+     "speak": "Displacement is plus thirty minus twelve metres."
+    },
+    {
+     "display": "Divide the displacement by the time.",
+     "speak": "Divide the displacement by the time."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the walkthrough, then try a new one.",
+     "speak": "Not quite. Look at the walkthrough, then try a new one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Displacement = 30 m − 12 m = 18 m up",
+     "speak": "The displacement is eighteen metres up."
+    },
+    {
+     "display": "Average velocity = 18 m ÷ 24 s = 0.75 m/s upwards",
+     "speak": "Average velocity is eighteen divided by twenty four, nought point seven five metres per second, upwards."
+    }
+   ],
+   "calculation": {
+    "expression": "(d1 - d2)/t",
+    "quantities": {
+     "d1": {
+      "value": "30",
+      "unit": "m"
+     },
+     "d2": {
+      "value": "12",
+      "unit": "m"
+     },
+     "t": {
+      "value": "24",
+      "unit": "s"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.75",
+    "unit": "m/s"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1.75 m/s",
+     "speak": "one point seven five metres per second",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the distance, 42 m, instead of the displacement."
+     ],
+     "value": "1.75",
+     "unit": "m/s",
+     "error_expression": "(d1 + d2)/t"
+    },
+    {
+     "id": "o2",
+     "display": "0.75 m/s",
+     "speak": "nought point seven five metres per second",
+     "correct": true,
+     "value": "0.75",
+     "unit": "m/s"
+    },
+    {
+     "id": "o3",
+     "display": "−0.75 m/s",
+     "speak": "negative nought point seven five metres per second",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the upward part from the downward part, so the sign is reversed."
+     ],
+     "value": "-0.75",
+     "unit": "m/s",
+     "error_expression": "(d2 - d1)/t"
+    },
+    {
+     "id": "o4",
+     "display": "18 m/s",
+     "speak": "eighteen metres per second",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the displacement but did not divide by the time."
+     ],
+     "value": "18",
+     "unit": "m/s",
+     "error_expression": "d1 - d2"
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Displacement with a sign",
+   "stage": 3,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Average speed for a whole trip",
+   "stage": 3,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Acceleration with its sign",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_start_finish",
+   "representation": "numbers_first",
+   "targets_scene": "sc_position",
+   "scene": {
+    "id": "sc_rp_start_finish",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Write the start and the finish as numbers. Displacement = finish − start. The sign tells the direction.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here are three short trips on the street, with home at zero and east positive. Write where each trip starts and where it finishes."
+     },
+     {
+      "id": "s2",
+      "speak": "Then take finish minus start. A plus answer means east. A minus answer means west. Zero means you ended where you began."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "s",
+        "label": "Start"
+       },
+       {
+        "id": "f",
+        "label": "Finish"
+       },
+       {
+        "id": "d",
+        "label": "Finish − start"
+       }
+      ],
+      "rows": [
+       {
+        "id": "t1",
+        "cells": [
+         "0 m",
+         "+300 m",
+         "+300 m (east)"
+        ]
+       },
+       {
+        "id": "t2",
+        "cells": [
+         "+300 m",
+         "0 m",
+         "−300 m (west)"
+        ]
+       },
+       {
+        "id": "t3",
+        "cells": [
+         "0 m",
+         "0 m",
+         "0 m (back at start)"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "s",
+      "on_word": "starts"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "f",
+      "on_word": "finishes"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "t1",
+      "on_word": "east"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "t2",
+      "on_word": "west"
+     },
+     {
+      "id": "c5",
+      "segment": "s2",
+      "action": "show",
+      "target": "t3",
+      "on_word": "Zero"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_meter_rope",
+   "representation": "analogy",
+   "targets_scene": "sc_dist_disp",
+   "scene": {
+    "id": "sc_rp_meter_rope",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Distance is what a meter on the wheel counts. Displacement is a straight rope from start to finish.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Imagine a meter on a keke wheel. It counts every metre the keke rolls, forwards or back. That count is the distance."
+     },
+     {
+      "id": "s2",
+      "speak": "Now stretch a straight rope from where the trip began to where it ended. Its length, and which way it points, is the displacement. A long trip that ends near the start has a short rope."
+     }
+    ],
+    "visual": {
+     "template": "text_card",
+     "params": {
+      "title": "Meter and rope",
+      "lines": [
+       "Wheel meter: counts every metre → distance",
+       "Straight rope, start to finish, with a direction → displacement"
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "line1",
+      "on_word": "meter"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "line2",
+      "on_word": "rope"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_leg_table",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_speed",
+   "scene": {
+    "id": "sc_rp_leg_table",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Make a table of the parts of the trip. Add the distances, add the times, then divide the totals.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Put each part of the trip in a row of a table, with its distance and its time. A rest is a row too, with zero distance."
+     },
+     {
+      "id": "s2",
+      "speak": "Add up each column. Then divide total distance by total time. Here it is six hundred metres in six hundred seconds, one metre per second."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "p",
+        "label": "Part"
+       },
+       {
+        "id": "d",
+        "label": "Distance"
+       },
+       {
+        "id": "t",
+        "label": "Time"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r1",
+        "cells": [
+         "Walk",
+         "400 m",
+         "300 s"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "Rest",
+         "0 m",
+         "100 s"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "Walk",
+         "200 m",
+         "200 s"
+        ]
+       },
+       {
+        "id": "tot",
+        "cells": [
+         "Total",
+         "600 m",
+         "600 s"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r1",
+      "on_word": "row"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "r2",
+      "on_word": "rest"
+     },
+     {
+      "id": "c3",
+      "segment": "s1",
+      "action": "show",
+      "target": "r3",
+      "on_word": "distance"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "tot",
+      "on_word": "Add"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_two_trips",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_velocity",
+   "scene": {
+    "id": "sc_rp_two_trips",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Two trips, same distance and time: same average speed, different average velocity.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Two girls each walk six hundred metres in three hundred seconds. Both have an average speed of two metres per second."
+     },
+     {
+      "id": "s2",
+      "speak": "Ifeoma walks six hundred metres east and stays there. Her average velocity is two metres per second east. Zainab walks three hundred metres east and back. Her displacement is zero, so her average velocity is zero."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "w",
+        "label": "Walker"
+       },
+       {
+        "id": "s",
+        "label": "Average speed"
+       },
+       {
+        "id": "v",
+        "label": "Average velocity"
+       }
+      ],
+      "rows": [
+       {
+        "id": "if",
+        "cells": [
+         "Ifeoma: 600 m east",
+         "2 m/s",
+         "+2 m/s (east)"
+        ]
+       },
+       {
+        "id": "za",
+        "cells": [
+         "Zainab: 300 m east and back",
+         "2 m/s",
+         "0 m/s"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "s",
+      "on_word": "speed"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "if",
+      "on_word": "Ifeoma"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "za",
+      "on_word": "Zainab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_instant_graph",
+   "representation": "graph",
+   "targets_scene": "sc_instant",
+   "scene": {
+    "id": "sc_rp_instant_graph",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "The curve is the speedometer reading at each moment. The flat line is the average speed for the trip.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "This graph shows a bus speedometer reading against time. Each point on the curve is the instantaneous speed at that moment."
+     },
+     {
+      "id": "s2",
+      "speak": "The flat line is the average speed for the whole trip, twelve point five metres per second. The bus is sometimes faster and sometimes slower, but the average is one number."
+     }
+    ],
+    "visual": {
+     "template": "xy_graph",
+     "params": {
+      "x_axis": {
+       "label": "time",
+       "unit": "s",
+       "min": 0,
+       "max": 480
+      },
+      "y_axis": {
+       "label": "speed",
+       "unit": "m/s",
+       "min": 0,
+       "max": 25
+      },
+      "series": [
+       {
+        "id": "bus",
+        "points": [
+         [
+          0,
+          0
+         ],
+         [
+          60,
+          20
+         ],
+         [
+          240,
+          20
+         ],
+         [
+          300,
+          0
+         ],
+         [
+          360,
+          0
+         ],
+         [
+          420,
+          20
+         ],
+         [
+          480,
+          0
+         ]
+        ]
+       },
+       {
+        "id": "avg",
+        "points": [
+         [
+          0,
+          12.5
+         ],
+         [
+          480,
+          12.5
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "trace",
+      "target": "bus",
+      "on_word": "graph"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "avg",
+      "on_word": "flat"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_each_second",
+   "representation": "numbers_first",
+   "targets_scene": "sc_accel",
+   "scene": {
+    "id": "sc_rp_each_second",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Velocity second by second: 0, 3, 6, 9, 12 m/s. It grows by 3 m/s each second, so a = 3 m/s².",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Watch the okada's velocity, second by second. Zero, three, six, nine, twelve metres per second."
+     },
+     {
+      "id": "s2",
+      "speak": "Each second the velocity goes up by the same three metres per second. That steady gain per second is the acceleration, three metres per second squared."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "t",
+        "label": "Time"
+       },
+       {
+        "id": "v",
+        "label": "Velocity"
+       },
+       {
+        "id": "g",
+        "label": "Gain this second"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "0 s",
+         "0 m/s",
+         "—"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "1 s",
+         "3 m/s",
+         "+3 m/s"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2 s",
+         "6 m/s",
+         "+3 m/s"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3 s",
+         "9 m/s",
+         "+3 m/s"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "4 s",
+         "12 m/s",
+         "+3 m/s"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r0",
+      "on_word": "Zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "r1",
+      "on_word": "three"
+     },
+     {
+      "id": "c3",
+      "segment": "s1",
+      "action": "show",
+      "target": "r4",
+      "on_word": "twelve"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "g",
+      "on_word": "gain"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_brake_arrows",
+   "representation": "diagram",
+   "targets_scene": "sc_decel",
+   "scene": {
+    "id": "sc_rp_brake_arrows",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Velocity arrow points the way the bus moves. Acceleration arrow points the other way: the bus slows down.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Draw two arrows for the braking bus. The velocity arrow points east, the way the bus is moving."
+     },
+     {
+      "id": "s2",
+      "speak": "The acceleration arrow points west, against the motion. When the two arrows point opposite ways, the body slows down. It does not turn back."
+     }
+    ],
+    "visual": {
+     "template": "vector_diagram",
+     "params": {
+      "vectors": [
+       {
+        "id": "vel",
+        "magnitude": 20,
+        "unit": "m/s",
+        "angle_deg": 0,
+        "label": "velocity: east"
+       },
+       {
+        "id": "acc",
+        "magnitude": 4,
+        "unit": "m/s²",
+        "angle_deg": 180,
+        "label": "acceleration: west"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "vel",
+      "on_word": "velocity"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "acc",
+      "on_word": "acceleration"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "pulse",
+      "target": "vel",
+      "on_word": "slows"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_units",
+   "representation": "unit_analysis",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_units",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Units first: km/h ÷ s mixes hours and seconds. Change to m/s, then (m/s) ÷ s = m/s².",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Look at the units before you divide. Kilometres per hour divided by seconds mixes hours with seconds, so the answer has no simple unit."
+     },
+     {
+      "id": "s2",
+      "speak": "Change the speed to metres per second first. Then metres per second divided by seconds gives metres per second squared, the unit of acceleration."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "u1",
+        "display": "km/h ÷ s → mixed units ✗"
+       },
+       {
+        "id": "u2",
+        "display": "54 km/h = 15 m/s"
+       },
+       {
+        "id": "u3",
+        "display": "(m/s) ÷ s = m/s² ✓"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "u1",
+      "on_word": "mixes"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "u2",
+      "on_word": "first"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "u3",
+      "on_word": "squared"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.vt_slope_vs_displacement",
+   "status": "accepted",
+   "description": "Reading a negative slope or a negative acceleration as backward motion, when it means the velocity is getting smaller.",
+   "source": "GLM Physics CDG accepted misconception, target kc.motion_graph_interpretation; applied here to the sign of acceleration (sc_decel, rp_brake_arrows, q_r2)."
+  },
+  {
+   "id": "misc.distance_as_displacement",
+   "status": "candidate",
+   "description": "Adding the lengths of all parts of a trip and calling the total the displacement, ignoring direction.",
+   "source": "authoring hypothesis, not in the CDG (slot_a, q_d3, q_r4)"
+  },
+  {
+   "id": "misc.average_speed_wrong_total",
+   "status": "candidate",
+   "description": "Finding average speed by averaging the speeds of the parts, or by leaving rest time out of the total time.",
+   "source": "authoring hypothesis, not in the CDG (slot_b, q_d2)"
+  },
+  {
+   "id": "misc.acceleration_sign_order",
+   "status": "candidate",
+   "description": "Working out (u − v) ÷ t or dropping the minus sign, so a slowing body is given a positive acceleration.",
+   "source": "authoring hypothesis, not in the CDG (slot_c, q_f2, q_d1)"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-18"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, speak text, units and dimensions, every calculation, distractor error_expression and error-spotting line",
+    "result": "pass",
+    "date": "2026-12-18"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-18"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent physics re-derivation, the choose_option key and alignment claims",
+    "result": "pending",
+    "date": "2026-12-18"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional (third-party sources listed in the CDG only). The CDG marks 'Position, distance, displacement' as only partly covered (bearings and compass work are not named).",
+   "Not taught in this lesson (other KCs): motion graphs, including the slope and area of s-t and v-t graphs and instantaneous velocity from a tangent (kc.motion_graph_interpretation); the equations of uniformly accelerated motion and free fall (kc.motion_equations_constant_acceleration); relative velocity (kc.relative_velocity).",
+   "Not taught in this lesson, follow-up needed (guideline section 24): types of motion (translational, rotational, oscillatory, random), listed in New School Physics Book 1 ch. 2 but not clearly assigned to a KC in the CDG; displacement in two dimensions and as a bearing (only straight-line motion with a sign is taught here; the right-angle case is in kc.scalar_vector_quantities).",
+   "Instantaneous speed is taught as a concept only (speedometer). No check slot measures it, because the only checkable route (a tangent to a graph) belongs to kc.motion_graph_interpretation.",
+   "Only one prereq_detour fits the schema: it points to kc.measurement_units_dimensions (q_p2). A wrong q_p1 (negative numbers) should detour to kc.integer_arithmetic; kc.scalar_vector_quantities is not probed separately.",
+   "Misconceptions: the CDG lists none for this KC. misc.vt_slope_vs_displacement is borrowed from kc.motion_graph_interpretation; the three candidate misconceptions need human review.",
+   "step_error_spotting lines must be plain numbers for the validator's parser, so units are stated in the stem ('The lines are in m/s²').",
+   "q_p1 is a pure number question (no unit); the choose_value format accepted an empty unit. The app must show such options without a unit.",
+   "number_line elements here have labels with units ('shop +300 m'); the app's number_line must accept these labels and a range of -300 to 400.",
+   "vector_diagram has no parameter for where an arrow starts. sc_decel and rp_brake_arrows assume both arrows start at the bus, with angle_deg measured anticlockwise from east, and that arrows of different units (m/s and m/s²) are drawn at a schematic length, not to one scale.",
+   "Lesson has 15 main scenes, one above the usual 10 to 14, because speed, velocity, instantaneous speed and the sign of acceleration each need their own scene.",
+   "No dependency_application retention item yet: downstream lessons (kc.motion_graph_interpretation, kc.motion_equations_constant_acceleration, kc.newtons_laws) do not exist.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Only the author's self-audit is done.",
+   "Audio not generated. Cue timestamps are resolved from word anchors after TTS. TTS lexicon needed for okada, keke, Amaka, Chika, Tolu, Emeka, Bisi, Musa, Ngozi, Ifeoma, Zainab.",
+   "Diagram templates (number_line, vector_diagram, xy_graph, table, symbolic_steps, text_card, comparison_pair) must be implemented and their drawings reviewed in the app (labels, units, proportions).",
+   "The hook scene's prediction is logged as productive_challenge evidence but is not scored."
+  ]
+ }
+}

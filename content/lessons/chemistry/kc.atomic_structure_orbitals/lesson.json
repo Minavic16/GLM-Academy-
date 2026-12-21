@@ -1,0 +1,4118 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "lesson_id": "lesson.atomic_structure_orbitals",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "subject": "chemistry",
+  "title": "Electron configuration: shells, s, p, d orbitals and filling rules",
+  "kc": "kc.atomic_structure_orbitals",
+  "prerequisite_kcs": [
+    "kc.atomic_number_isotopes"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.pages.dev/chemistry (third-party copy, JAMB topic 4)",
+      "waecsyllabus.com/?p=186 (third-party copy, WAEC A2)",
+      "GLM Chemistry CDG v0.1 node kc.atomic_structure_orbitals (JAMB 4, WAEC A2)"
+    ],
+    "note": "Third-party syllabus copies only; the official JAMB and WAEC documents have not been checked. The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Describe shells (n = 1 to 4, at most 2n² electrons), subshells s, p, d, f, and orbitals: s, p, d, f have 1, 3, 5, 7 orbitals of two electrons each, so hold 2, 6, 10, 14.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Write the electron configuration of elements with Z = 1 to 30 (except chromium and copper) in s, p, d notation and in shell notation, filling 4s before 3d.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Use the Pauli exclusion principle and Hund's rule to draw orbital box diagrams and count unpaired electrons.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Identify which filling rule (Aufbau order, subshell limit, Hund, Pauli) an incorrect configuration or box diagram breaks.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene; the prediction is on sc_4s3d and is always shown.",
+      "skip_when": "Not applicable: no hook scene."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, the hostel, shells and subshells",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_shells",
+          "sc_subshells"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Orbitals and the filling order",
+        "scene_ids": [
+          "sc_orbitals",
+          "sc_pauli",
+          "sc_aufbau",
+          "sc_4s3d"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Hund's rule and a worked example",
+        "scene_ids": [
+          "sc_hund",
+          "sc_deanchor",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.atomic_number_isotopes",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Warm-up: two quick questions about atomic number and electrons.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions about atomic number and electrons. They show me where to begin."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Atomic number and electrons"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A school hostel: floors, rooms, and bunks that hold two students each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture a school hostel with several floors. Each floor has rooms, and each room has bunks. A bunk holds at most two students."
+        },
+        {
+          "id": "s2",
+          "speak": "When new students arrive, the hostel prefect gives out beds on the lowest floor first, so nobody climbs stairs they do not need to."
+        },
+        {
+          "id": "s3",
+          "speak": "Electrons in an atom are arranged in a similar way. Shells are like floors, subshells are like rooms, and orbitals are like bunks."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "The hostel",
+          "lines": [
+            "Floor → shell",
+            "Room → subshell",
+            "Bunk for two → orbital for two electrons",
+            "Lowest floor first → lowest energy first"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "lowest"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "line1",
+          "on_word": "floors"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line2",
+          "on_word": "rooms"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "bunks"
+        }
+      ]
+    },
+    {
+      "id": "sc_shells",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Electrons are in shells n = 1, 2, 3, 4. Shell n holds at most 2n² electrons.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Electrons move around the nucleus in shells, also called energy levels. They are numbered one, two, three and four, counting out from the nucleus. Some books call them K, L, M and N."
+        },
+        {
+          "id": "s2",
+          "speak": "Each shell has a limit. The most electrons that shell n can hold is two times n squared."
+        },
+        {
+          "id": "s3",
+          "speak": "So the first shell holds at most two electrons, the second eight, the third eighteen and the fourth thirty two."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "n",
+              "label": "Shell n"
+            },
+            {
+              "id": "letter",
+              "label": "Letter"
+            },
+            {
+              "id": "max",
+              "label": "Most electrons (2n²)"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "1",
+                "K",
+                "2"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "2",
+                "L",
+                "8"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "3",
+                "M",
+                "18"
+              ]
+            },
+            {
+              "id": "r4",
+              "cells": [
+                "4",
+                "N",
+                "32"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n",
+          "on_word": "numbered"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "letter",
+          "on_word": "K"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "max",
+          "on_word": "limit"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r3",
+          "on_word": "eighteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_subshells",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Each shell splits into subshells named s, p, d and f. Shell n has n subshells.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Each shell is split into smaller parts called subshells. They are named s, p, d and f."
+        },
+        {
+          "id": "s2",
+          "speak": "The first shell has only an s subshell. The second shell has s and p. The third has s, p and d. The fourth has s, p, d and f."
+        },
+        {
+          "id": "s3",
+          "speak": "So shell number n has n subshells. We name a subshell by its shell number and its letter, for example two p or three d."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "shell",
+              "label": "Shell"
+            },
+            {
+              "id": "subs",
+              "label": "Subshells"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "cells": [
+                "1",
+                "1s"
+              ]
+            },
+            {
+              "id": "r2",
+              "cells": [
+                "2",
+                "2s, 2p"
+              ]
+            },
+            {
+              "id": "r3",
+              "cells": [
+                "3",
+                "3s, 3p, 3d"
+              ]
+            },
+            {
+              "id": "r4",
+              "cells": [
+                "4",
+                "4s, 4p, 4d, 4f"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "r1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r2",
+          "on_word": "second"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r3",
+          "on_word": "third"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "r4",
+          "on_word": "fourth"
+        }
+      ]
+    },
+    {
+      "id": "sc_orbitals",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "s has 1 orbital, p has 3, d has 5. Two electrons per orbital: s holds 2, p 6, d 10.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Each subshell is made of orbitals. An orbital is a region around the nucleus where an electron is likely to be found."
+        },
+        {
+          "id": "s2",
+          "speak": "An s subshell has one orbital. A p subshell has three orbitals. A d subshell has five, and an f subshell has seven."
+        },
+        {
+          "id": "s3",
+          "speak": "Each orbital holds at most two electrons. So an s subshell holds two electrons, p holds six, d holds ten and f holds fourteen."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "sub",
+              "label": "Subshell"
+            },
+            {
+              "id": "orb",
+              "label": "Orbitals"
+            },
+            {
+              "id": "max",
+              "label": "Most electrons"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_s",
+              "cells": [
+                "s",
+                "1",
+                "2"
+              ]
+            },
+            {
+              "id": "r_p",
+              "cells": [
+                "p",
+                "3",
+                "6"
+              ]
+            },
+            {
+              "id": "r_d",
+              "cells": [
+                "d",
+                "5",
+                "10"
+              ]
+            },
+            {
+              "id": "r_f",
+              "cells": [
+                "f",
+                "7",
+                "14"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "orb",
+          "on_word": "orbital"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "max",
+          "on_word": "holds"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r_p",
+          "on_word": "six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r_d",
+          "on_word": "ten"
+        }
+      ]
+    },
+    {
+      "id": "sc_pauli",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Two electrons in one orbital must spin in opposite directions: ↑↓, never ↑↑.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "We draw each orbital as a box and each electron as an arrow. The arrow shows the electron's spin, up or down."
+        },
+        {
+          "id": "s2",
+          "speak": "The Pauli exclusion principle says that an orbital holds at most two electrons, and if it holds two, they must have opposite spins."
+        },
+        {
+          "id": "s3",
+          "speak": "So a full orbital is drawn as one up arrow and one down arrow. Two up arrows in the same box is never allowed."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "[↑↓]  allowed",
+          "right": "[↑↑]  not allowed",
+          "operation": "two electrons in one orbital",
+          "reveal": "Opposite spins only"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "operation",
+          "on_word": "Pauli"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "left",
+          "on_word": "full"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "right",
+          "on_word": "never"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "allowed"
+        }
+      ]
+    },
+    {
+      "id": "sc_aufbau",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Electrons fill the lowest-energy subshell first: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now the order of filling. Like the prefect filling the lowest floor first, electrons go into the subshell with the lowest energy first. This is the Aufbau principle."
+        },
+        {
+          "id": "s2",
+          "speak": "The order is one s, two s, two p, three s, three p, then four s, then three d, then four p."
+        },
+        {
+          "id": "s3",
+          "speak": "Notice that four s comes before three d. The four s subshell has slightly lower energy, so it fills first."
+        }
+      ],
+      "visual": {
+        "template": "process_flow",
+        "params": {
+          "nodes": [
+            {
+              "id": "n1s",
+              "label": "1s"
+            },
+            {
+              "id": "n2s",
+              "label": "2s"
+            },
+            {
+              "id": "n2p",
+              "label": "2p"
+            },
+            {
+              "id": "n3s",
+              "label": "3s"
+            },
+            {
+              "id": "n3p",
+              "label": "3p"
+            },
+            {
+              "id": "n4s",
+              "label": "4s"
+            },
+            {
+              "id": "n3d",
+              "label": "3d"
+            },
+            {
+              "id": "n4p",
+              "label": "4p"
+            }
+          ],
+          "edges": [
+            {
+              "id": "e1",
+              "from": "n1s",
+              "to": "n2s"
+            },
+            {
+              "id": "e2",
+              "from": "n2s",
+              "to": "n2p"
+            },
+            {
+              "id": "e3",
+              "from": "n2p",
+              "to": "n3s"
+            },
+            {
+              "id": "e4",
+              "from": "n3s",
+              "to": "n3p"
+            },
+            {
+              "id": "e5",
+              "from": "n3p",
+              "to": "n4s"
+            },
+            {
+              "id": "e6",
+              "from": "n4s",
+              "to": "n3d"
+            },
+            {
+              "id": "e7",
+              "from": "n3d",
+              "to": "n4p"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n1s",
+          "on_word": "lowest"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "trace",
+          "target": "e5",
+          "on_word": "order"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "n4s",
+          "on_word": "Notice"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "e6",
+          "on_word": "before"
+        }
+      ]
+    },
+    {
+      "id": "sc_4s3d",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Potassium (Z = 19): 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹. In shells: 2, 8, 8, 1, not 2, 8, 9.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Potassium has nineteen electrons. Fill in order: one s two, two s two, two p six, three s two, three p six. That is eighteen electrons."
+        },
+        {
+          "id": "s2",
+          "speak": "The nineteenth electron goes into four s, not three d, because four s has the lower energy. So potassium is one s two, two s two, two p six, three s two, three p six, four s one."
+        },
+        {
+          "id": "s3",
+          "speak": "In shells, that is two, eight, eight, one. Writing two, eight, nine is a common error. The third shell can hold eighteen, but four s fills before three d."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "1s² 2s² 2p⁶ 3s² 3p⁶",
+              "note": "18 electrons"
+            },
+            {
+              "id": "k1",
+              "display": "19th electron → 4s, not 3d"
+            },
+            {
+              "id": "k2",
+              "display": "K: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹"
+            },
+            {
+              "id": "k3",
+              "display": "Shells: 2, 8, 8, 1",
+              "note": "not 2, 8, 9"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "eighteen"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "nineteenth"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "potassium"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "shells"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Potassium has 19 electrons. Is it 2, 8, 9 or 2, 8, 8, 1?",
+          "speak": "Potassium has nineteen electrons. Is it two, eight, nine, or two, eight, eight, one?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_hund",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Hund's rule: electrons enter empty orbitals one by one, with the same spin, before any pair up.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "When electrons enter a p or d subshell, there are several orbitals with the same energy. Which box does each electron take?"
+        },
+        {
+          "id": "s2",
+          "speak": "Hund's rule says that electrons go into empty orbitals one at a time, all with the same spin, before any of them pair up."
+        },
+        {
+          "id": "s3",
+          "speak": "Nitrogen has seven electrons: one s two, two s two, two p three. The three two p electrons sit in three separate boxes, all pointing up. So nitrogen has three unpaired electrons."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h0",
+              "display": "N (Z = 7): 1s² 2s² 2p³"
+            },
+            {
+              "id": "h1",
+              "display": "2p: [↑ ] [↑ ] [↑ ]",
+              "note": "correct"
+            },
+            {
+              "id": "h2",
+              "display": "2p: [↑↓] [↑ ] [  ]",
+              "note": "wrong: paired too early"
+            },
+            {
+              "id": "h3",
+              "display": "3 unpaired electrons"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "h1",
+          "on_word": "empty"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "h2",
+          "on_word": "pair"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "h0",
+          "on_word": "Nitrogen"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "h3",
+          "on_word": "unpaired"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Where the hostel picture stops working.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The hostel picture helped, but it has limits. Electrons are not little balls sitting in beds. An orbital is a region of space where an electron is likely to be found."
+        },
+        {
+          "id": "s2",
+          "speak": "The floors do not set the order exactly: four s fills before three d. And two students can share a bunk any way they like, but two electrons in one orbital must have opposite spins."
+        },
+        {
+          "id": "s3",
+          "speak": "Also, chromium and copper do not follow the simple order. You will meet them with the transition elements."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Hostel versus atom",
+          "lines": [
+            "Electrons are not balls in beds: an orbital is a region of space",
+            "Energy, not floor number, sets the order: 4s before 3d",
+            "Two electrons in one orbital: opposite spins",
+            "Chromium and copper: exceptions, met later"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "region"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "order"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "opposite"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "chromium"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Worked example: chlorine, Z = 17, in s, p, d notation and in shells.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us use the warm-up atom, chlorine. Its atomic number is seventeen, so a neutral chlorine atom has seventeen electrons to place."
+        },
+        {
+          "id": "s2",
+          "speak": "Follow the order and fill each subshell before moving on: one s two, two s two, two p six, three s two. That is twelve electrons so far."
+        },
+        {
+          "id": "s3",
+          "speak": "Five electrons are left. They go into three p, which can take up to six. So chlorine is one s two, two s two, two p six, three s two, three p five."
+        },
+        {
+          "id": "s4",
+          "speak": "Check: two plus two plus six plus two plus five is seventeen. In shells, that is two, eight, seven."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "Cl: Z = 17 → 17 electrons"
+            },
+            {
+              "id": "w1",
+              "display": "1s² 2s² 2p⁶ 3s²",
+              "note": "12 electrons"
+            },
+            {
+              "id": "w2",
+              "display": "17 − 12 = 5 → 3p⁵"
+            },
+            {
+              "id": "w3",
+              "display": "Cl: 1s² 2s² 2p⁶ 3s² 3p⁵"
+            },
+            {
+              "id": "w4",
+              "display": "2 + 2 + 6 + 2 + 5 = 17",
+              "note": "shells: 2, 8, 7"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "seventeen"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "twelve"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "Five"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "chlorine"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "Check"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Your turn: the first subshells are filled. Finish the last step.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. In each question, the first subshells are already filled for you."
+        },
+        {
+          "id": "s2",
+          "speak": "Count how many electrons are left, and decide which subshell takes them next."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "Ca (Z = 20): 1s² 2s² 2p⁶ 3s² 3p⁶ ?"
+            },
+            {
+              "id": "f2",
+              "display": "P (Z = 15): 1s² 2s² 2p⁶ 3s² 3p?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "filled"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "f2",
+          "on_word": "left"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Remember: shells hold 2n², s p d hold 2 6 10, fill 4s before 3d, pair only after every box has one.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: shell n holds at most two n squared electrons. Two: s, p and d subshells hold two, six and ten electrons."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: fill in the order one s, two s, two p, three s, three p, four s, three d, four p. Four: two electrons in one orbital have opposite spins, and electrons fill boxes singly before pairing."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring these back later, so they stay with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Shell n: at most 2n² electrons",
+            "s 2, p 6, d 10",
+            "1s 2s 2p 3s 3p 4s 3d 4p",
+            "Pauli: ↑↓ in one box",
+            "Hund: singly first, same spin"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "shell"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "subshells"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "order"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "opposite"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "line5",
+          "on_word": "singly"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A chlorine atom has atomic number 17 and mass number 35. How many electrons does a neutral chlorine atom have?",
+        "speak": "A chlorine atom has atomic number seventeen and mass number thirty five. How many electrons does a neutral chlorine atom have?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Uses the atomic number as the number of electrons in a neutral atom."
+      },
+      "hints": [
+        {
+          "display": "Which number counts the protons?",
+          "speak": "Which number counts the protons?"
+        },
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "The atomic number is 17.",
+          "speak": "The atomic number is seventeen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. In a neutral atom, the number of electrons equals the atomic number.",
+          "speak": "Not quite. In a neutral atom, the number of electrons equals the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The atomic number, 17, is the number of protons.",
+          "speak": "The atomic number, seventeen, is the number of protons."
+        },
+        {
+          "display": "A neutral atom has equal numbers of protons and electrons, so it has 17 electrons.",
+          "speak": "A neutral atom has equal numbers of protons and electrons, so it has seventeen electrons."
+        }
+      ],
+      "calculation": {
+        "expression": "Z",
+        "quantities": {
+          "Z": {
+            "value": "17",
+            "unit": ""
+          },
+          "A": {
+            "value": "35",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "17",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "17",
+          "speak": "seventeen",
+          "correct": true,
+          "value": "17",
+          "unit": ""
+        },
+        {
+          "id": "b",
+          "display": "35",
+          "speak": "thirty five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses the mass number, which counts protons and neutrons."
+          ],
+          "value": "35",
+          "unit": "",
+          "error_expression": "A"
+        },
+        {
+          "id": "c",
+          "display": "18",
+          "speak": "eighteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: works out the number of neutrons, mass number minus atomic number."
+          ],
+          "value": "18",
+          "unit": "",
+          "error_expression": "A - Z"
+        },
+        {
+          "id": "d",
+          "display": "52",
+          "speak": "fifty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: adds the two numbers together."
+          ],
+          "value": "52",
+          "unit": "",
+          "error_expression": "A + Z"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "In a neutral atom, the number of electrons is equal to the number of",
+        "speak": "In a neutral atom, the number of electrons is equal to the number of"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Recalls that electrons balance protons in a neutral atom."
+      },
+      "hints": [
+        {
+          "display": "A neutral atom has no overall charge.",
+          "speak": "A neutral atom has no overall charge."
+        },
+        {
+          "display": "Which particle has a charge equal and opposite to the electron's?",
+          "speak": "Which particle has a charge equal and opposite to the electron's?"
+        },
+        {
+          "display": "Protons are positive; electrons are negative.",
+          "speak": "Protons are positive; electrons are negative."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Think about which charges must cancel.",
+          "speak": "Not quite. Think about which charges must cancel."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "A neutral atom has no overall charge.",
+          "speak": "A neutral atom has no overall charge."
+        },
+        {
+          "display": "Each electron's negative charge cancels one proton's positive charge, so electrons equal protons.",
+          "speak": "Each electron's negative charge cancels one proton's positive charge, so electrons equal protons."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "protons",
+          "speak": "protons",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "neutrons",
+          "speak": "neutrons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the two particles in the nucleus."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "protons and neutrons together",
+          "speak": "protons and neutrons together",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links electrons to the mass number."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "shells",
+          "speak": "shells",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: confuses a particle count with the number of energy levels."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Protons are positive and electrons are negative. In a neutral atom their numbers are equal, so the charges cancel.",
+        "speak": "Protons are positive and electrons are negative. In a neutral atom their numbers are equal, so the charges cancel."
+      }
+    },
+    {
+      "id": "q_f1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Calcium has Z = 20. So far: 1s² 2s² 2p⁶ 3s² 3p⁶ (18 electrons). Where do the last two electrons go?",
+        "speak": "Calcium has atomic number twenty. So far: one s two, two s two, two p six, three s two, three p six, which is eighteen electrons. Where do the last two electrons go?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Places electrons nineteen and twenty in 4s, not 3d, with the first subshells given."
+      },
+      "hints": [
+        {
+          "display": "3p is full with six electrons.",
+          "speak": "Three p is full with six electrons."
+        },
+        {
+          "display": "Which subshell comes after 3p in the filling order?",
+          "speak": "Which subshell comes after three p in the filling order?"
+        },
+        {
+          "display": "4s has lower energy than 3d.",
+          "speak": "Four s has lower energy than three d."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the filling order after 3p.",
+          "speak": "Not quite. Look at the filling order after three p."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "20 − 18 = 2 electrons are left.",
+          "speak": "Twenty minus eighteen leaves two electrons."
+        },
+        {
+          "display": "After 3p the order goes to 4s, which holds two.",
+          "speak": "After three p the order goes to four s, which holds two."
+        },
+        {
+          "display": "Calcium: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s², or 2, 8, 8, 2.",
+          "speak": "Calcium is one s two, two s two, two p six, three s two, three p six, four s two, or two, eight, eight, two."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "4s²",
+          "speak": "four s two",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "3d²",
+          "speak": "three d two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: follows shell numbers and fills 3d before 4s (the 2, 8, 10 error)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "3p⁸",
+          "speak": "three p eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps adding to 3p, forgetting that a p subshell holds at most six."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "4p²",
+          "speak": "four p two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows the fourth shell comes next but skips 4s."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "After 3p comes 4s, the lowest-energy subshell still empty. So calcium is 1s² 2s² 2p⁶ 3s² 3p⁶ 4s².",
+        "speak": "After three p comes four s, the lowest energy subshell still empty. So calcium is one s two, two s two, two p six, three s two, three p six, four s two."
+      }
+    },
+    {
+      "id": "q_f2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Phosphorus has Z = 15. So far 1s² 2s² 2p⁶ 3s² holds 12 electrons. How many electrons go into 3p?",
+        "speak": "Phosphorus has atomic number fifteen. So far one s two, two s two, two p six, three s two holds twelve electrons. How many electrons go into three p?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Subtracts the electrons already placed from Z to fill the last subshell."
+      },
+      "hints": [
+        {
+          "display": "A neutral phosphorus atom has 15 electrons.",
+          "speak": "A neutral phosphorus atom has fifteen electrons."
+        },
+        {
+          "display": "12 are already placed.",
+          "speak": "Twelve are already placed."
+        },
+        {
+          "display": "Work out 15 − 12.",
+          "speak": "Work out fifteen minus twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Take the electrons already placed away from the total.",
+          "speak": "Not quite. Take the electrons already placed away from the total."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "15 − 12 = 3, and 3p can take up to six.",
+          "speak": "Fifteen minus twelve is three, and three p can take up to six."
+        },
+        {
+          "display": "Phosphorus: 1s² 2s² 2p⁶ 3s² 3p³.",
+          "speak": "Phosphorus is one s two, two s two, two p six, three s two, three p three."
+        }
+      ],
+      "calculation": {
+        "expression": "Z - placed",
+        "quantities": {
+          "Z": {
+            "value": "15",
+            "unit": ""
+          },
+          "placed": {
+            "value": "12",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which is the electron configuration of silicon (Z = 14)?",
+        "speak": "Which is the electron configuration of silicon, atomic number fourteen?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a full configuration by the Aufbau order, each subshell to its limit."
+      },
+      "hints": [
+        {
+          "display": "A neutral silicon atom has 14 electrons.",
+          "speak": "A neutral silicon atom has fourteen electrons."
+        },
+        {
+          "display": "Order: 1s 2s 2p 3s 3p 4s 3d 4p. s holds 2, p holds 6, d holds 10.",
+          "speak": "The order is one s, two s, two p, three s, three p, four s, three d, four p. s holds two, p holds six, d holds ten."
+        },
+        {
+          "display": "After 3s², two electrons are left for 3p.",
+          "speak": "After three s two, two electrons are left for three p."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the subshells in order, each to its limit, and check the total.",
+          "speak": "Not quite. Fill the subshells in order, each to its limit, and check the total."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Silicon has 14 electrons.",
+          "speak": "Silicon has fourteen electrons."
+        },
+        {
+          "display": "Filling in order: 1s² 2s² 2p⁶ 3s² 3p².",
+          "speak": "Filling in order: one s two, two s two, two p six, three s two, three p two."
+        },
+        {
+          "display": "Check: the total is 14.",
+          "speak": "Check: the total is fourteen."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "1s² 2s² 2p⁶ 3s⁴",
+          "speak": "one s two, two s two, two p six, three s four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks an s subshell can hold more than two electrons."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "1s² 2s² 2p⁶ 3s² 3p²",
+          "speak": "one s two, two s two, two p six, three s two, three p two",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "1s² 2s² 2p⁸ 3s²",
+          "speak": "one s two, two s two, two p eight, three s two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks 2p holds eight because the second shell holds eight."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "1s² 2s² 2p⁶ 3p²",
+          "speak": "one s two, two s two, two p six, three p two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: skips 3s and goes from 2p straight to 3p."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Silicon has 14 electrons: 1s² 2s² 2p⁶ 3s² 3p², which is 2, 8, 4 in shells.",
+        "speak": "Silicon has fourteen electrons: one s two, two s two, two p six, three s two, three p two, which is two, eight, four in shells."
+      }
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which is the electron configuration of sulfur (Z = 16)?",
+        "speak": "Which is the electron configuration of sulfur, atomic number sixteen?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a full configuration by the Aufbau order, each subshell to its limit."
+      },
+      "hints": [
+        {
+          "display": "A neutral sulfur atom has 16 electrons.",
+          "speak": "A neutral sulfur atom has sixteen electrons."
+        },
+        {
+          "display": "Order: 1s 2s 2p 3s 3p 4s 3d 4p. s holds 2, p holds 6, d holds 10.",
+          "speak": "The order is one s, two s, two p, three s, three p, four s, three d, four p. s holds two, p holds six, d holds ten."
+        },
+        {
+          "display": "After 3s², four electrons are left for 3p.",
+          "speak": "After three s two, four electrons are left for three p."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the subshells in order, each to its limit, and check the total.",
+          "speak": "Not quite. Fill the subshells in order, each to its limit, and check the total."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Sulfur has 16 electrons.",
+          "speak": "Sulfur has sixteen electrons."
+        },
+        {
+          "display": "Filling in order: 1s² 2s² 2p⁶ 3s² 3p⁴.",
+          "speak": "Filling in order: one s two, two s two, two p six, three s two, three p four."
+        },
+        {
+          "display": "Check: the total is 16.",
+          "speak": "Check: the total is sixteen."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶",
+          "speak": "one s two, two s two, two p six, three s two, three p six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: fills 3p completely, giving 18 electrons instead of 16."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "1s² 2s² 2p⁸ 3s² 3p²",
+          "speak": "one s two, two s two, two p eight, three s two, three p two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks 2p holds eight because the second shell holds eight."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁴",
+          "speak": "one s two, two s two, two p six, three s two, three p four",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "1s² 2s² 2p⁶ 3p⁶",
+          "speak": "one s two, two s two, two p six, three p six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: skips 3s and puts the last six electrons in 3p."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Sulfur has 16 electrons: 1s² 2s² 2p⁶ 3s² 3p⁴, which is 2, 8, 6 in shells.",
+        "speak": "Sulfur has sixteen electrons: one s two, two s two, two p six, three s two, three p four, which is two, eight, six in shells."
+      }
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which is the electron configuration of iron (Z = 26)?",
+        "speak": "Which is the electron configuration of iron, atomic number twenty six?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a full configuration by the Aufbau order, each subshell to its limit."
+      },
+      "hints": [
+        {
+          "display": "A neutral iron atom has 26 electrons.",
+          "speak": "A neutral iron atom has twenty six electrons."
+        },
+        {
+          "display": "Order: 1s 2s 2p 3s 3p 4s 3d 4p. s holds 2, p holds 6, d holds 10.",
+          "speak": "The order is one s, two s, two p, three s, three p, four s, three d, four p. s holds two, p holds six, d holds ten."
+        },
+        {
+          "display": "After 4s², eight electrons are left, and 3d can take up to ten.",
+          "speak": "After four s two, eight electrons are left, and three d can take up to ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the subshells in order, each to its limit, and check the total.",
+          "speak": "Not quite. Fill the subshells in order, each to its limit, and check the total."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Iron has 26 electrons.",
+          "speak": "Iron has twenty six electrons."
+        },
+        {
+          "display": "Filling in order: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶.",
+          "speak": "Filling in order: one s two, two s two, two p six, three s two, three p six, four s two, three d six."
+        },
+        {
+          "display": "Check: the total is 26.",
+          "speak": "Check: the total is twenty six."
+        },
+        {
+          "display": "Some books write 3d⁶ before 4s² once both hold electrons. That is the same configuration.",
+          "speak": "Some books write three d six before four s two once both hold electrons. That is the same configuration."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s two, three d six",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸",
+          "speak": "one s two, two s two, two p six, three s two, three p six, three d eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: fills 3d before 4s, following the shell numbers."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 4p⁶",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s two, four p six",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: skips 3d and goes from 4s to 4p."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁴ 4p²",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s two, three d four, four p two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: starts 4p before 3d is full."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Iron has 26 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶, which is 2, 8, 14, 2 in shells.",
+        "speak": "Iron has twenty six electrons: one s two, two s two, two p six, three s two, three p six, four s two, three d six, which is two, eight, fourteen, two in shells."
+      }
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which is the electron configuration of titanium (Z = 22)?",
+        "speak": "Which is the electron configuration of titanium, atomic number twenty two?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Writes a full configuration by the Aufbau order, each subshell to its limit."
+      },
+      "hints": [
+        {
+          "display": "A neutral titanium atom has 22 electrons.",
+          "speak": "A neutral titanium atom has twenty two electrons."
+        },
+        {
+          "display": "Order: 1s 2s 2p 3s 3p 4s 3d 4p. s holds 2, p holds 6, d holds 10.",
+          "speak": "The order is one s, two s, two p, three s, three p, four s, three d, four p. s holds two, p holds six, d holds ten."
+        },
+        {
+          "display": "After 4s², two electrons are left for 3d.",
+          "speak": "After four s two, two electrons are left for three d."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill the subshells in order, each to its limit, and check the total.",
+          "speak": "Not quite. Fill the subshells in order, each to its limit, and check the total."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Titanium has 22 electrons.",
+          "speak": "Titanium has twenty two electrons."
+        },
+        {
+          "display": "Filling in order: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d².",
+          "speak": "Filling in order: one s two, two s two, two p six, three s two, three p six, four s two, three d two."
+        },
+        {
+          "display": "Check: the total is 22.",
+          "speak": "Check: the total is twenty two."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴",
+          "speak": "one s two, two s two, two p six, three s two, three p six, three d four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: fills 3d before 4s, following the shell numbers."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 4p²",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s two, four p two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: skips 3d and goes from 4s to 4p."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s⁴",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks an s subshell can hold more than two electrons."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d²",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s two, three d two",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Titanium has 22 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d², which is 2, 8, 10, 2 in shells.",
+        "speak": "Titanium has twenty two electrons: one s two, two s two, two p six, three s two, three p six, four s two, three d two, which is two, eight, ten, two in shells."
+      }
+    },
+    {
+      "id": "q_b1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Nitrogen (Z = 7) is 1s² 2s² 2p³. Which box diagram shows its 2p electrons correctly?",
+        "speak": "Nitrogen, atomic number seven, is one s two, two s two, two p three. Which box diagram shows its two p electrons correctly?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies Pauli and Hund to place p electrons in three orbitals."
+      },
+      "hints": [
+        {
+          "display": "A p subshell has three boxes. Place 3 arrows.",
+          "speak": "A p subshell has three boxes. Place three arrows."
+        },
+        {
+          "display": "Put one arrow in each box, all pointing the same way, before any box gets two.",
+          "speak": "Put one arrow in each box, all pointing the same way, before any box gets two."
+        },
+        {
+          "display": "A box with two arrows must have one up and one down.",
+          "speak": "A box with two arrows must have one up and one down."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill each box singly first, then pair with opposite spins.",
+          "speak": "Not quite. Fill each box singly first, then pair with opposite spins."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2p holds 3 electrons in three boxes.",
+          "speak": "two p holds three electrons in three boxes."
+        },
+        {
+          "display": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins.",
+          "speak": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins."
+        },
+        {
+          "display": "So: 2p: [↑ ] [↑ ] [↑ ].",
+          "speak": "So: first box one up arrow, second box one up arrow, third box one up arrow."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2p: [↑ ] [↑ ] [↑ ]",
+          "speak": "first box one up arrow, second box one up arrow, third box one up arrow",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "2p: [↑↓] [↑ ] [  ]",
+          "speak": "first box one up and one down arrow, second box one up arrow, third box empty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: pairs electrons before every box has one (Hund's rule not used)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "2p: [↑↑] [↑ ] [  ]",
+          "speak": "first box two up arrows, second box one up arrow, third box empty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts two electrons with the same spin in one box (breaks the Pauli principle)."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2p: [↑ ] [↓ ] [↑ ]",
+          "speak": "first box one up arrow, second box one down arrow, third box one up arrow",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts one in each box but does not give the single electrons the same spin."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Electrons fill the three 2p boxes singly with the same spin, then pair with opposite spins: 2p: [↑ ] [↑ ] [↑ ], with 3 unpaired.",
+        "speak": "Electrons fill the three two p boxes singly with the same spin, then pair with opposite spins. That leaves three unpaired."
+      }
+    },
+    {
+      "id": "q_b2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Oxygen (Z = 8) is 1s² 2s² 2p⁴. Which box diagram shows its 2p electrons correctly?",
+        "speak": "Oxygen, atomic number eight, is one s two, two s two, two p four. Which box diagram shows its two p electrons correctly?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies Pauli and Hund to place p electrons in three orbitals."
+      },
+      "hints": [
+        {
+          "display": "A p subshell has three boxes. Place 4 arrows.",
+          "speak": "A p subshell has three boxes. Place four arrows."
+        },
+        {
+          "display": "Put one arrow in each box, all pointing the same way, before any box gets two.",
+          "speak": "Put one arrow in each box, all pointing the same way, before any box gets two."
+        },
+        {
+          "display": "A box with two arrows must have one up and one down.",
+          "speak": "A box with two arrows must have one up and one down."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill each box singly first, then pair with opposite spins.",
+          "speak": "Not quite. Fill each box singly first, then pair with opposite spins."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2p holds 4 electrons in three boxes.",
+          "speak": "two p holds four electrons in three boxes."
+        },
+        {
+          "display": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins.",
+          "speak": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins."
+        },
+        {
+          "display": "So: 2p: [↑↓] [↑ ] [↑ ].",
+          "speak": "So: first box one up and one down arrow, second box one up arrow, third box one up arrow."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2p: [↑↓] [↑↓] [  ]",
+          "speak": "first box one up and one down arrow, second box one up and one down arrow, third box empty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: pairs the electrons before using the empty box (Hund's rule not used)."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2p: [↑↑] [↑ ] [↑ ]",
+          "speak": "first box two up arrows, second box one up arrow, third box one up arrow",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: pairs two electrons with the same spin (breaks the Pauli principle)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "2p: [↑↓] [↑ ] [↑ ]",
+          "speak": "first box one up and one down arrow, second box one up arrow, third box one up arrow",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "2p: [↑ ] [↑ ] [↑ ] [↑ ]",
+          "speak": "first box one up arrow, second box one up arrow, third box one up arrow, fourth box one up arrow",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a p subshell has four orbitals."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Electrons fill the three 2p boxes singly with the same spin, then pair with opposite spins: 2p: [↑↓] [↑ ] [↑ ], with 2 unpaired.",
+        "speak": "Electrons fill the three two p boxes singly with the same spin, then pair with opposite spins. That leaves two unpaired."
+      }
+    },
+    {
+      "id": "q_b3",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Carbon (Z = 6) is 1s² 2s² 2p². Which box diagram shows its 2p electrons correctly?",
+        "speak": "Carbon, atomic number six, is one s two, two s two, two p two. Which box diagram shows its two p electrons correctly?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies Pauli and Hund to place p electrons in three orbitals."
+      },
+      "hints": [
+        {
+          "display": "A p subshell has three boxes. Place 2 arrows.",
+          "speak": "A p subshell has three boxes. Place two arrows."
+        },
+        {
+          "display": "Put one arrow in each box, all pointing the same way, before any box gets two.",
+          "speak": "Put one arrow in each box, all pointing the same way, before any box gets two."
+        },
+        {
+          "display": "A box with two arrows must have one up and one down.",
+          "speak": "A box with two arrows must have one up and one down."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill each box singly first, then pair with opposite spins.",
+          "speak": "Not quite. Fill each box singly first, then pair with opposite spins."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2p holds 2 electrons in three boxes.",
+          "speak": "two p holds two electrons in three boxes."
+        },
+        {
+          "display": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins.",
+          "speak": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins."
+        },
+        {
+          "display": "So: 2p: [↑ ] [↑ ] [  ].",
+          "speak": "So: first box one up arrow, second box one up arrow, third box empty."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2p: [↑↓] [  ] [  ]",
+          "speak": "first box one up and one down arrow, second box empty, third box empty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: pairs the two electrons in one box (Hund's rule not used)."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2p: [↑ ] [↑ ] [  ]",
+          "speak": "first box one up arrow, second box one up arrow, third box empty",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "2p: [↑ ] [↓ ] [  ]",
+          "speak": "first box one up arrow, second box one down arrow, third box empty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: separates the electrons but gives them opposite spins."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2p: [↑↑] [  ] [  ]",
+          "speak": "first box two up arrows, second box empty, third box empty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts two same-spin electrons in one box (breaks the Pauli principle)."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Electrons fill the three 2p boxes singly with the same spin, then pair with opposite spins: 2p: [↑ ] [↑ ] [  ], with 2 unpaired.",
+        "speak": "Electrons fill the three two p boxes singly with the same spin, then pair with opposite spins. That leaves two unpaired."
+      }
+    },
+    {
+      "id": "q_b4",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Fluorine (Z = 9) is 1s² 2s² 2p⁵. Which box diagram shows its 2p electrons correctly?",
+        "speak": "Fluorine, atomic number nine, is one s two, two s two, two p five. Which box diagram shows its two p electrons correctly?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies Pauli and Hund to place p electrons in three orbitals."
+      },
+      "hints": [
+        {
+          "display": "A p subshell has three boxes. Place 5 arrows.",
+          "speak": "A p subshell has three boxes. Place five arrows."
+        },
+        {
+          "display": "Put one arrow in each box, all pointing the same way, before any box gets two.",
+          "speak": "Put one arrow in each box, all pointing the same way, before any box gets two."
+        },
+        {
+          "display": "A box with two arrows must have one up and one down.",
+          "speak": "A box with two arrows must have one up and one down."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Fill each box singly first, then pair with opposite spins.",
+          "speak": "Not quite. Fill each box singly first, then pair with opposite spins."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2p holds 5 electrons in three boxes.",
+          "speak": "two p holds five electrons in three boxes."
+        },
+        {
+          "display": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins.",
+          "speak": "Hund: one in each box first, same spin. Pauli: a pair has opposite spins."
+        },
+        {
+          "display": "So: 2p: [↑↓] [↑↓] [↑ ].",
+          "speak": "So: first box one up and one down arrow, second box one up and one down arrow, third box one up arrow."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2p: [↑↓] [↑↓] [↑↓]",
+          "speak": "first box one up and one down arrow, second box one up and one down arrow, third box one up and one down arrow",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: fills the subshell completely, giving six electrons instead of five."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2p: [↑↑] [↑↓] [↑↓]",
+          "speak": "first box two up arrows, second box one up and one down arrow, third box one up and one down arrow",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts two same-spin electrons in one box (breaks the Pauli principle)."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "2p: [↑↓] [↑ ] [↑ ] [↑ ]",
+          "speak": "first box one up and one down arrow, second box one up arrow, third box one up arrow, fourth box one up arrow",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a p subshell has four orbitals."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2p: [↑↓] [↑↓] [↑ ]",
+          "speak": "first box one up and one down arrow, second box one up and one down arrow, third box one up arrow",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Electrons fill the three 2p boxes singly with the same spin, then pair with opposite spins: 2p: [↑↓] [↑↓] [↑ ], with 1 unpaired.",
+        "speak": "Electrons fill the three two p boxes singly with the same spin, then pair with opposite spins. That leaves one unpaired."
+      }
+    },
+    {
+      "id": "q_c1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The most electrons a shell can hold is 2n², where n is the shell number. What is the most the third shell (n = 3) can hold?",
+        "speak": "The most electrons a shell can hold is two n squared, where n is the shell number. What is the most the third shell, n equals three, can hold?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses 2n² for the capacity of a shell."
+      },
+      "hints": [
+        {
+          "display": "Square n first, then multiply by two.",
+          "speak": "Square n first, then multiply by two."
+        },
+        {
+          "display": "n² = 9.",
+          "speak": "n squared is nine."
+        },
+        {
+          "display": "Work out 2 × 9.",
+          "speak": "Work out two times nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the shell number, then double it.",
+          "speak": "Not quite. Square the shell number, then double it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "n = 3, so n² = 9.",
+          "speak": "n is three, so n squared is nine."
+        },
+        {
+          "display": "2 × 9 = 18 electrons.",
+          "speak": "Two times nine is eighteen electrons."
+        }
+      ],
+      "calculation": {
+        "expression": "2*n**2",
+        "quantities": {
+          "n": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "18",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The most electrons a shell can hold is 2n², where n is the shell number. What is the most the fourth shell (n = 4) can hold?",
+        "speak": "The most electrons a shell can hold is two n squared, where n is the shell number. What is the most the fourth shell, n equals four, can hold?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses 2n² for the capacity of a shell."
+      },
+      "hints": [
+        {
+          "display": "Square n first, then multiply by two.",
+          "speak": "Square n first, then multiply by two."
+        },
+        {
+          "display": "n² = 16.",
+          "speak": "n squared is sixteen."
+        },
+        {
+          "display": "Work out 2 × 16.",
+          "speak": "Work out two times sixteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Square the shell number, then double it.",
+          "speak": "Not quite. Square the shell number, then double it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "n = 4, so n² = 16.",
+          "speak": "n is four, so n squared is sixteen."
+        },
+        {
+          "display": "2 × 16 = 32 electrons.",
+          "speak": "Two times sixteen is thirty two electrons."
+        }
+      ],
+      "calculation": {
+        "expression": "2*n**2",
+        "quantities": {
+          "n": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "32",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A d subshell has 5 orbitals, and each orbital holds at most 2 electrons. What is the most a d subshell can hold?",
+        "speak": "A d subshell has five orbitals, and each orbital holds at most two electrons. What is the most a d subshell can hold?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies the number of orbitals by two to get a subshell's capacity."
+      },
+      "hints": [
+        {
+          "display": "Each orbital is a box for at most two electrons.",
+          "speak": "Each orbital is a box for at most two electrons."
+        },
+        {
+          "display": "There are 5 boxes.",
+          "speak": "There are five boxes."
+        },
+        {
+          "display": "Work out 5 × 2.",
+          "speak": "Work out five times two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply the number of orbitals by two.",
+          "speak": "Not quite. Multiply the number of orbitals by two."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5 orbitals × 2 electrons each = 10 electrons.",
+          "speak": "five orbitals times two electrons each is ten electrons."
+        }
+      ],
+      "calculation": {
+        "expression": "k*m",
+        "quantities": {
+          "k": {
+            "value": "5",
+            "unit": ""
+          },
+          "m": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A p subshell has 3 orbitals, and each orbital holds at most 2 electrons. What is the most a p subshell can hold?",
+        "speak": "A p subshell has three orbitals, and each orbital holds at most two electrons. What is the most a p subshell can hold?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies the number of orbitals by two to get a subshell's capacity."
+      },
+      "hints": [
+        {
+          "display": "Each orbital is a box for at most two electrons.",
+          "speak": "Each orbital is a box for at most two electrons."
+        },
+        {
+          "display": "There are 3 boxes.",
+          "speak": "There are three boxes."
+        },
+        {
+          "display": "Work out 3 × 2.",
+          "speak": "Work out three times two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply the number of orbitals by two.",
+          "speak": "Not quite. Multiply the number of orbitals by two."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 orbitals × 2 electrons each = 6 electrons.",
+          "speak": "three orbitals times two electrons each is six electrons."
+        }
+      ],
+      "calculation": {
+        "expression": "k*m",
+        "quantities": {
+          "k": {
+            "value": "3",
+            "unit": ""
+          },
+          "m": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_d1",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Ada wrote potassium (Z = 19) as 1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹. Which rule does this break?",
+        "speak": "Ada wrote potassium, atomic number nineteen, as one s two, two s two, two p six, three s two, three p six, three d one. Which rule does this break?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the filling rule that a wrong configuration or box diagram breaks."
+      },
+      "hints": [
+        {
+          "display": "Check each rule in turn against what was written.",
+          "speak": "Check each rule in turn against what was written."
+        },
+        {
+          "display": "Look at the subshell after 3p.",
+          "speak": "Look at the subshell after three p."
+        },
+        {
+          "display": "Only one of the four rules is broken.",
+          "speak": "Only one of the four rules is broken."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check the order, each subshell's limit, and the spins in each box.",
+          "speak": "Not quite. Check the order, each subshell's limit, and the spins in each box."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The total is 19 and no subshell is over its limit, but the last electron is in 3d.",
+          "speak": "The total is nineteen and no subshell is over its limit, but the last electron is in three d."
+        },
+        {
+          "display": "4s has lower energy than 3d, so it fills first: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹.",
+          "speak": "Four s has lower energy than three d, so it fills first: one s two, two s two, two p six, three s two, three p six, four s one."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "4s fills before 3d",
+          "speak": "four s fills before three d",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "A p subshell holds at most six electrons",
+          "speak": "A p subshell holds at most six electrons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check each subshell against its limit of six for p."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Hund's rule: fill the boxes singly before pairing",
+          "speak": "Hund's rule: fill the boxes singly before pairing",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check whether boxes were filled singly before pairing."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Pauli principle: two electrons in one box need opposite spins",
+          "speak": "Pauli principle: two electrons in one box need opposite spins",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check the spins of the two electrons in one box."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The total is 19 and no subshell is over its limit, but the last electron is in 3d.",
+        "speak": "The total is nineteen and no subshell is over its limit, but the last electron is in three d."
+      }
+    },
+    {
+      "id": "q_d2",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Bayo wrote magnesium (Z = 12) as 1s² 2s² 2p⁸. Which rule does this break?",
+        "speak": "Bayo wrote magnesium, atomic number twelve, as one s two, two s two, two p eight. Which rule does this break?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the filling rule that a wrong configuration or box diagram breaks."
+      },
+      "hints": [
+        {
+          "display": "Check each rule in turn against what was written.",
+          "speak": "Check each rule in turn against what was written."
+        },
+        {
+          "display": "Count the electrons in each subshell.",
+          "speak": "Count the electrons in each subshell."
+        },
+        {
+          "display": "Only one of the four rules is broken.",
+          "speak": "Only one of the four rules is broken."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check the order, each subshell's limit, and the spins in each box.",
+          "speak": "Not quite. Check the order, each subshell's limit, and the spins in each box."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The total is 12, but 2p has 8 electrons, and a p subshell holds at most six.",
+          "speak": "The total is twelve, but two p has eight electrons, and a p subshell holds at most six."
+        },
+        {
+          "display": "Correct: 1s² 2s² 2p⁶ 3s².",
+          "speak": "The correct configuration is one s two, two s two, two p six, three s two."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "4s fills before 3d",
+          "speak": "four s fills before three d",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not see that the 3d electron should be in 4s."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "A p subshell holds at most six electrons",
+          "speak": "A p subshell holds at most six electrons",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Hund's rule: fill the boxes singly before pairing",
+          "speak": "Hund's rule: fill the boxes singly before pairing",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check whether boxes were filled singly before pairing."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Pauli principle: two electrons in one box need opposite spins",
+          "speak": "Pauli principle: two electrons in one box need opposite spins",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check the spins of the two electrons in one box."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The total is 12, but 2p has 8 electrons, and a p subshell holds at most six.",
+        "speak": "The total is twelve, but two p has eight electrons, and a p subshell holds at most six."
+      }
+    },
+    {
+      "id": "q_d3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Chika drew nitrogen's 2p electrons as 2p: [↑↓] [↑ ] [  ]. Which rule does this break?",
+        "speak": "Chika drew nitrogen's two p electrons like this: first box one up and one down arrow, second box one up arrow, third box empty. Which rule does this break?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the filling rule that a wrong configuration or box diagram breaks."
+      },
+      "hints": [
+        {
+          "display": "Check each rule in turn against what was written.",
+          "speak": "Check each rule in turn against what was written."
+        },
+        {
+          "display": "Is any box empty while another holds two?",
+          "speak": "Is any box empty while another holds two?"
+        },
+        {
+          "display": "Only one of the four rules is broken.",
+          "speak": "Only one of the four rules is broken."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check the order, each subshell's limit, and the spins in each box.",
+          "speak": "Not quite. Check the order, each subshell's limit, and the spins in each box."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The pair has opposite spins, so Pauli is kept. But a box is empty while another holds two.",
+          "speak": "The pair has opposite spins, so Pauli is kept. But a box is empty while another holds two."
+        },
+        {
+          "display": "Hund's rule: 2p: [↑ ] [↑ ] [↑ ].",
+          "speak": "By Hund's rule, each box gets one up arrow."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "4s fills before 3d",
+          "speak": "four s fills before three d",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not see that the 3d electron should be in 4s."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "A p subshell holds at most six electrons",
+          "speak": "A p subshell holds at most six electrons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check each subshell against its limit of six for p."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Hund's rule: fill the boxes singly before pairing",
+          "speak": "Hund's rule: fill the boxes singly before pairing",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Pauli principle: two electrons in one box need opposite spins",
+          "speak": "Pauli principle: two electrons in one box need opposite spins",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check the spins of the two electrons in one box."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The pair has opposite spins, so Pauli is kept. But a box is empty while another holds two.",
+        "speak": "The pair has opposite spins, so Pauli is kept. But a box is empty while another holds two."
+      }
+    },
+    {
+      "id": "q_d4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Emeka drew beryllium's 2s electrons as 2s: [↑↑]. Which rule does this break?",
+        "speak": "Emeka drew beryllium's two s electrons as one box with two up arrows. Which rule does this break?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Names the filling rule that a wrong configuration or box diagram breaks."
+      },
+      "hints": [
+        {
+          "display": "Check each rule in turn against what was written.",
+          "speak": "Check each rule in turn against what was written."
+        },
+        {
+          "display": "Look at the two arrows in the box.",
+          "speak": "Look at the two arrows in the box."
+        },
+        {
+          "display": "Only one of the four rules is broken.",
+          "speak": "Only one of the four rules is broken."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check the order, each subshell's limit, and the spins in each box.",
+          "speak": "Not quite. Check the order, each subshell's limit, and the spins in each box."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "There is one box with two electrons, and both point up.",
+          "speak": "There is one box with two electrons, and both point up."
+        },
+        {
+          "display": "Two electrons in one orbital must have opposite spins: 2s: [↑↓].",
+          "speak": "Two electrons in one orbital must have opposite spins: one up and one down."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "4s fills before 3d",
+          "speak": "four s fills before three d",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not see that the 3d electron should be in 4s."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "A p subshell holds at most six electrons",
+          "speak": "A p subshell holds at most six electrons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check each subshell against its limit of six for p."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Hund's rule: fill the boxes singly before pairing",
+          "speak": "Hund's rule: fill the boxes singly before pairing",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check whether boxes were filled singly before pairing."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Pauli principle: two electrons in one box need opposite spins",
+          "speak": "Pauli principle: two electrons in one box need opposite spins",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "There is one box with two electrons, and both point up.",
+        "speak": "There is one box with two electrons, and both point up."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "remember",
+      "format": "order_steps",
+      "stem": {
+        "display": "Put these subshells in the order in which they fill.",
+        "speak": "Put these subshells in the order in which they fill."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls the filling order, including 4s before 3d."
+      },
+      "hints": [
+        {
+          "display": "Lower energy fills first.",
+          "speak": "Lower energy fills first."
+        },
+        {
+          "display": "3s and 3p come before anything in the fourth shell.",
+          "speak": "Three s and three p come before anything in the fourth shell."
+        },
+        {
+          "display": "4s comes before 3d.",
+          "speak": "Four s comes before three d."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use the order 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p.",
+          "speak": "Not quite. Use the order one s, two s, two p, three s, three p, four s, three d, four p."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The order is 3s, 3p, 4s, 3d, 4p.",
+          "speak": "The order is three s, three p, four s, three d, four p."
+        },
+        {
+          "display": "4s has lower energy than 3d, so it comes first.",
+          "speak": "Four s has lower energy than three d, so it comes first."
+        }
+      ],
+      "items": [
+        {
+          "id": "i3d",
+          "display": "3d",
+          "speak": "three d"
+        },
+        {
+          "id": "i4s",
+          "display": "4s",
+          "speak": "four s"
+        },
+        {
+          "id": "i3p",
+          "display": "3p",
+          "speak": "three p"
+        },
+        {
+          "id": "i4p",
+          "display": "4p",
+          "speak": "four p"
+        },
+        {
+          "id": "i3s",
+          "display": "3s",
+          "speak": "three s"
+        }
+      ],
+      "correct_order": [
+        "i3s",
+        "i3p",
+        "i4s",
+        "i3d",
+        "i4p"
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which shows the number of electrons in each shell of calcium (Z = 20)?",
+        "speak": "Which shows the number of electrons in each shell of calcium, atomic number twenty?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Converts the filling order into shell notation, with 4s before 3d."
+      },
+      "hints": [
+        {
+          "display": "Write the s, p, d configuration first.",
+          "speak": "Write the s, p, d configuration first."
+        },
+        {
+          "display": "4s fills before 3d.",
+          "speak": "Four s fills before three d."
+        },
+        {
+          "display": "Add up the electrons in each shell number.",
+          "speak": "Add up the electrons in each shell number."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Remember that 4s fills before 3d.",
+          "speak": "Not quite. Remember that four s fills before three d."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Calcium: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s².",
+          "speak": "Calcium is one s two, two s two, two p six, three s two, three p six, four s two."
+        },
+        {
+          "display": "Shell 1: 2. Shell 2: 2 + 6 = 8. Shell 3: 2 + 6 = 8. Shell 4: 2.",
+          "speak": "Shell one has two. Shell two has eight. Shell three has eight. Shell four has two."
+        },
+        {
+          "display": "So 2, 8, 8, 2.",
+          "speak": "So two, eight, eight, two."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2, 8, 10",
+          "speak": "two, eight, ten",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: fills the third shell past eight before starting the fourth (3d before 4s)."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2, 10, 8",
+          "speak": "two, ten, eight",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the second shell holds ten."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "2, 8, 8, 2",
+          "speak": "two, eight, eight, two",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "2, 8, 9, 1",
+          "speak": "two, eight, nine, one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts one electron in 3d before 4s is full."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Calcium is 1s² 2s² 2p⁶ 3s² 3p⁶ 4s². Shell 3 has 3s² 3p⁶ = 8, and 4s² is in shell 4: 2, 8, 8, 2.",
+        "speak": "Calcium is one s two, two s two, two p six, three s two, three p six, four s two. Shell three has eight, and four s two is in shell four, so two, eight, eight, two."
+      }
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "A chloride ion, Cl⁻, forms when a chlorine atom (Z = 17) gains one electron. Which is the configuration of Cl⁻?",
+        "speak": "A chloride ion forms when a chlorine atom, atomic number seventeen, gains one electron. Which is the configuration of the chloride ion?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Applies the filling order to an ion by first counting its electrons."
+      },
+      "hints": [
+        {
+          "display": "First count the electrons in the ion.",
+          "speak": "First count the electrons in the ion."
+        },
+        {
+          "display": "Gaining one electron adds one to 17.",
+          "speak": "Gaining one electron adds one to seventeen."
+        },
+        {
+          "display": "Place 18 electrons in order.",
+          "speak": "Place eighteen electrons in order."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count the electrons in the ion first.",
+          "speak": "Not quite. Count the electrons in the ion first."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Chlorine has 17 electrons; Cl⁻ has one more, so 18.",
+          "speak": "Chlorine has seventeen electrons; the ion has one more, so eighteen."
+        },
+        {
+          "display": "18 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶.",
+          "speak": "Eighteen electrons: one s two, two s two, two p six, three s two, three p six."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁵",
+          "speak": "one s two, two s two, two p six, three s two, three p five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes the atom, forgetting the extra electron."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁴",
+          "speak": "one s two, two s two, two p six, three s two, three p four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: takes an electron away instead of adding one."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹",
+          "speak": "one s two, two s two, two p six, three s two, three p six, four s one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: adds two electrons instead of one."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "1s² 2s² 2p⁶ 3s² 3p⁶",
+          "speak": "one s two, two s two, two p six, three s two, three p six",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Cl⁻ has 17 + 1 = 18 electrons: 1s² 2s² 2p⁶ 3s² 3p⁶.",
+        "speak": "The chloride ion has eighteen electrons: one s two, two s two, two p six, three s two, three p six."
+      }
+    },
+    {
+      "id": "q_r4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A neutral atom has the configuration 1s² 2s² 2p⁶ 3s² 3p⁴. What is its atomic number?",
+        "speak": "A neutral atom has the configuration one s two, two s two, two p six, three s two, three p four. What is its atomic number?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Reverses the process: adds the electrons in a configuration to find Z."
+      },
+      "hints": [
+        {
+          "display": "In a neutral atom, electrons equal protons.",
+          "speak": "In a neutral atom, electrons equal protons."
+        },
+        {
+          "display": "Add the small raised numbers.",
+          "speak": "Add the small raised numbers."
+        },
+        {
+          "display": "Work out 2 + 2 + 6 + 2 + 4.",
+          "speak": "Work out two plus two plus six plus two plus four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add up the electrons in every subshell.",
+          "speak": "Not quite. Add up the electrons in every subshell."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 + 2 + 6 + 2 + 4 = 16 electrons.",
+          "speak": "Two plus two plus six plus two plus four is sixteen electrons."
+        },
+        {
+          "display": "A neutral atom has as many protons as electrons, so Z = 16 (sulfur).",
+          "speak": "A neutral atom has as many protons as electrons, so the atomic number is sixteen. This is sulfur."
+        }
+      ],
+      "calculation": {
+        "expression": "2 + 2 + 6 + 2 + 4",
+        "quantities": {}
+      },
+      "answer": {
+        "value": "16",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Write the electron configuration",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Box diagram for p electrons (Pauli and Hund)",
+      "stage": 3,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Capacity of a shell or subshell",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Which filling rule is broken?",
+      "stage": 6,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_shells",
+      "representation": "numbers_first",
+      "targets_scene": "sc_shells",
+      "scene": {
+        "id": "sc_rp_shells",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Square the shell number, then double it: 2, 8, 18, 32.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Work out two times n squared for each shell. Shell one: one squared is one, and doubled is two. Shell two: two squared is four, and doubled is eight."
+          },
+          {
+            "id": "s2",
+            "speak": "Shell three: three squared is nine, and doubled is eighteen. Shell four: four squared is sixteen, and doubled is thirty two."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "n",
+                "label": "n"
+              },
+              {
+                "id": "sq",
+                "label": "n²"
+              },
+              {
+                "id": "cap",
+                "label": "2n²"
+              }
+            ],
+            "rows": [
+              {
+                "id": "q1",
+                "cells": [
+                  "1",
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "q2",
+                "cells": [
+                  "2",
+                  "4",
+                  "8"
+                ]
+              },
+              {
+                "id": "q3",
+                "cells": [
+                  "3",
+                  "9",
+                  "18"
+                ]
+              },
+              {
+                "id": "q4",
+                "cells": [
+                  "4",
+                  "16",
+                  "32"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "q1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "q2",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "q3",
+            "on_word": "nine"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "q4",
+            "on_word": "sixteen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_subshells",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_subshells",
+      "scene": {
+        "id": "sc_rp_subshells",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Test names against the rule: shell n has n subshells, starting with s.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test each name against the rule. Shell n has n subshells, in the order s, p, d, f."
+          },
+          {
+            "id": "s2",
+            "speak": "Shell one has one subshell, so one s exists but one p does not. Shell two has two, so two p exists but two d does not."
+          },
+          {
+            "id": "s3",
+            "speak": "Shell three has three, so three d exists. Shell four has four, so four f exists."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "name",
+                "label": "Name"
+              },
+              {
+                "id": "ok",
+                "label": "Exists?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t1",
+                "cells": [
+                  "1s",
+                  "yes"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "1p",
+                  "no: shell 1 has only s"
+                ]
+              },
+              {
+                "id": "t3",
+                "cells": [
+                  "2p",
+                  "yes"
+                ]
+              },
+              {
+                "id": "t4",
+                "cells": [
+                  "2d",
+                  "no: shell 2 has only s and p"
+                ]
+              },
+              {
+                "id": "t5",
+                "cells": [
+                  "3d",
+                  "yes"
+                ]
+              },
+              {
+                "id": "t6",
+                "cells": [
+                  "4f",
+                  "yes"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "t1",
+            "on_word": "exists"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "strike",
+            "target": "t2",
+            "on_word": "not"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "t3",
+            "on_word": "two"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "t5",
+            "on_word": "three"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "t6",
+            "on_word": "four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_orbitals",
+      "representation": "diagram",
+      "targets_scene": "sc_orbitals",
+      "scene": {
+        "id": "sc_rp_orbitals",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Draw one box per orbital, put two arrows in each, and count.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Draw each orbital as a box. An s subshell is one box. A p subshell is three boxes in a row. A d subshell is five boxes."
+          },
+          {
+            "id": "s2",
+            "speak": "Each box takes two arrows. So s takes two, p takes six, and d takes ten. Count the arrows to check."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Boxes",
+            "lines": [
+              "s: [↑↓]  → 2",
+              "p: [↑↓] [↑↓] [↑↓]  → 6",
+              "d: [↑↓] [↑↓] [↑↓] [↑↓] [↑↓]  → 10"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "line2",
+            "on_word": "three"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "line3",
+            "on_word": "five"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "line3",
+            "on_word": "ten"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_pauli",
+      "representation": "particle_view",
+      "targets_scene": "sc_pauli",
+      "scene": {
+        "id": "sc_rp_pauli",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Two electrons can share one orbital only if one spins one way and the other spins the other way.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture the two electrons in one orbital as two spinning tops. One must spin one way and the other the opposite way."
+          },
+          {
+            "id": "s2",
+            "speak": "That is why a full box always shows one up arrow and one down arrow. A third electron has no spin left to take, so it must go to another orbital."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Spinning pair",
+            "lines": [
+              "One electron: spin up ↑",
+              "Partner: spin down ↓",
+              "Full box: [↑↓]",
+              "Third electron: another box"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "spinning"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "line2",
+            "on_word": "opposite"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "line3",
+            "on_word": "full"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "line4",
+            "on_word": "third"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_aufbau",
+      "representation": "diagram",
+      "targets_scene": "sc_aufbau",
+      "scene": {
+        "id": "sc_rp_aufbau",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Write the subshells in rows, then read along the diagonals to get the filling order.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Write the subshells in rows: one s; then two s, two p; then three s, three p, three d; then four s, four p."
+          },
+          {
+            "id": "s2",
+            "speak": "Now read along diagonal lines from top right to bottom left, starting at the top. You get one s, two s, two p, three s, three p, four s, three d, four p."
+          },
+          {
+            "id": "s3",
+            "speak": "This diagonal reading is a memory aid. It puts four s before three d."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c1",
+                "label": "s"
+              },
+              {
+                "id": "c2",
+                "label": "p"
+              },
+              {
+                "id": "c3",
+                "label": "d"
+              }
+            ],
+            "rows": [
+              {
+                "id": "g1",
+                "cells": [
+                  "1s",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "g2",
+                "cells": [
+                  "2s",
+                  "2p",
+                  ""
+                ]
+              },
+              {
+                "id": "g3",
+                "cells": [
+                  "3s",
+                  "3p",
+                  "3d"
+                ]
+              },
+              {
+                "id": "g4",
+                "cells": [
+                  "4s",
+                  "4p",
+                  ""
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "g1",
+            "on_word": "rows"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "g3",
+            "on_word": "three"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "trace",
+            "target": "g4",
+            "on_word": "diagonal"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "g4",
+            "on_word": "before"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_4s3d",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_4s3d",
+      "scene": {
+        "id": "sc_rp_4s3d",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Potassium and calcium: 2, 8, 9 and 2, 8, 10 are wrong. 4s fills first: 2, 8, 8, 1 and 2, 8, 8, 2.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two common errors with the correct answers. Potassium is not two, eight, nine. Calcium is not two, eight, ten."
+          },
+          {
+            "id": "s2",
+            "speak": "After the third shell has eight electrons, in three s and three p, the next electrons go into four s. That puts them in the fourth shell."
+          },
+          {
+            "id": "s3",
+            "speak": "So potassium is two, eight, eight, one, and calcium is two, eight, eight, two. The three d electrons start only after four s is full, from scandium onward."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "el",
+                "label": "Element"
+              },
+              {
+                "id": "wrong",
+                "label": "Common error"
+              },
+              {
+                "id": "right",
+                "label": "Correct"
+              }
+            ],
+            "rows": [
+              {
+                "id": "k",
+                "cells": [
+                  "Potassium (19)",
+                  "2, 8, 9",
+                  "2, 8, 8, 1"
+                ]
+              },
+              {
+                "id": "ca",
+                "cells": [
+                  "Calcium (20)",
+                  "2, 8, 10",
+                  "2, 8, 8, 2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "wrong",
+            "on_word": "errors"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "el",
+            "on_word": "four"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "right",
+            "on_word": "potassium"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "ca",
+            "on_word": "calcium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_hund",
+      "representation": "analogy",
+      "targets_scene": "sc_hund",
+      "scene": {
+        "id": "sc_rp_hund",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Like passengers on a bus: sit alone in empty double seats first, share only when every seat has someone.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "On a bus with three empty double seats, new passengers usually sit alone first. They share a seat only when every seat already has someone."
+          },
+          {
+            "id": "s2",
+            "speak": "Electrons in a p subshell do the same. Oxygen has four two p electrons. The first three take one box each, all pointing up."
+          },
+          {
+            "id": "s3",
+            "speak": "The fourth must share, so it pairs with an opposite spin. Oxygen's two p is one full box and two half full boxes, so two unpaired electrons."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "b0",
+                "display": "Bus: sit alone first, then share"
+              },
+              {
+                "id": "b1",
+                "display": "O (Z = 8): 1s² 2s² 2p⁴"
+              },
+              {
+                "id": "b2",
+                "display": "2p: [↑ ] [↑ ] [↑ ]",
+                "note": "first three electrons"
+              },
+              {
+                "id": "b3",
+                "display": "2p: [↑↓] [↑ ] [↑ ]",
+                "note": "fourth pairs; 2 unpaired"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "b0",
+            "on_word": "bus"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "b1",
+            "on_word": "Oxygen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "b2",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "b3",
+            "on_word": "fourth"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_worked",
+      "representation": "process_flow",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Four steps for any atom: count, fill in order, fill to the limit, check. Example: sodium.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Use the same four steps for any atom. Take sodium, atomic number eleven. Step one: it has eleven electrons."
+          },
+          {
+            "id": "s2",
+            "speak": "Step two: fill in order. Step three: each subshell to its limit. One s two, two s two, two p six. That is ten. The last electron goes to three s."
+          },
+          {
+            "id": "s3",
+            "speak": "Step four: check. Two plus two plus six plus one is eleven. In shells, sodium is two, eight, one."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "p1",
+                "label": "Count: Z = electrons (Na: 11)"
+              },
+              {
+                "id": "p2",
+                "label": "Follow the order 1s 2s 2p 3s 3p 4s 3d"
+              },
+              {
+                "id": "p3",
+                "label": "Fill each to its limit: s 2, p 6, d 10"
+              },
+              {
+                "id": "p4",
+                "label": "Check the total; group by shell (2, 8, 1)"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "p1",
+                "to": "p2"
+              },
+              {
+                "id": "e2",
+                "from": "p2",
+                "to": "p3"
+              },
+              {
+                "id": "e3",
+                "from": "p3",
+                "to": "p4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "p1",
+            "on_word": "eleven"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "p2",
+            "on_word": "order"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "p3",
+            "on_word": "limit"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "p4",
+            "on_word": "check"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.3d_filled_before_4s",
+      "status": "accepted",
+      "description": "Filling 3d before 4s for potassium and calcium (writing K as 2, 8, 9).",
+      "source": "Chemistry CDG v0.1 (listed for this KC; the CDG itself marks it PROPOSED, origin candidate)"
+    },
+    {
+      "id": "misc.subshell_capacity_from_shell",
+      "status": "candidate",
+      "description": "Giving a subshell the capacity of a shell or of the wrong subshell (2p holding 8 because shell 2 holds 8; s holding more than 2).",
+      "source": "authoring hypothesis; not in the Chemistry CDG v0.1"
+    },
+    {
+      "id": "misc.pair_before_spread",
+      "status": "candidate",
+      "description": "Pairing electrons in one p orbital before every p orbital has one electron (Hund's rule not applied), or pairing with the same spin (Pauli).",
+      "source": "authoring hypothesis; not in the Chemistry CDG v0.1"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, word limits, speak text, cue words and targets, numeric answers and choose_value distractors, order permutation",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "chemistry facts, configuration keys and distractors, box diagrams, pedagogy",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-check of every fact, key and alignment claim",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party copies only). The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner.",
+      "Contract gap: no question format checks an electron configuration or a box diagram, so slot_a, slot_b, slot_d, q_f1, q_r2 and q_r3 use choose_option. build_lesson.py checks them instead: an Aufbau generator produces every key and asserts each distractor differs; a Pauli/Hund checker does the same for box diagrams. The validator still lists them as REVIEW.",
+      "misc.3d_filled_before_4s is marked accepted because the CDG lists it for this KC, but the CDG itself marks it PROPOSED (origin candidate). The two other misconceptions are author candidates and need human review.",
+      "Configurations are written in filling order (4s² before 3d⁶). Many Nigerian texts and exam options write 3d before 4s once both hold electrons; the iron walkthrough says both are the same configuration. A human should decide the house style.",
+      "Shell notation for transition elements (iron 2, 8, 14, 2) is not taught or tested here; only Z up to 20 is tested in shell notation.",
+      "Not taught here (follow-up): the chromium and copper exceptions (3d⁵ 4s¹, 3d¹⁰ 4s¹), and ions of transition metals losing 4s electrons first, for kc.transition_elements; configuration to group and period for kc.periodic_table_periodicity; orbital shapes (s spherical, p dumbbell), quantum numbers, the [Ar] noble-gas shorthand, and filling beyond 4p.",
+      "q_d2 (magnesium written 1s² 2s² 2p⁸) keys the subshell limit; a reviewer could argue eight electrons in three p orbitals also breaks Pauli. The Pauli option is worded about spins, so the limit is the intended answer; confirm.",
+      "Box-diagram convention: single electrons are drawn spin up. A diagram with all singles spin down is equally correct; no option uses it, so no key depends on it.",
+      "The 4s-lower-than-3d explanation is the standard school simplification (true for filling K and Ca); a human may want a note that the energies change once 3d is occupied.",
+      "q_r3 (chloride ion) assumes the learner knows an anion gains electrons from kc.atomic_number_isotopes; check the prerequisite lesson covers ions.",
+      "No dependency_application retention item yet: it needs the downstream lessons kc.periodic_table_periodicity or kc.transition_elements.",
+      "Visuals: process_flow is used for the filling order and comparison_pair for Pauli; box diagrams are shown as text with arrow characters in symbolic_steps and text_card. The app should render ↑ ↓ and [ ] clearly; a dedicated orbital-box template would be better.",
+      "Independent checker reviews have not been run. Audio not generated; cue timestamps are resolved after TTS. TTS: check 'Aufbau', 'Hund's', 'Pauli', and letters s, p, d read as letters."
+    ]
+  }
+}

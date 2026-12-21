@@ -1,0 +1,4033 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "lesson_id": "lesson.atomic_number_isotopes",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "subject": "chemistry",
+  "title": "Protons, neutrons, mass number and isotopes",
+  "kc": "kc.atomic_number_isotopes",
+  "prerequisite_kcs": [
+    "kc.atomic_models_history",
+    "kc.integer_arithmetic"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.pages.dev/chemistry (third-party copy, JAMB topic 4)",
+      "waecsyllabus.com/?p=186 (third-party copy, WAEC A2)",
+      "GLM Chemistry CDG v0.1 syllabus coverage table (JAMB 4, WAEC A2)"
+    ],
+    "note": "Third-party syllabus copies only; the official IBASS and WAEC documents have not been checked. The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "State the charge, relative mass and place in the atom of the proton, the neutron and the electron.",
+      "bloom": "remember"
+    },
+    {
+      "id": "O2",
+      "text": "Use the atomic number and mass number, given in words or in nuclide notation, to count protons, neutrons and electrons in atoms and simple ions, and work back from particle counts to the mass number.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Identify isotopes and explain why isotopes of an element have the same chemical properties but different masses.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene; predictions sit on sc_isotopes and sc_isotope_chem and are always shown.",
+      "skip_when": "Not applicable: no hook scene."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and the particles in an atom",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_particles",
+          "sc_atomic_number"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Mass number, notation, ions and isotopes",
+        "scene_ids": [
+          "sc_mass_number",
+          "sc_notation",
+          "sc_ions",
+          "sc_isotopes"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Isotopes in reactions and counting particles",
+        "scene_ids": [
+          "sc_isotope_chem",
+          "sc_deanchor",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.atomic_models_history",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Quick warm-up: two questions about Rutherford's model of the atom.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions about Rutherford's model of the atom. They show me where to begin."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Rutherford's model of the atom"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "An admission number tells you who a student is. A heavy bag changes the weight, not the student.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "In a school, every student has an admission number. No two students share one. If you know the number, you know exactly who the student is."
+        },
+        {
+          "id": "s2",
+          "speak": "A student's weight can change. Tolu with a heavy schoolbag weighs more than Tolu without it. But Tolu is still Tolu."
+        },
+        {
+          "id": "s3",
+          "speak": "Keep this picture. One number tells you who it is. The weight can change without changing who it is."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Who and how heavy",
+          "lines": [
+            "Admission number: tells you who the student is",
+            "Heavy schoolbag: more weight",
+            "Still the same student"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "admission"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "heavy"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "still"
+        }
+      ]
+    },
+    {
+      "id": "sc_particles",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Protons (+1) and neutrons (0) sit in the nucleus. Electrons (−1) move around it and have almost no mass.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "An atom has a tiny nucleus in the centre, with electrons moving around it in shells. The nucleus holds two kinds of particle: protons and neutrons."
+        },
+        {
+          "id": "s2",
+          "speak": "A proton has a charge of plus one and a relative mass of one. A neutron has no charge, and its relative mass is also one."
+        },
+        {
+          "id": "s3",
+          "speak": "An electron has a charge of minus one. Its mass is tiny, about one eighteen hundred and fortieth of a proton's mass, so we usually count it as almost zero."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "particle",
+              "label": "Particle"
+            },
+            {
+              "id": "charge",
+              "label": "Charge"
+            },
+            {
+              "id": "mass",
+              "label": "Relative mass"
+            },
+            {
+              "id": "where",
+              "label": "Where it is"
+            }
+          ],
+          "rows": [
+            {
+              "id": "proton",
+              "cells": [
+                "Proton",
+                "+1",
+                "1",
+                "Nucleus"
+              ]
+            },
+            {
+              "id": "neutron",
+              "cells": [
+                "Neutron",
+                "0",
+                "1",
+                "Nucleus"
+              ]
+            },
+            {
+              "id": "electron",
+              "cells": [
+                "Electron",
+                "−1",
+                "1/1840",
+                "Shells around the nucleus"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "where",
+          "on_word": "nucleus"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "proton",
+          "on_word": "proton"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "neutron",
+          "on_word": "neutron"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "electron",
+          "on_word": "electron"
+        }
+      ]
+    },
+    {
+      "id": "sc_atomic_number",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Atomic number (Z) = number of protons. It decides the element. In a neutral atom, electrons = protons.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The number of protons in an atom is called its atomic number. Its symbol is capital Z."
+        },
+        {
+          "id": "s2",
+          "speak": "The atomic number tells you which element the atom is. Every carbon atom has six protons. An atom with seven protons is not carbon. It is nitrogen."
+        },
+        {
+          "id": "s3",
+          "speak": "An atom has no overall charge, so it has as many electrons as protons. A carbon atom has six protons and six electrons."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Atomic number",
+          "lines": [
+            "Atomic number (Z) = number of protons",
+            "Carbon: 6 protons. Nitrogen: 7 protons.",
+            "Neutral atom: electrons = protons"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "atomic"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "carbon"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "electrons"
+        }
+      ]
+    },
+    {
+      "id": "sc_mass_number",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Mass number (A) = protons + neutrons. So neutrons = A − Z.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Protons and neutrons give an atom almost all its mass. The total number of protons and neutrons is the mass number. Its symbol is capital A."
+        },
+        {
+          "id": "s2",
+          "speak": "Electrons are not counted in the mass number, because their mass is so small."
+        },
+        {
+          "id": "s3",
+          "speak": "So, to find the neutrons, take the atomic number away from the mass number. A sodium atom has mass number twenty three and atomic number eleven. Twenty three minus eleven is twelve neutrons."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Mass number",
+          "lines": [
+            "Mass number (A) = protons + neutrons",
+            "Electrons are not counted",
+            "Neutrons = A − Z",
+            "Sodium: 23 − 11 = 12 neutrons"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "total"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "counted"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "neutrons"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "sodium"
+        }
+      ]
+    },
+    {
+      "id": "sc_notation",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Nuclide notation: mass number at the top, atomic number at the bottom, for example ³⁵₁₇Cl.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Chemists write both numbers beside the symbol of the element. The mass number goes at the top left. The atomic number goes at the bottom left."
+        },
+        {
+          "id": "s2",
+          "speak": "Look at chlorine, written with thirty five at the top and seventeen at the bottom. The mass number is thirty five. The atomic number is seventeen."
+        },
+        {
+          "id": "s3",
+          "speak": "So this chlorine atom has seventeen protons, seventeen electrons, and thirty five minus seventeen, which is eighteen neutrons. The top number is never smaller than the bottom one."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "³⁵₁₇Cl",
+          "lines": [
+            "Top: mass number A = 35",
+            "Bottom: atomic number Z = 17",
+            "Protons 17, electrons 17, neutrons 35 − 17 = 18"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "title",
+          "on_word": "symbol"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "mass"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "atomic"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "neutrons"
+        }
+      ]
+    },
+    {
+      "id": "sc_ions",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Ions: electrons change, protons stay. A positive ion has lost electrons; a negative ion has gained electrons.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Atoms can lose or gain electrons. Then they become ions. The number of protons does not change, so the element does not change."
+        },
+        {
+          "id": "s2",
+          "speak": "A sodium atom has eleven protons and eleven electrons. It loses one electron to form the sodium ion, which has ten electrons and a charge of one plus."
+        },
+        {
+          "id": "s3",
+          "speak": "A chlorine atom has seventeen protons and seventeen electrons. It gains one electron to form the chloride ion, which has eighteen electrons and a charge of one minus."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "ion",
+              "label": "Ion"
+            },
+            {
+              "id": "p",
+              "label": "Protons"
+            },
+            {
+              "id": "e",
+              "label": "Electrons"
+            },
+            {
+              "id": "charge",
+              "label": "Charge"
+            }
+          ],
+          "rows": [
+            {
+              "id": "na",
+              "cells": [
+                "Na⁺",
+                "11",
+                "10",
+                "+1"
+              ]
+            },
+            {
+              "id": "cl",
+              "cells": [
+                "Cl⁻",
+                "17",
+                "18",
+                "−1"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "p",
+          "on_word": "protons"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "na",
+          "on_word": "loses"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "cl",
+          "on_word": "gains"
+        }
+      ]
+    },
+    {
+      "id": "sc_isotopes",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Isotopes: same element, same number of protons, different numbers of neutrons, so different mass numbers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Not every atom of an element has the same number of neutrons. Chlorine has two common kinds of atom. Will they have the same mass number?"
+        },
+        {
+          "id": "s2",
+          "speak": "Both have seventeen protons, so both are chlorine. One has eighteen neutrons, so its mass number is thirty five. The other has twenty neutrons, so its mass number is thirty seven."
+        },
+        {
+          "id": "s3",
+          "speak": "Atoms of the same element with different numbers of neutrons are called isotopes. They have the same atomic number but different mass numbers."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "iso",
+              "label": "Isotope"
+            },
+            {
+              "id": "p",
+              "label": "Protons"
+            },
+            {
+              "id": "n",
+              "label": "Neutrons"
+            },
+            {
+              "id": "a",
+              "label": "Mass number"
+            }
+          ],
+          "rows": [
+            {
+              "id": "cl35",
+              "cells": [
+                "³⁵₁₇Cl",
+                "17",
+                "18",
+                "35"
+              ]
+            },
+            {
+              "id": "cl37",
+              "cells": [
+                "³⁷₁₇Cl",
+                "17",
+                "20",
+                "37"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "p",
+          "on_word": "protons"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "cl35",
+          "on_word": "eighteen"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "cl37",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "iso",
+          "on_word": "isotopes"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "All chlorine atoms have 17 protons. Must they all have the same mass number?",
+          "speak": "All chlorine atoms have seventeen protons. Must they all have the same mass number?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_isotope_chem",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Isotopes have the same electrons, so the same chemical properties. Only properties that depend on mass differ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Do the two isotopes of chlorine behave differently in reactions? Think about which particles take part in a reaction."
+        },
+        {
+          "id": "s2",
+          "speak": "Chemical reactions involve electrons. Both isotopes have seventeen electrons, arranged in the same way, so they have the same chemical properties. Both react with sodium to make sodium chloride."
+        },
+        {
+          "id": "s3",
+          "speak": "The extra neutrons change only the mass. So physical properties that depend on mass, such as the mass of each atom and the density, are different."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Isotopes in reactions",
+          "lines": [
+            "Reactions involve electrons",
+            "Same electrons → same chemical properties",
+            "Different neutrons → different mass and density"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "involve"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "same"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "mass"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Will chlorine-37 react with sodium differently from chlorine-35?",
+          "speak": "Will chlorine thirty seven react with sodium differently from chlorine thirty five?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Where the admission-number picture stops working.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Remember the admission number and the heavy schoolbag. The picture helps, but it has limits."
+        },
+        {
+          "id": "s2",
+          "speak": "An admission number is chosen by the school. An atomic number is a real count of protons, and it decides how the element behaves."
+        },
+        {
+          "id": "s3",
+          "speak": "A student's weight changes during the day. The number of neutrons in a given isotope is fixed. And unlike the bag, the neutrons are inside the nucleus."
+        },
+        {
+          "id": "s4",
+          "speak": "The picture also leaves out electrons. An atom can lose or gain electrons and still be the same element."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "School versus atom",
+          "lines": [
+            "Admission number: chosen. Atomic number: a real count of protons",
+            "Weight changes all day. Neutrons in an isotope: fixed",
+            "Neutrons are inside the nucleus, not carried outside",
+            "Electrons can change: the element stays the same"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "count"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "line2",
+          "on_word": "fixed"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "inside"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "line4",
+          "on_word": "electrons"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Worked example: ⁵⁶₂₆Fe³⁺ has 26 protons, 30 neutrons and 23 electrons.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Let us count every particle in an iron ion. It is written with fifty six at the top, twenty six at the bottom, and a charge of three plus."
+        },
+        {
+          "id": "s2",
+          "speak": "The atomic number is twenty six, so there are twenty six protons. Like the warm-up, they are in the nucleus."
+        },
+        {
+          "id": "s3",
+          "speak": "Neutrons are the mass number minus the atomic number. Fifty six minus twenty six is thirty neutrons, also in the nucleus."
+        },
+        {
+          "id": "s4",
+          "speak": "A neutral iron atom would have twenty six electrons. A charge of three plus means three electrons were lost. Twenty six minus three is twenty three electrons."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "part",
+              "label": "Particle"
+            },
+            {
+              "id": "how",
+              "label": "Working"
+            },
+            {
+              "id": "num",
+              "label": "Number"
+            }
+          ],
+          "rows": [
+            {
+              "id": "wp",
+              "cells": [
+                "Protons",
+                "Z",
+                "26"
+              ]
+            },
+            {
+              "id": "wn",
+              "cells": [
+                "Neutrons",
+                "56 − 26",
+                "30"
+              ]
+            },
+            {
+              "id": "we",
+              "cells": [
+                "Electrons",
+                "26 − 3",
+                "23"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "wp",
+          "on_word": "protons"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "wn",
+          "on_word": "neutrons"
+        },
+        {
+          "id": "c3",
+          "segment": "s4",
+          "action": "show",
+          "target": "we",
+          "on_word": "lost"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "highlight",
+          "target": "num",
+          "on_word": "electrons"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Your turn. In the first question, the protons are already found for you. Find the neutrons."
+        },
+        {
+          "id": "s2",
+          "speak": "In the second question, start from the electrons in the neutral atom, then use the charge."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "part",
+              "label": "Particle"
+            },
+            {
+              "id": "how",
+              "label": "Working"
+            },
+            {
+              "id": "num",
+              "label": "Number"
+            }
+          ],
+          "rows": [
+            {
+              "id": "fp",
+              "cells": [
+                "Protons",
+                "Z",
+                "13"
+              ]
+            },
+            {
+              "id": "fn",
+              "cells": [
+                "Neutrons",
+                "27 − 13",
+                "?"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "fp",
+          "on_word": "protons"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "fn",
+          "on_word": "neutrons"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3"
+      ],
+      "caption": "Remember: protons decide the element, neutrons decide the isotope, electrons decide the charge.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: protons and neutrons are in the nucleus, and electrons move around it. Two: the atomic number is the number of protons, and it decides the element."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: the mass number is protons plus neutrons. Four: ions have lost or gained electrons, never protons."
+        },
+        {
+          "id": "s3",
+          "speak": "Five: isotopes have the same protons but different neutrons, and the same chemistry. I will bring these back later, so they stay with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Nucleus: protons and neutrons. Shells: electrons",
+            "Atomic number Z = protons",
+            "Mass number A = protons + neutrons",
+            "Ions: electrons lost or gained",
+            "Isotopes: same Z, different neutrons, same chemistry"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "line5",
+          "on_word": "Five"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "In Rutherford's model of the atom, which particles move around the nucleus?",
+        "speak": "In Rutherford's model of the atom, which particles move around the nucleus?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Recalls that electrons move around the nucleus in the nuclear model."
+      },
+      "hints": [
+        {
+          "display": "Rutherford found a tiny nucleus at the centre.",
+          "speak": "Rutherford found a tiny nucleus at the centre."
+        },
+        {
+          "display": "The nucleus is positive. What is negative?",
+          "speak": "The nucleus is positive. What is negative?"
+        },
+        {
+          "display": "Thomson found these negative particles.",
+          "speak": "Thomson found these negative particles."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Think about what is outside the nucleus.",
+          "speak": "Not quite. Think about what is outside the nucleus."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The nucleus holds the positive charge and almost all the mass.",
+          "speak": "The nucleus holds the positive charge and almost all the mass."
+        },
+        {
+          "display": "The negative electrons move around it.",
+          "speak": "The negative electrons move around it."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Protons",
+          "speak": "Protons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: knows protons are part of the atom but not that they are in the nucleus."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Electrons",
+          "speak": "Electrons",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Alpha particles",
+          "speak": "Alpha particles",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the particles fired in the experiment with the particles in the atom."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The positive charge",
+          "speak": "The positive charge",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps the plum-pudding picture of positive charge spread through the atom."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "In Rutherford's model, the positive charge is in the tiny nucleus and the electrons move around it.",
+        "speak": "In Rutherford's model, the positive charge is in the tiny nucleus and the electrons move around it."
+      }
+    },
+    {
+      "id": "q_p2",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "Where is almost all the mass of an atom?",
+        "speak": "Where is almost all the mass of an atom?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Recalls that the nucleus holds almost all the mass of the atom."
+      },
+      "hints": [
+        {
+          "display": "Think of the gold-foil experiment.",
+          "speak": "Think of the gold-foil experiment."
+        },
+        {
+          "display": "A very few alpha particles bounced straight back.",
+          "speak": "A very few alpha particles bounced straight back."
+        },
+        {
+          "display": "They hit something tiny but very heavy.",
+          "speak": "They hit something tiny but very heavy."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Think about what made a few alpha particles bounce back.",
+          "speak": "Not quite. Think about what made a few alpha particles bounce back."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "A very few alpha particles bounced back from something tiny and heavy.",
+          "speak": "A very few alpha particles bounced back from something tiny and heavy."
+        },
+        {
+          "display": "So almost all the mass of an atom is in the nucleus.",
+          "speak": "So almost all the mass of an atom is in the nucleus."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Spread evenly through the atom",
+          "speak": "Spread evenly through the atom",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps the plum-pudding picture."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "In the electrons",
+          "speak": "In the electrons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not know that electrons are very light."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "In the nucleus",
+          "speak": "In the nucleus",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "In the empty space",
+          "speak": "In the empty space",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the space an atom takes up with its mass."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Alpha particles that bounced back showed a tiny centre holding almost all the mass: the nucleus.",
+        "speak": "Alpha particles that bounced back showed a tiny centre holding almost all the mass: the nucleus."
+      }
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "In ²⁷₁₃Al, the mass number is 27 and the atomic number is 13, so there are 13 protons. How many neutrons are in the nucleus?",
+        "speak": "In aluminium, written with twenty seven at the top and thirteen at the bottom, the mass number is twenty seven and the atomic number is thirteen, so there are thirteen protons. How many neutrons are in the nucleus?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Reads the mass number (top) and atomic number (bottom) and subtracts to get the number of neutrons."
+      },
+      "hints": [
+        {
+          "display": "The top number is the mass number: protons plus neutrons together.",
+          "speak": "The top number is the mass number: protons plus neutrons together."
+        },
+        {
+          "display": "The bottom number is the atomic number: the number of protons only.",
+          "speak": "The bottom number is the atomic number: the number of protons only."
+        },
+        {
+          "display": "Work out 27 − 13.",
+          "speak": "Work out twenty seven minus thirteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Neutrons = mass number − atomic number.",
+          "speak": "Not quite. The number of neutrons is the mass number minus the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Mass number = 27. Atomic number = 13, so there are 13 protons.",
+          "speak": "The mass number is twenty seven. The atomic number is thirteen, so there are thirteen protons."
+        },
+        {
+          "display": "Neutrons = 27 − 13 = 14.",
+          "speak": "Neutrons equal twenty seven minus thirteen, which is fourteen."
+        }
+      ],
+      "calculation": {
+        "expression": "A - Z",
+        "quantities": {
+          "A": {
+            "value": "27",
+            "unit": ""
+          },
+          "Z": {
+            "value": "13",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "14",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The atomic number of magnesium is 12, so a magnesium atom has 12 electrons. The magnesium ion, Mg²⁺, has lost 2 electrons. How many electrons does it have?",
+        "speak": "The atomic number of magnesium is twelve, so a magnesium atom has twelve electrons. The magnesium ion, with a charge of two plus, has lost two electrons. How many electrons does it have?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Starts from the protons (atomic number) and uses the sign and size of the charge to find the electrons."
+      },
+      "hints": [
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "A plus charge means electrons were lost.",
+          "speak": "A plus charge means electrons were lost."
+        },
+        {
+          "display": "Work out 12 − 2.",
+          "speak": "Work out twelve minus two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Start from the protons, then use the charge.",
+          "speak": "Not quite. Start from the protons, then use the charge."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Atomic number 12: 12 protons, so the neutral atom has 12 electrons.",
+          "speak": "The atomic number is twelve, so there are twelve protons and the neutral atom has twelve electrons."
+        },
+        {
+          "display": "The charge is 2+, so 2 electrons were lost: 12 − 2 = 10.",
+          "speak": "The charge is two plus, so two electrons were lost. Twelve minus two is ten."
+        }
+      ],
+      "calculation": {
+        "expression": "Z - n",
+        "quantities": {
+          "Z": {
+            "value": "12",
+            "unit": ""
+          },
+          "n": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a positive ion has gained electrons; a positive charge means electrons were lost."
+          ],
+          "value": "14",
+          "unit": "",
+          "error_expression": "Z + n"
+        },
+        {
+          "id": "b",
+          "display": "10",
+          "speak": "ten",
+          "correct": true,
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "id": "c",
+          "display": "12",
+          "speak": "twelve",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives the number of protons, or the electrons in the neutral atom, and ignores the charge on the ion."
+          ],
+          "value": "12",
+          "unit": "",
+          "error_expression": "Z"
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "How many neutrons are in the nucleus of an atom of ³⁹₁₉K?",
+        "speak": "How many neutrons are in the nucleus of an atom of potassium, written with thirty nine at the top and nineteen at the bottom?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads the mass number (top) and atomic number (bottom) and subtracts to get the number of neutrons."
+      },
+      "hints": [
+        {
+          "display": "The top number is the mass number: protons plus neutrons together.",
+          "speak": "The top number is the mass number: protons plus neutrons together."
+        },
+        {
+          "display": "The bottom number is the atomic number: the number of protons only.",
+          "speak": "The bottom number is the atomic number: the number of protons only."
+        },
+        {
+          "display": "Work out 39 − 19.",
+          "speak": "Work out thirty nine minus nineteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Neutrons = mass number − atomic number.",
+          "speak": "Not quite. The number of neutrons is the mass number minus the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Mass number = 39. Atomic number = 19, so there are 19 protons.",
+          "speak": "The mass number is thirty nine. The atomic number is nineteen, so there are nineteen protons."
+        },
+        {
+          "display": "Neutrons = 39 − 19 = 20.",
+          "speak": "Neutrons equal thirty nine minus nineteen, which is twenty."
+        }
+      ],
+      "calculation": {
+        "expression": "A - Z",
+        "quantities": {
+          "A": {
+            "value": "39",
+            "unit": ""
+          },
+          "Z": {
+            "value": "19",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "How many neutrons are in the nucleus of an atom of ³¹₁₅P?",
+        "speak": "How many neutrons are in the nucleus of an atom of phosphorus, written with thirty one at the top and fifteen at the bottom?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads the mass number (top) and atomic number (bottom) and subtracts to get the number of neutrons."
+      },
+      "hints": [
+        {
+          "display": "The top number is the mass number: protons plus neutrons together.",
+          "speak": "The top number is the mass number: protons plus neutrons together."
+        },
+        {
+          "display": "The bottom number is the atomic number: the number of protons only.",
+          "speak": "The bottom number is the atomic number: the number of protons only."
+        },
+        {
+          "display": "Work out 31 − 15.",
+          "speak": "Work out thirty one minus fifteen."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Neutrons = mass number − atomic number.",
+          "speak": "Not quite. The number of neutrons is the mass number minus the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Mass number = 31. Atomic number = 15, so there are 15 protons.",
+          "speak": "The mass number is thirty one. The atomic number is fifteen, so there are fifteen protons."
+        },
+        {
+          "display": "Neutrons = 31 − 15 = 16.",
+          "speak": "Neutrons equal thirty one minus fifteen, which is sixteen."
+        }
+      ],
+      "calculation": {
+        "expression": "A - Z",
+        "quantities": {
+          "A": {
+            "value": "31",
+            "unit": ""
+          },
+          "Z": {
+            "value": "15",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "16",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "How many neutrons are in the nucleus of an atom of ¹⁹₉F?",
+        "speak": "How many neutrons are in the nucleus of an atom of fluorine, written with nineteen at the top and nine at the bottom?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads the mass number (top) and atomic number (bottom) and subtracts to get the number of neutrons."
+      },
+      "hints": [
+        {
+          "display": "The top number is the mass number: protons plus neutrons together.",
+          "speak": "The top number is the mass number: protons plus neutrons together."
+        },
+        {
+          "display": "The bottom number is the atomic number: the number of protons only.",
+          "speak": "The bottom number is the atomic number: the number of protons only."
+        },
+        {
+          "display": "Work out 19 − 9.",
+          "speak": "Work out nineteen minus nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Neutrons = mass number − atomic number.",
+          "speak": "Not quite. The number of neutrons is the mass number minus the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Mass number = 19. Atomic number = 9, so there are 9 protons.",
+          "speak": "The mass number is nineteen. The atomic number is nine, so there are nine protons."
+        },
+        {
+          "display": "Neutrons = 19 − 9 = 10.",
+          "speak": "Neutrons equal nineteen minus nine, which is ten."
+        }
+      ],
+      "calculation": {
+        "expression": "A - Z",
+        "quantities": {
+          "A": {
+            "value": "19",
+            "unit": ""
+          },
+          "Z": {
+            "value": "9",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "How many neutrons are in the nucleus of an atom of ⁶³₂₉Cu?",
+        "speak": "How many neutrons are in the nucleus of an atom of copper, written with sixty three at the top and twenty nine at the bottom?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Reads the mass number (top) and atomic number (bottom) and subtracts to get the number of neutrons."
+      },
+      "hints": [
+        {
+          "display": "The top number is the mass number: protons plus neutrons together.",
+          "speak": "The top number is the mass number: protons plus neutrons together."
+        },
+        {
+          "display": "The bottom number is the atomic number: the number of protons only.",
+          "speak": "The bottom number is the atomic number: the number of protons only."
+        },
+        {
+          "display": "Work out 63 − 29.",
+          "speak": "Work out sixty three minus twenty nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Neutrons = mass number − atomic number.",
+          "speak": "Not quite. The number of neutrons is the mass number minus the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Mass number = 63. Atomic number = 29, so there are 29 protons.",
+          "speak": "The mass number is sixty three. The atomic number is twenty nine, so there are twenty nine protons."
+        },
+        {
+          "display": "Neutrons = 63 − 29 = 34.",
+          "speak": "Neutrons equal sixty three minus twenty nine, which is thirty four."
+        }
+      ],
+      "calculation": {
+        "expression": "A - Z",
+        "quantities": {
+          "A": {
+            "value": "63",
+            "unit": ""
+          },
+          "Z": {
+            "value": "29",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "34",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The atomic number of calcium is 20. How many electrons are in the calcium ion, Ca²⁺?",
+        "speak": "The atomic number of calcium is twenty. How many electrons are in the calcium ion, which has a charge of two plus?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Starts from the protons (atomic number) and uses the sign and size of the charge to find the electrons."
+      },
+      "hints": [
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "A plus charge means electrons were lost.",
+          "speak": "A plus charge means electrons were lost."
+        },
+        {
+          "display": "Work out 20 − 2.",
+          "speak": "Work out twenty minus two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Start from the protons, then use the charge.",
+          "speak": "Not quite. Start from the protons, then use the charge."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Atomic number 20: 20 protons, so the neutral atom has 20 electrons.",
+          "speak": "The atomic number is twenty, so there are twenty protons and the neutral atom has twenty electrons."
+        },
+        {
+          "display": "The charge is 2+, so 2 electrons were lost: 20 − 2 = 18.",
+          "speak": "The charge is two plus, so two electrons were lost. Twenty minus two is eighteen."
+        }
+      ],
+      "calculation": {
+        "expression": "Z - n",
+        "quantities": {
+          "Z": {
+            "value": "20",
+            "unit": ""
+          },
+          "n": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "18",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "18",
+          "speak": "eighteen",
+          "correct": true,
+          "value": "18",
+          "unit": ""
+        },
+        {
+          "id": "b",
+          "display": "22",
+          "speak": "twenty two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a positive ion has gained electrons; a positive charge means electrons were lost."
+          ],
+          "value": "22",
+          "unit": "",
+          "error_expression": "Z + n"
+        },
+        {
+          "id": "c",
+          "display": "20",
+          "speak": "twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives the number of protons, or the electrons in the neutral atom, and ignores the charge on the ion."
+          ],
+          "value": "20",
+          "unit": "",
+          "error_expression": "Z"
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The atomic number of sulphur is 16. How many electrons are in the sulphide ion, S²⁻?",
+        "speak": "The atomic number of sulphur is sixteen. How many electrons are in the sulphide ion, which has a charge of two minus?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Starts from the protons (atomic number) and uses the sign and size of the charge to find the electrons."
+      },
+      "hints": [
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "A minus charge means electrons were gained.",
+          "speak": "A minus charge means electrons were gained."
+        },
+        {
+          "display": "Work out 16 + 2.",
+          "speak": "Work out sixteen plus two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Start from the protons, then use the charge.",
+          "speak": "Not quite. Start from the protons, then use the charge."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Atomic number 16: 16 protons, so the neutral atom has 16 electrons.",
+          "speak": "The atomic number is sixteen, so there are sixteen protons and the neutral atom has sixteen electrons."
+        },
+        {
+          "display": "The charge is 2−, so 2 electrons were gained: 16 + 2 = 18.",
+          "speak": "The charge is two minus, so two electrons were gained. Sixteen plus two is eighteen."
+        }
+      ],
+      "calculation": {
+        "expression": "Z + n",
+        "quantities": {
+          "Z": {
+            "value": "16",
+            "unit": ""
+          },
+          "n": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "18",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "16",
+          "speak": "sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives the number of protons, or the electrons in the neutral atom, and ignores the charge on the ion."
+          ],
+          "value": "16",
+          "unit": "",
+          "error_expression": "Z"
+        },
+        {
+          "id": "b",
+          "display": "18",
+          "speak": "eighteen",
+          "correct": true,
+          "value": "18",
+          "unit": ""
+        },
+        {
+          "id": "c",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a negative ion has lost electrons; a negative charge means electrons were gained."
+          ],
+          "value": "14",
+          "unit": "",
+          "error_expression": "Z - n"
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The atomic number of aluminium is 13. How many electrons are in the aluminium ion, Al³⁺?",
+        "speak": "The atomic number of aluminium is thirteen. How many electrons are in the aluminium ion, which has a charge of three plus?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Starts from the protons (atomic number) and uses the sign and size of the charge to find the electrons."
+      },
+      "hints": [
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "A plus charge means electrons were lost.",
+          "speak": "A plus charge means electrons were lost."
+        },
+        {
+          "display": "Work out 13 − 3.",
+          "speak": "Work out thirteen minus three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Start from the protons, then use the charge.",
+          "speak": "Not quite. Start from the protons, then use the charge."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Atomic number 13: 13 protons, so the neutral atom has 13 electrons.",
+          "speak": "The atomic number is thirteen, so there are thirteen protons and the neutral atom has thirteen electrons."
+        },
+        {
+          "display": "The charge is 3+, so 3 electrons were lost: 13 − 3 = 10.",
+          "speak": "The charge is three plus, so three electrons were lost. Thirteen minus three is ten."
+        }
+      ],
+      "calculation": {
+        "expression": "Z - n",
+        "quantities": {
+          "Z": {
+            "value": "13",
+            "unit": ""
+          },
+          "n": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "16",
+          "speak": "sixteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a positive ion has gained electrons; a positive charge means electrons were lost."
+          ],
+          "value": "16",
+          "unit": "",
+          "error_expression": "Z + n"
+        },
+        {
+          "id": "b",
+          "display": "13",
+          "speak": "thirteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives the number of protons, or the electrons in the neutral atom, and ignores the charge on the ion."
+          ],
+          "value": "13",
+          "unit": "",
+          "error_expression": "Z"
+        },
+        {
+          "id": "c",
+          "display": "10",
+          "speak": "ten",
+          "correct": true,
+          "value": "10",
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "The atomic number of nitrogen is 7. How many electrons are in the nitride ion, N³⁻?",
+        "speak": "The atomic number of nitrogen is seven. How many electrons are in the nitride ion, which has a charge of three minus?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Starts from the protons (atomic number) and uses the sign and size of the charge to find the electrons."
+      },
+      "hints": [
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "A minus charge means electrons were gained.",
+          "speak": "A minus charge means electrons were gained."
+        },
+        {
+          "display": "Work out 7 + 3.",
+          "speak": "Work out seven plus three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Start from the protons, then use the charge.",
+          "speak": "Not quite. Start from the protons, then use the charge."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Atomic number 7: 7 protons, so the neutral atom has 7 electrons.",
+          "speak": "The atomic number is seven, so there are seven protons and the neutral atom has seven electrons."
+        },
+        {
+          "display": "The charge is 3−, so 3 electrons were gained: 7 + 3 = 10.",
+          "speak": "The charge is three minus, so three electrons were gained. Seven plus three is ten."
+        }
+      ],
+      "calculation": {
+        "expression": "Z + n",
+        "quantities": {
+          "Z": {
+            "value": "7",
+            "unit": ""
+          },
+          "n": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "10",
+          "speak": "ten",
+          "correct": true,
+          "value": "10",
+          "unit": ""
+        },
+        {
+          "id": "b",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives the number of protons, or the electrons in the neutral atom, and ignores the charge on the ion."
+          ],
+          "value": "7",
+          "unit": "",
+          "error_expression": "Z"
+        },
+        {
+          "id": "c",
+          "display": "4",
+          "speak": "four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a negative ion has lost electrons; a negative charge means electrons were gained."
+          ],
+          "value": "4",
+          "unit": "",
+          "error_expression": "Z - n"
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which pair of atoms are isotopes of the same element?",
+        "speak": "Which pair of atoms are isotopes of the same element?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Picks the pair with the same atomic number and different mass numbers."
+      },
+      "hints": [
+        {
+          "display": "Isotopes are atoms of the same element.",
+          "speak": "Isotopes are atoms of the same element."
+        },
+        {
+          "display": "Compare the bottom numbers, the atomic numbers.",
+          "speak": "Compare the bottom numbers, the atomic numbers."
+        },
+        {
+          "display": "Find the pair with the same bottom number but different top numbers.",
+          "speak": "Find the pair with the same bottom number but different top numbers."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Isotopes have the same atomic number.",
+          "speak": "Not quite. Isotopes have the same atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Isotopes have the same atomic number (bottom) and different mass numbers (top).",
+          "speak": "Isotopes have the same atomic number, the bottom number, and different mass numbers, the top number."
+        },
+        {
+          "display": "Only the pair with 6 at the bottom of both fits.",
+          "speak": "Only the pair with six at the bottom of both fits."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "⁴⁰₁₈X and ⁴⁰₂₀Y",
+          "speak": "X with forty at the top and eighteen at the bottom, and Y with forty at the top and twenty at the bottom",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: looks for the same mass number instead of the same atomic number."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "¹²₆X and ¹³₆Y",
+          "speak": "X with twelve at the top and six at the bottom, and Y with thirteen at the top and six at the bottom",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "²³₁₁X and ²⁴₁₂Y",
+          "speak": "X with twenty three at the top and eleven at the bottom, and Y with twenty four at the top and twelve at the bottom",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: looks for the same number of neutrons; isotopes have the same number of protons."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "¹⁶₈X and ³²₁₆Y",
+          "speak": "X with sixteen at the top and eight at the bottom, and Y with thirty two at the top and sixteen at the bottom",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks numbers in the same ratio show the same element."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "¹²₆X and ¹³₆Y both have 6 protons but different mass numbers, so they are isotopes.",
+        "speak": "X twelve and Y thirteen both have six protons but different mass numbers, so they are isotopes."
+      }
+    },
+    {
+      "id": "q_c2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Chlorine-35 and chlorine-37 both react with sodium to form sodium chloride in the same way. Why?",
+        "speak": "Chlorine thirty five and chlorine thirty seven both react with sodium to form sodium chloride in the same way. Why?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Explains the same chemistry of isotopes by their identical electrons."
+      },
+      "hints": [
+        {
+          "display": "Which particles take part in a chemical reaction?",
+          "speak": "Which particles take part in a chemical reaction?"
+        },
+        {
+          "display": "Reactions involve electrons.",
+          "speak": "Reactions involve electrons."
+        },
+        {
+          "display": "Both isotopes have 17 protons, so how many electrons does each atom have?",
+          "speak": "Both isotopes have seventeen protons, so how many electrons does each atom have?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Think about which particles take part in reactions.",
+          "speak": "Not quite. Think about which particles take part in reactions."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Both isotopes have 17 protons, so each atom has 17 electrons.",
+          "speak": "Both isotopes have seventeen protons, so each atom has seventeen electrons."
+        },
+        {
+          "display": "Reactions involve electrons, so the isotopes react the same way. Only the neutrons and the mass differ.",
+          "speak": "Reactions involve electrons, so the isotopes react the same way. Only the neutrons and the mass differ."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "They have the same number of neutrons.",
+          "speak": "They have the same number of neutrons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumes isotopes share neutrons; chlorine-35 has 18 and chlorine-37 has 20."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "They have the same mass number.",
+          "speak": "They have the same mass number.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up atomic number and mass number; their mass numbers are 35 and 37."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "They have the same number of electrons, arranged in the same way.",
+          "speak": "They have the same number of electrons, arranged in the same way.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "They have the same mass.",
+          "speak": "They have the same mass.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks mass decides chemistry; the atoms have different masses."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Reactions involve electrons. Both isotopes have 17 electrons arranged the same way, so they react in the same way.",
+        "speak": "Reactions involve electrons. Both isotopes have seventeen electrons arranged the same way, so they react in the same way."
+      }
+    },
+    {
+      "id": "q_c3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Atoms X and Y are isotopes of the same element. Which statement must be true?",
+        "speak": "Atoms X and Y are isotopes of the same element. Which statement must be true?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "States the defining property of isotopes: the same number of protons."
+      },
+      "hints": [
+        {
+          "display": "Isotopes are atoms of the same element.",
+          "speak": "Isotopes are atoms of the same element."
+        },
+        {
+          "display": "What decides which element an atom is?",
+          "speak": "What decides which element an atom is?"
+        },
+        {
+          "display": "The atomic number is the number of protons.",
+          "speak": "The atomic number is the number of protons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Ask what makes two atoms the same element.",
+          "speak": "Not quite. Ask what makes two atoms the same element."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Same element means same atomic number, so the same number of protons.",
+          "speak": "Same element means same atomic number, so the same number of protons."
+        },
+        {
+          "display": "Isotopes have the same number of protons but different numbers of neutrons.",
+          "speak": "Isotopes have the same number of protons but different numbers of neutrons."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "X and Y have the same number of protons.",
+          "speak": "X and Y have the same number of protons.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "X and Y have the same number of neutrons.",
+          "speak": "X and Y have the same number of neutrons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reverses the definition; isotopes differ in neutrons."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "X and Y have the same mass number.",
+          "speak": "X and Y have the same mass number.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up atomic number and mass number."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "X and Y have different chemical properties.",
+          "speak": "X and Y have different chemical properties.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a different mass changes the chemistry; isotopes have the same chemical properties."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Isotopes have the same number of protons but different numbers of neutrons.",
+        "speak": "Isotopes have the same number of protons but different numbers of neutrons."
+      }
+    },
+    {
+      "id": "q_c4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Oxygen has three isotopes: ¹⁶₈O, ¹⁷₈O and ¹⁸₈O. How are their atoms different?",
+        "speak": "Oxygen has three isotopes, with mass numbers sixteen, seventeen and eighteen, and atomic number eight. How are their atoms different?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Identifies the number of neutrons as the only difference between isotopes."
+      },
+      "hints": [
+        {
+          "display": "All three have atomic number 8.",
+          "speak": "All three have atomic number eight."
+        },
+        {
+          "display": "So the protons are the same. What else is in the nucleus?",
+          "speak": "So the protons are the same. What else is in the nucleus?"
+        },
+        {
+          "display": "Work out mass number − atomic number for each.",
+          "speak": "Work out mass number minus atomic number for each."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare what is the same and what changes.",
+          "speak": "Not quite. Compare what is the same and what changes."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Atomic number 8 in all three: 8 protons, and 8 electrons in each neutral atom.",
+          "speak": "Atomic number eight in all three: eight protons, and eight electrons in each neutral atom."
+        },
+        {
+          "display": "Neutrons: 8, 9, 10. Only the neutrons differ.",
+          "speak": "Neutrons: eight, nine and ten. Only the neutrons differ."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "They have different numbers of protons.",
+          "speak": "They have different numbers of protons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links a different mass number to a different number of protons."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "They have different numbers of electrons.",
+          "speak": "They have different numbers of electrons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks the extra mass comes from electrons."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "They have different chemical properties.",
+          "speak": "They have different chemical properties.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks isotopes react differently; they have the same chemistry."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "They have different numbers of neutrons.",
+          "speak": "They have different numbers of neutrons.",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "All three have 8 protons and 8 electrons. They have 8, 9 and 10 neutrons.",
+        "speak": "All three have eight protons and eight electrons. They have eight, nine and ten neutrons."
+      }
+    },
+    {
+      "id": "q_d1",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "An ion X²⁻ has 18 electrons and 16 neutrons. What is the mass number of X?",
+        "speak": "An ion X has a charge of two minus. It has eighteen electrons and sixteen neutrons. What is the mass number of X?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards: finds the protons from the electrons and the charge, then adds the neutrons."
+      },
+      "hints": [
+        {
+          "display": "The mass number counts protons and neutrons. Find the protons first.",
+          "speak": "The mass number counts protons and neutrons. Find the protons first."
+        },
+        {
+          "display": "A 2− ion has gained 2 electrons, so it has 2 more electrons than protons.",
+          "speak": "A two minus ion has gained two electrons, so it has two more electrons than protons."
+        },
+        {
+          "display": "Protons = 18 − 2 = 16. Now add the neutrons.",
+          "speak": "Protons equal eighteen minus two, which is sixteen. Now add the neutrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the protons first, then add the neutrons.",
+          "speak": "Not quite. Find the protons first, then add the neutrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Protons = 18 − 2 = 16.",
+          "speak": "Protons equal eighteen minus two, which is sixteen."
+        },
+        {
+          "display": "Mass number = 16 + 16 = 32.",
+          "speak": "Mass number equals sixteen plus sixteen, which is thirty two."
+        }
+      ],
+      "calculation": {
+        "expression": "e - n + N",
+        "quantities": {
+          "e": {
+            "value": "18",
+            "unit": ""
+          },
+          "n": {
+            "value": "2",
+            "unit": ""
+          },
+          "N": {
+            "value": "16",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "32",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_d2",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "An ion Y³⁺ has 10 electrons and 14 neutrons. What is the mass number of Y?",
+        "speak": "An ion Y has a charge of three plus. It has ten electrons and fourteen neutrons. What is the mass number of Y?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards: finds the protons from the electrons and the charge, then adds the neutrons."
+      },
+      "hints": [
+        {
+          "display": "The mass number counts protons and neutrons. Find the protons first.",
+          "speak": "The mass number counts protons and neutrons. Find the protons first."
+        },
+        {
+          "display": "A 3+ ion has lost 3 electrons, so it has 3 fewer electrons than protons.",
+          "speak": "A three plus ion has lost three electrons, so it has three fewer electrons than protons."
+        },
+        {
+          "display": "Protons = 10 + 3 = 13. Now add the neutrons.",
+          "speak": "Protons equal ten plus three, which is thirteen. Now add the neutrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the protons first, then add the neutrons.",
+          "speak": "Not quite. Find the protons first, then add the neutrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Protons = 10 + 3 = 13.",
+          "speak": "Protons equal ten plus three, which is thirteen."
+        },
+        {
+          "display": "Mass number = 13 + 14 = 27.",
+          "speak": "Mass number equals thirteen plus fourteen, which is twenty seven."
+        }
+      ],
+      "calculation": {
+        "expression": "e + n + N",
+        "quantities": {
+          "e": {
+            "value": "10",
+            "unit": ""
+          },
+          "n": {
+            "value": "3",
+            "unit": ""
+          },
+          "N": {
+            "value": "14",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "27",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_d3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "An ion W²⁺ has 18 electrons and 20 neutrons. What is the mass number of W?",
+        "speak": "An ion W has a charge of two plus. It has eighteen electrons and twenty neutrons. What is the mass number of W?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards: finds the protons from the electrons and the charge, then adds the neutrons."
+      },
+      "hints": [
+        {
+          "display": "The mass number counts protons and neutrons. Find the protons first.",
+          "speak": "The mass number counts protons and neutrons. Find the protons first."
+        },
+        {
+          "display": "A 2+ ion has lost 2 electrons, so it has 2 fewer electrons than protons.",
+          "speak": "A two plus ion has lost two electrons, so it has two fewer electrons than protons."
+        },
+        {
+          "display": "Protons = 18 + 2 = 20. Now add the neutrons.",
+          "speak": "Protons equal eighteen plus two, which is twenty. Now add the neutrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the protons first, then add the neutrons.",
+          "speak": "Not quite. Find the protons first, then add the neutrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Protons = 18 + 2 = 20.",
+          "speak": "Protons equal eighteen plus two, which is twenty."
+        },
+        {
+          "display": "Mass number = 20 + 20 = 40.",
+          "speak": "Mass number equals twenty plus twenty, which is forty."
+        }
+      ],
+      "calculation": {
+        "expression": "e + n + N",
+        "quantities": {
+          "e": {
+            "value": "18",
+            "unit": ""
+          },
+          "n": {
+            "value": "2",
+            "unit": ""
+          },
+          "N": {
+            "value": "20",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "40",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_d4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A neutral atom R has 17 electrons and 20 neutrons. What is its mass number?",
+        "speak": "A neutral atom R has seventeen electrons and twenty neutrons. What is its mass number?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Works backwards: finds the protons from the electrons and the charge, then adds the neutrons."
+      },
+      "hints": [
+        {
+          "display": "The mass number counts protons and neutrons. Find the protons first.",
+          "speak": "The mass number counts protons and neutrons. Find the protons first."
+        },
+        {
+          "display": "A neutral atom has as many electrons as protons.",
+          "speak": "A neutral atom has as many electrons as protons."
+        },
+        {
+          "display": "Protons = 17. Now add the neutrons.",
+          "speak": "There are seventeen protons. Now add the neutrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the protons first, then add the neutrons.",
+          "speak": "Not quite. Find the protons first, then add the neutrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Neutral atom: protons = electrons = 17.",
+          "speak": "The atom is neutral, so protons equal electrons, which is seventeen."
+        },
+        {
+          "display": "Mass number = 17 + 20 = 37.",
+          "speak": "Mass number equals seventeen plus twenty, which is thirty seven."
+        }
+      ],
+      "calculation": {
+        "expression": "e + N",
+        "quantities": {
+          "e": {
+            "value": "17",
+            "unit": ""
+          },
+          "N": {
+            "value": "20",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "37",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "How many neutrons are in the nucleus of an atom of ⁷⁹₃₅Br?",
+        "speak": "How many neutrons are in the nucleus of an atom of bromine, written with seventy nine at the top and thirty five at the bottom?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Reads the mass number (top) and atomic number (bottom) and subtracts to get the number of neutrons."
+      },
+      "hints": [
+        {
+          "display": "The top number is the mass number: protons plus neutrons together.",
+          "speak": "The top number is the mass number: protons plus neutrons together."
+        },
+        {
+          "display": "The bottom number is the atomic number: the number of protons only.",
+          "speak": "The bottom number is the atomic number: the number of protons only."
+        },
+        {
+          "display": "Work out 79 − 35.",
+          "speak": "Work out seventy nine minus thirty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Neutrons = mass number − atomic number.",
+          "speak": "Not quite. The number of neutrons is the mass number minus the atomic number."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Mass number = 79. Atomic number = 35, so there are 35 protons.",
+          "speak": "The mass number is seventy nine. The atomic number is thirty five, so there are thirty five protons."
+        },
+        {
+          "display": "Neutrons = 79 − 35 = 44.",
+          "speak": "Neutrons equal seventy nine minus thirty five, which is forty four."
+        }
+      ],
+      "calculation": {
+        "expression": "A - Z",
+        "quantities": {
+          "A": {
+            "value": "79",
+            "unit": ""
+          },
+          "Z": {
+            "value": "35",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "44",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which particle has a relative mass of 1 and no charge?",
+        "speak": "Which particle has a relative mass of one and no charge?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls the charge and relative mass of the neutron."
+      },
+      "hints": [
+        {
+          "display": "Two particles have a relative mass of 1.",
+          "speak": "Two particles have a relative mass of one."
+        },
+        {
+          "display": "One of them is positive.",
+          "speak": "One of them is positive."
+        },
+        {
+          "display": "The other is neutral, as its name suggests.",
+          "speak": "The other is neutral, as its name suggests."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Recall the charge of each particle.",
+          "speak": "Not quite. Recall the charge of each particle."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Proton: +1, mass 1. Neutron: 0, mass 1. Electron: −1, almost no mass.",
+          "speak": "Proton: plus one, mass one. Neutron: no charge, mass one. Electron: minus one, almost no mass."
+        },
+        {
+          "display": "So the answer is the neutron.",
+          "speak": "So the answer is the neutron."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Proton",
+          "speak": "Proton",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: remembers the relative mass of one but forgets that the proton is positive."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Neutron",
+          "speak": "Neutron",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Electron",
+          "speak": "Electron",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up the particles; the electron is negative and very light."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The neutron has a relative mass of 1 and no charge.",
+        "speak": "The neutron has a relative mass of one and no charge."
+      }
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Green plants in a farm in Benue take in carbon dioxide. A little of it contains carbon-14 instead of the usual carbon-12. The plants use both kinds to make sugar. Why can carbon-14 take part in the same reactions as carbon-12?",
+        "speak": "Green plants in a farm in Benue take in carbon dioxide. A little of it contains carbon fourteen instead of the usual carbon twelve. The plants use both kinds to make sugar. Why can carbon fourteen take part in the same reactions as carbon twelve?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Transfers the same-electrons argument to carbon isotopes in a living system."
+      },
+      "hints": [
+        {
+          "display": "Carbon-12 and carbon-14 are isotopes.",
+          "speak": "Carbon twelve and carbon fourteen are isotopes."
+        },
+        {
+          "display": "Which particles take part in reactions?",
+          "speak": "Which particles take part in reactions?"
+        },
+        {
+          "display": "Isotopes have the same number of electrons.",
+          "speak": "Isotopes have the same number of electrons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use what you know about isotopes and reactions.",
+          "speak": "Not quite. Use what you know about isotopes and reactions."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Both are carbon, so both have 6 protons and 6 electrons.",
+          "speak": "Both are carbon, so both have six protons and six electrons."
+        },
+        {
+          "display": "Reactions depend on electrons, so carbon-14 reacts like carbon-12. Only the mass differs.",
+          "speak": "Reactions depend on electrons, so carbon fourteen reacts like carbon twelve. Only the mass differs."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "They have the same number of neutrons.",
+          "speak": "They have the same number of neutrons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: assumes isotopes share neutrons; carbon-12 has 6 and carbon-14 has 8."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "They have the same number of electrons, so they react in the same way.",
+          "speak": "They have the same number of electrons, so they react in the same way.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Carbon-14 has more protons, so it is held more strongly.",
+          "speak": "Carbon fourteen has more protons, so it is held more strongly.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a bigger mass number means more protons; both have 6 protons."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "They have the same mass.",
+          "speak": "They have the same mass.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks mass decides chemistry; carbon-14 atoms are heavier."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Both are carbon: 6 protons and 6 electrons. Reactions depend on electrons, so both react the same way.",
+        "speak": "Both are carbon, with six protons and six electrons. Reactions depend on electrons, so both react the same way."
+      }
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The table shows four particles. Which one is a negative ion?",
+        "speak": "The table shows four particles. Which one is a negative ion?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Reads particle counts from a table and links extra electrons to a negative charge."
+      },
+      "hints": [
+        {
+          "display": "Neutrons have no charge, so ignore that column.",
+          "speak": "Neutrons have no charge, so ignore that column."
+        },
+        {
+          "display": "Compare the protons and the electrons in each row.",
+          "speak": "Compare the protons and the electrons in each row."
+        },
+        {
+          "display": "A negative ion has more electrons than protons.",
+          "speak": "A negative ion has more electrons than protons."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Compare protons with electrons.",
+          "speak": "Not quite. Compare protons with electrons."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Only protons and electrons carry charge.",
+          "speak": "Only protons and electrons carry charge."
+        },
+        {
+          "display": "X has 17 protons and 18 electrons, so it has a charge of 1−. It is a negative ion.",
+          "speak": "X has seventeen protons and eighteen electrons, so it has a charge of one minus. It is a negative ion."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "W",
+          "speak": "W",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: picks the particle with fewer neutrons; W has equal protons and electrons, so it is neutral."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "X",
+          "speak": "X",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Y",
+          "speak": "Y",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks more neutrons than protons makes a charge; neutrons have no charge."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Z",
+          "speak": "Z",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reverses the rule; Z has fewer electrons than protons, so it is a positive ion."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "X has 17 protons and 18 electrons: one extra electron, so it is a negative ion.",
+        "speak": "X has seventeen protons and eighteen electrons. It has one extra electron, so it is a negative ion."
+      },
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "particle",
+              "label": "Particle"
+            },
+            {
+              "id": "p",
+              "label": "Protons"
+            },
+            {
+              "id": "n",
+              "label": "Neutrons"
+            },
+            {
+              "id": "e",
+              "label": "Electrons"
+            }
+          ],
+          "rows": [
+            {
+              "id": "w",
+              "cells": [
+                "W",
+                "17",
+                "18",
+                "17"
+              ]
+            },
+            {
+              "id": "x",
+              "cells": [
+                "X",
+                "17",
+                "20",
+                "18"
+              ]
+            },
+            {
+              "id": "y",
+              "cells": [
+                "Y",
+                "18",
+                "22",
+                "18"
+              ]
+            },
+            {
+              "id": "z",
+              "cells": [
+                "Z",
+                "19",
+                "20",
+                "18"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Neutrons from nuclide notation",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Electrons in an ion",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Reasoning about isotopes",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Work back to the mass number",
+      "stage": 6,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_concrete_particles",
+      "representation": "concrete_case",
+      "targets_scene": "sc_particles",
+      "scene": {
+        "id": "sc_rp_concrete_particles",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "If a proton were a 50 kg bag of rice, a neutron would be another bag, and an electron less than 30 g.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Imagine a proton as a fifty kilogram bag of rice. A neutron would be another bag of almost the same mass."
+          },
+          {
+            "id": "s2",
+            "speak": "On the same scale, an electron would weigh less than thirty grams. That is why almost all the mass of an atom is in its nucleus."
+          },
+          {
+            "id": "s3",
+            "speak": "Now the charges. A proton is plus one, an electron is minus one, and a neutron has no charge at all."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Bags of rice",
+            "lines": [
+              "Proton: a 50 kg bag of rice",
+              "Neutron: another bag, almost the same mass",
+              "Electron: less than 30 g",
+              "Charges: proton +1, neutron 0, electron −1"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "proton"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "line2",
+            "on_word": "neutron"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "line3",
+            "on_word": "electron"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "line4",
+            "on_word": "charges"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_contrast_atomic_number",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_atomic_number",
+      "scene": {
+        "id": "sc_rp_contrast_atomic_number",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Change the number of protons and you change the element.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here are the first eight elements, in order of atomic number."
+          },
+          {
+            "id": "s2",
+            "speak": "Hydrogen has one proton, helium two, lithium three, and so on, up to oxygen with eight."
+          },
+          {
+            "id": "s3",
+            "speak": "Add one proton and you get a different element. Carbon with one more proton is no longer carbon. It is nitrogen."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "z",
+                "label": "Atomic number (protons)"
+              },
+              {
+                "id": "el",
+                "label": "Element"
+              }
+            ],
+            "rows": [
+              {
+                "id": "z1",
+                "cells": [
+                  "1",
+                  "Hydrogen"
+                ]
+              },
+              {
+                "id": "z2",
+                "cells": [
+                  "2",
+                  "Helium"
+                ]
+              },
+              {
+                "id": "z3",
+                "cells": [
+                  "3",
+                  "Lithium"
+                ]
+              },
+              {
+                "id": "z4",
+                "cells": [
+                  "4",
+                  "Beryllium"
+                ]
+              },
+              {
+                "id": "z5",
+                "cells": [
+                  "5",
+                  "Boron"
+                ]
+              },
+              {
+                "id": "z6",
+                "cells": [
+                  "6",
+                  "Carbon"
+                ]
+              },
+              {
+                "id": "z7",
+                "cells": [
+                  "7",
+                  "Nitrogen"
+                ]
+              },
+              {
+                "id": "z8",
+                "cells": [
+                  "8",
+                  "Oxygen"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "z",
+            "on_word": "atomic"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "z1",
+            "on_word": "Hydrogen"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "z8",
+            "on_word": "oxygen"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "z7",
+            "on_word": "nitrogen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers_mass",
+      "representation": "numbers_first",
+      "targets_scene": "sc_mass_number",
+      "scene": {
+        "id": "sc_rp_numbers_mass",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Add protons and neutrons to get the mass number. Subtract to go back.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here are four atoms, with their protons and neutrons."
+          },
+          {
+            "id": "s2",
+            "speak": "Add the protons and the neutrons in each row. Two and two make four. Six and six make twelve. Eleven and twelve make twenty three."
+          },
+          {
+            "id": "s3",
+            "speak": "That total is the mass number. Now go backwards. Twenty three minus eleven gives back the twelve neutrons."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "atom",
+                "label": "Atom"
+              },
+              {
+                "id": "p",
+                "label": "Protons"
+              },
+              {
+                "id": "n",
+                "label": "Neutrons"
+              },
+              {
+                "id": "a",
+                "label": "Mass number"
+              }
+            ],
+            "rows": [
+              {
+                "id": "m0",
+                "cells": [
+                  "Helium",
+                  "2",
+                  "2",
+                  "4"
+                ]
+              },
+              {
+                "id": "m1",
+                "cells": [
+                  "Carbon",
+                  "6",
+                  "6",
+                  "12"
+                ]
+              },
+              {
+                "id": "m2",
+                "cells": [
+                  "Sodium",
+                  "11",
+                  "12",
+                  "23"
+                ]
+              },
+              {
+                "id": "m3",
+                "cells": [
+                  "Aluminium",
+                  "13",
+                  "14",
+                  "27"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "atom",
+            "on_word": "atoms"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "a",
+            "on_word": "Add"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "m2",
+            "on_word": "backwards"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_symbolic_notation",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_notation",
+      "scene": {
+        "id": "sc_rp_symbolic_notation",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Read ¹⁶₈O one number at a time: bottom = protons, top − bottom = neutrons.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Read oxygen written with sixteen at the top and eight at the bottom, one number at a time."
+          },
+          {
+            "id": "s2",
+            "speak": "The bottom number, eight, counts protons only. The top number, sixteen, counts protons and neutrons together."
+          },
+          {
+            "id": "s3",
+            "speak": "So take the bottom from the top. Sixteen minus eight is eight neutrons. The atom is neutral, so it also has eight electrons."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "¹⁶₈O",
+            "lines": [
+              "Bottom: 8 = protons",
+              "Top: 16 = protons + neutrons",
+              "Neutrons: 16 − 8 = 8",
+              "Electrons: 8 (neutral atom)"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "line1",
+            "on_word": "bottom"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "top"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "line3",
+            "on_word": "minus"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "line4",
+            "on_word": "electrons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_particle_ions",
+      "representation": "particle_view",
+      "targets_scene": "sc_ions",
+      "scene": {
+        "id": "sc_rp_particle_ions",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Count the charges: 12 plus and 12 minus cancel. Lose 2 electrons and 2 plus charges are left over.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Count the charges in a magnesium atom. Twelve protons give twelve plus charges. Twelve electrons give twelve minus charges. They cancel."
+          },
+          {
+            "id": "s2",
+            "speak": "Now the atom loses two electrons. There are still twelve plus charges, but only ten minus charges."
+          },
+          {
+            "id": "s3",
+            "speak": "Two plus charges are left over, so the ion has a charge of two plus. Losing electrons makes a positive ion. Gaining electrons makes a negative ion."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "sp",
+                "label": "Particle"
+              },
+              {
+                "id": "plus",
+                "label": "Plus charges (protons)"
+              },
+              {
+                "id": "minus",
+                "label": "Minus charges (electrons)"
+              },
+              {
+                "id": "net",
+                "label": "Overall"
+              }
+            ],
+            "rows": [
+              {
+                "id": "atom",
+                "cells": [
+                  "Mg atom",
+                  "12",
+                  "12",
+                  "0"
+                ]
+              },
+              {
+                "id": "ion",
+                "cells": [
+                  "Mg²⁺ ion",
+                  "12",
+                  "10",
+                  "+2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "atom",
+            "on_word": "magnesium"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "ion",
+            "on_word": "loses"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "net",
+            "on_word": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_concrete_isotopes",
+      "representation": "concrete_case",
+      "targets_scene": "sc_isotopes",
+      "scene": {
+        "id": "sc_rp_concrete_isotopes",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Hydrogen's three isotopes: one proton each, with 0, 1 or 2 neutrons.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Hydrogen has three isotopes. Every one of them has one proton, so every one is hydrogen."
+          },
+          {
+            "id": "s2",
+            "speak": "The first has no neutrons, so its mass number is one. The second has one neutron, mass number two. The third has two neutrons, mass number three."
+          },
+          {
+            "id": "s3",
+            "speak": "Same number of protons, different numbers of neutrons. That is what makes them isotopes."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "iso",
+                "label": "Isotope"
+              },
+              {
+                "id": "p",
+                "label": "Protons"
+              },
+              {
+                "id": "n",
+                "label": "Neutrons"
+              },
+              {
+                "id": "a",
+                "label": "Mass number"
+              }
+            ],
+            "rows": [
+              {
+                "id": "h1",
+                "cells": [
+                  "¹₁H",
+                  "1",
+                  "0",
+                  "1"
+                ]
+              },
+              {
+                "id": "h2",
+                "cells": [
+                  "²₁H",
+                  "1",
+                  "1",
+                  "2"
+                ]
+              },
+              {
+                "id": "h3",
+                "cells": [
+                  "³₁H",
+                  "1",
+                  "2",
+                  "3"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "p",
+            "on_word": "proton"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "h1",
+            "on_word": "first"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "h2",
+            "on_word": "second"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "h3",
+            "on_word": "third"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_analogy_isotope_chem",
+      "representation": "analogy",
+      "targets_scene": "sc_isotope_chem",
+      "scene": {
+        "id": "sc_rp_analogy_isotope_chem",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Two copies of a key open the same lock, whatever keyring they hang on.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of two copies of the same door key. One hangs on a light keyring. The other hangs on a heavy keyring."
+          },
+          {
+            "id": "s2",
+            "speak": "The teeth of the key decide which lock it opens. The keyring only changes the weight."
+          },
+          {
+            "id": "s3",
+            "speak": "In an atom, the electrons are like the teeth: they decide the reactions. The neutrons are like the keyring: they change only the mass."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Keys and keyrings",
+            "lines": [
+              "Same teeth: opens the same lock",
+              "Heavy keyring: more weight, same lock",
+              "Electrons = teeth. Neutrons = keyring."
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "line1",
+            "on_word": "teeth"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "keyring"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "line3",
+            "on_word": "electrons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_flow_worked",
+      "representation": "process_flow",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_flow_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "From the symbol: bottom gives protons, top minus bottom gives neutrons, the charge gives electrons.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start from the symbol. Each count comes from one simple step."
+          },
+          {
+            "id": "s2",
+            "speak": "The bottom number gives the protons. Top minus bottom gives the neutrons."
+          },
+          {
+            "id": "s3",
+            "speak": "For the electrons, start from the protons. Take away for a positive charge. Add for a negative charge."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_sym",
+                "label": "Symbol with A, Z and charge"
+              },
+              {
+                "id": "n_p",
+                "label": "Protons = Z"
+              },
+              {
+                "id": "n_n",
+                "label": "Neutrons = A − Z"
+              },
+              {
+                "id": "n_e",
+                "label": "Electrons = Z − charge"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n_sym",
+                "to": "n_p"
+              },
+              {
+                "id": "e2",
+                "from": "n_sym",
+                "to": "n_n"
+              },
+              {
+                "id": "e3",
+                "from": "n_p",
+                "to": "n_e"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_sym",
+            "on_word": "symbol"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_p",
+            "on_word": "protons"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_n",
+            "on_word": "neutrons"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "n_e",
+            "on_word": "electrons"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.isotopes_differ_chemically",
+      "status": "accepted",
+      "description": "Thinking isotopes of an element have different chemical properties.",
+      "source": "Chemistry CDG v0.1 (PROPOSED; the CDG marks its origin as a candidate written by Claude)"
+    },
+    {
+      "id": "misc.mass_number_is_neutrons",
+      "status": "candidate",
+      "description": "Taking the mass number as the number of neutrons, or adding the atomic number to the mass number instead of subtracting it.",
+      "source": "authoring hypothesis; not in Chemistry CDG v0.1"
+    },
+    {
+      "id": "misc.ion_charge_direction",
+      "status": "candidate",
+      "description": "Thinking a positive ion has gained electrons (or protons), or that a negative ion has lost electrons.",
+      "source": "authoring hypothesis; not in Chemistry CDG v0.1"
+    },
+    {
+      "id": "misc.isotopes_same_mass_number",
+      "status": "candidate",
+      "description": "Identifying isotopes by an equal mass number or an equal number of neutrons instead of an equal atomic number.",
+      "source": "authoring hypothesis; not in Chemistry CDG v0.1"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, word limits, speak text, cue words and targets, numeric answers and computed distractors (particle counts)",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "chemistry facts, distractors, pedagogy",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-check of every fact, key and alignment claim",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party copies only). The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner.",
+      "misc.isotopes_differ_chemically is the CDG's listed misconception and is marked accepted here as the brief asks, but the CDG itself marks it PROPOSED (origin: candidate by Claude). The three other misconceptions are author candidates and need human review.",
+      "Contract gap: the validator's number search reads superscript digits but not subscript digits, so in nuclide-notation stems (q_a1 to q_a4, q_r1) the atomic number Z, printed as a subscript, is marked shown:false. It is visible to the learner. A human should confirm the app renders sub- and superscripts clearly.",
+      "TTS cannot read nuclide notation, so speak text describes it as 'written with A at the top and Z at the bottom'. Check this sounds natural.",
+      "Electron relative mass is given as 1/1840 (some textbooks use 1/1836). Neutron mass is treated as 1, equal to the proton (strictly slightly larger).",
+      "Chemistry facts cannot be proved by code: every choose_option key and distractor and all narration claims are REVIEW items. q_r3 simplifies photosynthesis: plants use carbon-14 dioxide in the same reactions as carbon-12 dioxide (tiny isotope-rate effects are ignored).",
+      "Spelling: 'sulphur' and 'sulphide' (common in Nigerian textbooks); the app may prefer IUPAC 'sulfur'. Human to decide.",
+      "Not taught here (follow-up): relative atomic mass from isotopic abundance (kc.relative_atomic_mass); electron arrangement in shells and orbitals (kc.atomic_structure_orbitals); radioactive isotopes and their uses (kc.radioactivity_nuclear); Chadwick's discovery of the neutron; isobars and isotones as named terms; singly charged ions in computed questions (the charge 1 is not printed as a digit in Na⁺ or Cl⁻, so the validator cannot see it; they are taught in sc_ions only).",
+      "No dependency_application retention item yet: downstream lessons (kc.relative_atomic_mass, kc.atomic_structure_orbitals) do not exist.",
+      "Independent checker reviews have not been run. Audio not generated; cue timestamps are resolved after TTS.",
+      "Only one prereq_detour fits the schema; both probes test kc.atomic_models_history. kc.integer_arithmetic (subtraction) is assumed and not probed."
+    ]
+  }
+}

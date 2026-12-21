@@ -1,0 +1,3899 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Mass, weight and inertia",
+  "lesson_id": "lesson.mass_and_weight",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.mass_and_weight",
+  "prerequisite_kcs": [
+    "kc.measurement_units_dimensions"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Motion & mechanics: 'Mass and weight', J and W, Covered; New School Physics Book 2, ch. 6: inertial mass and weight)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Tell mass (amount of matter, in kilograms, a scalar, the same everywhere, measured with a beam balance) from weight (the pull of gravity, in newtons, a vector, changes with g, measured with a spring balance).",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Use W = mg to find weight from mass and mass from weight, changing grams to kilograms first.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Find the weight of the same body at another place, such as the Moon, from the value of g there.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Describe inertia as the resistance of a body to a change in its state of rest or motion, with mass as its measure.",
+      "bloom": "understand"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, a guess and a bag of rice",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_mass"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Weight is a force",
+        "scene_ids": [
+          "sc_weight",
+          "sc_wmg",
+          "sc_place",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Measuring, inertia and a worked example",
+        "scene_ids": [
+          "sc_measure",
+          "sc_inertia",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.measurement_units_dimensions",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Quick warm-up: two questions on units of mass.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions on units of mass. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions on units of mass."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Guess first: on the Moon, is the astronaut's mass less, the same or more?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "An astronaut has a mass of sixty kilograms on Earth. The astronaut travels to the Moon, where gravity is much weaker."
+        },
+        {
+          "id": "s2",
+          "speak": "Make a guess before we go on. On the Moon, is the astronaut's mass less than sixty kilograms, the same, or more?"
+        },
+        {
+          "id": "s3",
+          "speak": "Hold on to your guess. The next few pages will answer it."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Earth: astronaut, 60 kg",
+          "right": "Moon: mass = ?",
+          "operation": "less, the same, or more?",
+          "reveal": "Keep your guess for later"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "Earth"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "right",
+          "on_word": "Moon"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "guess"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "answer"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "On the Moon, is the mass less than 60 kg, the same, or more?",
+          "speak": "On the Moon, is the mass less than sixty kilograms, the same, or more?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A bag of rice: how much rice is its mass; the pull on your arms is its weight.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Picture carrying a fifty kilogram bag of rice home from the market."
+        },
+        {
+          "id": "s2",
+          "speak": "Two different things are going on. There is the amount of rice inside the bag. And there is the downward pull you feel on your arms as you lift it."
+        },
+        {
+          "id": "s3",
+          "speak": "Physics gives these two things different names. The amount of rice is its mass. The pull of the Earth on the bag is its weight."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "How much rice is in the bag",
+          "right": "The pull you feel on your arms",
+          "operation": "two different things",
+          "reveal": "amount of matter = mass;  pull of the Earth = weight"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "rice"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "left",
+          "on_word": "amount"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "pull"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "mass"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "reveal",
+          "on_word": "weight"
+        }
+      ]
+    },
+    {
+      "id": "sc_mass",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Mass is the amount of matter in a body. Unit: kilogram. It is the same everywhere.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Mass is the quantity of matter in a body. Its S I unit is the kilogram."
+        },
+        {
+          "id": "s2",
+          "speak": "Mass is a scalar. It has size only, no direction."
+        },
+        {
+          "id": "s3",
+          "speak": "Mass does not depend on where the body is. Carry the bag of rice to Kano, to the top of a mountain or to the Moon. No rice is added or taken out, so the mass stays fifty kilograms. The astronaut's mass stays sixty kilograms."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Mass",
+          "lines": [
+            "the quantity of matter in a body",
+            "SI unit: kilogram (kg); a scalar",
+            "the same everywhere: Earth, mountain top or Moon"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "quantity"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "scalar"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "depend"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "line3",
+          "on_word": "Moon"
+        }
+      ]
+    },
+    {
+      "id": "sc_weight",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Weight is the pull of gravity on a body. It is a force, measured in newtons.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Weight is the force with which the Earth pulls a body towards its centre."
+        },
+        {
+          "id": "s2",
+          "speak": "Because weight is a force, its S I unit is the newton, not the kilogram."
+        },
+        {
+          "id": "s3",
+          "speak": "Weight is a vector. It has size and a direction. On Earth it always points down, towards the centre of the Earth."
+        }
+      ],
+      "visual": {
+        "template": "vector_diagram",
+        "params": {
+          "vectors": [
+            {
+              "id": "v_w",
+              "magnitude": 500,
+              "unit": "N",
+              "angle_deg": 270,
+              "label": "W, the weight: towards the Earth's centre"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "v_w",
+          "on_word": "force"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "label",
+          "target": "v_w",
+          "on_word": "newton"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "v_w",
+          "on_word": "down"
+        }
+      ]
+    },
+    {
+      "id": "sc_wmg",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Weight = mass × g. On Earth, g is about 10 N/kg, so 50 kg weighs about 500 N.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Weight and mass are linked by one equation. Weight equals mass times g. We write W equals m g."
+        },
+        {
+          "id": "s2",
+          "speak": "Here g is the pull of gravity on each kilogram. On Earth, g is about nine point eight newtons per kilogram. Exam questions often use ten."
+        },
+        {
+          "id": "s3",
+          "speak": "So each kilogram weighs about ten newtons. The fifty kilogram bag of rice weighs fifty times ten, which is five hundred newtons."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w1",
+              "display": "W = mg",
+              "note": "weight = mass × g"
+            },
+            {
+              "id": "w2",
+              "display": "W in N,  m in kg,  g in N/kg",
+              "note": "N/kg is the same as m/s²"
+            },
+            {
+              "id": "w3",
+              "display": "on Earth g ≈ 9.8 N/kg; exams often use 10 N/kg"
+            },
+            {
+              "id": "w4",
+              "display": "W = 50 kg × 10 N/kg = 500 N"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "equation"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "kilogram"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "w3",
+          "on_word": "Earth"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "w4",
+          "on_word": "rice"
+        }
+      ]
+    },
+    {
+      "id": "sc_place",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "g changes from place to place, so weight changes. Mass does not.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The value of g is not the same everywhere. On Earth it is a little larger at the poles than at the equator, and it gets smaller far above the ground."
+        },
+        {
+          "id": "s2",
+          "speak": "On the Moon, g is only about one point six newtons per kilogram, about one sixth of the value on Earth."
+        },
+        {
+          "id": "s3",
+          "speak": "So the sixty kilogram astronaut weighs six hundred newtons on Earth but only ninety six newtons on the Moon. The weight changes. The mass stays sixty kilograms."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_place",
+              "label": "Place"
+            },
+            {
+              "id": "c_mass",
+              "label": "Mass"
+            },
+            {
+              "id": "c_g",
+              "label": "g"
+            },
+            {
+              "id": "c_w",
+              "label": "Weight W = mg"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_earth",
+              "cells": [
+                "Earth",
+                "60 kg",
+                "10 N/kg",
+                "600 N"
+              ]
+            },
+            {
+              "id": "r_moon",
+              "cells": [
+                "Moon",
+                "60 kg",
+                "1.6 N/kg",
+                "96 N"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "c_g",
+          "on_word": "everywhere"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_moon",
+          "on_word": "Moon"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_earth",
+          "on_word": "six"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "c_w",
+          "on_word": "weight"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "c_mass",
+          "on_word": "mass"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the rice picture stops: everyday 'weight in kg' is really mass.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The rice bag picture has limits. In the market people say a bag weighs fifty kilograms. In physics, fifty kilograms is its mass. Its weight is about five hundred newtons."
+        },
+        {
+          "id": "s2",
+          "speak": "Also, the pull you feel in your arms is not a measurement. It changes with how you hold the bag. Weight is measured in newtons with an instrument."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "'weighs 50 kg' in the market: 50 kg is the mass",
+            "a feeling of heaviness is not a measurement"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "limits"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "feel"
+        }
+      ]
+    },
+    {
+      "id": "sc_measure",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A beam balance compares masses. A spring balance measures weight.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A beam balance compares the mass of a body with standard masses. On the Moon both pans are pulled less, by the same fraction, so it still balances and gives the same mass."
+        },
+        {
+          "id": "s2",
+          "speak": "A spring balance measures the pull on the spring, which is the weight. On the Moon the pull is smaller, so the spring stretches less and the reading drops."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Beam balance: compares masses",
+          "right": "Spring balance: measures the pull",
+          "operation": "take both to the Moon",
+          "reveal": "beam balance: same reading;  spring balance: smaller reading"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "beam"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "left",
+          "on_word": "balances"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "right",
+          "on_word": "spring"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "drops"
+        }
+      ]
+    },
+    {
+      "id": "sc_inertia",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Inertia: a body resists any change in its rest or motion. More mass, more inertia.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Push an empty wheelbarrow, then one full of sand. The full one is harder to start moving, and once it is moving it is harder to stop or turn."
+        },
+        {
+          "id": "s2",
+          "speak": "This resistance to a change in its state of rest or motion is called inertia. Every body has it."
+        },
+        {
+          "id": "s3",
+          "speak": "The greater the mass, the greater the inertia. So mass is a measure of inertia. A body keeps its inertia even where its weight is very small."
+        }
+      ],
+      "visual": {
+        "template": "comparison_pair",
+        "params": {
+          "left": "Empty wheelbarrow: small mass",
+          "right": "Wheelbarrow full of sand: large mass",
+          "operation": "harder to start, stop or turn",
+          "reveal": "more mass = more inertia"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "left",
+          "on_word": "empty"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "right",
+          "on_word": "sand"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "operation",
+          "on_word": "harder"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "pulse",
+          "target": "operation",
+          "on_word": "inertia"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "reveal",
+          "on_word": "measure"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Change grams to kilograms, use W = mg, then use the Moon's g.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A bag of rice has a mass of six hundred grams. Find its weight on Earth, with g equal to ten newtons per kilogram, and on the Moon, where g is one sixth as much."
+        },
+        {
+          "id": "s2",
+          "speak": "First, as in the warm-up, change grams to kilograms. Six hundred grams is zero point six kilograms."
+        },
+        {
+          "id": "s3",
+          "speak": "On Earth, W equals m g, which is zero point six times ten, giving six newtons."
+        },
+        {
+          "id": "s4",
+          "speak": "On the Moon the mass is still zero point six kilograms. Gravity is one sixth as strong, so the weight is six divided by six, which is one newton."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k0",
+              "display": "m = 600 g,  g = 10 N/kg,  g on the Moon = ⅙ × 10 N/kg"
+            },
+            {
+              "id": "k1",
+              "display": "m = 600 ÷ 1000 = 0.6 kg",
+              "note": "change g to kg first"
+            },
+            {
+              "id": "k2",
+              "display": "W = mg = 0.6 × 10 = 6 N",
+              "note": "on Earth"
+            },
+            {
+              "id": "k3",
+              "display": "Moon: m = 0.6 kg (no change)"
+            },
+            {
+              "id": "k4",
+              "display": "W = 6 ÷ 6 = 1 N",
+              "note": "weight is one sixth"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k0",
+          "on_word": "Find"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k1",
+          "on_word": "grams"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k2",
+          "on_word": "Earth"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "k3",
+          "on_word": "still"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "k4",
+          "on_word": "divided"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "For the first, multiply the mass by g. For the second, remember that the mass stays the same, so only g changes."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "W = 3.5 kg × 10 N/kg = ?",
+            "Moon: 240 N ÷ 6 = ?"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "line1",
+          "on_word": "multiply"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "changes"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: mass in kg stays the same; weight in N is mg and changes with g.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: mass is the amount of matter, in kilograms, and it is the same everywhere. Two: weight is the pull of gravity, a force in newtons."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: weight equals mass times g, with the mass in kilograms. Four: where g is smaller, such as on the Moon, the weight is smaller but the mass is not."
+        },
+        {
+          "id": "s3",
+          "speak": "Five: mass is a measure of inertia. I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Mass: amount of matter, kg, same everywhere",
+            "Weight: pull of gravity, N",
+            "W = mg (m in kg)",
+            "Smaller g → smaller W, same m",
+            "Mass measures inertia"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "line5",
+          "on_word": "Five"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Convert 750 g to kilograms.",
+        "speak": "Convert seven hundred and fifty grams to kilograms."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Converts grams to kilograms (kc.measurement_units_dimensions)."
+      },
+      "hints": [
+        {
+          "display": "How many grams make one kilogram?",
+          "speak": "How many grams make one kilogram?"
+        },
+        {
+          "display": "1 kg = 1000 g. Kilograms are bigger, so the number gets smaller.",
+          "speak": "One kilogram is one thousand grams. Kilograms are bigger, so the number gets smaller."
+        },
+        {
+          "display": "750 ÷ 1000 = ?",
+          "speak": "Work out seven hundred and fifty divided by one thousand."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1 kg = 1000 g",
+          "speak": "One kilogram is one thousand grams."
+        },
+        {
+          "display": "750 g = 750 ÷ 1000 kg = 0.75 kg",
+          "speak": "Seven hundred and fifty divided by one thousand is zero point seven five kilograms."
+        }
+      ],
+      "calculation": {
+        "expression": "m",
+        "quantities": {
+          "m": {
+            "value": "750",
+            "unit": "g"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.75",
+        "unit": "kg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "0.75 kg",
+          "speak": "zero point seven five kilograms",
+          "correct": true,
+          "value": "0.75",
+          "unit": "kg"
+        },
+        {
+          "id": "b",
+          "display": "750 kg",
+          "speak": "seven hundred and fifty kilograms",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed the unit but kept the number."
+          ],
+          "value": "750",
+          "unit": "kg",
+          "error_expression": "m*1000"
+        },
+        {
+          "id": "c",
+          "display": "750000 kg",
+          "speak": "seven hundred and fifty thousand kilograms",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by one thousand instead of dividing."
+          ],
+          "value": "750000",
+          "unit": "kg",
+          "error_expression": "m*1000000"
+        },
+        {
+          "id": "d",
+          "display": "7.5 kg",
+          "speak": "seven point five kilograms",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by one hundred, as if kilo meant one hundred."
+          ],
+          "value": "7.5",
+          "unit": "kg",
+          "error_expression": "m*10"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "Which of these is the SI base unit of mass?",
+        "speak": "Which of these is the S I base unit of mass?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Recalls the SI base unit of mass (kc.measurement_units_dimensions)."
+      },
+      "hints": [
+        {
+          "display": "Base units are the seven units all others are built from.",
+          "speak": "Base units are the seven units that all other units are built from."
+        },
+        {
+          "display": "It is the only base unit with a prefix already in its name.",
+          "speak": "It is the only base unit with a prefix already in its name."
+        },
+        {
+          "display": "The prefix is kilo.",
+          "speak": "The prefix is kilo."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The SI base unit of mass is the kilogram (kg).",
+          "speak": "The S I base unit of mass is the kilogram."
+        },
+        {
+          "display": "The newton is the unit of force, not mass.",
+          "speak": "The newton is the unit of force, not of mass."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "kilogram (kg)",
+          "speak": "kilogram",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "gram (g)",
+          "speak": "gram",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: expects the base unit to have no prefix."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "newton (N)",
+          "speak": "newton",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats mass and weight as the same quantity."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The kilogram is the SI base unit of mass.",
+        "speak": "The kilogram is the S I base unit of mass."
+      }
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Finish the last step: W = m × g = 3.5 kg × 10 N/kg = ? N",
+        "speak": "Finish the last step. W equals m times g, which is three point five kilograms times ten newtons per kilogram. How many newtons is that?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes W = mg for a mass already in kilograms."
+      },
+      "hints": [
+        {
+          "display": "Multiply the two numbers.",
+          "speak": "Multiply the two numbers."
+        },
+        {
+          "display": "kg × N/kg leaves N.",
+          "speak": "Kilograms times newtons per kilogram leaves newtons."
+        },
+        {
+          "display": "3.5 × 10 = ?",
+          "speak": "Work out three point five times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = 3.5 × 10",
+          "speak": "W is three point five times ten."
+        },
+        {
+          "display": "W = 35 N",
+          "speak": "So the weight is thirty five newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "3.5",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "35",
+        "unit": "N"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A water tank weighs 240 N on Earth. On the Moon g is one-sixth of g on Earth, and the mass is the same. Finish the last step: weight on the Moon = 240 N ÷ 6 = ? N",
+        "speak": "A water tank weighs two hundred and forty newtons on Earth. On the Moon g is one sixth of g on Earth, and the mass is the same. Finish the last step. The weight on the Moon is two hundred and forty newtons divided by six. How many newtons is that?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes the Moon weight of a body from its Earth weight."
+      },
+      "hints": [
+        {
+          "display": "The mass does not change, but g is six times smaller.",
+          "speak": "The mass does not change, but g is six times smaller."
+        },
+        {
+          "display": "So the weight is six times smaller too.",
+          "speak": "So the weight is six times smaller too."
+        },
+        {
+          "display": "240 ÷ 6 = ?",
+          "speak": "Work out two hundred and forty divided by six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W on the Moon = 240 N ÷ 6",
+          "speak": "The weight on the Moon is two hundred and forty newtons divided by six."
+        },
+        {
+          "display": "= 40 N",
+          "speak": "That is forty newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "W/6",
+        "quantities": {
+          "W": {
+            "value": "240",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "40",
+        "unit": "N"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A pupil has a mass of 45 kg. Take g = 10 m/s². What is its weight?",
+        "speak": "A pupil has a mass of forty five kilograms. Take g as ten metres per second squared. What is its weight?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds weight from mass with W = mg, in newtons."
+      },
+      "hints": [
+        {
+          "display": "Which equation links weight and mass?",
+          "speak": "Which equation links weight and mass?"
+        },
+        {
+          "display": "W = mg, with m in kilograms.",
+          "speak": "W equals m g, with the mass in kilograms."
+        },
+        {
+          "display": "45 × 10 = ?",
+          "speak": "Work out forty five times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = mg = 45 kg × 10 m/s²",
+          "speak": "W equals m g, which is forty five kilograms times ten metres per second squared."
+        },
+        {
+          "display": "W = 450 N",
+          "speak": "So the weight is four hundred and fifty newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "45",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "450",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "450 N",
+          "speak": "four hundred and fifty newtons",
+          "correct": true,
+          "value": "450",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "45 N",
+          "speak": "forty five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the mass number as the weight, treating mass and weight as the same."
+          ],
+          "value": "45",
+          "unit": "N",
+          "error_expression": "m"
+        },
+        {
+          "id": "c",
+          "display": "4.5 N",
+          "speak": "four point five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the mass by g instead of multiplying."
+          ],
+          "value": "4.5",
+          "unit": "N",
+          "error_expression": "m/g"
+        },
+        {
+          "id": "d",
+          "display": "4500 N",
+          "speak": "four thousand five hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added an extra zero when multiplying by ten."
+          ],
+          "value": "4500",
+          "unit": "N",
+          "error_expression": "m*g*10"
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A bag of garri has a mass of 2.5 kg. Take g = 10 N/kg. What is its weight?",
+        "speak": "A bag of garri has a mass of two point five kilograms. Take g as ten newtons per kilogram. What is its weight?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds weight from mass with W = mg, in newtons."
+      },
+      "hints": [
+        {
+          "display": "Which equation links weight and mass?",
+          "speak": "Which equation links weight and mass?"
+        },
+        {
+          "display": "W = mg, with m in kilograms.",
+          "speak": "W equals m g, with the mass in kilograms."
+        },
+        {
+          "display": "2.5 × 10 = ?",
+          "speak": "Work out two point five times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = mg = 2.5 kg × 10 N/kg",
+          "speak": "W equals m g, which is two point five kilograms times ten newtons per kilogram."
+        },
+        {
+          "display": "W = 25 N",
+          "speak": "So the weight is twenty five newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "2.5",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "25",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "25 N",
+          "speak": "twenty five newtons",
+          "correct": true,
+          "value": "25",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "2.5 N",
+          "speak": "two point five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the mass number as the weight, treating mass and weight as the same."
+          ],
+          "value": "2.5",
+          "unit": "N",
+          "error_expression": "m"
+        },
+        {
+          "id": "c",
+          "display": "0.25 N",
+          "speak": "zero point two five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the mass by g instead of multiplying."
+          ],
+          "value": "0.25",
+          "unit": "N",
+          "error_expression": "m/g"
+        },
+        {
+          "id": "d",
+          "display": "250 N",
+          "speak": "two hundred and fifty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by one hundred instead of ten."
+          ],
+          "value": "250",
+          "unit": "N",
+          "error_expression": "m*g*10"
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A tin of tomato paste has a mass of 800 g. Take g = 10 N/kg. What is its weight?",
+        "speak": "A tin of tomato paste has a mass of eight hundred grams. Take g as ten newtons per kilogram. What is its weight?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds weight from mass with W = mg, in newtons."
+      },
+      "hints": [
+        {
+          "display": "Which equation links weight and mass?",
+          "speak": "Which equation links weight and mass?"
+        },
+        {
+          "display": "W = mg, with m in kilograms.",
+          "speak": "W equals m g, with the mass in kilograms."
+        },
+        {
+          "display": "0.8 × 10 = ?",
+          "speak": "Work out zero point eight times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 800 g = 800 ÷ 1000 kg = 0.8 kg",
+          "speak": "First change the mass to kilograms. Eight hundred grams is zero point eight kilograms."
+        },
+        {
+          "display": "W = mg = 0.8 × 10 = 8 N",
+          "speak": "Then W equals zero point eight times ten, which is eight newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "800",
+            "unit": "g"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "8 N",
+          "speak": "eight newtons",
+          "correct": true,
+          "value": "8",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "8000 N",
+          "speak": "eight thousand newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the mass in grams without changing it to kilograms."
+          ],
+          "value": "8000",
+          "unit": "N",
+          "error_expression": "m*g*1000"
+        },
+        {
+          "id": "c",
+          "display": "80 N",
+          "speak": "eighty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by one hundred instead of one thousand to change grams to kilograms."
+          ],
+          "value": "80",
+          "unit": "N",
+          "error_expression": "m*g*10"
+        },
+        {
+          "id": "d",
+          "display": "0.08 N",
+          "speak": "zero point zero eight newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changed to kilograms correctly, then divided by g instead of multiplying."
+          ],
+          "value": "0.08",
+          "unit": "N",
+          "error_expression": "m/g"
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A pineapple has a mass of 1.2 kg. Take g = 9.8 m/s². What is its weight?",
+        "speak": "A pineapple has a mass of one point two kilograms. Take g as nine point eight metres per second squared. What is its weight?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds weight from mass with W = mg, in newtons."
+      },
+      "hints": [
+        {
+          "display": "Which equation links weight and mass?",
+          "speak": "Which equation links weight and mass?"
+        },
+        {
+          "display": "W = mg, with m in kilograms.",
+          "speak": "W equals m g, with the mass in kilograms."
+        },
+        {
+          "display": "1.2 × 9.8 = ?",
+          "speak": "Work out one point two times nine point eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "W = mg = 1.2 kg × 9.8 m/s²",
+          "speak": "W equals m g, which is one point two kilograms times nine point eight metres per second squared."
+        },
+        {
+          "display": "W = 11.76 N",
+          "speak": "So the weight is eleven point seven six newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "1.2",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "9.8",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "11.76",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "11.76 N",
+          "speak": "eleven point seven six newtons",
+          "correct": true,
+          "value": "11.76",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "12 N",
+          "speak": "twelve newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used g = 10 out of habit instead of the value given."
+          ],
+          "value": "12",
+          "unit": "N",
+          "error_expression": "m*10"
+        },
+        {
+          "id": "c",
+          "display": "1.2 N",
+          "speak": "one point two newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the mass number as the weight, treating mass and weight as the same."
+          ],
+          "value": "1.2",
+          "unit": "N",
+          "error_expression": "m"
+        },
+        {
+          "id": "d",
+          "display": "117.6 N",
+          "speak": "one hundred and seventeen point six newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: misplaced the decimal point when multiplying."
+          ],
+          "value": "117.6",
+          "unit": "N",
+          "error_expression": "m*g*10"
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A man's weight is 600 N. Take g = 10 m/s². What is his mass in kg?",
+        "speak": "A man's weight is six hundred newtons. Take g as ten metres per second squared. What is his mass in kilograms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds mass from weight by rearranging W = mg to m = W/g."
+      },
+      "hints": [
+        {
+          "display": "You know W and g. Rearrange W = mg for m.",
+          "speak": "You know W and g. Rearrange W equals m g to find m."
+        },
+        {
+          "display": "m = W ÷ g.",
+          "speak": "m equals W divided by g."
+        },
+        {
+          "display": "600 ÷ 10 = ?",
+          "speak": "Work out six hundred divided by ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = W ÷ g = 600 ÷ 10",
+          "speak": "m equals W divided by g, which is six hundred divided by ten."
+        },
+        {
+          "display": "m = 60 kg",
+          "speak": "So his mass is sixty kilograms."
+        }
+      ],
+      "calculation": {
+        "expression": "W/g",
+        "quantities": {
+          "W": {
+            "value": "600",
+            "unit": "N"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "60",
+        "unit": "kg"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A basket of tomatoes weighs 35 N. Take g = 10 N/kg. What is its mass in kg?",
+        "speak": "A basket of tomatoes weighs thirty five newtons. Take g as ten newtons per kilogram. What is its mass in kilograms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds mass from weight by rearranging W = mg to m = W/g."
+      },
+      "hints": [
+        {
+          "display": "You know W and g. Rearrange W = mg for m.",
+          "speak": "You know W and g. Rearrange W equals m g to find m."
+        },
+        {
+          "display": "m = W ÷ g.",
+          "speak": "m equals W divided by g."
+        },
+        {
+          "display": "35 ÷ 10 = ?",
+          "speak": "Work out thirty five divided by ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = W ÷ g = 35 ÷ 10",
+          "speak": "m equals W divided by g, which is thirty five divided by ten."
+        },
+        {
+          "display": "m = 3.5 kg",
+          "speak": "So its mass is three point five kilograms."
+        }
+      ],
+      "calculation": {
+        "expression": "W/g",
+        "quantities": {
+          "W": {
+            "value": "35",
+            "unit": "N"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "3.5",
+        "unit": "kg"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A bag of cement weighs 147 N at a place where g = 9.8 m/s². What is its mass in kg?",
+        "speak": "A bag of cement weighs one hundred and forty seven newtons at a place where g is nine point eight metres per second squared. What is its mass in kilograms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds mass from weight by rearranging W = mg to m = W/g."
+      },
+      "hints": [
+        {
+          "display": "You know W and g. Rearrange W = mg for m.",
+          "speak": "You know W and g. Rearrange W equals m g to find m."
+        },
+        {
+          "display": "m = W ÷ g.",
+          "speak": "m equals W divided by g."
+        },
+        {
+          "display": "147 ÷ 9.8 = ?",
+          "speak": "Work out one hundred and forty seven divided by nine point eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = W ÷ g = 147 ÷ 9.8",
+          "speak": "m equals W divided by g, which is one hundred and forty seven divided by nine point eight."
+        },
+        {
+          "display": "m = 15 kg",
+          "speak": "So its mass is fifteen kilograms."
+        }
+      ],
+      "calculation": {
+        "expression": "W/g",
+        "quantities": {
+          "W": {
+            "value": "147",
+            "unit": "N"
+          },
+          "g": {
+            "value": "9.8",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": "kg"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A rock on the Moon weighs 32 N. On the Moon, g = 1.6 m/s². What is the mass of the rock in kg?",
+        "speak": "A rock on the Moon weighs thirty two newtons. On the Moon, g is one point six metres per second squared. What is the mass of the rock in kilograms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds mass from weight by rearranging W = mg to m = W/g."
+      },
+      "hints": [
+        {
+          "display": "You know W and g. Rearrange W = mg for m.",
+          "speak": "You know W and g. Rearrange W equals m g to find m."
+        },
+        {
+          "display": "m = W ÷ g.",
+          "speak": "m equals W divided by g."
+        },
+        {
+          "display": "32 ÷ 1.6 = ?",
+          "speak": "Work out thirty two divided by one point six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = W ÷ g = 32 ÷ 1.6",
+          "speak": "m equals W divided by g, which is thirty two divided by one point six."
+        },
+        {
+          "display": "m = 20 kg, the same as it would be on Earth",
+          "speak": "So the mass is twenty kilograms, the same as it would be on Earth."
+        }
+      ],
+      "calculation": {
+        "expression": "W/g",
+        "quantities": {
+          "W": {
+            "value": "32",
+            "unit": "N"
+          },
+          "g": {
+            "value": "1.6",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": "kg"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "An astronaut weighs 720 N on Earth. On the Moon, g is one-sixth of g on Earth. What does it weigh on the Moon?",
+        "speak": "An astronaut weighs seven hundred and twenty newtons on Earth. On the Moon, g is one sixth of g on Earth. What does it weigh on the Moon?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the weight of the same body at another place, keeping the mass fixed and changing g."
+      },
+      "hints": [
+        {
+          "display": "Does the mass change on the Moon?",
+          "speak": "Does the mass change on the Moon?"
+        },
+        {
+          "display": "The mass stays the same, so the weight changes in the same way as g.",
+          "speak": "The mass stays the same, so the weight changes in the same way as g."
+        },
+        {
+          "display": "720 ÷ 6 = ?",
+          "speak": "Work out seven hundred and twenty divided by six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Same mass, g is one-sixth, so W is one-sixth",
+          "speak": "The mass is the same and g is one sixth, so the weight is one sixth."
+        },
+        {
+          "display": "W = 720 N ÷ 6 = 120 N",
+          "speak": "seven hundred and twenty divided by six is one hundred and twenty newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "W/6",
+        "quantities": {
+          "W": {
+            "value": "720",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "120",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "120 N",
+          "speak": "one hundred and twenty newtons",
+          "correct": true,
+          "value": "120",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "720 N",
+          "speak": "seven hundred and twenty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks weight, like mass, does not change from place to place."
+          ],
+          "value": "720",
+          "unit": "N",
+          "error_expression": "W"
+        },
+        {
+          "id": "c",
+          "display": "4320 N",
+          "speak": "four thousand three hundred and twenty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by six instead of dividing."
+          ],
+          "value": "4320",
+          "unit": "N",
+          "error_expression": "W*6"
+        },
+        {
+          "id": "d",
+          "display": "72 N",
+          "speak": "seventy two newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by g = 10 to get the mass and stopped there."
+          ],
+          "value": "72",
+          "unit": "N",
+          "error_expression": "W/10"
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A generator weighs 900 N on Earth. On the Moon, g is one-sixth of g on Earth. What does it weigh on the Moon?",
+        "speak": "A generator weighs nine hundred newtons on Earth. On the Moon, g is one sixth of g on Earth. What does it weigh on the Moon?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the weight of the same body at another place, keeping the mass fixed and changing g."
+      },
+      "hints": [
+        {
+          "display": "Does the mass change on the Moon?",
+          "speak": "Does the mass change on the Moon?"
+        },
+        {
+          "display": "The mass stays the same, so the weight changes in the same way as g.",
+          "speak": "The mass stays the same, so the weight changes in the same way as g."
+        },
+        {
+          "display": "900 ÷ 6 = ?",
+          "speak": "Work out nine hundred divided by six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Same mass, g is one-sixth, so W is one-sixth",
+          "speak": "The mass is the same and g is one sixth, so the weight is one sixth."
+        },
+        {
+          "display": "W = 900 N ÷ 6 = 150 N",
+          "speak": "nine hundred divided by six is one hundred and fifty newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "W/6",
+        "quantities": {
+          "W": {
+            "value": "900",
+            "unit": "N"
+          }
+        }
+      },
+      "answer": {
+        "value": "150",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "150 N",
+          "speak": "one hundred and fifty newtons",
+          "correct": true,
+          "value": "150",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "900 N",
+          "speak": "nine hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks weight, like mass, does not change from place to place."
+          ],
+          "value": "900",
+          "unit": "N",
+          "error_expression": "W"
+        },
+        {
+          "id": "c",
+          "display": "5400 N",
+          "speak": "five thousand four hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by six instead of dividing."
+          ],
+          "value": "5400",
+          "unit": "N",
+          "error_expression": "W*6"
+        },
+        {
+          "id": "d",
+          "display": "90 N",
+          "speak": "ninety newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by g = 10 to get the mass and stopped there."
+          ],
+          "value": "90",
+          "unit": "N",
+          "error_expression": "W/10"
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A metal box weighs 30 N on Earth, where g = 10 m/s². What does it weigh on a planet, where g = 4 m/s²?",
+        "speak": "A metal box weighs thirty newtons on Earth, where g is ten metres per second squared. What does it weigh on a planet, where g is four metres per second squared?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the weight of the same body at another place, keeping the mass fixed and changing g."
+      },
+      "hints": [
+        {
+          "display": "Find the mass first. It does not change.",
+          "speak": "Find the mass first. It does not change."
+        },
+        {
+          "display": "m = W ÷ g = 30 ÷ 10 = 3 kg.",
+          "speak": "m equals W divided by g, which is thirty divided by ten, or three kilograms."
+        },
+        {
+          "display": "Now W = 3 × 4 = ?",
+          "speak": "Now work out three times four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 30 ÷ 10 = 3 kg",
+          "speak": "The mass is thirty divided by ten, which is three kilograms."
+        },
+        {
+          "display": "W = mg = 3 × 4 = 12 N",
+          "speak": "The new weight is three times four, which is twelve newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "W/gE*gX",
+        "quantities": {
+          "W": {
+            "value": "30",
+            "unit": "N"
+          },
+          "gE": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "gX": {
+            "value": "4",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "12 N",
+          "speak": "twelve newtons",
+          "correct": true,
+          "value": "12",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "30 N",
+          "speak": "thirty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks weight, like mass, does not change from place to place."
+          ],
+          "value": "30",
+          "unit": "N",
+          "error_expression": "W"
+        },
+        {
+          "id": "c",
+          "display": "75 N",
+          "speak": "seventy five newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled by the ratio of g the wrong way round."
+          ],
+          "value": "75",
+          "unit": "N",
+          "error_expression": "W*gE/gX"
+        },
+        {
+          "id": "d",
+          "display": "120 N",
+          "speak": "one hundred and twenty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the Earth weight by the new g, skipping the mass."
+          ],
+          "value": "120",
+          "unit": "N",
+          "error_expression": "W*gX"
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A bag of yams weighs 400 N on Earth, where g = 10 m/s². What does it weigh on the Moon, where g = 1.6 m/s²?",
+        "speak": "A bag of yams weighs four hundred newtons on Earth, where g is ten metres per second squared. What does it weigh on the Moon, where g is one point six metres per second squared?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the weight of the same body at another place, keeping the mass fixed and changing g."
+      },
+      "hints": [
+        {
+          "display": "Find the mass first. It does not change.",
+          "speak": "Find the mass first. It does not change."
+        },
+        {
+          "display": "m = W ÷ g = 400 ÷ 10 = 40 kg.",
+          "speak": "m equals W divided by g, which is four hundred divided by ten, or forty kilograms."
+        },
+        {
+          "display": "Now W = 40 × 1.6 = ?",
+          "speak": "Now work out forty times one point six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 400 ÷ 10 = 40 kg",
+          "speak": "The mass is four hundred divided by ten, which is forty kilograms."
+        },
+        {
+          "display": "W = mg = 40 × 1.6 = 64 N",
+          "speak": "The new weight is forty times one point six, which is sixty four newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "W/gE*gX",
+        "quantities": {
+          "W": {
+            "value": "400",
+            "unit": "N"
+          },
+          "gE": {
+            "value": "10",
+            "unit": "m/s^2"
+          },
+          "gX": {
+            "value": "1.6",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "64",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "64 N",
+          "speak": "sixty four newtons",
+          "correct": true,
+          "value": "64",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "400 N",
+          "speak": "four hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks weight, like mass, does not change from place to place."
+          ],
+          "value": "400",
+          "unit": "N",
+          "error_expression": "W"
+        },
+        {
+          "id": "c",
+          "display": "2500 N",
+          "speak": "two thousand five hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: scaled by the ratio of g the wrong way round."
+          ],
+          "value": "2500",
+          "unit": "N",
+          "error_expression": "W*gE/gX"
+        },
+        {
+          "id": "d",
+          "display": "640 N",
+          "speak": "six hundred and forty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied the Earth weight by the new g, skipping the mass."
+          ],
+          "value": "640",
+          "unit": "N",
+          "error_expression": "W*gX"
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "An astronaut takes a beam balance and a spring balance to the Moon and uses each one on the same bag of beans. Compared with Earth, what happens to the readings?",
+        "speak": "An astronaut takes a beam balance and a spring balance to the Moon and uses each one on the same bag of beans. Compared with Earth, what happens to the readings?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies the mass/weight/inertia distinction to an unfamiliar situation and rejects the confusion."
+      },
+      "hints": [
+        {
+          "display": "Which balance measures mass, and which measures the pull?",
+          "speak": "Which balance measures mass, and which measures the pull?"
+        },
+        {
+          "display": "The mass of the beans does not change on the Moon.",
+          "speak": "The mass of the beans does not change on the Moon."
+        },
+        {
+          "display": "The pull of gravity is smaller on the Moon.",
+          "speak": "The pull of gravity is smaller on the Moon."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Beam balance: compares masses, both pans pulled less equally → same reading",
+          "speak": "The beam balance compares masses. Both pans are pulled less by the same fraction, so the reading is the same."
+        },
+        {
+          "display": "Spring balance: measures the pull → smaller reading",
+          "speak": "The spring balance measures the pull, which is smaller, so its reading drops."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Beam balance: same. Spring balance: smaller.",
+          "speak": "Beam balance, the same. Spring balance, smaller.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Both readings get smaller.",
+          "speak": "Both readings get smaller.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks mass changes with gravity, so expects both readings to drop."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Both readings stay the same.",
+          "speak": "Both readings stay the same.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats weight like mass, as if it did not depend on place."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Beam balance: smaller. Spring balance: same.",
+          "speak": "Beam balance, smaller. Spring balance, the same.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: has the two instruments the wrong way round."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "A beam balance compares masses, which do not change; a spring balance measures weight, which is less on the Moon.",
+        "speak": "A beam balance compares masses, which do not change. A spring balance measures weight, which is less on the Moon."
+      }
+    },
+    {
+      "id": "q_d2",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A trader says, 'This tuber of yam weighs 3 kg.' Take g = 10 N/kg. Which statement uses the physics words correctly?",
+        "speak": "A trader says, this tuber of yam weighs three kilograms. Take g as ten newtons per kilogram. Which statement uses the physics words correctly?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies the mass/weight/inertia distinction to an unfamiliar situation and rejects the confusion."
+      },
+      "hints": [
+        {
+          "display": "Which quantity is measured in kilograms?",
+          "speak": "Which quantity is measured in kilograms?"
+        },
+        {
+          "display": "Kilograms measure mass. Weight is in newtons.",
+          "speak": "Kilograms measure mass. Weight is in newtons."
+        },
+        {
+          "display": "W = mg = 3 × 10.",
+          "speak": "W equals m g, which is three times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 kg is a mass",
+          "speak": "Three kilograms is a mass."
+        },
+        {
+          "display": "W = 3 kg × 10 N/kg = 30 N",
+          "speak": "Its weight is three times ten, which is thirty newtons."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Its mass is 3 kg and its weight is 30 N.",
+          "speak": "Its mass is three kilograms and its weight is thirty newtons.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Its weight is 3 kg and its mass is 30 N.",
+          "speak": "Its weight is three kilograms and its mass is thirty newtons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: kept the everyday meaning of weigh and swapped the units."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Its mass and its weight are both 3 kg.",
+          "speak": "Its mass and its weight are both three kilograms.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats mass and weight as the same quantity."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Its mass is 3 kg and its weight is 0.3 N.",
+          "speak": "Its mass is three kilograms and its weight is zero point three newtons.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided by g instead of multiplying."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Kilograms measure mass; the weight is W = mg = 30 N.",
+        "speak": "Kilograms measure mass. The weight is m g, which is thirty newtons."
+      }
+    },
+    {
+      "id": "q_d3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Two truck pushers stand at the market with the same kind of cart. One cart is empty. The other is loaded with bags of rice. Which statement is correct?",
+        "speak": "Two truck pushers stand at the market with the same kind of cart. One cart is empty. The other is loaded with bags of rice. Which statement is correct?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies the mass/weight/inertia distinction to an unfamiliar situation and rejects the confusion."
+      },
+      "hints": [
+        {
+          "display": "Which cart has more mass?",
+          "speak": "Which cart has more mass?"
+        },
+        {
+          "display": "What does mass measure, apart from the amount of matter?",
+          "speak": "What does mass measure, apart from the amount of matter?"
+        },
+        {
+          "display": "Mass is a measure of inertia.",
+          "speak": "Mass is a measure of inertia."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The loaded cart has more mass",
+          "speak": "The loaded cart has more mass."
+        },
+        {
+          "display": "More mass → more inertia: harder to start and harder to stop",
+          "speak": "More mass means more inertia, so it is harder to start and harder to stop."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The loaded cart is harder to start and harder to stop, because its greater mass gives it more inertia.",
+          "speak": "The loaded cart is harder to start and harder to stop, because its greater mass gives it more inertia.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "The empty cart has more inertia, because it is easier to move.",
+          "speak": "The empty cart has more inertia, because it is easier to move.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links inertia with ease of moving instead of resistance to change."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Neither cart has inertia while it is standing still.",
+          "speak": "Neither cart has inertia while it is standing still.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks inertia belongs only to moving bodies."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The loaded cart is harder to start, but once moving it is easier to stop.",
+          "speak": "The loaded cart is harder to start, but once moving it is easier to stop.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks inertia resists starting only, not stopping."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Greater mass means greater inertia: more resistance to starting, stopping or turning.",
+        "speak": "Greater mass means greater inertia, which is more resistance to starting, stopping or turning."
+      }
+    },
+    {
+      "id": "q_d4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Far out in space, the pull of gravity on a large metal block is almost zero. An astronaut tries to push the block into motion. Which statement is correct?",
+        "speak": "Far out in space, the pull of gravity on a large metal block is almost zero. An astronaut tries to push the block into motion. Which statement is correct?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Applies the mass/weight/inertia distinction to an unfamiliar situation and rejects the confusion."
+      },
+      "hints": [
+        {
+          "display": "What is almost zero here: the mass or the weight?",
+          "speak": "What is almost zero here, the mass or the weight?"
+        },
+        {
+          "display": "The block has the same amount of matter as on Earth.",
+          "speak": "The block has the same amount of matter as on Earth."
+        },
+        {
+          "display": "Inertia depends on mass, not on weight.",
+          "speak": "Inertia depends on mass, not on weight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Weight ≈ 0, but mass is unchanged",
+          "speak": "The weight is almost zero, but the mass is unchanged."
+        },
+        {
+          "display": "Same mass → same inertia: it still resists being set in motion",
+          "speak": "The same mass gives the same inertia, so it still resists being set in motion."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "It still resists being set in motion, because it keeps its mass and so its inertia.",
+          "speak": "It still resists being set in motion, because it keeps its mass and so its inertia.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "It has no inertia, because it has almost no weight.",
+          "speak": "It has no inertia, because it has almost no weight.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links inertia to weight instead of to mass."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "It has no mass, because nothing is pulling it.",
+          "speak": "It has no mass, because nothing is pulling it.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats mass and weight as the same quantity."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Any small push makes it move off at a very high speed.",
+          "speak": "Any small push makes it move off at a very high speed.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a weightless body offers no resistance to being moved."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "In space the weight is almost zero but the mass, and so the inertia, is unchanged.",
+        "speak": "In space the weight is almost zero, but the mass, and so the inertia, is unchanged."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A pupil's school bag has a mass of 4500 g. Take g = 10 N/kg. What is its weight in N?",
+        "speak": "A pupil's school bag has a mass of four thousand five hundred grams. Take g as ten newtons per kilogram. What is its weight in newtons?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Changes grams to kilograms and uses W = mg after a delay."
+      },
+      "hints": [
+        {
+          "display": "Is the mass in kilograms yet?",
+          "speak": "Is the mass in kilograms yet?"
+        },
+        {
+          "display": "4500 g = 4.5 kg. Then use W = mg.",
+          "speak": "Four thousand five hundred grams is four point five kilograms. Then use W equals m g."
+        },
+        {
+          "display": "4.5 × 10 = ?",
+          "speak": "Work out four point five times ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 4500 ÷ 1000 = 4.5 kg",
+          "speak": "The mass is four point five kilograms."
+        },
+        {
+          "display": "W = mg = 4.5 × 10 = 45 N",
+          "speak": "W equals four point five times ten, which is forty five newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "4500",
+            "unit": "g"
+          },
+          "g": {
+            "value": "10",
+            "unit": "N/kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "45",
+        "unit": "N"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "Ada writes the weight as w, so w = mg. She rearranges it to find the mass m. Which line has the first error?",
+        "speak": "Ada writes the weight as small w, so w equals m g. She rearranges it to find the mass m. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Spots a wrong rearrangement of W = mg after a delay."
+      },
+      "hints": [
+        {
+          "display": "Check each line against the one before it.",
+          "speak": "Check each line against the one before it."
+        },
+        {
+          "display": "Dividing both sides of w = mg by g gives w/g = m.",
+          "speak": "Dividing both sides of w equals m g by g gives w over g equals m."
+        },
+        {
+          "display": "Turning w/g = m round should give m = w/g, not g/w.",
+          "speak": "Turning w over g equals m round should give m equals w over g, not g over w."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is right: divide both sides by g",
+          "speak": "Line two is right. Both sides were divided by g."
+        },
+        {
+          "display": "Line 3 is wrong: the fraction was turned upside down; m = w/g",
+          "speak": "Line three is wrong. The fraction was turned upside down. It should be m equals w over g."
+        }
+      ],
+      "variables": [
+        "w",
+        "m",
+        "g"
+      ],
+      "step_kind": "equation",
+      "pivot": "m",
+      "first_wrong_step": 3,
+      "steps": [
+        {
+          "display": "w = mg",
+          "speak": "w equals m g",
+          "lhs": "w",
+          "rhs": "m*g"
+        },
+        {
+          "display": "w/g = m",
+          "speak": "w over g equals m",
+          "lhs": "w/g",
+          "rhs": "m"
+        },
+        {
+          "display": "m = g/w",
+          "speak": "m equals g over w",
+          "lhs": "m",
+          "rhs": "g/w"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A robot with a mass of 120 kg is sent to Mars, where g = 3.7 m/s². What is its weight on Mars?",
+        "speak": "A robot with a mass of one hundred and twenty kilograms is sent to Mars, where g is three point seven metres per second squared. What is its weight on Mars?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses W = mg with the g of a new place."
+      },
+      "hints": [
+        {
+          "display": "The mass is the same on Mars.",
+          "speak": "The mass is the same on Mars."
+        },
+        {
+          "display": "Use W = mg with g for Mars.",
+          "speak": "Use W equals m g with the value of g for Mars."
+        },
+        {
+          "display": "120 × 3.7 = ?",
+          "speak": "Work out one hundred and twenty times three point seven."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 120 kg on Mars too",
+          "speak": "The mass is still one hundred and twenty kilograms."
+        },
+        {
+          "display": "W = 120 × 3.7 = 444 N",
+          "speak": "W equals one hundred and twenty times three point seven, which is four hundred and forty four newtons."
+        }
+      ],
+      "calculation": {
+        "expression": "m*g",
+        "quantities": {
+          "m": {
+            "value": "120",
+            "unit": "kg"
+          },
+          "g": {
+            "value": "3.7",
+            "unit": "m/s^2"
+          }
+        }
+      },
+      "answer": {
+        "value": "444",
+        "unit": "N"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "444 N",
+          "speak": "four hundred and forty four newtons",
+          "correct": true,
+          "value": "444",
+          "unit": "N"
+        },
+        {
+          "id": "b",
+          "display": "1200 N",
+          "speak": "one thousand two hundred newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used g on Earth instead of g on Mars."
+          ],
+          "value": "1200",
+          "unit": "N",
+          "error_expression": "m*10"
+        },
+        {
+          "id": "c",
+          "display": "120 N",
+          "speak": "one hundred and twenty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the mass number as the weight, treating mass and weight as the same."
+          ],
+          "value": "120",
+          "unit": "N",
+          "error_expression": "m"
+        },
+        {
+          "id": "d",
+          "display": "4440 N",
+          "speak": "four thousand four hundred and forty newtons",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: misplaced the decimal point when multiplying."
+          ],
+          "value": "4440",
+          "unit": "N",
+          "error_expression": "m*g*10"
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "understand",
+      "format": "choose_option",
+      "stem": {
+        "display": "A danfo bus is moving along the road. The driver brakes suddenly, and the standing passengers lurch forward. Which statement explains this?",
+        "speak": "A danfo bus is moving along the road. The driver brakes suddenly, and the standing passengers lurch forward. Which statement explains this?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses inertia to explain an everyday event in a new context."
+      },
+      "hints": [
+        {
+          "display": "Before the brakes, the passengers were moving with the bus.",
+          "speak": "Before the brakes, the passengers were moving with the bus."
+        },
+        {
+          "display": "The brakes act on the bus, not directly on the passengers.",
+          "speak": "The brakes act on the bus, not directly on the passengers."
+        },
+        {
+          "display": "A body resists a change in its motion.",
+          "speak": "A body resists a change in its motion."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The passengers were moving forward with the bus",
+          "speak": "The passengers were moving forward with the bus."
+        },
+        {
+          "display": "The bus slows; their bodies tend to keep moving: inertia",
+          "speak": "The bus slows, but their bodies tend to keep moving. This is inertia."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Their bodies tend to keep moving forward because of their inertia.",
+          "speak": "Their bodies tend to keep moving forward because of their inertia.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "The bus pushes them forward when it stops.",
+          "speak": "The bus pushes them forward when it stops.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: looks for a forward push instead of a resistance to change in motion."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Their weight suddenly increases when the bus stops.",
+          "speak": "Their weight suddenly increases when the bus stops.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up weight with inertia."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Gravity pulls them forward when the bus stops.",
+          "speak": "Gravity pulls them forward when the bus stops.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not yet connect gravity with a downward pull only."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Inertia: the passengers' bodies tend to keep moving when the bus slows down.",
+        "speak": "This is inertia. The passengers' bodies tend to keep moving when the bus slows down."
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Weight from mass",
+      "stage": 2,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Mass from weight",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Weight at another place",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Mass, weight or inertia?",
+      "stage": 7,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_sugar_cubes",
+      "representation": "concrete_case",
+      "targets_scene": "sc_mass",
+      "scene": {
+        "id": "sc_rp_sugar_cubes",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Mass counts the matter. Moving the box adds or removes none.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of a box of sugar cubes. Its mass depends on how many cubes are inside, that is, on how much matter there is."
+          },
+          {
+            "id": "s2",
+            "speak": "Carry the box from Lagos to Jos, or even to the Moon. You have not added or removed a single cube. So the mass has not changed. Only adding or removing matter changes mass."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Count the matter",
+            "lines": [
+              "box of 100 sugar cubes in Lagos",
+              "same box in Jos: still 100 cubes",
+              "same box on the Moon: still 100 cubes, same mass"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "cubes"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "Jos"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "line3",
+            "on_word": "Moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_spring_arrow",
+      "representation": "diagram",
+      "targets_scene": "sc_weight",
+      "scene": {
+        "id": "sc_rp_spring_arrow",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Hang a bag on a spring: the downward pull that stretches it is the weight.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Hang a bag on a spring. The spring stretches. Something is pulling the bag down: the Earth."
+          },
+          {
+            "id": "s2",
+            "speak": "That pull is the weight. It is a force, so we draw it as an arrow pointing down and measure it in newtons. A force always has a direction; the amount of matter does not."
+          }
+        ],
+        "visual": {
+          "template": "vector_diagram",
+          "params": {
+            "vectors": [
+              {
+                "id": "v_pull",
+                "magnitude": 20,
+                "unit": "N",
+                "angle_deg": 270,
+                "label": "weight of the bag, 20 N, downwards"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v_pull",
+            "on_word": "pulling"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "label",
+            "target": "v_pull",
+            "on_word": "newtons"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "pulse",
+            "target": "v_pull",
+            "on_word": "direction"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_kg_to_n_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_wmg",
+      "scene": {
+        "id": "sc_rp_kg_to_n_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Each kilogram weighs about 10 N on Earth.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at the numbers first. On Earth, one kilogram weighs about ten newtons. Two kilograms weigh twenty newtons. Five kilograms weigh fifty newtons."
+          },
+          {
+            "id": "s2",
+            "speak": "Each time, the weight is the mass times ten. That is all W equals m g says, with g equal to ten newtons per kilogram."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_m",
+                "label": "Mass m"
+              },
+              {
+                "id": "c_W",
+                "label": "Weight W on Earth"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "1 kg",
+                  "10 N"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "2 kg",
+                  "20 N"
+                ]
+              },
+              {
+                "id": "r5",
+                "cells": [
+                  "5 kg",
+                  "50 N"
+                ]
+              },
+              {
+                "id": "r10",
+                "cells": [
+                  "10 kg",
+                  "100 N"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "r2",
+            "on_word": "Two"
+          },
+          {
+            "id": "c3",
+            "segment": "s1",
+            "action": "show",
+            "target": "r5",
+            "on_word": "Five"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "c_W",
+            "on_word": "times"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_units_nkg",
+      "representation": "unit_analysis",
+      "targets_scene": "sc_wmg",
+      "scene": {
+        "id": "sc_rp_units_nkg",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Read the unit of g: newtons per kilogram. Kilograms cancel.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The unit of g tells you what to do. Ten newtons per kilogram means each kilogram is pulled with ten newtons."
+          },
+          {
+            "id": "s2",
+            "speak": "Multiply kilograms by newtons per kilogram and the kilograms cancel, leaving newtons. That is why the mass must be in kilograms, not grams."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "u1",
+                "display": "g = 10 N/kg: each kg is pulled with 10 N"
+              },
+              {
+                "id": "u2",
+                "display": "kg × N/kg = N",
+                "note": "kilograms cancel"
+              },
+              {
+                "id": "u3",
+                "display": "so m must be in kg, not g"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "u1",
+            "on_word": "unit"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "u2",
+            "on_word": "cancel"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "u3",
+            "on_word": "grams"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_yam_earth_moon",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_place",
+      "scene": {
+        "id": "sc_rp_yam_earth_moon",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Same yam, two places: same mass, different weight.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Put the same two kilogram yam side by side in two places. On Earth, g is ten newtons per kilogram, so the yam weighs twenty newtons."
+          },
+          {
+            "id": "s2",
+            "speak": "On the Moon, g is one point six newtons per kilogram, so it weighs three point two newtons. Nothing was added to the yam or cut off it, so its mass is two kilograms in both places."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Earth: m = 2 kg, W = 2 × 10 = 20 N",
+            "right": "Moon: m = 2 kg, W = 2 × 1.6 = 3.2 N",
+            "operation": "same yam, different g",
+            "reveal": "mass the same; weight changes with g"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "Earth"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "Moon"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "Nothing"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "mass"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_seesaw",
+      "representation": "analogy",
+      "targets_scene": "sc_measure",
+      "scene": {
+        "id": "sc_rp_seesaw",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "A beam balance is like a seesaw: if both sides weaken equally, it still balances.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A beam balance works like a seesaw with two children of equal mass. On the Moon, gravity pulls both children less, by the same fraction. The seesaw stays level, so the masses still match."
+          },
+          {
+            "id": "s2",
+            "speak": "A spring balance has only one side. Nothing on the other side weakens with it, so its reading falls as the pull falls."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Seesaw / beam balance: both sides pulled less equally",
+            "right": "Spring balance: one side only",
+            "operation": "move to the Moon",
+            "reveal": "beam balance: still level;  spring balance: smaller reading"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "seesaw"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "Moon"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "right",
+            "on_word": "spring"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "falls"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_football_cement",
+      "representation": "concrete_case",
+      "targets_scene": "sc_inertia",
+      "scene": {
+        "id": "sc_rp_football_cement",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "A football and a bag of cement: which is harder to start and to stop?",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture a football and a bag of cement of about the same size, both resting on the ground. A gentle push gets the football rolling. The same push hardly moves the cement."
+          },
+          {
+            "id": "s2",
+            "speak": "Now imagine both coming towards you at the same speed. The football is easy to stop; the cement is much harder. The cement has more mass, so more inertia, in both cases."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "Football: small mass",
+            "right": "Bag of cement: large mass",
+            "operation": "start it, then stop it",
+            "reveal": "larger mass resists both: more inertia"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "left",
+            "on_word": "football"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "right",
+            "on_word": "cement"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "stop"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "inertia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_worked_yam",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked_yam",
+        "kind": "repair",
+        "objective_ids": [
+          "O2",
+          "O3"
+        ],
+        "caption": "Another one: a 2 kg yam on Earth and on the Moon, using g each time.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another example, using the value of g in each place. A yam has a mass of two kilograms. On Earth, g is ten newtons per kilogram, so W equals two times ten, which is twenty newtons."
+          },
+          {
+            "id": "s2",
+            "speak": "On the Moon, the mass is still two kilograms and g is one point six newtons per kilogram. So W equals two times one point six, which is three point two newtons."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "y1",
+                "display": "m = 2 kg (same in both places)"
+              },
+              {
+                "id": "y2",
+                "display": "Earth: W = 2 × 10 = 20 N"
+              },
+              {
+                "id": "y3",
+                "display": "Moon: W = 2 × 1.6 = 3.2 N"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "y1",
+            "on_word": "mass"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "y2",
+            "on_word": "Earth"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "y3",
+            "on_word": "Moon"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.mass_equals_weight",
+      "description": "Treating mass (kg) and weight (N) as identical.",
+      "status": "accepted",
+      "source": "GLM Physics CDG v0.5.1 misconception, target kc.mass_and_weight"
+    },
+    {
+      "id": "misc.mass_changes_with_gravity",
+      "description": "Believes a body's mass changes when it is moved to a place with different gravity, such as the Moon or space.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in GLM Physics CDG v0.5.1"
+    },
+    {
+      "id": "misc.no_weight_no_inertia",
+      "description": "Believes a body with little or no weight (for example in deep space) has little or no inertia, or that only moving bodies have inertia.",
+      "status": "candidate",
+      "source": "authoring hypothesis, not in GLM Physics CDG v0.5.1"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-18"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation, key and error_expression, the rearrangement in q_r2",
+        "result": "pass",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item (concept keys in choose_option)",
+        "result": "pending",
+        "date": "2026-12-18"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent physics re-derivation of every calculation, physics facts in narration, alignment",
+        "result": "pending",
+        "date": "2026-12-18"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "Concept items (q_p2, q_d1 to q_d4, q_r4) are choose_option and show as REVIEW lines; no checkable format fits a physics concept judgement. Their keys rest on standard textbook facts (beam balance compares masses; spring balance measures weight; mass is the measure of inertia) and need the checkers' and a human's confirmation.",
+      "Misconceptions: misc.mass_equals_weight is accepted in the CDG. misc.mass_changes_with_gravity and misc.no_weight_no_inertia are candidates written by the author and need human review.",
+      "Not taught in this lesson (follow-up or other KCs): the statement of Newton's first law and inertia as its basis (kc.newtons_laws); weightlessness and apparent weight in lifts and in orbit; gravitational field strength as a field and how g varies with height and latitude in detail (kc.gravitational_field_escape); measuring mass with a chemical (lever) balance in practice.",
+      "Values used: g on Earth about 9.8 N/kg (10 in exam-style items), g on the Moon about 1.6 N/kg and 'about one-sixth' of Earth's. Items that use 'one-sixth' and items that use 1.6 m/s² are kept separate, so no item mixes the two. g on Mars (3.7 m/s²) is given in the stem of q_r3.",
+      "sc_place states that g on Earth is slightly larger at the poles than at the equator and smaller far above the ground: a checker should confirm the wording is accurate enough for this level.",
+      "Only one prereq_detour fits the schema; both probes test kc.measurement_units_dimensions, so one detour is enough here.",
+      "vector_diagram has no placement or angle-convention parameter; this lesson assumes angle_deg is measured anticlockwise from east, so 270 points straight down (sc_weight, rp_spring_arrow). The app must confirm.",
+      "Visual templates text_card, symbolic_steps and comparison_pair are v1 app-registry templates, so the validator does not check their cue targets (title, line1, left, right, operation, reveal, step ids); the app must confirm them.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored.",
+      "Anchor check: carrying a bag of rice from the market and 'truck pushers' (q_d3) should be confirmed as familiar across regions; a danfo bus (q_r4) is Lagos-specific and could be swapped for 'a commercial bus'.",
+      "q_r2 writes weight as a small w because step_error_spotting variables must be single lower-case letters (schema); the stem says so. Elsewhere the lesson uses W.",
+      "No dependency_application items yet: downstream lessons (kc.newtons_laws, kc.fluid_pressure, kc.archimedes_flotation, kc.forces_types_free_body) do not exist."
+    ]
+  }
+}
