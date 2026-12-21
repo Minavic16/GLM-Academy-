@@ -1,0 +1,4975 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Mean of ungrouped data",
+ "lesson_id": "lesson.mean_ungrouped_data",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.mean_ungrouped_data",
+ "prerequisite_kcs": [
+  "kc.fraction_decimal_operations"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 syllabus coverage matrix (Statistics & Probability: Mean (ungrouped), tagged J,W)",
+   "GLM exam-frequency count (JAMB: 3 primary and 1 secondary of 176 items; WAEC: 2 primary of 32 sub-part items)"
+  ],
+  "note": "Third-party syllabus sources only, through the CDG v0.6 coverage matrix. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain the mean as an equal share and a balance point, so that zeros count and the mean lies between the smallest and largest values.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Calculate the mean of a list of values.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Calculate the mean from a frequency table of single (ungrouped) values.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Use total = mean × number of values to find a missing value or the mean of two groups together.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and a picture",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "What the mean is",
+    "scene_ids": [
+     "sc_rule",
+     "sc_zero",
+     "sc_balance",
+     "sc_deanchor"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Tables and totals",
+    "scene_ids": [
+     "sc_freq",
+     "sc_total",
+     "sc_combine"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Practice and check",
+    "scene_ids": [
+     "sc_worked",
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.fraction_decimal_operations",
+   "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Quick warm-up: two calculations.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick calculations. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions."
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "calculations"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Predict first: Ada has 2 oranges, Bola has 4 and Chidi has 9. They share them equally. How many each?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is a question about sharing."
+    },
+    {
+     "id": "s2",
+     "speak": "Ada has two oranges, Bola has four and Chidi has nine. They want everyone to have the same number. How many will each one get? Make a prediction."
+    },
+    {
+     "id": "s3",
+     "speak": "We will work it out on the next page."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Predict",
+     "lines": [
+      "Ada 2, Bola 4, Chidi 9",
+      "Everyone gets the same number",
+      "How many each? Next page"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "line1",
+     "on_word": "Ada"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "same"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "next"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "2, 4 and 9 oranges are shared equally. How many does each person get?",
+     "speak": "Two, four and nine oranges are shared equally. How many does each person get?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Put the oranges together: 2 + 4 + 9 = 15. Share among 3 people: 15 ÷ 3 = 5 each.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Ada, Bola and Chidi put all their oranges in one basket. Two, four and nine make fifteen."
+    },
+    {
+     "id": "s2",
+     "speak": "Now they share the basket equally among three people. Fifteen divided by three is five. Each person gets five."
+    },
+    {
+     "id": "s3",
+     "speak": "Five is the fair share. It is the number each person would have if everyone had the same."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_name",
+       "label": "Person"
+      },
+      {
+       "id": "c_before",
+       "label": "Before"
+      },
+      {
+       "id": "c_after",
+       "label": "Equal share"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_ada",
+       "cells": [
+        "Ada",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "id": "r_bola",
+       "cells": [
+        "Bola",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "id": "r_chidi",
+       "cells": [
+        "Chidi",
+        "9",
+        "5"
+       ]
+      },
+      {
+       "id": "r_total",
+       "cells": [
+        "Total",
+        "15",
+        "15"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_before",
+     "on_word": "basket"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_total",
+     "on_word": "fifteen"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "c_after",
+     "on_word": "equally"
+    }
+   ]
+  },
+  {
+   "id": "sc_rule",
+   "kind": "concept",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Mean = total of the values ÷ number of values. For 4, 7 and 1: 12 ÷ 3 = 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The fair share has a name in statistics. It is called the mean. Many people call it the average."
+    },
+    {
+     "id": "s2",
+     "speak": "To find the mean, add all the values, then divide by how many values there are."
+    },
+    {
+     "id": "s3",
+     "speak": "For four, seven and one, the total is twelve. There are three values. Twelve divided by three is four. So the mean is four."
+    },
+    {
+     "id": "s4",
+     "speak": "In books the mean is written as x with a bar on top. The sign called sigma means add them all."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "a0",
+       "display": "Mean = total ÷ number of values"
+      },
+      {
+       "id": "a1",
+       "display": "4 + 7 + 1 = 12",
+       "note": "add all the values"
+      },
+      {
+       "id": "a2",
+       "display": "12 ÷ 3 = 4",
+       "note": "3 values"
+      },
+      {
+       "id": "a3",
+       "display": "x̄ = Σx ÷ n",
+       "note": "the same rule in symbols"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "a0",
+     "on_word": "add"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "a1",
+     "on_word": "total"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "a2",
+     "on_word": "divided"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "a3",
+     "on_word": "bar"
+    }
+   ]
+  },
+  {
+   "id": "sc_zero",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "A zero is a value, so count it. Goals 6, 0, 5, 9: 20 ÷ 4 = 5, not 20 ÷ 3.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A team scores six, zero, five and nine goals in four matches. What is the mean?"
+    },
+    {
+     "id": "s2",
+     "speak": "The total is twenty. The zero adds nothing to the total. But that match was still played."
+    },
+    {
+     "id": "s3",
+     "speak": "So divide by four matches, not three. Twenty divided by four is five goals per match."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_match",
+       "label": "Match"
+      },
+      {
+       "id": "c_goals",
+       "label": "Goals"
+      }
+     ],
+     "rows": [
+      {
+       "id": "m1",
+       "cells": [
+        "1",
+        "6"
+       ]
+      },
+      {
+       "id": "m2",
+       "cells": [
+        "2",
+        "0"
+       ]
+      },
+      {
+       "id": "m3",
+       "cells": [
+        "3",
+        "5"
+       ]
+      },
+      {
+       "id": "m4",
+       "cells": [
+        "4",
+        "9"
+       ]
+      },
+      {
+       "id": "m_mean",
+       "cells": [
+        "Mean",
+        "20 ÷ 4 = 5"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_goals",
+     "on_word": "goals"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "m2",
+     "on_word": "zero"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "m_mean",
+     "on_word": "five"
+    }
+   ]
+  },
+  {
+   "id": "sc_balance",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "The mean is a balance point. For 3, 5, 10 the mean is 6: gaps below 3 + 1 = 4, gap above 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here are three, five and ten on a number line. The total is eighteen, so the mean is six."
+    },
+    {
+     "id": "s2",
+     "speak": "Look at the gaps. Three is three below the mean. Five is one below. Together that is four below."
+    },
+    {
+     "id": "s3",
+     "speak": "Ten is four above. The gaps balance. So the mean is never below the smallest value or above the largest. Use this to check your answer."
+    }
+   ],
+   "visual": {
+    "template": "number_line",
+    "params": {
+     "range": [
+      0,
+      12
+     ],
+     "elements": [
+      {
+       "id": "p3",
+       "kind": "point",
+       "at": "3",
+       "label": "3"
+      },
+      {
+       "id": "p5",
+       "kind": "point",
+       "at": "5",
+       "label": "5"
+      },
+      {
+       "id": "p10",
+       "kind": "point",
+       "at": "10",
+       "label": "10"
+      },
+      {
+       "id": "pmean",
+       "kind": "point",
+       "at": "6",
+       "label": "mean 6",
+       "hidden": true
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "pmean",
+     "on_word": "mean"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "p3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "p5",
+     "on_word": "Five"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "p10",
+     "on_word": "Ten"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "The mean may be a value nobody has. Children in five families: 2, 3, 3, 4, 5. Mean: 17 ÷ 5 = 3.4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The sharing picture has a limit. With oranges, every person can really end up with the fair share."
+    },
+    {
+     "id": "s2",
+     "speak": "Five families have two, three, three, four and five children. The total is seventeen, so the mean is three point four."
+    },
+    {
+     "id": "s3",
+     "speak": "No family has three point four children, and children cannot be shared out. The mean describes the whole group. It need not be a value in the list, or a whole number."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Where the sharing picture stops",
+     "lines": [
+      "Oranges can be shared equally",
+      "2, 3, 3, 4, 5 children: mean 17 ÷ 5 = 3.4",
+      "The mean describes the group, not one family"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "oranges"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "seventeen"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "describes"
+    }
+   ]
+  },
+  {
+   "id": "sc_freq",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Frequency table: multiply each value by its frequency, add, then divide by the total frequency. 12 ÷ 6 = 2.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Sometimes values repeat, and a table shows how often. That number is the frequency."
+    },
+    {
+     "id": "s2",
+     "speak": "One goal was scored in three matches. That is one times three, three goals. Two goals in two matches make four. Five goals in one match make five."
+    },
+    {
+     "id": "s3",
+     "speak": "Altogether that is twelve goals. The number of matches is three plus two plus one, which is six."
+    },
+    {
+     "id": "s4",
+     "speak": "Twelve divided by six is two. Divide by the six matches, not by the three rows."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_goals",
+       "label": "Goals x"
+      },
+      {
+       "id": "c_f",
+       "label": "Matches f"
+      },
+      {
+       "id": "c_fx",
+       "label": "f × x"
+      }
+     ],
+     "rows": [
+      {
+       "id": "g1",
+       "cells": [
+        "1",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "id": "g2",
+       "cells": [
+        "2",
+        "2",
+        "4"
+       ]
+      },
+      {
+       "id": "g5",
+       "cells": [
+        "5",
+        "1",
+        "5"
+       ]
+      },
+      {
+       "id": "g_total",
+       "cells": [
+        "Total",
+        "Σf = 6",
+        "Σfx = 12"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_f",
+     "on_word": "frequency"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "c_fx",
+     "on_word": "times"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "g_total",
+     "on_word": "twelve"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "highlight",
+     "target": "g_total",
+     "on_word": "matches"
+    }
+   ]
+  },
+  {
+   "id": "sc_total",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Work backwards: total = mean × number of values. Then subtract to find a missing value.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "If you know the mean, you can go back to the total. Total equals mean times the number of values."
+    },
+    {
+     "id": "s2",
+     "speak": "The mean of six, nine, thirteen and x is eight. There are four values, so the total is four times eight, thirty two."
+    },
+    {
+     "id": "s3",
+     "speak": "The three values we know add up to twenty eight. So x is thirty two minus twenty eight, which is four."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "t0",
+       "display": "Total = mean × number of values"
+      },
+      {
+       "id": "t1",
+       "display": "All four: 4 × 8 = 32",
+       "note": "6, 9, 13 and x have mean 8"
+      },
+      {
+       "id": "t2",
+       "display": "Known three: 6 + 9 + 13 = 28"
+      },
+      {
+       "id": "t3",
+       "display": "x = 32 − 28 = 4"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "t0",
+     "on_word": "Total"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "t1",
+     "on_word": "thirty"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "t2",
+     "on_word": "add"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "t3",
+     "on_word": "minus"
+    }
+   ]
+  },
+  {
+   "id": "sc_combine",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Two groups: add the totals, then divide by everyone. 240 ÷ 30 = 8, not (6 + 9) ÷ 2 = 7.5.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Ten boys have a mean of six points. Twenty girls have a mean of nine points. What is the mean for everyone?"
+    },
+    {
+     "id": "s2",
+     "speak": "Go back to totals. The boys have ten times six, sixty points. The girls have twenty times nine, one hundred and eighty points."
+    },
+    {
+     "id": "s3",
+     "speak": "Together that is two hundred and forty points for thirty people. The mean is eight."
+    },
+    {
+     "id": "s4",
+     "speak": "It is not seven point five, halfway between the means. There are more girls, so the mean is nearer to nine."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_group",
+       "label": "Group"
+      },
+      {
+       "id": "c_n",
+       "label": "Number"
+      },
+      {
+       "id": "c_mean",
+       "label": "Mean"
+      },
+      {
+       "id": "c_tot",
+       "label": "Total"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_boys",
+       "cells": [
+        "Boys",
+        "10",
+        "6",
+        "60"
+       ]
+      },
+      {
+       "id": "r_girls",
+       "cells": [
+        "Girls",
+        "20",
+        "9",
+        "180"
+       ]
+      },
+      {
+       "id": "r_all",
+       "cells": [
+        "All",
+        "30",
+        "240 ÷ 30 = 8",
+        "240"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_mean",
+     "on_word": "mean"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "c_tot",
+     "on_word": "totals"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r_all",
+     "on_word": "Together"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "highlight",
+     "target": "r_girls",
+     "on_word": "girls"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Worked example: ages 14, 15, 16, 17 for 3, 8, 7, 2 students. Mean = 308 ÷ 20 = 15.4 years.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Three students are fourteen, eight are fifteen, seven are sixteen and two are seventeen. Find the mean age."
+    },
+    {
+     "id": "s2",
+     "speak": "Multiply first, as in the warm-up. The products are forty two, one hundred and twenty, one hundred and twelve and thirty four."
+    },
+    {
+     "id": "s3",
+     "speak": "Add the products: three hundred and eight. Add the frequencies: twenty students."
+    },
+    {
+     "id": "s4",
+     "speak": "Divide. Three hundred and eight over twenty is fifteen point four years. Check: it lies between fourteen and seventeen, so it makes sense."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_age",
+       "label": "Age x"
+      },
+      {
+       "id": "c_f",
+       "label": "Students f"
+      },
+      {
+       "id": "c_fx",
+       "label": "f × x"
+      }
+     ],
+     "rows": [
+      {
+       "id": "w14",
+       "cells": [
+        "14",
+        "3",
+        "42"
+       ]
+      },
+      {
+       "id": "w15",
+       "cells": [
+        "15",
+        "8",
+        "120"
+       ]
+      },
+      {
+       "id": "w16",
+       "cells": [
+        "16",
+        "7",
+        "112"
+       ]
+      },
+      {
+       "id": "w17",
+       "cells": [
+        "17",
+        "2",
+        "34"
+       ]
+      },
+      {
+       "id": "w_total",
+       "cells": [
+        "Total",
+        "20",
+        "308"
+       ]
+      },
+      {
+       "id": "w_mean",
+       "cells": [
+        "Mean",
+        "",
+        "308 ÷ 20 = 15.4"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_age",
+     "on_word": "age"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "c_fx",
+     "on_word": "products"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w_total",
+     "on_word": "Add"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w_mean",
+     "on_word": "fifteen"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O3",
+    "O4"
+   ],
+   "caption": "Your turn. The first steps are done. Finish each one.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. In each question the first steps are done for you."
+    },
+    {
+     "id": "s2",
+     "speak": "You finish the last step. Use a hint if you need one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "Frequency table: 29 ÷ ? = ?"
+      },
+      {
+       "id": "f1",
+       "display": "Missing value: 40 − 30 = ?"
+      },
+      {
+       "id": "f2",
+       "display": "Two groups: (360 + 600) ÷ ? = ?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f0",
+     "on_word": "question"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "f1",
+     "on_word": "steps"
+    },
+    {
+     "id": "c3",
+     "segment": "s1",
+     "action": "show",
+     "target": "f2",
+     "on_word": "done"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "enable_input",
+     "target": "f0",
+     "on_word": "finish"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2",
+    "q_f3"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Remember these four points.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is what to remember. One: the mean is the total divided by the number of values, and zeros count."
+    },
+    {
+     "id": "s2",
+     "speak": "Two: in a frequency table, multiply, add, then divide by the total frequency. Three: to work backwards, total equals mean times number."
+    },
+    {
+     "id": "s3",
+     "speak": "Four: for two groups, add the totals, not the means. I will bring this back in a couple of weeks."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Mean = total ÷ number of values. Zeros count",
+      "Table: Σfx ÷ Σf",
+      "Backwards: total = mean × number",
+      "Two groups: add totals, then divide by everyone"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out (9 + 4 + 5) ÷ 4.",
+    "speak": "Work out nine plus four plus five, all divided by four."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds inside a bracket, then divides to a decimal, the calculation behind every mean."
+   },
+   "hints": [
+    {
+     "display": "Which part comes first?",
+     "speak": "Which part comes first?"
+    },
+    {
+     "display": "Work out the bracket: 9 + 4 + 5.",
+     "speak": "Work out the bracket: Nine plus four plus five."
+    },
+    {
+     "display": "18 ÷ 4.",
+     "speak": "Eighteen divided by four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work out the bracket first. Then divide the whole total.",
+     "speak": "Not quite. Work out the bracket first. Then divide the whole total."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The bracket comes first: 9 + 4 + 5 = 18.",
+     "speak": "The bracket comes first: Nine plus four plus five equals eighteen."
+    },
+    {
+     "display": "18 ÷ 4 = 4.5.",
+     "speak": "Eighteen divided by four equals four point five."
+    }
+   ],
+   "calculation": {
+    "expression": "(9+4+5)/4",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "4.5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4.5",
+     "speak": "four point five",
+     "value": "4.5",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "14.25",
+     "speak": "fourteen point two five",
+     "value": "14.25",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided only the last number, 5, by 4."
+     ],
+     "error_expression": "9+4+5/4"
+    },
+    {
+     "id": "o3",
+     "display": "18",
+     "speak": "eighteen",
+     "value": "18",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: stopped after the bracket."
+     ],
+     "error_expression": "9+4+5"
+    },
+    {
+     "id": "o4",
+     "display": "4.2",
+     "speak": "four point two",
+     "value": "4.2",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: wrote the remainder 2 as the decimal part."
+     ],
+     "error_expression": "4+2/10"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out 2.5 × 3 + 4 × 5.",
+    "speak": "Work out two point five times three plus four times five."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies before adding, including a decimal, as needed for a frequency table."
+   },
+   "hints": [
+    {
+     "display": "Which comes first, multiplying or adding?",
+     "speak": "Which comes first, multiplying or adding?"
+    },
+    {
+     "display": "Work out 2.5 × 3 and 4 × 5 separately.",
+     "speak": "Work out two point five times three and four times five separately."
+    },
+    {
+     "display": "7.5 + 20.",
+     "speak": "Seven point five plus twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Do the two multiplications first. Then add the results.",
+     "speak": "Not quite. Do the two multiplications first. Then add the results."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2.5 × 3 = 7.5 and 4 × 5 = 20.",
+     "speak": "Two point five times three equals seven point five and four times five equals twenty."
+    },
+    {
+     "display": "7.5 + 20 = 27.5.",
+     "speak": "Seven point five plus twenty equals twenty seven point five."
+    }
+   ],
+   "calculation": {
+    "expression": "2.5*3+4*5",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "27.5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "57.5",
+     "speak": "fifty seven point five",
+     "value": "57.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: worked from left to right without multiplying first."
+     ],
+     "error_expression": "(2.5*3+4)*5"
+    },
+    {
+     "id": "o2",
+     "display": "14.5",
+     "speak": "fourteen point five",
+     "value": "14.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added all four numbers."
+     ],
+     "error_expression": "2.5+3+4+5"
+    },
+    {
+     "id": "o3",
+     "display": "16.5",
+     "speak": "sixteen point five",
+     "value": "16.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added 4 and 5 instead of multiplying them."
+     ],
+     "error_expression": "2.5*3+4+5"
+    },
+    {
+     "id": "o4",
+     "display": "27.5",
+     "speak": "twenty seven point five",
+     "value": "27.5",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Students were asked how many books they read last month. Books: 0, 1, 2, 3. Students: 4, 6, 7, 3, in the same order. Total books: 0 × 4 + 1 × 6 + 2 × 7 + 3 × 3 = 29. Finish the mean. Type a decimal.",
+    "speak": "Students were asked how many books they read last month. Books: Zero, one, two, three. Students: Four, six, seven, three, in the same order. Total books: Zero times four plus one times six plus two times seven plus three times three equals twenty nine. Finish the mean. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of a mean from a frequency table by finding the total frequency and dividing."
+   },
+   "hints": [
+    {
+     "display": "The total number of books is ready. What do you divide it by?",
+     "speak": "The total number of books is ready. What do you divide it by?"
+    },
+    {
+     "display": "Add the students: 4 + 6 + 7 + 3.",
+     "speak": "Add the students: Four plus six plus seven plus three."
+    },
+    {
+     "display": "29 ÷ 20.",
+     "speak": "Twenty nine divided by twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows.",
+     "speak": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The number of students is 4 + 6 + 7 + 3 = 20.",
+     "speak": "The number of students is four plus six plus seven plus three equals twenty."
+    },
+    {
+     "display": "Mean = 29 ÷ 20 = 1.45 books.",
+     "speak": "Mean equals twenty nine divided by twenty equals one point four five books."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Books"
+      },
+      {
+       "id": "c_f",
+       "label": "Students"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "0",
+        "4"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "1",
+        "6"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "2",
+        "7"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "3",
+        "3"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "(0*4+1*6+2*7+3*3)/(4+6+7+3)",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "1.45"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The mean of the five numbers 6, 11, x, 8 and 5 is 8. Total of all five: 5 × 8 = 40. Total of the four you know: 6 + 11 + 8 + 5 = 30. Find x.",
+    "speak": "The mean of the five numbers six, eleven, x, eight and five is eight. Total of all five: Five times eight equals forty. Total of the four you know: Six plus eleven plus eight plus five equals thirty. Find x."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes the last step of a missing value question by comparing two totals."
+   },
+   "hints": [
+    {
+     "display": "One total includes x and the other does not.",
+     "speak": "One total includes x and the other does not."
+    },
+    {
+     "display": "x is the difference between the two totals.",
+     "speak": "x is the difference between the two totals."
+    },
+    {
+     "display": "40 − 30.",
+     "speak": "Forty minus thirty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. The two totals differ only by x. Subtract.",
+     "speak": "Not quite. The two totals differ only by x. Subtract."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "All five numbers total 40. The four known numbers total 30.",
+     "speak": "All five numbers total forty. The four known numbers total thirty."
+    },
+    {
+     "display": "x = 40 − 30 = 10.",
+     "speak": "x equals forty minus thirty equals ten."
+    }
+   ],
+   "calculation": {
+    "expression": "5*m-(a+b+c+d)",
+    "quantities": {
+     "a": {
+      "value": "6"
+     },
+     "b": {
+      "value": "11"
+     },
+     "c": {
+      "value": "8"
+     },
+     "d": {
+      "value": "5"
+     },
+     "m": {
+      "value": "8"
+     }
+    }
+   },
+   "answer": {
+    "value": "10"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7.5",
+     "speak": "seven point five",
+     "value": "7.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the four known numbers."
+     ],
+     "error_expression": "(a+b+c+d)/4"
+    },
+    {
+     "id": "o2",
+     "display": "10",
+     "speak": "ten",
+     "value": "10",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "40",
+     "speak": "forty",
+     "value": "40",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total of all five numbers."
+     ],
+     "error_expression": "5*m"
+    },
+    {
+     "id": "o4",
+     "display": "30",
+     "speak": "thirty",
+     "value": "30",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total of the four known numbers."
+     ],
+     "error_expression": "a+b+c+d"
+    }
+   ]
+  },
+  {
+   "id": "q_f3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In a test, 8 boys have a mean mark of 45 and 12 girls have a mean mark of 50. Boys' total: 8 × 45 = 360. Girls' total: 12 × 50 = 600. Find the mean mark of all the students.",
+    "speak": "In a test, eight boys have a mean mark of forty five and twelve girls have a mean mark of fifty. Boys' total: Eight times forty five equals three hundred and sixty. Girls' total: Twelve times fifty equals six hundred. Find the mean mark of all the students."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes a combined mean from the two group totals by adding totals and dividing by all the students."
+   },
+   "hints": [
+    {
+     "display": "Add the two totals first.",
+     "speak": "Add the two totals first."
+    },
+    {
+     "display": "How many students are there altogether? 8 + 12.",
+     "speak": "How many students are there altogether? Eight plus twelve."
+    },
+    {
+     "display": "960 ÷ 20.",
+     "speak": "Nine hundred and sixty divided by twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the two totals. Then divide by the number of all the students.",
+     "speak": "Not quite. Add the two totals. Then divide by the number of all the students."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "All the marks: 360 + 600 = 960. All the students: 8 + 12 = 20.",
+     "speak": "All the marks: Three hundred and sixty plus six hundred equals nine hundred and sixty. All the students: Eight plus twelve equals twenty."
+    },
+    {
+     "display": "960 ÷ 20 = 48.",
+     "speak": "Nine hundred and sixty divided by twenty equals forty eight."
+    }
+   ],
+   "calculation": {
+    "expression": "(b*p+g*r)/(b+g)",
+    "quantities": {
+     "b": {
+      "value": "8"
+     },
+     "p": {
+      "value": "45"
+     },
+     "g": {
+      "value": "12"
+     },
+     "r": {
+      "value": "50"
+     }
+    }
+   },
+   "answer": {
+    "value": "48"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "48",
+     "speak": "forty eight",
+     "value": "48",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "47.5",
+     "speak": "forty seven point five",
+     "value": "47.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the two means, although the groups have different sizes."
+     ],
+     "error_expression": "(p+r)/2"
+    },
+    {
+     "id": "o3",
+     "display": "480",
+     "speak": "four hundred and eighty",
+     "value": "480",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by the 2 groups, not by the 20 students."
+     ],
+     "error_expression": "(b*p+g*r)/2"
+    },
+    {
+     "id": "o4",
+     "display": "95",
+     "speak": "ninety five",
+     "value": "95",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two means."
+     ],
+     "error_expression": "p+r"
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Five students scored 12, 3, 4, 9 and 2 in a quiz. Find the mean score.",
+    "speak": "Five students scored twelve, three, four, nine and two in a quiz. Find the mean score."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean of a list by adding every value and dividing by how many there are, without hints."
+   },
+   "hints": [
+    {
+     "display": "What is the total of all the values?",
+     "speak": "What is the total of all the values?"
+    },
+    {
+     "display": "Count the values. Include any zero. There are 5.",
+     "speak": "Count the values. Include any zero. There are five."
+    },
+    {
+     "display": "30 ÷ 5.",
+     "speak": "Thirty divided by five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add every value. Then divide the total by how many values there are.",
+     "speak": "Not quite. Add every value. Then divide the total by how many values there are."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total: 12 + 3 + 4 + 9 + 2 = 30.",
+     "speak": "Total: Twelve plus three plus four plus nine plus two equals thirty."
+    },
+    {
+     "display": "There are 5 values.",
+     "speak": "There are five values."
+    },
+    {
+     "display": "Mean = 30 ÷ 5 = 6.",
+     "speak": "Mean equals thirty divided by five equals six."
+    }
+   ],
+   "calculation": {
+    "expression": "(a+b+c+d+e)/5",
+    "quantities": {
+     "a": {
+      "value": "12"
+     },
+     "b": {
+      "value": "3"
+     },
+     "c": {
+      "value": "4"
+     },
+     "d": {
+      "value": "9"
+     },
+     "e": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "6"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4",
+     "speak": "four",
+     "value": "4",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the middle value in order (the median)."
+     ],
+     "error_expression": "median(a,b,c,d,e)"
+    },
+    {
+     "id": "o2",
+     "display": "7.5",
+     "speak": "seven point five",
+     "value": "7.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by 4 instead of 5."
+     ],
+     "error_expression": "(a+b+c+d+e)/4"
+    },
+    {
+     "id": "o3",
+     "display": "28.4",
+     "speak": "twenty eight point four",
+     "value": "28.4",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided only the last score by 5."
+     ],
+     "error_expression": "a+b+c+d+e/5"
+    },
+    {
+     "id": "o4",
+     "display": "6",
+     "speak": "six",
+     "value": "6",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A football team scored 4, 0, 1, 5, 0 and 2 goals in six matches. Find the mean number of goals per match.",
+    "speak": "A football team scored four, zero, one, five, zero and two goals in six matches. Find the mean number of goals per match."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean of a list by adding every value and dividing by how many there are, without hints."
+   },
+   "hints": [
+    {
+     "display": "What is the total of all the values?",
+     "speak": "What is the total of all the values?"
+    },
+    {
+     "display": "Count the values. Include any zero. There are 6.",
+     "speak": "Count the values. Include any zero. There are six."
+    },
+    {
+     "display": "12 ÷ 6.",
+     "speak": "Twelve divided by six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add every value. Then divide the total by how many values there are.",
+     "speak": "Not quite. Add every value. Then divide the total by how many values there are."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total: 4 + 0 + 1 + 5 + 0 + 2 = 12.",
+     "speak": "Total: Four plus zero plus one plus five plus zero plus two equals twelve."
+    },
+    {
+     "display": "There are 6 values.",
+     "speak": "There are six values."
+    },
+    {
+     "display": "Mean = 12 ÷ 6 = 2.",
+     "speak": "Mean equals twelve divided by six equals two."
+    }
+   ],
+   "calculation": {
+    "expression": "(a+b+c+d+e+f)/6",
+    "quantities": {
+     "a": {
+      "value": "4"
+     },
+     "b": {
+      "value": "0"
+     },
+     "c": {
+      "value": "1"
+     },
+     "d": {
+      "value": "5"
+     },
+     "e": {
+      "value": "0"
+     },
+     "f": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "2"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1.5",
+     "speak": "one point five",
+     "value": "1.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the middle value in order (the median)."
+     ],
+     "error_expression": "median(a,b,c,d,e,f)"
+    },
+    {
+     "id": "o2",
+     "display": "2.5",
+     "speak": "two point five",
+     "value": "2.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: averaged only the smallest and the largest value."
+     ],
+     "error_expression": "(b+d)/2"
+    },
+    {
+     "id": "o3",
+     "display": "2",
+     "speak": "two",
+     "value": "2",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "value": "3",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the two zeros when counting the matches."
+     ],
+     "error_expression": "(a+b+c+d+e+f)/4"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Four bags of rice have masses 2.5 kg, 3.3 kg, 4.2 kg and 2.8 kg. Find the mean mass.",
+    "speak": "Four bags of rice have masses two point five kilograms, three point three kilograms, four point two kilograms and two point eight kilograms. Find the mean mass."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean of a list by adding every value and dividing by how many there are, without hints."
+   },
+   "hints": [
+    {
+     "display": "What is the total of all the values?",
+     "speak": "What is the total of all the values?"
+    },
+    {
+     "display": "Count the values. Include any zero. There are 4.",
+     "speak": "Count the values. Include any zero. There are four."
+    },
+    {
+     "display": "12.8 ÷ 4.",
+     "speak": "Twelve point eight divided by four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add every value. Then divide the total by how many values there are.",
+     "speak": "Not quite. Add every value. Then divide the total by how many values there are."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total: 2.5 + 3.3 + 4.2 + 2.8 = 12.8.",
+     "speak": "Total: Two point five plus three point three plus four point two plus two point eight equals twelve point eight."
+    },
+    {
+     "display": "There are 4 values.",
+     "speak": "There are four values."
+    },
+    {
+     "display": "Mean = 12.8 ÷ 4 = 3.2 kg.",
+     "speak": "Mean equals twelve point eight divided by four equals three point two kilograms."
+    }
+   ],
+   "calculation": {
+    "expression": "(a+b+c+d)/4",
+    "quantities": {
+     "a": {
+      "value": "2.5",
+      "unit": "kg"
+     },
+     "b": {
+      "value": "3.3",
+      "unit": "kg"
+     },
+     "c": {
+      "value": "4.2",
+      "unit": "kg"
+     },
+     "d": {
+      "value": "2.8",
+      "unit": "kg"
+     }
+    }
+   },
+   "answer": {
+    "value": "3.2",
+    "unit": "kg"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "10.7 kg",
+     "speak": "ten point seven kilograms",
+     "value": "10.7",
+     "unit": "kg",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided only the last mass by 4."
+     ],
+     "error_expression": "a+b+c+d/4"
+    },
+    {
+     "id": "o2",
+     "display": "3.2 kg",
+     "speak": "three point two kilograms",
+     "value": "3.2",
+     "unit": "kg",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "3.05 kg",
+     "speak": "three point zero five kilograms",
+     "value": "3.05",
+     "unit": "kg",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the middle value in order (the median)."
+     ],
+     "error_expression": "median(a,b,c,d)"
+    },
+    {
+     "id": "o4",
+     "display": "3.35 kg",
+     "speak": "three point three five kilograms",
+     "value": "3.35",
+     "unit": "kg",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: averaged only the smallest and the largest value."
+     ],
+     "error_expression": "(a+c)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A trader sold five baskets of tomatoes for 350, 420, 280, 500 and 450 naira. Find the mean price.",
+    "speak": "A trader sold five baskets of tomatoes for three hundred and fifty, four hundred and twenty, two hundred and eighty, five hundred and four hundred and fifty naira. Find the mean price."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean of a list by adding every value and dividing by how many there are, without hints."
+   },
+   "hints": [
+    {
+     "display": "What is the total of all the values?",
+     "speak": "What is the total of all the values?"
+    },
+    {
+     "display": "Count the values. Include any zero. There are 5.",
+     "speak": "Count the values. Include any zero. There are five."
+    },
+    {
+     "display": "2000 ÷ 5.",
+     "speak": "Two thousand divided by five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add every value. Then divide the total by how many values there are.",
+     "speak": "Not quite. Add every value. Then divide the total by how many values there are."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total: 350 + 420 + 280 + 500 + 450 = 2000.",
+     "speak": "Total: Three hundred and fifty plus four hundred and twenty plus two hundred and eighty plus five hundred plus four hundred and fifty equals two thousand."
+    },
+    {
+     "display": "There are 5 values.",
+     "speak": "There are five values."
+    },
+    {
+     "display": "Mean = 2000 ÷ 5 = 400 naira.",
+     "speak": "Mean equals two thousand divided by five equals four hundred naira."
+    }
+   ],
+   "calculation": {
+    "expression": "(a+b+c+d+e)/5",
+    "quantities": {
+     "a": {
+      "value": "350"
+     },
+     "b": {
+      "value": "420"
+     },
+     "c": {
+      "value": "280"
+     },
+     "d": {
+      "value": "500"
+     },
+     "e": {
+      "value": "450"
+     }
+    }
+   },
+   "answer": {
+    "value": "400"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "400 naira",
+     "speak": "four hundred naira",
+     "value": "400",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "420 naira",
+     "speak": "four hundred and twenty naira",
+     "value": "420",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the middle value in order (the median)."
+     ],
+     "error_expression": "median(a,b,c,d,e)"
+    },
+    {
+     "id": "o3",
+     "display": "500 naira",
+     "speak": "five hundred naira",
+     "value": "500",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by 4 instead of 5."
+     ],
+     "error_expression": "(a+b+c+d+e)/4"
+    },
+    {
+     "id": "o4",
+     "display": "390 naira",
+     "speak": "three hundred and ninety naira",
+     "value": "390",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: averaged only the smallest and the largest value."
+     ],
+     "error_expression": "(c+d)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A team recorded the goals it scored in each match. Goals: 0, 1, 2, 3. Matches: 2, 4, 3, 1, in the same order. Find the mean number of goals per match. Type a decimal.",
+    "speak": "A team recorded the goals it scored in each match. Goals: Zero, one, two, three. Matches: Two, four, three, one, in the same order. Find the mean number of goals per match. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean from a frequency table by multiplying, adding and dividing by the total frequency, without hints."
+   },
+   "hints": [
+    {
+     "display": "A value can happen many times. Which row of numbers shows how many times?",
+     "speak": "A value can happen many times. Which row of numbers shows how many times?"
+    },
+    {
+     "display": "Multiply each value by its frequency and add. Then add the frequencies.",
+     "speak": "Multiply each value by its frequency and add. Then add the frequencies."
+    },
+    {
+     "display": "13 ÷ 10.",
+     "speak": "Thirteen divided by ten."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows.",
+     "speak": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Value × frequency, added: 0 + 4 + 6 + 3 = 13.",
+     "speak": "Value times frequency, added: Zero plus four plus six plus three equals thirteen."
+    },
+    {
+     "display": "Total frequency: 2 + 4 + 3 + 1 = 10.",
+     "speak": "Total frequency: Two plus four plus three plus one equals ten."
+    },
+    {
+     "display": "Mean = 13 ÷ 10 = 1.3.",
+     "speak": "Mean equals thirteen divided by ten equals one point three."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Goals"
+      },
+      {
+       "id": "c_f",
+       "label": "Matches"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "0",
+        "2"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "1",
+        "4"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "3",
+        "1"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "(v0*f0+v1*f1+v2*f2+v3*f3)/(f0+f1+f2+f3)",
+    "quantities": {
+     "v0": {
+      "value": "0"
+     },
+     "v1": {
+      "value": "1"
+     },
+     "v2": {
+      "value": "2"
+     },
+     "v3": {
+      "value": "3"
+     },
+     "f0": {
+      "value": "2"
+     },
+     "f1": {
+      "value": "4"
+     },
+     "f2": {
+      "value": "3"
+     },
+     "f3": {
+      "value": "1"
+     }
+    }
+   },
+   "answer": {
+    "value": "1.3"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The table shows the number of children in some families. Children: 1, 2, 3, 4, 5. Families: 3, 6, 5, 4, 2, in the same order. Find the mean number of children per family. Type a decimal.",
+    "speak": "The table shows the number of children in some families. Children: One, two, three, four, five. Families: Three, six, five, four, two, in the same order. Find the mean number of children per family. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean from a frequency table by multiplying, adding and dividing by the total frequency, without hints."
+   },
+   "hints": [
+    {
+     "display": "A value can happen many times. Which row of numbers shows how many times?",
+     "speak": "A value can happen many times. Which row of numbers shows how many times?"
+    },
+    {
+     "display": "Multiply each value by its frequency and add. Then add the frequencies.",
+     "speak": "Multiply each value by its frequency and add. Then add the frequencies."
+    },
+    {
+     "display": "56 ÷ 20.",
+     "speak": "Fifty six divided by twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows.",
+     "speak": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Value × frequency, added: 3 + 12 + 15 + 16 + 10 = 56.",
+     "speak": "Value times frequency, added: Three plus twelve plus fifteen plus sixteen plus ten equals fifty six."
+    },
+    {
+     "display": "Total frequency: 3 + 6 + 5 + 4 + 2 = 20.",
+     "speak": "Total frequency: Three plus six plus five plus four plus two equals twenty."
+    },
+    {
+     "display": "Mean = 56 ÷ 20 = 2.8.",
+     "speak": "Mean equals fifty six divided by twenty equals two point eight."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Children"
+      },
+      {
+       "id": "c_f",
+       "label": "Families"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "1",
+        "3"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "2",
+        "6"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "3",
+        "5"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "4",
+        "4"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "5",
+        "2"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "(v0*f0+v1*f1+v2*f2+v3*f3+v4*f4)/(f0+f1+f2+f3+f4)",
+    "quantities": {
+     "v0": {
+      "value": "1"
+     },
+     "v1": {
+      "value": "2"
+     },
+     "v2": {
+      "value": "3"
+     },
+     "v3": {
+      "value": "4"
+     },
+     "v4": {
+      "value": "5"
+     },
+     "f0": {
+      "value": "3"
+     },
+     "f1": {
+      "value": "6"
+     },
+     "f2": {
+      "value": "5"
+     },
+     "f3": {
+      "value": "4"
+     },
+     "f4": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "2.8"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b3",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A shop recorded the sizes of the shoes it sold. Size: 38, 39, 40, 41. Pairs sold: 4, 7, 6, 3, in the same order. Find the mean size. Type a decimal.",
+    "speak": "A shop recorded the sizes of the shoes it sold. Size: Thirty eight, thirty nine, forty, forty one. Pairs sold: Four, seven, six, three, in the same order. Find the mean size. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean from a frequency table by multiplying, adding and dividing by the total frequency, without hints."
+   },
+   "hints": [
+    {
+     "display": "A value can happen many times. Which row of numbers shows how many times?",
+     "speak": "A value can happen many times. Which row of numbers shows how many times?"
+    },
+    {
+     "display": "Multiply each value by its frequency and add. Then add the frequencies.",
+     "speak": "Multiply each value by its frequency and add. Then add the frequencies."
+    },
+    {
+     "display": "788 ÷ 20.",
+     "speak": "Seven hundred and eighty eight divided by twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows.",
+     "speak": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Value × frequency, added: 152 + 273 + 240 + 123 = 788.",
+     "speak": "Value times frequency, added: One hundred and fifty two plus two hundred and seventy three plus two hundred and forty plus one hundred and twenty three equals seven hundred and eighty eight."
+    },
+    {
+     "display": "Total frequency: 4 + 7 + 6 + 3 = 20.",
+     "speak": "Total frequency: Four plus seven plus six plus three equals twenty."
+    },
+    {
+     "display": "Mean = 788 ÷ 20 = 39.4.",
+     "speak": "Mean equals seven hundred and eighty eight divided by twenty equals thirty nine point four."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Size"
+      },
+      {
+       "id": "c_f",
+       "label": "Pairs sold"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "38",
+        "4"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "39",
+        "7"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "40",
+        "6"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "41",
+        "3"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "(v0*f0+v1*f1+v2*f2+v3*f3)/(f0+f1+f2+f3)",
+    "quantities": {
+     "v0": {
+      "value": "38"
+     },
+     "v1": {
+      "value": "39"
+     },
+     "v2": {
+      "value": "40"
+     },
+     "v3": {
+      "value": "41"
+     },
+     "f0": {
+      "value": "4"
+     },
+     "f1": {
+      "value": "7"
+     },
+     "f2": {
+      "value": "6"
+     },
+     "f3": {
+      "value": "3"
+     }
+    }
+   },
+   "answer": {
+    "value": "39.4"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b4",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The table shows marks in a class test. Mark: 4, 5, 6, 7, 8. Students: 2, 3, 8, 5, 2, in the same order. Find the mean mark. Type a decimal.",
+    "speak": "The table shows marks in a class test. Mark: Four, five, six, seven, eight. Students: Two, three, eight, five, two, in the same order. Find the mean mark. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the mean from a frequency table by multiplying, adding and dividing by the total frequency, without hints."
+   },
+   "hints": [
+    {
+     "display": "A value can happen many times. Which row of numbers shows how many times?",
+     "speak": "A value can happen many times. Which row of numbers shows how many times?"
+    },
+    {
+     "display": "Multiply each value by its frequency and add. Then add the frequencies.",
+     "speak": "Multiply each value by its frequency and add. Then add the frequencies."
+    },
+    {
+     "display": "122 ÷ 20.",
+     "speak": "One hundred and twenty two divided by twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows.",
+     "speak": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Value × frequency, added: 8 + 15 + 48 + 35 + 16 = 122.",
+     "speak": "Value times frequency, added: Eight plus fifteen plus forty eight plus thirty five plus sixteen equals one hundred and twenty two."
+    },
+    {
+     "display": "Total frequency: 2 + 3 + 8 + 5 + 2 = 20.",
+     "speak": "Total frequency: Two plus three plus eight plus five plus two equals twenty."
+    },
+    {
+     "display": "Mean = 122 ÷ 20 = 6.1.",
+     "speak": "Mean equals one hundred and twenty two divided by twenty equals six point one."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Mark"
+      },
+      {
+       "id": "c_f",
+       "label": "Students"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "4",
+        "2"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "5",
+        "3"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "6",
+        "8"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "7",
+        "5"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "8",
+        "2"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "(v0*f0+v1*f1+v2*f2+v3*f3+v4*f4)/(f0+f1+f2+f3+f4)",
+    "quantities": {
+     "v0": {
+      "value": "4"
+     },
+     "v1": {
+      "value": "5"
+     },
+     "v2": {
+      "value": "6"
+     },
+     "v3": {
+      "value": "7"
+     },
+     "v4": {
+      "value": "8"
+     },
+     "f0": {
+      "value": "2"
+     },
+     "f1": {
+      "value": "3"
+     },
+     "f2": {
+      "value": "8"
+     },
+     "f3": {
+      "value": "5"
+     },
+     "f4": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "6.1"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Line 1 is correct. Which line has the first error?",
+    "speak": "Line one is correct. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the first wrong line in a worked mean and so shows what the total must be divided by, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out each line yourself and compare.",
+     "speak": "Work out each line yourself and compare."
+    },
+    {
+     "display": "Ask: is the whole total divided, and by the right number?",
+     "speak": "Ask: Is the whole total divided, and by the right number?"
+    },
+    {
+     "display": "Look closely at line 2.",
+     "speak": "Look closely at line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order. Ask what the total is divided by, and why.",
+     "speak": "Not quite. Check the lines in order. Ask what the total is divided by, and why."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is the first error.",
+     "speak": "Line two is the first error."
+    },
+    {
+     "display": "The day with 0 loaves is still a day, so there are 4 values. The mean is 21 ÷ 4 = 5.25.",
+     "speak": "The day with zero loaves is still a day, so there are four values. The mean is twenty one divided by four equals five point two five."
+    }
+   ],
+   "context": {
+    "display": "A seller sold 9, 0, 7 and 5 loaves of bread on four days. Find the mean number sold per day.",
+    "speak": "A seller sold nine, zero, seven and five loaves of bread on four days. Find the mean number sold per day."
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "(9 + 0 + 7 + 5) ÷ 4",
+     "speak": "Nine plus zero plus seven plus five, all divided by four",
+     "expr": "(9 + 0 + 7 + 5) / 4"
+    },
+    {
+     "display": "= 21 ÷ 3",
+     "speak": "Equals twenty one divided by three",
+     "expr": "21 / 3"
+    },
+    {
+     "display": "= 7",
+     "speak": "Equals seven",
+     "expr": "7"
+    }
+   ],
+   "first_wrong_step": 2
+  },
+  {
+   "id": "q_c2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Line 1 is correct. Which line has the first error?",
+    "speak": "Line one is correct. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the first wrong line in a worked mean and so shows what the total must be divided by, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out each line yourself and compare.",
+     "speak": "Work out each line yourself and compare."
+    },
+    {
+     "display": "Ask: is the whole total divided, and by the right number?",
+     "speak": "Ask: Is the whole total divided, and by the right number?"
+    },
+    {
+     "display": "Look closely at line 3.",
+     "speak": "Look closely at line three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order. Ask what the total is divided by, and why.",
+     "speak": "Not quite. Check the lines in order. Ask what the total is divided by, and why."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is the first error.",
+     "speak": "Line three is the first error."
+    },
+    {
+     "display": "Divide by the 10 students, not by the 3 rows. The mean is 27 ÷ 10 = 2.7. A mean of 9 is above the highest mark, 4.",
+     "speak": "Divide by the ten students, not by the three rows. The mean is twenty seven divided by ten equals two point seven. A mean of nine is above the highest mark, four."
+    }
+   ],
+   "context": {
+    "display": "Marks 2, 3 and 4 were scored by 4, 5 and 1 students, in that order. Find the mean mark.",
+    "speak": "Marks two, three and four were scored by four, five and one students, in that order. Find the mean mark."
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "(2 × 4 + 3 × 5 + 4 × 1) ÷ 10",
+     "speak": "Two times four plus three times five plus four times one, all divided by ten",
+     "expr": "(2 * 4 + 3 * 5 + 4 * 1) / 10"
+    },
+    {
+     "display": "= (8 + 15 + 4) ÷ 10",
+     "speak": "Equals eight plus fifteen plus four, all divided by ten",
+     "expr": "(8 + 15 + 4) / 10"
+    },
+    {
+     "display": "= 27 ÷ 3",
+     "speak": "Equals twenty seven divided by three",
+     "expr": "27 / 3"
+    },
+    {
+     "display": "= 9",
+     "speak": "Equals nine",
+     "expr": "9"
+    }
+   ],
+   "first_wrong_step": 3
+  },
+  {
+   "id": "q_c3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Line 1 is correct. Which line has the first error?",
+    "speak": "Line one is correct. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the first wrong line in a worked mean and so shows what the total must be divided by, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out each line yourself and compare.",
+     "speak": "Work out each line yourself and compare."
+    },
+    {
+     "display": "Ask: is the whole total divided, and by the right number?",
+     "speak": "Ask: Is the whole total divided, and by the right number?"
+    },
+    {
+     "display": "Look closely at line 2.",
+     "speak": "Look closely at line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order. Ask what the total is divided by, and why.",
+     "speak": "Not quite. Check the lines in order. Ask what the total is divided by, and why."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is the first error.",
+     "speak": "Line two is the first error."
+    },
+    {
+     "display": "Only the 10 was divided by 4. The whole total must be divided. The mean is 28 ÷ 4 = 7.",
+     "speak": "Only the ten was divided by four. The whole total must be divided. The mean is twenty eight divided by four equals seven."
+    }
+   ],
+   "context": {
+    "display": "Find the mean of 4, 6, 8 and 10.",
+    "speak": "Find the mean of four, six, eight and ten."
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "(4 + 6 + 8 + 10) ÷ 4",
+     "speak": "Four plus six plus eight plus ten, all divided by four",
+     "expr": "(4 + 6 + 8 + 10) / 4"
+    },
+    {
+     "display": "= 4 + 6 + 8 + 2.5",
+     "speak": "Equals four plus six plus eight plus two point five",
+     "expr": "4 + 6 + 8 + 2.5"
+    },
+    {
+     "display": "= 20.5",
+     "speak": "Equals twenty point five",
+     "expr": "20.5"
+    }
+   ],
+   "first_wrong_step": 2
+  },
+  {
+   "id": "q_c4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Line 1 is correct. Which line has the first error?",
+    "speak": "Line one is correct. Which line has the first error?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Finds the first wrong line in a worked mean and so shows what the total must be divided by, without hints."
+   },
+   "hints": [
+    {
+     "display": "Work out each line yourself and compare.",
+     "speak": "Work out each line yourself and compare."
+    },
+    {
+     "display": "Ask: is the whole total divided, and by the right number?",
+     "speak": "Ask: Is the whole total divided, and by the right number?"
+    },
+    {
+     "display": "Look closely at line 3.",
+     "speak": "Look closely at line three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check the lines in order. Ask what the total is divided by, and why.",
+     "speak": "Not quite. Check the lines in order. Ask what the total is divided by, and why."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is the first error.",
+     "speak": "Line three is the first error."
+    },
+    {
+     "display": "Divide by all 10 players, not by the 2 groups. The mean is 70 ÷ 10 = 7. A mean of 35 is above both group means.",
+     "speak": "Divide by all ten players, not by the two groups. The mean is seventy divided by ten equals seven. A mean of thirty five is above both group means."
+    }
+   ],
+   "context": {
+    "display": "In a game, 6 boys have a mean of 5 points and 4 girls have a mean of 10 points. Find the mean for all 10 players.",
+    "speak": "In a game, six boys have a mean of five points and four girls have a mean of ten points. Find the mean for all ten players."
+   },
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "steps": [
+    {
+     "display": "(6 × 5 + 4 × 10) ÷ 10",
+     "speak": "Six times five plus four times ten, all divided by ten",
+     "expr": "(6 * 5 + 4 * 10) / 10"
+    },
+    {
+     "display": "= (30 + 40) ÷ 10",
+     "speak": "Equals thirty plus forty, all divided by ten",
+     "expr": "(30 + 40) / 10"
+    },
+    {
+     "display": "= 70 ÷ 2",
+     "speak": "Equals seventy divided by two",
+     "expr": "70 / 2"
+    },
+    {
+     "display": "= 35",
+     "speak": "Equals thirty five",
+     "expr": "35"
+    }
+   ],
+   "first_wrong_step": 3
+  },
+  {
+   "id": "q_d1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The mean of the four numbers 5, 8, x and 11 is 9. Find x.",
+    "speak": "The mean of the four numbers five, eight, x and eleven is nine. Find x."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works back from a mean to a missing value by comparing two totals, without hints."
+   },
+   "hints": [
+    {
+     "display": "What total does each mean stand for?",
+     "speak": "What total does each mean stand for?"
+    },
+    {
+     "display": "Total = mean × number of values. Find the two totals.",
+     "speak": "Total equals mean times number of values. Find the two totals."
+    },
+    {
+     "display": "All four numbers total 4 × 9 = 36. The three known numbers total 5 + 8 + 11 = 24. Now subtract.",
+     "speak": "All four numbers total four times nine equals thirty six. The three known numbers total five plus eight plus eleven equals twenty four. Now subtract."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Turn each mean into a total first: total = mean × number of values.",
+     "speak": "Not quite. Turn each mean into a total first: Total equals mean times number of values."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "All four numbers total 4 × 9 = 36.",
+     "speak": "All four numbers total four times nine equals thirty six."
+    },
+    {
+     "display": "The three known numbers total 5 + 8 + 11 = 24.",
+     "speak": "The three known numbers total five plus eight plus eleven equals twenty four."
+    },
+    {
+     "display": "x = 36 − 24 = 12.",
+     "speak": "x equals thirty six minus twenty four equals twelve."
+    }
+   ],
+   "calculation": {
+    "expression": "4*m-(a+b+c)",
+    "quantities": {
+     "a": {
+      "value": "5"
+     },
+     "b": {
+      "value": "8"
+     },
+     "c": {
+      "value": "11"
+     },
+     "m": {
+      "value": "9"
+     }
+    }
+   },
+   "answer": {
+    "value": "12"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "36",
+     "speak": "thirty six",
+     "value": "36",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total of all four numbers."
+     ],
+     "error_expression": "4*m"
+    },
+    {
+     "id": "o2",
+     "display": "8",
+     "speak": "eight",
+     "value": "8",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the three known numbers."
+     ],
+     "error_expression": "(a+b+c)/3"
+    },
+    {
+     "id": "o3",
+     "display": "3",
+     "speak": "three",
+     "value": "3",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the mean by the 3 known numbers, not by 4."
+     ],
+     "error_expression": "3*m-(a+b+c)"
+    },
+    {
+     "id": "o4",
+     "display": "12",
+     "speak": "twelve",
+     "value": "12",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Ngozi scored 60, 72, 55 and 68 in four tests. What score in the fifth test would make the mean of all five scores 65?",
+    "speak": "Ngozi scored sixty, seventy two, fifty five and sixty eight in four tests. What score in the fifth test would make the mean of all five scores sixty five?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works back from a mean to a missing value by comparing two totals, without hints."
+   },
+   "hints": [
+    {
+     "display": "What total does each mean stand for?",
+     "speak": "What total does each mean stand for?"
+    },
+    {
+     "display": "Total = mean × number of values. Find the two totals.",
+     "speak": "Total equals mean times number of values. Find the two totals."
+    },
+    {
+     "display": "Five tests with a mean of 65 total 5 × 65 = 325. The first four total 60 + 72 + 55 + 68 = 255. Now subtract.",
+     "speak": "Five tests with a mean of sixty five total five times sixty five equals three hundred and twenty five. The first four total sixty plus seventy two plus fifty five plus sixty eight equals two hundred and fifty five. Now subtract."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Turn each mean into a total first: total = mean × number of values.",
+     "speak": "Not quite. Turn each mean into a total first: Total equals mean times number of values."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Five tests with a mean of 65 total 5 × 65 = 325.",
+     "speak": "Five tests with a mean of sixty five total five times sixty five equals three hundred and twenty five."
+    },
+    {
+     "display": "The first four total 60 + 72 + 55 + 68 = 255.",
+     "speak": "The first four total sixty plus seventy two plus fifty five plus sixty eight equals two hundred and fifty five."
+    },
+    {
+     "display": "Fifth score = 325 − 255 = 70.",
+     "speak": "Fifth score equals three hundred and twenty five minus two hundred and fifty five equals seventy."
+    }
+   ],
+   "calculation": {
+    "expression": "5*m-(a+b+c+d)",
+    "quantities": {
+     "a": {
+      "value": "60"
+     },
+     "b": {
+      "value": "72"
+     },
+     "c": {
+      "value": "55"
+     },
+     "d": {
+      "value": "68"
+     },
+     "m": {
+      "value": "65"
+     }
+    }
+   },
+   "answer": {
+    "value": "70"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "63.75",
+     "speak": "sixty three point seven five",
+     "value": "63.75",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the first four tests."
+     ],
+     "error_expression": "(a+b+c+d)/4"
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "value": "5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: multiplied the mean by 4 tests, not by 5."
+     ],
+     "error_expression": "4*m-(a+b+c+d)"
+    },
+    {
+     "id": "o3",
+     "display": "70",
+     "speak": "seventy",
+     "value": "70",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "325",
+     "speak": "three hundred and twenty five",
+     "value": "325",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total needed for all five tests."
+     ],
+     "error_expression": "5*m"
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The mean of 6 numbers is 10. One number is removed. The mean of the 5 numbers left is 9. Which number was removed?",
+    "speak": "The mean of six numbers is ten. One number is removed. The mean of the five numbers left is nine. Which number was removed?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works back from a mean to a missing value by comparing two totals, without hints."
+   },
+   "hints": [
+    {
+     "display": "What total does each mean stand for?",
+     "speak": "What total does each mean stand for?"
+    },
+    {
+     "display": "Total = mean × number of values. Find the two totals.",
+     "speak": "Total equals mean times number of values. Find the two totals."
+    },
+    {
+     "display": "Before: 6 × 10 = 60. After: 5 × 9 = 45. Now subtract.",
+     "speak": "Before: Six times ten equals sixty. After: Five times nine equals forty five. Now subtract."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Turn each mean into a total first: total = mean × number of values.",
+     "speak": "Not quite. Turn each mean into a total first: Total equals mean times number of values."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Before: 6 × 10 = 60.",
+     "speak": "Before: Six times ten equals sixty."
+    },
+    {
+     "display": "After: 5 × 9 = 45.",
+     "speak": "After: Five times nine equals forty five."
+    },
+    {
+     "display": "Number removed = 60 − 45 = 15.",
+     "speak": "Number removed equals sixty minus forty five equals fifteen."
+    }
+   ],
+   "calculation": {
+    "expression": "n*m-k*p",
+    "quantities": {
+     "n": {
+      "value": "6"
+     },
+     "m": {
+      "value": "10"
+     },
+     "k": {
+      "value": "5"
+     },
+     "p": {
+      "value": "9"
+     }
+    }
+   },
+   "answer": {
+    "value": "15"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "9.5",
+     "speak": "nine point five",
+     "value": "9.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the two means."
+     ],
+     "error_expression": "(m+p)/2"
+    },
+    {
+     "id": "o2",
+     "display": "15",
+     "speak": "fifteen",
+     "value": "15",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "value": "1",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the two means."
+     ],
+     "error_expression": "m-p"
+    },
+    {
+     "id": "o4",
+     "display": "45",
+     "speak": "forty five",
+     "value": "45",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total of the 5 numbers left."
+     ],
+     "error_expression": "k*p"
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The mean age of 4 children is 8 years. One more child joins, and the mean age of the 5 children is 9 years. How old is the new child, in years?",
+    "speak": "The mean age of four children is eight years. One more child joins, and the mean age of the five children is nine years. How old is the new child, in years?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Works back from a mean to a missing value by comparing two totals, without hints."
+   },
+   "hints": [
+    {
+     "display": "What total does each mean stand for?",
+     "speak": "What total does each mean stand for?"
+    },
+    {
+     "display": "Total = mean × number of values. Find the two totals.",
+     "speak": "Total equals mean times number of values. Find the two totals."
+    },
+    {
+     "display": "Before: 4 × 8 = 32. After: 5 × 9 = 45. Now subtract.",
+     "speak": "Before: Four times eight equals thirty two. After: Five times nine equals forty five. Now subtract."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Turn each mean into a total first: total = mean × number of values.",
+     "speak": "Not quite. Turn each mean into a total first: Total equals mean times number of values."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Before: 4 × 8 = 32.",
+     "speak": "Before: Four times eight equals thirty two."
+    },
+    {
+     "display": "After: 5 × 9 = 45.",
+     "speak": "After: Five times nine equals forty five."
+    },
+    {
+     "display": "New child = 45 − 32 = 13 years.",
+     "speak": "New child equals forty five minus thirty two equals thirteen years."
+    }
+   ],
+   "calculation": {
+    "expression": "k*p-n*m",
+    "quantities": {
+     "n": {
+      "value": "4"
+     },
+     "m": {
+      "value": "8"
+     },
+     "k": {
+      "value": "5"
+     },
+     "p": {
+      "value": "9"
+     }
+    }
+   },
+   "answer": {
+    "value": "13"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "13",
+     "speak": "thirteen",
+     "value": "13",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "1",
+     "speak": "one",
+     "value": "1",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted the two means."
+     ],
+     "error_expression": "p-m"
+    },
+    {
+     "id": "o3",
+     "display": "45",
+     "speak": "forty five",
+     "value": "45",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total age of the 5 children."
+     ],
+     "error_expression": "k*p"
+    },
+    {
+     "id": "o4",
+     "display": "8.5",
+     "speak": "eight point five",
+     "value": "8.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the two means."
+     ],
+     "error_expression": "(m+p)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A shop served 14, 0, 9, 17, 0 and 8 customers in six hours. Find the mean number of customers per hour. Type a whole number.",
+    "speak": "A shop served fourteen, zero, nine, seventeen, zero and eight customers in six hours. Find the mean number of customers per hour. Type a whole number."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds a mean from a list that has zeros some weeks after the lesson, typing the answer."
+   },
+   "hints": [
+    {
+     "display": "Does an hour with 0 customers still count as an hour?",
+     "speak": "Does an hour with zero customers still count as an hour?"
+    },
+    {
+     "display": "The total is 48. Count all the hours.",
+     "speak": "The total is forty eight. Count all the hours."
+    },
+    {
+     "display": "48 ÷ 6.",
+     "speak": "Forty eight divided by six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add every value. Then divide the total by how many values there are.",
+     "speak": "Not quite. Add every value. Then divide the total by how many values there are."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total: 14 + 0 + 9 + 17 + 0 + 8 = 48.",
+     "speak": "Total: Fourteen plus zero plus nine plus seventeen plus zero plus eight equals forty eight."
+    },
+    {
+     "display": "There are 6 hours, and the zeros count.",
+     "speak": "There are six hours, and the zeros count."
+    },
+    {
+     "display": "48 ÷ 6 = 8.",
+     "speak": "Forty eight divided by six equals eight."
+    }
+   ],
+   "calculation": {
+    "expression": "mean(a,b,c,d,e,f)",
+    "quantities": {
+     "a": {
+      "value": "14"
+     },
+     "b": {
+      "value": "0"
+     },
+     "c": {
+      "value": "9"
+     },
+     "d": {
+      "value": "17"
+     },
+     "e": {
+      "value": "0"
+     },
+     "f": {
+      "value": "8"
+     }
+    }
+   },
+   "answer": {
+    "value": "8"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Customers bought kerosene in cans of 1, 2 or 5 litres. The numbers of customers were 5, 3 and 2, in the same order. Find the mean number of litres per customer.",
+    "speak": "Customers bought kerosene in cans of one, two or five litres. The numbers of customers were five, three and two, in the same order. Find the mean number of litres per customer."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds a mean from frequencies given in words, with no table to lean on."
+   },
+   "hints": [
+    {
+     "display": "How many litres did all the customers buy?",
+     "speak": "How many litres did all the customers buy?"
+    },
+    {
+     "display": "1 × 5 + 2 × 3 + 5 × 2 = 21. How many customers are there?",
+     "speak": "One times five plus two times three plus five times two equals twenty one. How many customers are there?"
+    },
+    {
+     "display": "21 ÷ 10.",
+     "speak": "Twenty one divided by ten."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows.",
+     "speak": "Not quite. Multiply each value by its frequency and add. Then divide by the total frequency, not by the number of rows."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Total litres: 1 × 5 + 2 × 3 + 5 × 2 = 21.",
+     "speak": "Total litres: One times five plus two times three plus five times two equals twenty one."
+    },
+    {
+     "display": "Customers: 5 + 3 + 2 = 10.",
+     "speak": "Customers: Five plus three plus two equals ten."
+    },
+    {
+     "display": "21 ÷ 10 = 2.1.",
+     "speak": "Twenty one divided by ten equals two point one."
+    }
+   ],
+   "calculation": {
+    "expression": "(a*p+b*q+c*r)/(p+q+r)",
+    "quantities": {
+     "a": {
+      "value": "1"
+     },
+     "b": {
+      "value": "2"
+     },
+     "c": {
+      "value": "5"
+     },
+     "p": {
+      "value": "5"
+     },
+     "q": {
+      "value": "3"
+     },
+     "r": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "2.1"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0.8",
+     "speak": "zero point eight",
+     "value": "0.8",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the can sizes without using how many customers bought each."
+     ],
+     "error_expression": "(a+b+c)/(p+q+r)"
+    },
+    {
+     "id": "o2",
+     "display": "21",
+     "speak": "twenty one",
+     "value": "21",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the total number of litres."
+     ],
+     "error_expression": "a*p+b*q+c*r"
+    },
+    {
+     "id": "o3",
+     "display": "2.1",
+     "speak": "two point one",
+     "value": "2.1",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "7",
+     "speak": "seven",
+     "value": "7",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by the 3 can sizes, not by the 10 customers."
+     ],
+     "error_expression": "(a*p+b*q+c*r)/3"
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Farm A has 20 yam heaps with a mean of 54 yams. Farm B has 30 heaps with a mean of 64 yams. Find the mean number of yams per heap for all 50 heaps.",
+    "speak": "Farm A has twenty yam heaps with a mean of fifty four yams. Farm B has thirty heaps with a mean of sixty four yams. Find the mean number of yams per heap for all fifty heaps."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Combines two means of groups of different sizes in a new context, with no totals given."
+   },
+   "hints": [
+    {
+     "display": "How many yams are on each farm altogether?",
+     "speak": "How many yams are on each farm altogether?"
+    },
+    {
+     "display": "20 × 54 = 1080 and 30 × 64 = 1920.",
+     "speak": "Twenty times fifty four equals one thousand and eighty and thirty times sixty four equals one thousand nine hundred and twenty."
+    },
+    {
+     "display": "3000 ÷ 50.",
+     "speak": "Three thousand divided by fifty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Turn each mean into a total first: total = mean × number of values.",
+     "speak": "Not quite. Turn each mean into a total first: Total equals mean times number of values."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Farm A: 20 × 54 = 1080 yams. Farm B: 30 × 64 = 1920 yams.",
+     "speak": "Farm A: Twenty times fifty four equals one thousand and eighty yams. Farm B: Thirty times sixty four equals one thousand nine hundred and twenty yams."
+    },
+    {
+     "display": "All yams: 1080 + 1920 = 3000.",
+     "speak": "All yams: One thousand and eighty plus one thousand nine hundred and twenty equals three thousand."
+    },
+    {
+     "display": "3000 ÷ 50 = 60.",
+     "speak": "Three thousand divided by fifty equals sixty."
+    }
+   ],
+   "calculation": {
+    "expression": "(a*m+b*p)/n",
+    "quantities": {
+     "a": {
+      "value": "20"
+     },
+     "m": {
+      "value": "54"
+     },
+     "b": {
+      "value": "30"
+     },
+     "p": {
+      "value": "64"
+     },
+     "n": {
+      "value": "50"
+     }
+    }
+   },
+   "answer": {
+    "value": "60"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "118",
+     "speak": "one hundred and eighteen",
+     "value": "118",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two means."
+     ],
+     "error_expression": "m+p"
+    },
+    {
+     "id": "o2",
+     "display": "60",
+     "speak": "sixty",
+     "value": "60",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "59",
+     "speak": "fifty nine",
+     "value": "59",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the two means, although the farms have different numbers of heaps."
+     ],
+     "error_expression": "(m+p)/2"
+    },
+    {
+     "id": "o4",
+     "display": "1500",
+     "speak": "one thousand five hundred",
+     "value": "1500",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: divided by the 2 farms, not by the 50 heaps."
+     ],
+     "error_expression": "(a*m+b*p)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which equation is correct?",
+    "speak": "Which equation is correct?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Turns a statement about a mean into an equation by using the total, with two unknown values."
+   },
+   "hints": [
+    {
+     "display": "How many numbers are there?",
+     "speak": "How many numbers are there?"
+    },
+    {
+     "display": "Three numbers with a mean of 8 have what total?",
+     "speak": "Three numbers with a mean of eight have what total?"
+    },
+    {
+     "display": "The total is 3 × 8 = 24. Now add the three numbers.",
+     "speak": "The total is three times eight equals twenty four. Now add the three numbers."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the three numbers. That total equals the mean times 3.",
+     "speak": "Not quite. Add the three numbers. That total equals the mean times three."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The three numbers add up to x + x + 2 + 10 = 2x + 12.",
+     "speak": "The three numbers add up to x plus x plus two plus ten, which is two x plus twelve."
+    },
+    {
+     "display": "The total must be 3 × 8 = 24.",
+     "speak": "The total must be three times eight equals twenty four."
+    },
+    {
+     "display": "So 2x + 12 = 24.",
+     "speak": "So two x plus twelve equals twenty four."
+    }
+   ],
+   "context": {
+    "display": "The mean of the three numbers x, x + 2 and 10 is 8.",
+    "speak": "The mean of the three numbers x, x plus two and ten is eight."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "2",
+     "b": "12"
+    },
+    "op": "=",
+    "rhs": "24"
+   },
+   "answer": "6",
+   "options": [
+    {
+     "id": "o1",
+     "display": "2x + 12 = 8",
+     "speak": "two x plus twelve equals eight",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "2",
+       "b": "12"
+      },
+      "op": "=",
+      "rhs": "8"
+     },
+     "possible_interpretations": [
+      "Possible: set the total equal to the mean, without multiplying by 3."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2x + 12 = 16",
+     "speak": "two x plus twelve equals sixteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "2",
+       "b": "12"
+      },
+      "op": "=",
+      "rhs": "16"
+     },
+     "possible_interpretations": [
+      "Possible: multiplied the mean by 2, counting only the numbers that contain x."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "2x + 12 = 24",
+     "speak": "two x plus twelve equals twenty four",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "2",
+       "b": "12"
+      },
+      "op": "=",
+      "rhs": "24"
+     }
+    },
+    {
+     "id": "o4",
+     "display": "x + 12 = 24",
+     "speak": "x plus twelve equals twenty four",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "12"
+      },
+      "op": "=",
+      "rhs": "24"
+     },
+     "possible_interpretations": [
+      "Possible: counted x once, although it is in two of the numbers."
+     ]
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Mean of a list",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Mean from a frequency table",
+   "stage": 4,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Work back from the mean",
+   "stage": 6,
+   "format_family": "routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_rule_level",
+   "representation": "concrete_case",
+   "targets_scene": "sc_rule",
+   "scene": {
+    "id": "sc_rp_rule_level",
+    "kind": "repair",
+    "objective_ids": [
+     "O1",
+     "O2"
+    ],
+    "caption": "Level the stacks: 5, 1, 3 crates become 3, 3, 3. Check: 9 ÷ 3 = 3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Picture three stacks of crates. They have five, one and three crates."
+     },
+     {
+      "id": "s2",
+      "speak": "Move two crates from the first stack to the second. Now every stack has three."
+     },
+     {
+      "id": "s3",
+      "speak": "The number of crates did not change. It is still nine. Nine divided by three stacks is three. The mean is the level height."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_s1",
+        "label": "Stack 1"
+       },
+       {
+        "id": "c_s2",
+        "label": "Stack 2"
+       },
+       {
+        "id": "c_s3",
+        "label": "Stack 3"
+       },
+       {
+        "id": "c_sum",
+        "label": "Total"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r_before",
+        "cells": [
+         "5",
+         "1",
+         "3",
+         "9"
+        ]
+       },
+       {
+        "id": "r_after",
+        "cells": [
+         "3",
+         "3",
+         "3",
+         "9"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "r_before",
+      "on_word": "five"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "r_after",
+      "on_word": "Move"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "c_sum",
+      "on_word": "nine"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_zero_test",
+   "representation": "substitution_test",
+   "targets_scene": "sc_zero",
+   "scene": {
+    "id": "sc_rp_zero_test",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Savings of 300, 0 and 600 naira. Test 450: 450 × 3 = 1350, too much. Test 300: 300 × 3 = 900, correct.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "On three days Musa saves three hundred, zero and six hundred naira. The total is nine hundred."
+     },
+     {
+      "id": "s2",
+      "speak": "Suppose the mean were four hundred and fifty. Three days of that would make one thousand three hundred and fifty naira. That is too much."
+     },
+     {
+      "id": "s3",
+      "speak": "Now test three hundred. Three days of three hundred make nine hundred naira, the real total. So the day with zero must be counted."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "z0",
+        "display": "300 + 0 + 600 = 900",
+        "note": "real total"
+       },
+       {
+        "id": "z1",
+        "display": "450 × 3 = 1350",
+        "note": "too much: 0 was not counted"
+       },
+       {
+        "id": "z2",
+        "display": "300 × 3 = 900",
+        "note": "matches the real total"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "z0",
+      "on_word": "total"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "z1",
+      "on_word": "Suppose"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "z2",
+      "on_word": "test"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_balance_table",
+   "representation": "numbers_first",
+   "targets_scene": "sc_balance",
+   "scene": {
+    "id": "sc_rp_balance_table",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Values 2, 4, 6, 20 have mean 8. Gaps below: 6 + 4 + 2 = 12. Gap above: 12.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Take two, four, six and twenty. The total is thirty two, and there are four values. The mean is eight."
+     },
+     {
+      "id": "s2",
+      "speak": "Write how far each value is from eight. Two is six below, four is four below, six is two below. That makes twelve below."
+     },
+     {
+      "id": "s3",
+      "speak": "Twenty is twelve above. Twelve below, twelve above. One large value has pulled the mean above most of the list."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_val",
+        "label": "Value"
+       },
+       {
+        "id": "c_below",
+        "label": "Below 8"
+       },
+       {
+        "id": "c_above",
+        "label": "Above 8"
+       }
+      ],
+      "rows": [
+       {
+        "id": "v2",
+        "cells": [
+         "2",
+         "6",
+         ""
+        ]
+       },
+       {
+        "id": "v4",
+        "cells": [
+         "4",
+         "4",
+         ""
+        ]
+       },
+       {
+        "id": "v6",
+        "cells": [
+         "6",
+         "2",
+         ""
+        ]
+       },
+       {
+        "id": "v20",
+        "cells": [
+         "20",
+         "",
+         "12"
+        ]
+       },
+       {
+        "id": "v_t",
+        "cells": [
+         "Total",
+         "12",
+         "12"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_val",
+      "on_word": "four"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "c_below",
+      "on_word": "below"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "v20",
+      "on_word": "Twenty"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "v_t",
+      "on_word": "Twelve"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_freq_list",
+   "representation": "numbers_first",
+   "targets_scene": "sc_freq",
+   "scene": {
+    "id": "sc_rp_freq_list",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Open the table into a list: 0, 0, 1, 1, 1, 3. Total 6, six values, mean 6 ÷ 6 = 1.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A table says zero goals in two matches, one goal in three matches and three goals in one match. Write every match out."
+     },
+     {
+      "id": "s2",
+      "speak": "The list is zero, zero, one, one, one, three. That is six matches."
+     },
+     {
+      "id": "s3",
+      "speak": "The total is six goals. Six divided by six is one. The table is a short way to write this list, so divide by six, not three."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_goals",
+        "label": "Goals"
+       },
+       {
+        "id": "c_f",
+        "label": "Matches"
+       },
+       {
+        "id": "c_list",
+        "label": "Written out"
+       }
+      ],
+      "rows": [
+       {
+        "id": "l0",
+        "cells": [
+         "0",
+         "2",
+         "0, 0"
+        ]
+       },
+       {
+        "id": "l1",
+        "cells": [
+         "1",
+         "3",
+         "1, 1, 1"
+        ]
+       },
+       {
+        "id": "l3",
+        "cells": [
+         "3",
+         "1",
+         "3"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_f",
+      "on_word": "matches"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "c_list",
+      "on_word": "list"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "c_list",
+      "on_word": "divided"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_freq_sense",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_freq",
+   "scene": {
+    "id": "sc_rp_freq_sense",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Marks 2 and 4, ten students each. 60 ÷ 2 = 30 is impossible. 60 ÷ 20 = 3 makes sense.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Ten students score two marks and ten students score four marks. The total is twenty plus forty, sixty marks."
+     },
+     {
+      "id": "s2",
+      "speak": "Dividing by the two rows gives thirty. But nobody scored more than four, so a mean of thirty is impossible."
+     },
+     {
+      "id": "s3",
+      "speak": "Dividing by the twenty students gives three. That lies between two and four, so it makes sense."
+     }
+    ],
+    "visual": {
+     "template": "comparison_pair",
+     "params": {
+      "left": "60 ÷ 2 rows = 30",
+      "operation": "Marks are only 2 or 4",
+      "right": "60 ÷ 20 students = 3",
+      "reveal": "Divide by the total frequency"
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "operation",
+      "on_word": "marks"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "left",
+      "on_word": "rows"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "right",
+      "on_word": "students"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "reveal",
+      "on_word": "sense"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_total_equation",
+   "representation": "symbolic_walkthrough",
+   "targets_scene": "sc_total",
+   "scene": {
+    "id": "sc_rp_total_equation",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "The mean of 4, 6 and x is 7. Write (4 + 6 + x) ÷ 3 = 7. Then 10 + x = 21, so x = 11.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You can also write an equation. The mean of four, six and x is seven."
+     },
+     {
+      "id": "s2",
+      "speak": "Add the values and divide by three. Ten plus x, all divided by three, equals seven."
+     },
+     {
+      "id": "s3",
+      "speak": "Multiply both sides by three. Ten plus x equals twenty one. Take away ten. x is eleven."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "e0",
+        "display": "(4 + 6 + x) ÷ 3 = 7"
+       },
+       {
+        "id": "e1",
+        "display": "10 + x = 21",
+        "note": "both sides × 3"
+       },
+       {
+        "id": "e2",
+        "display": "x = 11",
+        "note": "both sides − 10"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "e0",
+      "on_word": "divide"
+     },
+     {
+      "id": "c2",
+      "segment": "s3",
+      "action": "show",
+      "target": "e1",
+      "on_word": "Multiply"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "e2",
+      "on_word": "eleven"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_total_join",
+   "representation": "concrete_case",
+   "targets_scene": "sc_total",
+   "scene": {
+    "id": "sc_rp_total_join",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "3 friends have a mean of 200 naira. A 4th joins and the mean is 250. New friend: 1000 − 600 = 400 naira.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Three friends have a mean of two hundred naira. In all they have three times two hundred, six hundred naira."
+     },
+     {
+      "id": "s2",
+      "speak": "A fourth friend joins. Now the mean is two hundred and fifty. Four times two hundred and fifty is one thousand naira."
+     },
+     {
+      "id": "s3",
+      "speak": "The total went up by four hundred naira. The new friend brought it, so the new friend has four hundred."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_when",
+        "label": "When"
+       },
+       {
+        "id": "c_n",
+        "label": "Friends"
+       },
+       {
+        "id": "c_mean",
+        "label": "Mean"
+       },
+       {
+        "id": "c_tot",
+        "label": "Total"
+       }
+      ],
+      "rows": [
+       {
+        "id": "j_before",
+        "cells": [
+         "Before",
+         "3",
+         "200",
+         "600"
+        ]
+       },
+       {
+        "id": "j_after",
+        "cells": [
+         "After",
+         "4",
+         "250",
+         "1000"
+        ]
+       },
+       {
+        "id": "j_diff",
+        "cells": [
+         "New friend",
+         "1",
+         "",
+         "400"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "j_before",
+      "on_word": "Three"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "j_after",
+      "on_word": "fourth"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "j_diff",
+      "on_word": "new"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_combine_extreme",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_combine",
+   "scene": {
+    "id": "sc_rp_combine_extreme",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "1 person with 10 sweets, 9 people with 0. All ten: 10 ÷ 10 = 1 each, not 5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "One person has ten sweets. In another room, nine people have no sweets. The two means are ten and zero."
+     },
+     {
+      "id": "s2",
+      "speak": "Halfway between ten and zero is five. But ten people cannot get five each from ten sweets."
+     },
+     {
+      "id": "s3",
+      "speak": "Add the totals: ten sweets. Count everyone: ten people. The mean is one. The bigger group pulls the mean towards its own."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_room",
+        "label": "Room"
+       },
+       {
+        "id": "c_n",
+        "label": "People"
+       },
+       {
+        "id": "c_mean",
+        "label": "Mean"
+       },
+       {
+        "id": "c_tot",
+        "label": "Total"
+       }
+      ],
+      "rows": [
+       {
+        "id": "k1",
+        "cells": [
+         "First",
+         "1",
+         "10",
+         "10"
+        ]
+       },
+       {
+        "id": "k2",
+        "cells": [
+         "Second",
+         "9",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "id": "k_all",
+        "cells": [
+         "All",
+         "10",
+         "10 ÷ 10 = 1",
+         "10"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_mean",
+      "on_word": "means"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "c_n",
+      "on_word": "people"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "k_all",
+      "on_word": "everyone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_small",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_small",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Ages 10 (three children) and 20 (one adult): 30 + 20 = 50, four people, 50 ÷ 4 = 12.5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Try a table with only two rows. Three children are ten years old and one adult is twenty."
+     },
+     {
+      "id": "s2",
+      "speak": "Three times ten is thirty. One times twenty is twenty. The total age is fifty. There are four people."
+     },
+     {
+      "id": "s3",
+      "speak": "Fifty divided by four is twelve point five. It is nearer to ten than to twenty, because more people are ten."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "y0",
+        "display": "10 × 3 = 30 and 20 × 1 = 20",
+        "note": "value × frequency"
+       },
+       {
+        "id": "y1",
+        "display": "30 + 20 = 50",
+        "note": "total age"
+       },
+       {
+        "id": "y2",
+        "display": "3 + 1 = 4 people",
+        "note": "total frequency"
+       },
+       {
+        "id": "y3",
+        "display": "50 ÷ 4 = 12.5"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "y0",
+      "on_word": "thirty"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "y1",
+      "on_word": "fifty"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "y2",
+      "on_word": "people"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "y3",
+      "on_word": "divided"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.cand.wrong_divisor",
+   "status": "candidate",
+   "description": "Divides by the wrong number: leaves zeros out of the count, or divides by the number of rows or groups instead of the total frequency.",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: q_a2, slot B, q_c1, q_c2, q_c4, q_f3, q_r1, q_r2, q_r3."
+  },
+  {
+   "id": "misc.cand.mean_of_means",
+   "status": "candidate",
+   "description": "Averages two group means directly although the groups have different sizes.",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: q_f3, q_d3, q_d4, q_r3."
+  },
+  {
+   "id": "misc.cand.mean_median_confusion",
+   "status": "candidate",
+   "description": "Gives the middle value, or halfway between the smallest and largest, as the mean.",
+   "source": "authoring hypothesis, not in CDG v0.6 (CDG lists none for this KC); needs human review. Items: slot A."
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-21"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words, speak lint, arithmetic of every calculation and error-finding item",
+    "result": "pass",
+    "date": "2026-12-21"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, every key and distractor",
+    "result": "pending",
+    "date": "2026-12-21"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-21"
+   }
+  ],
+  "outstanding_issues": [
+   "Scope: the mean from a frequency table of single values is taught here as part of ungrouped data. The CDG row names only sum divided by count, and has a separate KC for frequency distributions and charts. A human should confirm the split. Combined means are also placed here because no other KC in the record names them.",
+   "Not taught here (deferred, never dropped): class intervals and the assumed-mean method (kc.grouped_data_measures, kc.class_boundaries_assumed_mean); finding a missing frequency from a mean; the effect on the mean of adding to or multiplying every value; means of negative numbers; choosing between mean, median and mode. Proposed: a follow-up lesson for the ones with no KC of their own.",
+   "Combined means are practised in q_f3 and checked in the session only through q_c4 (error finding); producing one unaided is asked in q_r3 only. A human may want a fifth slot.",
+   "Slot C variants test different ideas, so a miss points to a different repair: q_c1 to rp_zero_test, q_c2 to rp_freq_sense, q_c3 to rp_rule_level, q_c4 to rp_combine_extreme. The contract has no repair_targets field; the app uses objective_id, which is set per variant.",
+   "The faded scene has 3 questions; LESSON_FLOW_SPEC suggests 2. The third covers the combined mean, which has no worked scene of its own.",
+   "Length: 14 scenes and five concept ideas after the anchor. If it is too long for one session, split after sc_deanchor (list means) and before sc_freq (tables and totals).",
+   "Misconceptions: the CDG v0.6 lists none for this KC. All three in this lesson are author candidates (status candidate) and need human review.",
+   "step_error_spotting needs at least one variable, so slot C declares an unused x. It also has no place for a hypothesis per wrong choice.",
+   "Slot B is typed (numeric_answer), so likely wrong answers cannot be stored. Useful to log when the total is divided by the number of rows: q_b1 3.25, q_b2 11.2, q_b3 197, q_b4 24.4.",
+   "Naira, goals, marks and years have no unit in the contract or are left as plain numbers, so only the kilogram item is unit-checked.",
+   "Number-line, table and symbol visuals are not proved by the validator; the numbers in them are asserted in build_lesson.py or checked by reading. Font check needed for x̄ (x with a combining bar) and Σ.",
+   "No dependency_application item yet: kc.measures_of_dispersion and kc.grouped_data_measures are the downstream KCs. Add one when those lessons are in the repository.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Audio has not been generated."
+  ]
+ }
+}

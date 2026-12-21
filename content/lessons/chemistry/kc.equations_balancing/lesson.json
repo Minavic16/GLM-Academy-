@@ -1,0 +1,4250 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "lesson_id": "lesson.equations_balancing",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "subject": "chemistry",
+  "title": "Writing and balancing chemical equations",
+  "kc": "kc.equations_balancing",
+  "prerequisite_kcs": [
+    "kc.symbols_formulae_valency"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM Chemistry CDG v0.1 node kc.equations_balancing (JAMB 2, WAEC A6; built from third-party syllabus copies)"
+    ],
+    "note": "Third-party syllabus copies only; the official JAMB and WAEC documents have not been checked. The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain why each element needs equal numbers of atoms on both sides, and count atoms using subscripts and coefficients.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Balance a symbol equation in the smallest whole numbers by changing coefficients only.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Write a balanced symbol equation, with state symbols where needed, from a description in words.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Write an ionic equation by removing spectator ions, and check atoms and charge.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O5",
+      "text": "Find the first mistake in someone else's balancing.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene; the prediction is on sc_subscript and is always shown.",
+      "skip_when": "Not applicable: no hook scene."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, atoms and the two kinds of number",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_conserve",
+          "sc_numbers"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Balancing, writing from words, and states",
+        "scene_ids": [
+          "sc_subscript",
+          "sc_method",
+          "sc_words",
+          "sc_states"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Ionic equations, a worked example and your turn",
+        "scene_ids": [
+          "sc_ionic",
+          "sc_deanchor",
+          "sc_worked",
+          "sc_faded"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Check",
+        "scene_ids": [
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.symbols_formulae_valency",
+      "trigger": "warm-up probe q_p1 or q_p2 incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Warm-up: two quick questions about reading and writing formulas.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions about chemical formulas. They show me where to begin."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Reading and writing formulas"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "1 frame + 2 wheels → 1 bicycle. For 3 bicycles you need 3 frames and 6 wheels.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A workshop in Aba builds bicycles. One bicycle needs one frame and two wheels."
+        },
+        {
+          "id": "s2",
+          "speak": "To build three bicycles, the workers need three frames and six wheels. Every wheel that comes in goes out on a bicycle."
+        },
+        {
+          "id": "s3",
+          "speak": "Suppose a wheel is left over. Fixing it onto a finished bicycle does not solve the problem. That makes a tricycle, a different product."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "The bicycle workshop",
+          "lines": [
+            "1 frame + 2 wheels → 1 bicycle",
+            "3 frames + 6 wheels → 3 bicycles",
+            "Add a third wheel: a different product"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "six"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "tricycle"
+        }
+      ]
+    },
+    {
+      "id": "sc_conserve",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Atoms are rearranged in a reaction. None are created or destroyed. So both sides need equal atoms of each element.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "In a chemical equation, the reactants are on the left and the products are on the right. The arrow means gives, or forms."
+        },
+        {
+          "id": "s2",
+          "speak": "In the reaction, bonds break and new bonds form. The atoms are rearranged, but no atom is created or destroyed."
+        },
+        {
+          "id": "s3",
+          "speak": "So each element must have the same number of atoms on both sides. Then the equation is balanced. Here, carbon is one and one, and oxygen is two and two."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "side",
+              "label": "C + O₂ → CO₂"
+            },
+            {
+              "id": "l",
+              "label": "Left"
+            },
+            {
+              "id": "r",
+              "label": "Right"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_c",
+              "cells": [
+                "C atoms",
+                "1",
+                "1"
+              ]
+            },
+            {
+              "id": "r_o",
+              "cells": [
+                "O atoms",
+                "2",
+                "2"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "side",
+          "on_word": "equation"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_c",
+          "on_word": "carbon"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "r_o",
+          "on_word": "oxygen"
+        }
+      ]
+    },
+    {
+      "id": "sc_numbers",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Small number (subscript): atoms inside one unit. Big number in front (coefficient): how many units.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at the two kinds of number in this term. The small two is a subscript. It says that one water molecule has two hydrogen atoms."
+        },
+        {
+          "id": "s2",
+          "speak": "The big three in front is a coefficient. It says that there are three water molecules."
+        },
+        {
+          "id": "s3",
+          "speak": "The coefficient multiplies everything after it. Three times two gives six hydrogen atoms. Three times one gives three oxygen atoms."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "n1",
+              "display": "3H₂O",
+              "note": "small 2 = atoms in one molecule"
+            },
+            {
+              "id": "n2",
+              "display": "3H₂O",
+              "note": "big 3 = three molecules"
+            },
+            {
+              "id": "n3",
+              "display": "H: 3 × 2 = 6    O: 3 × 1 = 3"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "n1",
+          "on_word": "subscript"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "n2",
+          "on_word": "coefficient"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "n3",
+          "on_word": "multiplies"
+        }
+      ]
+    },
+    {
+      "id": "sc_subscript",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Balance with coefficients only. Changing a subscript changes the substance.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Hydrogen burns to form water. With no numbers in front, there are two oxygen atoms on the left and one on the right."
+        },
+        {
+          "id": "s2",
+          "speak": "Could we write a small two after the O in water? No. That is the formula of hydrogen peroxide, a different substance."
+        },
+        {
+          "id": "s3",
+          "speak": "Water stays H two O. We put a two in front of water, and then a two in front of hydrogen. Now every element is equal."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "u1",
+              "display": "H₂ + O₂ → H₂O",
+              "note": "O: 2 and 1, not balanced"
+            },
+            {
+              "id": "u2",
+              "display": "H₂O₂ is hydrogen peroxide, not water",
+              "note": "never change a subscript"
+            },
+            {
+              "id": "u3",
+              "display": "2H₂ + O₂ → 2H₂O",
+              "note": "H: 4 = 4, O: 2 = 2"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "u1",
+          "on_word": "burns"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "u2",
+          "on_word": "peroxide"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "u3",
+          "on_word": "front"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "Oxygen is 2 on the left and 1 on the right. Which number may we change to fix it?",
+          "speak": "Oxygen is two on the left and one on the right. Which number may we change to fix it?"
+        },
+        "reveal_cue": "c2"
+      }
+    },
+    {
+      "id": "sc_method",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Balance one element at a time. Leave any element that stands alone, like O₂, until last.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Count atoms and fix one element at a time. Start with an element found in only one formula on each side. Here that is carbon: one and one."
+        },
+        {
+          "id": "s2",
+          "speak": "Hydrogen is four on the left and two on the right. Put a two in front of water."
+        },
+        {
+          "id": "s3",
+          "speak": "Oxygen stands alone on the left, so it comes last. The right side now has two plus two, which is four. Put a two in front of oxygen. Then recount everything."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h1",
+              "display": "CH₄ + O₂ → CO₂ + H₂O",
+              "note": "C: 1 = 1"
+            },
+            {
+              "id": "h2",
+              "display": "CH₄ + O₂ → CO₂ + 2H₂O",
+              "note": "H: 4 = 4"
+            },
+            {
+              "id": "h3",
+              "display": "CH₄ + 2O₂ → CO₂ + 2H₂O",
+              "note": "O: 4 = 4"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "h1",
+          "on_word": "carbon"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "h2",
+          "on_word": "Hydrogen"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "h3",
+          "on_word": "last"
+        }
+      ]
+    },
+    {
+      "id": "sc_words",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Words → correct formulas → balance. These gases exist as pairs of atoms: H₂, N₂, O₂, F₂, Cl₂.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Sodium burns in chlorine gas to form sodium chloride. To write the equation, first replace each name with its correct formula."
+        },
+        {
+          "id": "s2",
+          "speak": "Take care with gases. Hydrogen, nitrogen, oxygen, fluorine and chlorine exist as molecules of two atoms. Bromine and iodine do too. A metal is written as its symbol alone."
+        },
+        {
+          "id": "s3",
+          "speak": "When every formula is correct, leave the formulas alone and balance. Two sodium atoms and one chlorine molecule give two units of sodium chloride."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w1",
+              "display": "sodium + chlorine → sodium chloride",
+              "note": "words"
+            },
+            {
+              "id": "w2",
+              "display": "Na + Cl₂ → NaCl",
+              "note": "correct formulas"
+            },
+            {
+              "id": "w3",
+              "display": "2Na + Cl₂ → 2NaCl",
+              "note": "balanced"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w1",
+          "on_word": "Sodium"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w2",
+          "on_word": "molecules"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w3",
+          "on_word": "balance"
+        }
+      ]
+    },
+    {
+      "id": "sc_states",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "State symbols: (s) solid, (l) liquid, (g) gas, (aq) dissolved in water.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "An equation can also show the state of each substance. The symbol s means solid, l means liquid and g means gas."
+        },
+        {
+          "id": "s2",
+          "speak": "The symbol a q means aqueous, which is dissolved in water."
+        },
+        {
+          "id": "s3",
+          "speak": "Here, solid zinc reacts with aqueous hydrochloric acid. The products are aqueous zinc chloride and hydrogen gas. State symbols do not change the balancing."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "t1",
+              "display": "(s) solid   (l) liquid   (g) gas"
+            },
+            {
+              "id": "t2",
+              "display": "(aq) aqueous: dissolved in water"
+            },
+            {
+              "id": "t3",
+              "display": "Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "t1",
+          "on_word": "solid"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "t2",
+          "on_word": "aqueous"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "t3",
+          "on_word": "zinc"
+        }
+      ]
+    },
+    {
+      "id": "sc_ionic",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Ionic equation: split aqueous ionic substances into ions, cancel the spectator ions, keep what changes.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Mix silver nitrate solution with sodium chloride solution. Solid silver chloride forms. In solution, ionic compounds and strong acids are separated into ions. Solids, liquids and gases are kept whole."
+        },
+        {
+          "id": "s2",
+          "speak": "Sodium ions and nitrate ions are the same before and after. They only watch, so they are called spectator ions. Cancel them from both sides."
+        },
+        {
+          "id": "s3",
+          "speak": "What remains is the ionic equation. Check the atoms and the charges. Here, one plus and one minus add to zero, and the solid has no charge."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "i1",
+              "display": "Ag⁺ + NO₃⁻ + Na⁺ + Cl⁻ → AgCl(s) + Na⁺ + NO₃⁻",
+              "note": "aqueous substances split into ions"
+            },
+            {
+              "id": "i2",
+              "display": "Cancel Na⁺ and NO₃⁻",
+              "note": "spectator ions"
+            },
+            {
+              "id": "i3",
+              "display": "Ag⁺(aq) + Cl⁻(aq) → AgCl(s)",
+              "note": "charge: 0 = 0"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "i1",
+          "on_word": "separated"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "strike",
+          "target": "i2",
+          "on_word": "Cancel"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "i3",
+          "on_word": "remains"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the bicycle picture stops working.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The bicycle picture helps with counting, but it has limits. Frames and wheels arrive as separate parts. Reactants usually arrive with atoms already bonded, and those bonds must break first."
+        },
+        {
+          "id": "s2",
+          "speak": "A real sample does not contain two or three molecules. It contains a huge number. The coefficients give the ratio in which particles react."
+        },
+        {
+          "id": "s3",
+          "speak": "And balancing does not prove that a reaction happens. An equation must first describe a real reaction."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Bicycles versus atoms",
+          "lines": [
+            "Reactants: bonds break, then new bonds form",
+            "Coefficients give a ratio of particles",
+            "Balanced does not mean that it happens"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "bonds"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "ratio"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "prove"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Worked example: ethane, C₂H₆, burns in oxygen to form carbon dioxide and water.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Write the correct formulas first. Ethane is C two H six. Oxygen gas is O two."
+        },
+        {
+          "id": "s2",
+          "speak": "Balance carbon, then hydrogen. Two carbon atoms need two carbon dioxide. Six hydrogen atoms need three water."
+        },
+        {
+          "id": "s3",
+          "speak": "Now count oxygen on the right. Two times two, plus three, is seven. Oxygen molecules bring atoms in twos, so seven needs three and a half molecules."
+        },
+        {
+          "id": "s4",
+          "speak": "Double every coefficient to remove the half. Then recount: carbon four and four, hydrogen twelve and twelve, oxygen fourteen and fourteen."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k1",
+              "display": "C₂H₆ + O₂ → CO₂ + H₂O"
+            },
+            {
+              "id": "k2",
+              "display": "C₂H₆ + O₂ → 2CO₂ + 3H₂O",
+              "note": "C: 2 = 2, H: 6 = 6"
+            },
+            {
+              "id": "k3",
+              "display": "C₂H₆ + 3½O₂ → 2CO₂ + 3H₂O",
+              "note": "O: 7 = 7"
+            },
+            {
+              "id": "k4",
+              "display": "2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O",
+              "note": "every coefficient × 2"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k1",
+          "on_word": "formulas"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "Balance"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "seven"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "k4",
+          "on_word": "Double"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Your turn: calcium hydroxide and nitric acid. Calcium and nitrogen are done. Finish the rest.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. Calcium hydroxide reacts with nitric acid to form calcium nitrate and water. Calcium is already equal."
+        },
+        {
+          "id": "s2",
+          "speak": "Calcium nitrate has two nitrate groups, so we have put a two in front of nitric acid. Count the hydrogen atoms on the left, and then complete the equation."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "Ca(OH)₂ + HNO₃ → Ca(NO₃)₂ + H₂O",
+              "note": "Ca: 1 = 1"
+            },
+            {
+              "id": "f2",
+              "display": "Ca(OH)₂ + 2HNO₃ → Ca(NO₃)₂ + ? H₂O",
+              "note": "nitrate groups: 2 = 2"
+            },
+            {
+              "id": "f3",
+              "display": "H on the left = ?"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "Calcium"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f2",
+          "on_word": "nitrate"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "f3",
+          "on_word": "Count"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "caption": "Remember: correct formulas first, then coefficients only, then recount atoms and charge.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: atoms are rearranged, so each element must be equal on both sides. Two: write the correct formulas first."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: change coefficients only, never subscripts. Four: balance one element at a time, and leave any element that stands alone until last."
+        },
+        {
+          "id": "s3",
+          "speak": "Five: for an ionic equation, cancel the spectator ions, then check atoms and charge. I will bring these back later."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Same atoms on both sides",
+            "Correct formulas first",
+            "Change coefficients, never subscripts",
+            "Elements that stand alone go last",
+            "Ionic: cancel spectators, check charge"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "rearranged"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "formulas"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "coefficients"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "alone"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "line5",
+          "on_word": "spectator"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "How many oxygen atoms are in one unit of Ca(NO₃)₂?",
+        "speak": "How many oxygen atoms are in one unit of calcium nitrate, C A, bracket, N O three, close bracket, two?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Reads the subscripts of a formula with a bracket."
+      },
+      "hints": [
+        {
+          "display": "Look at the small numbers.",
+          "speak": "Look at the small numbers."
+        },
+        {
+          "display": "The small number after the bracket applies to everything inside it.",
+          "speak": "The small number after the bracket applies to everything inside it."
+        },
+        {
+          "display": "There are 2 groups, and each has 3 oxygen atoms.",
+          "speak": "There are two groups, and each has three oxygen atoms."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use both small numbers: the one inside the bracket and the one after it.",
+          "speak": "Not quite. Use both small numbers: the one inside the bracket and the one after it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Each nitrate group, NO₃, has 3 oxygen atoms.",
+          "speak": "Each nitrate group has three oxygen atoms."
+        },
+        {
+          "display": "There are 2 groups: 2 × 3 = 6.",
+          "speak": "There are two groups. Two times three is six."
+        }
+      ],
+      "calculation": {
+        "expression": "g*o",
+        "quantities": {
+          "g": {
+            "value": "2",
+            "unit": "",
+            "shown": false
+          },
+          "o": {
+            "value": "3",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not apply the number after the bracket."
+          ],
+          "value": "3",
+          "unit": "",
+          "error_expression": "o"
+        },
+        {
+          "id": "b",
+          "display": "5",
+          "speak": "five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: adds the two small numbers."
+          ],
+          "value": "5",
+          "unit": "",
+          "error_expression": "g + o"
+        },
+        {
+          "id": "c",
+          "display": "6",
+          "speak": "six",
+          "correct": true,
+          "value": "6",
+          "unit": ""
+        },
+        {
+          "id": "d",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses only the number after the bracket."
+          ],
+          "value": "2",
+          "unit": "",
+          "error_expression": "g"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Aluminium has valency 3 and oxygen has valency 2. What is the formula of aluminium oxide?",
+        "speak": "Aluminium has valency three and oxygen has valency two. What is the formula of aluminium oxide?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Writes a formula from two valencies."
+      },
+      "hints": [
+        {
+          "display": "The total valency of each element must be equal.",
+          "speak": "The total valency of each element must be equal."
+        },
+        {
+          "display": "The smallest total for 3 and 2 is 6.",
+          "speak": "The smallest total for three and two is six."
+        },
+        {
+          "display": "Two atoms of valency 3 match three atoms of valency 2.",
+          "speak": "Two atoms of valency three match three atoms of valency two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Make the total valencies equal.",
+          "speak": "Not quite. Make the total valencies equal."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 aluminium atoms: 2 × 3 = 6.",
+          "speak": "Two aluminium atoms give two times three, which is six."
+        },
+        {
+          "display": "3 oxygen atoms: 3 × 2 = 6. The formula is Al₂O₃.",
+          "speak": "Three oxygen atoms give three times two, which is six. The formula is A L two O three."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Al₃O₂",
+          "speak": "A L three O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives each element its own valency as a subscript."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Al₂O₃",
+          "speak": "A L two O three",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "AlO",
+          "speak": "A L O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joins one atom of each without using the valencies."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Al₂O₂",
+          "speak": "A L two O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not match the total valencies."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Exchange the valencies: 2 × 3 = 3 × 2.",
+        "speak": "Exchange the valencies. Two times three equals three times two."
+      }
+    },
+    {
+      "id": "q_f1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "The left side is Ca(OH)₂ + 2HNO₃. How many hydrogen atoms are on the left altogether?",
+        "speak": "The left side is C A, bracket, O H, close bracket, two, plus two H N O three. How many hydrogen atoms are on the left altogether?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Counts atoms of one element across two formulas, using a subscript and a coefficient."
+      },
+      "hints": [
+        {
+          "display": "Count the hydrogen in each formula separately.",
+          "speak": "Count the hydrogen in each formula separately."
+        },
+        {
+          "display": "Ca(OH)₂ has two OH groups.",
+          "speak": "Calcium hydroxide has two O H groups."
+        },
+        {
+          "display": "Add 2 from Ca(OH)₂ and 2 × 1 from 2HNO₃.",
+          "speak": "Add two from calcium hydroxide and two times one from the two nitric acid."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count both formulas, and use the number after the bracket and the number in front.",
+          "speak": "Not quite. Count both formulas, and use the number after the bracket and the number in front."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Ca(OH)₂ has 2 × 1 = 2 hydrogen atoms.",
+          "speak": "Calcium hydroxide has two times one, which is two hydrogen atoms."
+        },
+        {
+          "display": "2HNO₃ has 2 × 1 = 2 hydrogen atoms.",
+          "speak": "Two nitric acid have two times one, which is two hydrogen atoms."
+        },
+        {
+          "display": "2 + 2 = 4.",
+          "speak": "Two plus two is four."
+        }
+      ],
+      "calculation": {
+        "expression": "g*1 + c*1",
+        "quantities": {
+          "g": {
+            "value": "2",
+            "unit": "",
+            "shown": false
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "Now complete the equation. Balance: Ca(OH)₂ + HNO₃ → Ca(NO₃)₂ + H₂O",
+        "speak": "Now complete the equation. Balance this equation. C A, bracket, O H, close bracket, two, plus, H N O three, gives, C A, bracket, N O three, close bracket, two, plus, H two O."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the hydrogen count to finish the balancing."
+      },
+      "hints": [
+        {
+          "display": "The number in front of HNO₃ is 2.",
+          "speak": "The number in front of nitric acid is two."
+        },
+        {
+          "display": "There are 4 hydrogen atoms on the left.",
+          "speak": "There are four hydrogen atoms on the left."
+        },
+        {
+          "display": "Each H₂O has 2 hydrogen atoms. How many H₂O hold 4?",
+          "speak": "Each water has two hydrogen atoms. How many water molecules hold four?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count hydrogen on each side of your choice.",
+          "speak": "Not quite. Count hydrogen on each side of your choice."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Hydrogen on the left is 4, so 2H₂O are needed.",
+          "speak": "Hydrogen on the left is four, so two water are needed."
+        },
+        {
+          "display": "Check oxygen: 2 + 6 = 8 on the left, 6 + 2 = 8 on the right.",
+          "speak": "Check oxygen. Two plus six is eight on the left, and six plus two is eight on the right."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "Ca(OH)₂",
+          "HNO₃"
+        ],
+        "products": [
+          "Ca(NO₃)₂",
+          "H₂O"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Ca(OH)₂ + 2HNO₃ → Ca(NO₃)₂ + H₂O",
+          "speak": "C A, bracket, O H, close bracket, two, plus, two H N O three, gives, C A, bracket, N O three, close bracket, two, plus, H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not use the hydrogen count to fix water."
+          ],
+          "coefficients": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Ca(OH)₂ + 2HNO₃ → Ca(NO₃)₂ + 4H₂O",
+          "speak": "C A, bracket, O H, close bracket, two, plus, two H N O three, gives, C A, bracket, N O three, close bracket, two, plus, four H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts the number of hydrogen atoms in front of water, although each water has two."
+          ],
+          "coefficients": [
+            1,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Ca(OH)₂ + HNO₃ → Ca(NO₃)₂ + H₂O",
+          "speak": "C A, bracket, O H, close bracket, two, plus, H N O three, gives, C A, bracket, N O three, close bracket, two, plus, H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not check nitrate or hydrogen."
+          ],
+          "coefficients": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Ca(OH)₂ + 2HNO₃ → Ca(NO₃)₂ + 2H₂O",
+          "speak": "C A, bracket, O H, close bracket, two, plus, two H N O three, gives, C A, bracket, N O three, close bracket, two, plus, two H two O",
+          "correct": true,
+          "coefficients": [
+            1,
+            2,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "Aluminium reacts with oxygen. Balance: Al + O₂ → Al₂O₃",
+        "speak": "Aluminium reacts with oxygen. Balance this equation. A L, plus, O two, gives, A L two O three."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Balances a symbol equation by counting atoms and changing coefficients only."
+      },
+      "hints": [
+        {
+          "display": "Count oxygen on each side first.",
+          "speak": "Count oxygen on each side first."
+        },
+        {
+          "display": "Oxygen comes in twos on the left and threes on the right.",
+          "speak": "Oxygen comes in twos on the left and in threes on the right."
+        },
+        {
+          "display": "The smallest total for 2 and 3 is 6. That needs 3O₂ and 2Al₂O₃.",
+          "speak": "The smallest total for two and three is six. That needs three oxygen molecules and two aluminium oxide."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count each element on both sides of your choice.",
+          "speak": "Not quite. Count each element on both sides of your choice."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Oxygen: 3O₂ has 6 atoms and 2Al₂O₃ has 6 atoms.",
+          "speak": "Three oxygen molecules have six atoms, and two aluminium oxide have six oxygen atoms."
+        },
+        {
+          "display": "2Al₂O₃ has 4 aluminium atoms, so 4Al is needed.",
+          "speak": "Two aluminium oxide have four aluminium atoms, so four aluminium are needed."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "Al",
+          "O₂"
+        ],
+        "products": [
+          "Al₂O₃"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "2Al + O₂ → Al₂O₃",
+          "speak": "two A L, plus, O two, gives, A L two O three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances aluminium and does not check oxygen."
+          ],
+          "coefficients": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2Al + 3O₂ → Al₂O₃",
+          "speak": "two A L, plus, three O two, gives, A L two O three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: matches three oxygen atoms with three oxygen molecules."
+          ],
+          "coefficients": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "c",
+          "display": "4Al + 3O₂ → 2Al₂O₃",
+          "speak": "four A L, plus, three O two, gives, two A L two O three",
+          "correct": true,
+          "coefficients": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "id": "d",
+          "display": "4Al + 6O₂ → 2Al₂O₃",
+          "speak": "four A L, plus, six O two, gives, two A L two O three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts each oxygen molecule as one atom."
+          ],
+          "coefficients": [
+            4,
+            6,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "Propane, a gas used for cooking, burns in oxygen. Balance: C₃H₈ + O₂ → CO₂ + H₂O",
+        "speak": "Propane, a gas used for cooking, burns in oxygen. Balance this equation. C three H eight, plus, O two, gives, C O two, plus, H two O."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Balances a symbol equation by counting atoms and changing coefficients only."
+      },
+      "hints": [
+        {
+          "display": "Leave oxygen until last.",
+          "speak": "Leave oxygen until last."
+        },
+        {
+          "display": "Balance carbon with 3CO₂ and hydrogen with 4H₂O.",
+          "speak": "Balance carbon with three carbon dioxide and hydrogen with four water."
+        },
+        {
+          "display": "The right side has 6 + 4 = 10 oxygen atoms. How many O₂ is that?",
+          "speak": "The right side has six plus four, which is ten oxygen atoms. How many oxygen molecules is that?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count each element on both sides of your choice.",
+          "speak": "Not quite. Count each element on both sides of your choice."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Carbon: 3, so 3CO₂. Hydrogen: 8, so 4H₂O.",
+          "speak": "Three carbon atoms need three carbon dioxide. Eight hydrogen atoms need four water."
+        },
+        {
+          "display": "Oxygen on the right: 6 + 4 = 10, so 5O₂.",
+          "speak": "Oxygen on the right is six plus four, which is ten, so five oxygen molecules are needed."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "C₃H₈",
+          "O₂"
+        ],
+        "products": [
+          "CO₂",
+          "H₂O"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+          "speak": "C three H eight, plus, five O two, gives, three C O two, plus, four H two O",
+          "correct": true,
+          "coefficients": [
+            1,
+            5,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "b",
+          "display": "C₃H₈ + 3O₂ → 3CO₂ + 4H₂O",
+          "speak": "C three H eight, plus, three O two, gives, three C O two, plus, four H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts the oxygen in carbon dioxide but not in water."
+          ],
+          "coefficients": [
+            1,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "c",
+          "display": "C₃H₈ + 10O₂ → 3CO₂ + 4H₂O",
+          "speak": "C three H eight, plus, ten O two, gives, three C O two, plus, four H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts ten oxygen atoms but forgets that each oxygen molecule has two."
+          ],
+          "coefficients": [
+            1,
+            10,
+            3,
+            4
+          ]
+        },
+        {
+          "id": "d",
+          "display": "C₃H₈ + 5O₂ → 3CO₂ + 8H₂O",
+          "speak": "C three H eight, plus, five O two, gives, three C O two, plus, eight H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts the number of hydrogen atoms in front of water."
+          ],
+          "coefficients": [
+            1,
+            5,
+            3,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "In a blast furnace, iron(III) oxide reacts with carbon monoxide. Balance: Fe₂O₃ + CO → Fe + CO₂",
+        "speak": "In a blast furnace, iron three oxide reacts with carbon monoxide. Balance this equation. F E two O three, plus, C O, gives, F E, plus, C O two."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Balances a symbol equation by counting atoms and changing coefficients only."
+      },
+      "hints": [
+        {
+          "display": "Balance iron first.",
+          "speak": "Balance iron first."
+        },
+        {
+          "display": "Each CO takes one oxygen atom to become CO₂.",
+          "speak": "Each carbon monoxide takes one oxygen atom to become carbon dioxide."
+        },
+        {
+          "display": "Fe₂O₃ gives away 3 oxygen atoms. How many CO can take them?",
+          "speak": "Iron three oxide gives away three oxygen atoms. How many carbon monoxide can take them?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count each element on both sides of your choice.",
+          "speak": "Not quite. Count each element on both sides of your choice."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Iron: 2 on the left, so 2Fe.",
+          "speak": "There are two iron atoms on the left, so two iron are needed on the right."
+        },
+        {
+          "display": "3 oxygen atoms go to 3CO, which become 3CO₂.",
+          "speak": "Three oxygen atoms go to three carbon monoxide, which become three carbon dioxide."
+        },
+        {
+          "display": "Check oxygen: 3 + 3 = 6 and 3 × 2 = 6.",
+          "speak": "Check oxygen. Three plus three is six, and three times two is six."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "Fe₂O₃",
+          "CO"
+        ],
+        "products": [
+          "Fe",
+          "CO₂"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Fe₂O₃ + CO → 2Fe + CO₂",
+          "speak": "F E two O three, plus, C O, gives, two F E, plus, C O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances iron and carbon but does not check oxygen."
+          ],
+          "coefficients": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Fe₂O₃ + 3CO → Fe + 3CO₂",
+          "speak": "F E two O three, plus, three C O, gives, F E, plus, three C O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances carbon and oxygen but does not check iron."
+          ],
+          "coefficients": [
+            1,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Fe₂O₃ + CO → 2Fe + 2CO₂",
+          "speak": "F E two O three, plus, C O, gives, two F E, plus, two C O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances iron and oxygen but does not check carbon."
+          ],
+          "coefficients": [
+            1,
+            1,
+            2,
+            2
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+          "speak": "F E two O three, plus, three C O, gives, two F E, plus, three C O two",
+          "correct": true,
+          "coefficients": [
+            1,
+            3,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "Aluminium reacts with dilute hydrochloric acid. Balance: Al + HCl → AlCl₃ + H₂",
+        "speak": "Aluminium reacts with dilute hydrochloric acid. Balance this equation. A L, plus, H C L, gives, A L C L three, plus, H two."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Balances a symbol equation by counting atoms and changing coefficients only."
+      },
+      "hints": [
+        {
+          "display": "Count chlorine and hydrogen on each side.",
+          "speak": "Count chlorine and hydrogen on each side."
+        },
+        {
+          "display": "Chlorine needs HCl in threes. Hydrogen needs it in twos.",
+          "speak": "Chlorine needs the acid in threes. Hydrogen needs it in twos."
+        },
+        {
+          "display": "The smallest number that works for 3 and 2 is 6HCl.",
+          "speak": "The smallest number that works for three and two is six of the acid."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count each element on both sides of your choice.",
+          "speak": "Not quite. Count each element on both sides of your choice."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "6HCl gives 6 chlorine atoms, so 2AlCl₃.",
+          "speak": "Six of the acid give six chlorine atoms, so two aluminium chloride are formed."
+        },
+        {
+          "display": "6HCl gives 6 hydrogen atoms, so 3H₂.",
+          "speak": "They also give six hydrogen atoms, so three hydrogen molecules are formed."
+        },
+        {
+          "display": "2AlCl₃ needs 2Al.",
+          "speak": "Two aluminium chloride need two aluminium."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "Al",
+          "HCl"
+        ],
+        "products": [
+          "AlCl₃",
+          "H₂"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Al + 3HCl → AlCl₃ + H₂",
+          "speak": "A L, plus, three H C L, gives, A L C L three, plus, H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances chlorine and does not check hydrogen."
+          ],
+          "coefficients": [
+            1,
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2Al + 6HCl → 2AlCl₃ + 3H₂",
+          "speak": "two A L, plus, six H C L, gives, two A L C L three, plus, three H two",
+          "correct": true,
+          "coefficients": [
+            2,
+            6,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Al + 3HCl → AlCl₃ + 3H₂",
+          "speak": "A L, plus, three H C L, gives, A L C L three, plus, three H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: counts each hydrogen molecule as one atom."
+          ],
+          "coefficients": [
+            1,
+            3,
+            1,
+            3
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Al + 6HCl → AlCl₃ + 3H₂",
+          "speak": "A L, plus, six H C L, gives, A L C L three, plus, three H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances hydrogen and does not check chlorine."
+          ],
+          "coefficients": [
+            1,
+            6,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Magnesium burns in nitrogen gas to form magnesium nitride. Which equation is correct and balanced?",
+        "speak": "Magnesium burns in nitrogen gas to form magnesium nitride. Which equation is correct and balanced?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a description into correct formulas, then balances with coefficients."
+      },
+      "hints": [
+        {
+          "display": "Check the formula of every substance before you count atoms.",
+          "speak": "Check the formula of every substance before you count atoms."
+        },
+        {
+          "display": "How does nitrogen exist as a gas?",
+          "speak": "How does nitrogen exist as a gas?"
+        },
+        {
+          "display": "Magnesium has valency 2 and nitrogen has valency 3.",
+          "speak": "Magnesium has valency two and nitrogen has valency three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check two things: is every formula correct, and is every element equal?",
+          "speak": "Not quite. Check two things: is every formula correct, and is every element equal?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Nitrogen gas is N₂. Magnesium nitride is Mg₃N₂.",
+          "speak": "Nitrogen gas is N two. Magnesium nitride is M G three N two."
+        },
+        {
+          "display": "Nitrogen: 2 = 2. Magnesium needs 3 on the left.",
+          "speak": "Nitrogen is two and two. Magnesium needs three on the left."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "3Mg + 2N → Mg₃N₂",
+          "speak": "three M G, plus, two N, gives, M G three N two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes a gas of two-atom molecules as single atoms."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2Mg + N₂ → 2MgN",
+          "speak": "two M G, plus, N two, gives, two M G N",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: joins one atom of each without using the valencies."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "3Mg + N₂ → Mg₃N₂",
+          "speak": "three M G, plus, N two, gives, M G three N two",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Mg + N₂ → Mg₃N₂",
+          "speak": "M G, plus, N two, gives, M G three N two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes the formulas correctly and stops before balancing magnesium."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Nitrogen gas is N₂, and valencies 2 and 3 give Mg₃N₂. Three Mg then balance.",
+        "speak": "Nitrogen gas is N two, and valencies two and three give M G three N two. Three magnesium then balance."
+      }
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Calcium carbonate reacts with dilute hydrochloric acid to form calcium chloride, water and carbon dioxide. Which equation is correct and balanced?",
+        "speak": "Calcium carbonate reacts with dilute hydrochloric acid to form calcium chloride, water and carbon dioxide. Which equation is correct and balanced?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a description into correct formulas, then balances with coefficients."
+      },
+      "hints": [
+        {
+          "display": "Check the formula of every substance before you count atoms.",
+          "speak": "Check the formula of every substance before you count atoms."
+        },
+        {
+          "display": "Calcium has valency 2. What is the formula of calcium chloride?",
+          "speak": "Calcium has valency two. What is the formula of calcium chloride?"
+        },
+        {
+          "display": "Calcium chloride is CaCl₂. How many HCl supply two chlorine atoms?",
+          "speak": "Calcium chloride is C A C L two. How many of the acid supply two chlorine atoms?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check two things: is every formula correct, and is every element equal?",
+          "speak": "Not quite. Check two things: is every formula correct, and is every element equal?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Calcium chloride is CaCl₂, so 2 chlorine atoms are needed.",
+          "speak": "Calcium chloride is C A C L two, so two chlorine atoms are needed."
+        },
+        {
+          "display": "Write 2HCl. It also gives the 2 hydrogen atoms in H₂O.",
+          "speak": "Write two in front of the acid. It also gives the two hydrogen atoms in water."
+        },
+        {
+          "display": "Oxygen: 3 on the left, 1 + 2 = 3 on the right.",
+          "speak": "Oxygen is three on the left, and one plus two, which is three, on the right."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "CaCO₃ + HCl → CaCl₂ + H₂O + CO₂",
+          "speak": "C A C O three, plus, H C L, gives, C A C L two, plus, H two O, plus, C O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes the formulas correctly and stops before balancing."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂",
+          "speak": "C A C O three, plus, two H C L, gives, C A C L two, plus, H two O, plus, C O two",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "CaCO₃ + H₂Cl₂ → CaCl₂ + H₂O + CO₂",
+          "speak": "C A C O three, plus, H two C L two, gives, C A C L two, plus, H two O, plus, C O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances by adding subscripts to the acid."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2CaCO₃ + 2HCl → 2CaCl + H₂O + 2CO₂",
+          "speak": "two C A C O three, plus, two H C L, gives, two C A C L, plus, H two O, plus, two C O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses valency one for calcium."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The formulas are CaCO₃, HCl, CaCl₂, H₂O and CO₂. Two HCl supply the 2 Cl and 2 H.",
+        "speak": "The formulas are calcium carbonate, C A C O three; hydrochloric acid, H C L; calcium chloride, C A C L two; water; and carbon dioxide. Two of the acid supply the two chlorine and two hydrogen atoms."
+      }
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Potassium reacts with water to form potassium hydroxide and hydrogen gas. Which equation is correct and balanced?",
+        "speak": "Potassium reacts with water to form potassium hydroxide and hydrogen gas. Which equation is correct and balanced?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a description into correct formulas, then balances with coefficients."
+      },
+      "hints": [
+        {
+          "display": "Check the formula of every substance before you count atoms.",
+          "speak": "Check the formula of every substance before you count atoms."
+        },
+        {
+          "display": "How does hydrogen exist as a gas?",
+          "speak": "How does hydrogen exist as a gas?"
+        },
+        {
+          "display": "Potassium has valency 1, and so does the hydroxide group.",
+          "speak": "Potassium has valency one, and so does the hydroxide group."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check two things: is every formula correct, and is every element equal?",
+          "speak": "Not quite. Check two things: is every formula correct, and is every element equal?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The formulas are K, H₂O, KOH and H₂.",
+          "speak": "The formulas are K, H two O, K O H and H two."
+        },
+        {
+          "display": "With 2H₂O there are 4 hydrogen atoms: 2 in 2KOH and 2 in H₂.",
+          "speak": "With two water there are four hydrogen atoms: two in two K O H, and two in H two."
+        },
+        {
+          "display": "2KOH needs 2K.",
+          "speak": "Two K O H need two K."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "2K + 2H₂O → 2KOH + H₂",
+          "speak": "two K, plus, two H two O, gives, two K O H, plus, H two",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "K + H₂O → KOH + H",
+          "speak": "K, plus, H two O, gives, K O H, plus, H",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes a gas of two-atom molecules as single atoms."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "K + H₂O → KOH + H₂",
+          "speak": "K, plus, H two O, gives, K O H, plus, H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes the formulas correctly and stops before balancing hydrogen."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "K + 2H₂O → K(OH)₂ + H₂",
+          "speak": "K, plus, two H two O, gives, K, bracket, O H, close bracket, two, plus, H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: changes the formula of the hydroxide so that the atoms match."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Potassium has valency 1, so the hydroxide is KOH. Hydrogen gas is H₂. The numbers 2, 2, 2, 1 balance.",
+        "speak": "Potassium has valency one, so the hydroxide is K O H. Hydrogen gas is H two. The numbers two, two, two, one balance."
+      }
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Iron reacts with chlorine gas to form iron(III) chloride. Which equation is correct and balanced?",
+        "speak": "Iron reacts with chlorine gas to form iron three chloride. Which equation is correct and balanced?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a description into correct formulas, then balances with coefficients."
+      },
+      "hints": [
+        {
+          "display": "Check the formula of every substance before you count atoms.",
+          "speak": "Check the formula of every substance before you count atoms."
+        },
+        {
+          "display": "What does the (III) in the name tell you about the formula?",
+          "speak": "What does the three in the name tell you about the formula?"
+        },
+        {
+          "display": "Chlorine comes in twos on the left and threes on the right. The smallest total is 6.",
+          "speak": "Chlorine comes in twos on the left and in threes on the right. The smallest total is six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check two things: is every formula correct, and is every element equal?",
+          "speak": "Not quite. Check two things: is every formula correct, and is every element equal?"
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Iron(III) chloride is FeCl₃. Chlorine gas is Cl₂.",
+          "speak": "Iron three chloride is F E C L three. Chlorine gas is C L two."
+        },
+        {
+          "display": "6 chlorine atoms: 3Cl₂ and 2FeCl₃.",
+          "speak": "Six chlorine atoms need three chlorine molecules and two iron three chloride."
+        },
+        {
+          "display": "2FeCl₃ needs 2Fe.",
+          "speak": "Two iron three chloride need two iron."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Fe + Cl₂ → FeCl₂",
+          "speak": "F E, plus, C L two, gives, F E C L two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not use the number three in the name."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Fe + 3Cl → FeCl₃",
+          "speak": "F E, plus, three C L, gives, F E C L three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes a gas of two-atom molecules as single atoms."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Fe + Cl₂ → FeCl₃",
+          "speak": "F E, plus, C L two, gives, F E C L three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: writes the formulas correctly and stops before balancing chlorine."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2Fe + 3Cl₂ → 2FeCl₃",
+          "speak": "two F E, plus, three C L two, gives, two F E C L three",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Iron(III) chloride is FeCl₃ and chlorine gas is Cl₂. Six chlorine atoms on each side balance.",
+        "speak": "Iron three chloride is F E C L three, and chlorine gas is C L two. Six chlorine atoms on each side balance."
+      }
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Two solutions are mixed: BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2NaCl(aq). What is the ionic equation, with spectator ions removed?",
+        "speak": "Two solutions are mixed: B A C L two, aqueous, plus, N A two S O four, aqueous, gives, B A S O four, solid, plus, two N A C L, aqueous. What is the ionic equation, with spectator ions removed?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Splits aqueous substances into ions, removes the spectators and balances atoms and charge."
+      },
+      "hints": [
+        {
+          "display": "Which product is not aqueous? It is kept whole.",
+          "speak": "Which product is not aqueous? It is kept whole."
+        },
+        {
+          "display": "The spectator ions are Na⁺ and Cl⁻.",
+          "speak": "The spectator ions are sodium and chloride."
+        },
+        {
+          "display": "Barium has valency 2, so its ion is Ba²⁺. The sulfate ion is SO₄²⁻.",
+          "speak": "Barium has valency two, so its ion is two plus. The sulfate ion is two minus."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the product that is not aqueous, and ask which ions made it.",
+          "speak": "Not quite. Find the product that is not aqueous, and ask which ions made it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Barium sulfate is a solid, so it is kept whole.",
+          "speak": "Barium sulfate is a solid, so it is kept whole."
+        },
+        {
+          "display": "Sodium ions and chloride ions are on both sides, so they cancel.",
+          "speak": "Sodium ions and chloride ions are on both sides, so they cancel."
+        },
+        {
+          "display": "Charge: 2+ and 2− add to 0.",
+          "speak": "Two plus and two minus add to zero."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Na⁺ + Cl⁻ → NaCl",
+          "speak": "N A, one plus ion, plus, C L, one minus ion, gives, N A C L",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps the spectator ions and removes the ions that react."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Ba²⁺ + SO₄²⁻ → BaSO₄",
+          "speak": "B A, two plus ion, plus, S O four, two minus ion, gives, B A S O four",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Ba²⁺ + 2Cl⁻ → BaCl₂",
+          "speak": "B A, two plus ion, plus, two C L, one minus ions, gives, B A C L two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: pairs the ions of a reactant instead of the solid product."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Ba⁺ + SO₄⁻ → BaSO₄",
+          "speak": "B A, one plus ion, plus, S O four, one minus ion, gives, B A S O four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: forgets that these ions have charges of two."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "BaSO₄ is the solid. Ba²⁺ and SO₄²⁻ ions made it.",
+        "speak": "Barium sulfate is the solid. Barium ions and sulfate ions made it."
+      }
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "An acid is neutralised by an alkali: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l). What is the ionic equation, with spectator ions removed?",
+        "speak": "An acid is neutralised by an alkali: H C L, aqueous, plus, N A O H, aqueous, gives, N A C L, aqueous, plus, H two O, liquid. What is the ionic equation, with spectator ions removed?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Splits aqueous substances into ions, removes the spectators and balances atoms and charge."
+      },
+      "hints": [
+        {
+          "display": "Which product is not aqueous? It is kept whole.",
+          "speak": "Which product is not aqueous? It is kept whole."
+        },
+        {
+          "display": "The spectator ions are Na⁺ and Cl⁻.",
+          "speak": "The spectator ions are sodium and chloride."
+        },
+        {
+          "display": "Hydrochloric acid gives H⁺. Sodium hydroxide gives OH⁻.",
+          "speak": "Hydrochloric acid gives hydrogen ions. Sodium hydroxide gives hydroxide ions."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the product that is not aqueous, and ask which ions made it.",
+          "speak": "Not quite. Find the product that is not aqueous, and ask which ions made it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Water is a liquid, so it is kept whole.",
+          "speak": "Water is a liquid, so it is kept whole."
+        },
+        {
+          "display": "Sodium ions and chloride ions are on both sides, so they cancel.",
+          "speak": "Sodium ions and chloride ions are on both sides, so they cancel."
+        },
+        {
+          "display": "Charge: 1+ and 1− add to 0.",
+          "speak": "One plus and one minus add to zero."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "H⁺ + OH⁻ → H₂O",
+          "speak": "H, one plus ion, plus, O H, one minus ion, gives, H two O",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Na⁺ + Cl⁻ → NaCl",
+          "speak": "N A, one plus ion, plus, C L, one minus ion, gives, N A C L",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps the spectator ions and removes the ions that react."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "H⁺ + Cl⁻ → HCl",
+          "speak": "H, one plus ion, plus, C L, one minus ion, gives, H C L",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: pairs the ions of a reactant instead of the ions that form water."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2H⁺ + O²⁻ → H₂O",
+          "speak": "two H, one plus ions, plus, O, two minus ion, gives, H two O",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: splits the hydroxide ion into separate ions."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Water is a liquid made from H⁺ and OH⁻ ions. Na⁺ and Cl⁻ stay in solution.",
+        "speak": "Water is a liquid made from hydrogen ions and hydroxide ions. Sodium ions and chloride ions stay in solution."
+      }
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Two solutions are mixed: Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq). What is the ionic equation, with spectator ions removed?",
+        "speak": "Two solutions are mixed: P B, bracket, N O three, close bracket, two, aqueous, plus, two K I, aqueous, gives, P B I two, solid, plus, two K N O three, aqueous. What is the ionic equation, with spectator ions removed?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Splits aqueous substances into ions, removes the spectators and balances atoms and charge."
+      },
+      "hints": [
+        {
+          "display": "Which product is not aqueous? It is kept whole.",
+          "speak": "Which product is not aqueous? It is kept whole."
+        },
+        {
+          "display": "The spectator ions are K⁺ and NO₃⁻.",
+          "speak": "The spectator ions are potassium and nitrate."
+        },
+        {
+          "display": "Lead gives Pb²⁺ and iodide is I⁻. How many I⁻ balance the charge?",
+          "speak": "The lead ion is two plus and the iodide ion is one minus. How many iodide ions balance the charge?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the product that is not aqueous, and ask which ions made it.",
+          "speak": "Not quite. Find the product that is not aqueous, and ask which ions made it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Lead iodide is a solid, so it is kept whole.",
+          "speak": "Lead iodide is a solid, so it is kept whole."
+        },
+        {
+          "display": "Potassium ions and nitrate ions are on both sides, so they cancel.",
+          "speak": "Potassium ions and nitrate ions are on both sides, so they cancel."
+        },
+        {
+          "display": "One Pb²⁺ needs 2I⁻. Charge: 2 − 2 = 0.",
+          "speak": "One lead ion needs two iodide ions. Two plus and two minus add to zero."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Pb²⁺ + I⁻ → PbI₂",
+          "speak": "P B, two plus ion, plus, I, one minus ion, gives, P B I two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: finds the right ions but does not balance them."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "K⁺ + NO₃⁻ → KNO₃",
+          "speak": "K, one plus ion, plus, N O three, one minus ion, gives, K N O three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps the spectator ions and removes the ions that react."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Pb²⁺ + I₂²⁻ → PbI₂",
+          "speak": "P B, two plus ion, plus, I two, two minus ion, gives, P B I two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: reads the small two as part of the iodide ion."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Pb²⁺ + 2I⁻ → PbI₂",
+          "speak": "P B, two plus ion, plus, two I, one minus ions, gives, P B I two",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "PbI₂ is the solid. One Pb²⁺ and two I⁻ ions made it.",
+        "speak": "Lead iodide is the solid. One lead ion and two iodide ions made it."
+      }
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_option",
+      "stem": {
+        "display": "Two solutions are mixed: FeCl₃(aq) + 3NaOH(aq) → Fe(OH)₃(s) + 3NaCl(aq). What is the ionic equation, with spectator ions removed?",
+        "speak": "Two solutions are mixed: F E C L three, aqueous, plus, three N A O H, aqueous, gives, F E, bracket, O H, close bracket, three, solid, plus, three N A C L, aqueous. What is the ionic equation, with spectator ions removed?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Splits aqueous substances into ions, removes the spectators and balances atoms and charge."
+      },
+      "hints": [
+        {
+          "display": "Which product is not aqueous? It is kept whole.",
+          "speak": "Which product is not aqueous? It is kept whole."
+        },
+        {
+          "display": "The spectator ions are Na⁺ and Cl⁻.",
+          "speak": "The spectator ions are sodium and chloride."
+        },
+        {
+          "display": "The ions that react are Fe³⁺ and OH⁻. How many OH⁻ balance the charge?",
+          "speak": "The ions that react are iron, three plus, and hydroxide, one minus. How many hydroxide ions balance the charge?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the product that is not aqueous, and ask which ions made it.",
+          "speak": "Not quite. Find the product that is not aqueous, and ask which ions made it."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Iron(III) hydroxide is a solid, so it is kept whole.",
+          "speak": "Iron three hydroxide is a solid, so it is kept whole."
+        },
+        {
+          "display": "Sodium ions and chloride ions are on both sides, so they cancel.",
+          "speak": "Sodium ions and chloride ions are on both sides, so they cancel."
+        },
+        {
+          "display": "One Fe³⁺ needs 3OH⁻. Charge: 3 − 3 = 0.",
+          "speak": "One iron ion needs three hydroxide ions. Three plus and three minus add to zero."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Na⁺ + Cl⁻ → NaCl",
+          "speak": "N A, one plus ion, plus, C L, one minus ion, gives, N A C L",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: keeps the spectator ions and removes the ions that react."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Fe³⁺ + 3NaOH → Fe(OH)₃ + 3Na⁺",
+          "speak": "F E, three plus ion, plus, three N A O H, gives, F E, bracket, O H, close bracket, three, plus, three N A, one plus ions",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: splits only one of the two aqueous reactants."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Fe³⁺ + 3OH⁻ → Fe(OH)₃",
+          "speak": "F E, three plus ion, plus, three O H, one minus ions, gives, F E, bracket, O H, close bracket, three",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Fe³⁺ + OH⁻ → Fe(OH)₃",
+          "speak": "F E, three plus ion, plus, O H, one minus ion, gives, F E, bracket, O H, close bracket, three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: finds the right ions but does not balance them."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Fe(OH)₃ is the solid. One Fe³⁺ and three OH⁻ ions made it.",
+        "speak": "Iron three hydroxide is the solid. One iron ion and three hydroxide ions made it."
+      }
+    },
+    {
+      "id": "q_d1",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Hydrogen burns in oxygen to form water. A student's working is shown. Which step has the first mistake?",
+        "speak": "Hydrogen burns in oxygen to form water. A student's working is shown. Which step has the first mistake?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests each line of a balancing attempt and finds the first wrong one."
+      },
+      "hints": [
+        {
+          "display": "Test the steps in order. Stop at the first one that is wrong.",
+          "speak": "Test the steps in order. Stop at the first one that is wrong."
+        },
+        {
+          "display": "Check that the product is still water in every step.",
+          "speak": "Check that the product is still water in every step."
+        },
+        {
+          "display": "Which step changed a small number inside a formula?",
+          "speak": "Which step changed a small number inside a formula?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each formula and each count, starting from the first step.",
+          "speak": "Not quite. Check each formula and each count, starting from the first step."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The first two steps are right.",
+          "speak": "The first two steps are right."
+        },
+        {
+          "display": "The third step changes the formula, so the product is no longer water.",
+          "speak": "The third step changes the formula, so the product is no longer water."
+        },
+        {
+          "display": "The correct equation is 2H₂ + O₂ → 2H₂O.",
+          "speak": "The correct equation is two H two, plus, O two, gives, two H two O."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Step 1",
+          "speak": "Step one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that formulas must be balanced from the start."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Step 2",
+          "speak": "Step two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: miscounts the oxygen atoms."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Step 3",
+          "speak": "Step three",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Step 4",
+          "speak": "Step four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: accepts the earlier mistake and sees only a later effect."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "H₂O₂ is hydrogen peroxide, not water. Only coefficients may change.",
+        "speak": "H two O two is hydrogen peroxide, not water. Only coefficients may change."
+      },
+      "context": {
+        "display": "Step 1: H₂ + O₂ → H₂O\nStep 2: Oxygen is 2 on the left and 1 on the right.\nStep 3: Write H₂ + O₂ → H₂O₂ to make oxygen equal.\nStep 4: H: 2 = 2, O: 2 = 2. Balanced.",
+        "speak": "Step one. H two, plus, O two, gives, H two O. Step two. Oxygen is two on the left and one on the right. Step three. Write H two, plus, O two, gives, H two O two, to make oxygen equal. Step four. Hydrogen is two and two. Oxygen is two and two. Balanced."
+      }
+    },
+    {
+      "id": "q_d2",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Magnesium burns in oxygen gas to form magnesium oxide. A student's working is shown. Which step has the first mistake?",
+        "speak": "Magnesium burns in oxygen gas to form magnesium oxide. A student's working is shown. Which step has the first mistake?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests each line of a balancing attempt and finds the first wrong one."
+      },
+      "hints": [
+        {
+          "display": "Test the steps in order. Stop at the first one that is wrong.",
+          "speak": "Test the steps in order. Stop at the first one that is wrong."
+        },
+        {
+          "display": "Check the formula of every reactant.",
+          "speak": "Check the formula of every reactant."
+        },
+        {
+          "display": "How does oxygen exist as a gas?",
+          "speak": "How does oxygen exist as a gas?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each formula and each count, starting from the first step.",
+          "speak": "Not quite. Check each formula and each count, starting from the first step."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Oxygen gas exists as O₂ molecules, so step 1 is wrong.",
+          "speak": "Oxygen gas exists as molecules of two atoms, so step one is wrong."
+        },
+        {
+          "display": "The later counts are right only for the wrong formula.",
+          "speak": "The later counts are right only for the wrong formula."
+        },
+        {
+          "display": "The correct equation is 2Mg + O₂ → 2MgO.",
+          "speak": "The correct equation is two M G, plus, O two, gives, two M G O."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Step 1",
+          "speak": "Step one",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Step 2",
+          "speak": "Step two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that a count of one must be wrong."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Step 3",
+          "speak": "Step three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: sees that oxygen is the problem but not that its formula was wrong first."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Step 4",
+          "speak": "Step four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: accepts the earlier mistake and sees only a later effect."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Oxygen gas is O₂, not O. The formula was wrong before any counting.",
+        "speak": "Oxygen gas is O two, not O. The formula was wrong before any counting."
+      },
+      "context": {
+        "display": "Step 1: Mg + O → MgO\nStep 2: Magnesium: 1 on the left, 1 on the right.\nStep 3: Oxygen: 1 on the left, 1 on the right.\nStep 4: Every element is equal, so no numbers are needed.",
+        "speak": "Step one. M G, plus, O, gives, M G O. Step two. Magnesium is one on the left and one on the right. Step three. Oxygen is one on the left and one on the right. Step four. Every element is equal, so no numbers are needed."
+      }
+    },
+    {
+      "id": "q_d3",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Aluminium hydroxide reacts with hydrochloric acid to form aluminium chloride and water. A student's working is shown. Which step has the first mistake?",
+        "speak": "Aluminium hydroxide reacts with hydrochloric acid to form aluminium chloride and water. A student's working is shown. Which step has the first mistake?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests each line of a balancing attempt and finds the first wrong one."
+      },
+      "hints": [
+        {
+          "display": "Test the steps in order. Stop at the first one that is wrong.",
+          "speak": "Test the steps in order. Stop at the first one that is wrong."
+        },
+        {
+          "display": "Count the atoms in each formula yourself.",
+          "speak": "Count the atoms in each formula yourself."
+        },
+        {
+          "display": "What does the small number after a bracket multiply?",
+          "speak": "What does the small number after a bracket multiply?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each formula and each count, starting from the first step.",
+          "speak": "Not quite. Check each formula and each count, starting from the first step."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Al(OH)₃ has 3 OH groups, so it has 3 hydrogen atoms. Step 2 is wrong.",
+          "speak": "Aluminium hydroxide has three O H groups, so it has three hydrogen atoms. Step two is wrong."
+        },
+        {
+          "display": "Hydrogen on the left is 3 + 3 = 6, so 3H₂O.",
+          "speak": "Hydrogen on the left is three plus three, which is six, so three water are needed."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Step 1",
+          "speak": "Step one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that formulas must be balanced from the start."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Step 2",
+          "speak": "Step two",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Step 3",
+          "speak": "Step three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: is unsure how chlorine is balanced."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Step 4",
+          "speak": "Step four",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: accepts the earlier mistake and sees only a later effect."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The 3 after the bracket applies to O and H, so Al(OH)₃ has 3 hydrogen atoms.",
+        "speak": "The three after the bracket applies to O and H, so aluminium hydroxide has three hydrogen atoms."
+      },
+      "context": {
+        "display": "Step 1: Al(OH)₃ + HCl → AlCl₃ + H₂O\nStep 2: Al(OH)₃ has 1 hydrogen atom.\nStep 3: Chlorine is 3 on the right, so write 3HCl.\nStep 4: Hydrogen on the left is 1 + 3 = 4, so write 2H₂O.",
+        "speak": "Step one. A L, bracket, O H, close bracket, three, plus, H C L, gives, A L C L three, plus, H two O. Step two. A L, bracket, O H, close bracket, three, has one hydrogen atom. Step three. Chlorine is three on the right, so write three H C L. Step four. Hydrogen on the left is one plus three, which is four, so write two H two O."
+      }
+    },
+    {
+      "id": "q_d4",
+      "stage": 6,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Iron reacts with oxygen to form iron oxide, Fe₂O₃. A student's working is shown. Which step has the first mistake?",
+        "speak": "Iron reacts with oxygen to form iron oxide, F E two O three. A student's working is shown. Which step has the first mistake?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Tests each line of a balancing attempt and finds the first wrong one."
+      },
+      "hints": [
+        {
+          "display": "Test the steps in order. Stop at the first one that is wrong.",
+          "speak": "Test the steps in order. Stop at the first one that is wrong."
+        },
+        {
+          "display": "Check whether each number is in the right place.",
+          "speak": "Check whether each number is in the right place."
+        },
+        {
+          "display": "Is the last four a coefficient or a subscript?",
+          "speak": "Is the last four a coefficient or a subscript?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Check each formula and each count, starting from the first step.",
+          "speak": "Not quite. Check each formula and each count, starting from the first step."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The first three steps are right.",
+          "speak": "The first three steps are right."
+        },
+        {
+          "display": "Step 4 changes the formula of iron. It must be 4Fe.",
+          "speak": "Step four changes the formula of iron. The four must go in front."
+        },
+        {
+          "display": "The correct equation is 4Fe + 3O₂ → 2Fe₂O₃.",
+          "speak": "The correct equation is four F E, plus, three O two, gives, two F E two O three."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Step 1",
+          "speak": "Step one",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that formulas must be balanced from the start."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Step 2",
+          "speak": "Step two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: is unsure about using the smallest common total."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Step 3",
+          "speak": "Step three",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not multiply the subscript by the coefficient."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Step 4",
+          "speak": "Step four",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "Iron metal is written Fe. Four iron atoms are 4Fe, not Fe₄.",
+        "speak": "Iron metal is written F E. Four iron atoms need a four in front, not a small four after the symbol."
+      },
+      "context": {
+        "display": "Step 1: Fe + O₂ → Fe₂O₃\nStep 2: Oxygen: the smallest total for 2 and 3 is 6. Write 3O₂ and 2Fe₂O₃.\nStep 3: 2Fe₂O₃ has 4 iron atoms.\nStep 4: Write Fe₄ + 3O₂ → 2Fe₂O₃.",
+        "speak": "Step one. F E, plus, O two, gives, F E two O three. Step two. For oxygen, the smallest total for two and three is six. Write three O two, and two F E two O three. Step three. Two F E two O three has four iron atoms. Step four. Write F E four, plus, three O two, gives, two F E two O three."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "Potassium trioxochlorate(V) breaks down when heated with a catalyst. Balance: KClO₃ → KCl + O₂",
+        "speak": "Potassium trioxochlorate five breaks down when heated with a catalyst. Balance this equation. K C L O three, gives, K C L, plus, O two."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Balances a decomposition equation with new formulas."
+      },
+      "hints": [
+        {
+          "display": "Count oxygen on each side.",
+          "speak": "Count oxygen on each side."
+        },
+        {
+          "display": "Oxygen comes in threes on the left and twos on the right.",
+          "speak": "Oxygen comes in threes on the left and in twos on the right."
+        },
+        {
+          "display": "The smallest total is 6: 2KClO₃ and 3O₂.",
+          "speak": "The smallest total is six, which needs two of the reactant and three oxygen molecules."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count each element on both sides of your choice.",
+          "speak": "Not quite. Count each element on both sides of your choice."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2KClO₃ has 6 oxygen atoms, which is 3O₂.",
+          "speak": "Two of the reactant have six oxygen atoms, which is three oxygen molecules."
+        },
+        {
+          "display": "Potassium and chlorine: 2 each, so 2KCl.",
+          "speak": "Potassium and chlorine are two each, so two potassium chloride are formed."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "KClO₃"
+        ],
+        "products": [
+          "KCl",
+          "O₂"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "KClO₃ → KCl + O₂",
+          "speak": "K C L O three, gives, K C L, plus, O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances potassium and chlorine and does not check oxygen."
+          ],
+          "coefficients": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2KClO₃ → 2KCl + 3O₂",
+          "speak": "two K C L O three, gives, two K C L, plus, three O two",
+          "correct": true,
+          "coefficients": [
+            2,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "c",
+          "display": "KClO₃ → KCl + 3O₂",
+          "speak": "K C L O three, gives, K C L, plus, three O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: matches three oxygen atoms with three oxygen molecules."
+          ],
+          "coefficients": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "id": "d",
+          "display": "2KClO₃ → KCl + 3O₂",
+          "speak": "two K C L O three, gives, K C L, plus, three O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances oxygen and does not recheck potassium and chlorine."
+          ],
+          "coefficients": [
+            2,
+            1,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "balance_equation",
+      "stem": {
+        "display": "Zinc metal is placed in silver nitrate solution. This is the ionic equation before balancing. Balance: Zn + Ag⁺ → Zn²⁺ + Ag",
+        "speak": "Zinc metal is placed in silver nitrate solution. This is the ionic equation before balancing. Balance this equation. Z N, plus, A G, one plus ion, gives, Z N, two plus ion, plus, A G."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Balances charge as well as atoms in an ionic equation."
+      },
+      "hints": [
+        {
+          "display": "Count the atoms, and then add the charges on each side.",
+          "speak": "Count the atoms, and then add the charges on each side."
+        },
+        {
+          "display": "The right side has a total charge of 2+.",
+          "speak": "The right side has a total charge of two plus."
+        },
+        {
+          "display": "How many Ag⁺ ions give a total of 2+?",
+          "speak": "How many silver ions give a total of two plus?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add the charges on each side of your choice, and count silver.",
+          "speak": "Not quite. Add the charges on each side of your choice, and count silver."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Charge on the right is 2+, so 2Ag⁺ are needed on the left.",
+          "speak": "The charge on the right is two plus, so two silver ions are needed on the left."
+        },
+        {
+          "display": "Silver atoms: 2 on the left, so 2Ag on the right.",
+          "speak": "There are two silver on the left, so two silver are needed on the right."
+        }
+      ],
+      "equation": {
+        "reactants": [
+          "Zn",
+          "Ag⁺"
+        ],
+        "products": [
+          "Zn²⁺",
+          "Ag"
+        ]
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Zn + Ag⁺ → Zn²⁺ + Ag",
+          "speak": "Z N, plus, A G, one plus ion, gives, Z N, two plus ion, plus, A G",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: checks the atoms but not the charge."
+          ],
+          "coefficients": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "display": "2Zn + Ag⁺ → 2Zn²⁺ + Ag",
+          "speak": "two Z N, plus, A G, one plus ion, gives, two Z N, two plus ions, plus, A G",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: puts the two in front of zinc because its ion is two plus."
+          ],
+          "coefficients": [
+            2,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Zn + 2Ag⁺ → Zn²⁺ + Ag",
+          "speak": "Z N, plus, two A G, one plus ions, gives, Z N, two plus ion, plus, A G",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: balances the charge and does not recheck the silver atoms."
+          ],
+          "coefficients": [
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Zn + 2Ag⁺ → Zn²⁺ + 2Ag",
+          "speak": "Z N, plus, two A G, one plus ions, gives, Z N, two plus ion, plus, two A G",
+          "correct": true,
+          "coefficients": [
+            1,
+            2,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "This equation is balanced: X + 3O₂ → 2CO₂ + 2H₂O. What is the formula of X?",
+        "speak": "This equation is balanced. X, plus, three O two, gives, two C O two, plus, two H two O. What is the formula of X?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Works backwards from conservation of atoms to an unknown formula."
+      },
+      "hints": [
+        {
+          "display": "Atoms are not created or destroyed.",
+          "speak": "Atoms are not created or destroyed."
+        },
+        {
+          "display": "Count every element on the right.",
+          "speak": "Count every element on the right."
+        },
+        {
+          "display": "Take away the 6 oxygen atoms in 3O₂. What is left must be in X.",
+          "speak": "Take away the six oxygen atoms in the three oxygen molecules. What is left must be in X."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count every element on the right, then take away the oxygen gas.",
+          "speak": "Not quite. Count every element on the right, then take away the oxygen gas."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Right side: C 2, H 2 × 2 = 4, O 4 + 2 = 6.",
+          "speak": "On the right there are two carbon atoms, two times two, which is four hydrogen atoms, and four plus two, which is six oxygen atoms."
+        },
+        {
+          "display": "3O₂ supplies 6 O, so X has no oxygen.",
+          "speak": "The three oxygen molecules supply six oxygen atoms, so X has no oxygen."
+        },
+        {
+          "display": "X is C₂H₄.",
+          "speak": "X is C two H four."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "CH₂",
+          "speak": "C H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gives the simplest ratio instead of the atoms in one molecule."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "C₂H₄",
+          "speak": "C two H four",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "C₂H₂",
+          "speak": "C two H two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: uses the coefficient of water but not the two hydrogen atoms in each molecule."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "C₂H₄O₂",
+          "speak": "C two H four O two",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: does not take away the oxygen atoms that came from oxygen gas."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The right side has 2 C, 4 H and 6 O. The 3O₂ supply all 6 O, so X is C₂H₄.",
+        "speak": "The right side has two carbon, four hydrogen and six oxygen atoms. The three oxygen molecules supply all six oxygen atoms, so X is C two H four."
+      }
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Petrol contains octane, C₈H₁₈. A generator in a closed room gets too little air, and poisonous carbon monoxide, CO, can form: 2C₈H₁₈ + ?O₂ → 16CO + 18H₂O. Which number replaces the question mark?",
+        "speak": "Petrol contains octane, C eight H eighteen. A generator in a closed room gets too little air, and poisonous carbon monoxide can form. Two octane, plus an unknown number of oxygen molecules, gives sixteen C O, plus, eighteen H two O. Which number is missing?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Finds a missing coefficient in a long, unfamiliar equation by counting atoms."
+      },
+      "hints": [
+        {
+          "display": "Count the oxygen atoms on the right.",
+          "speak": "Count the oxygen atoms on the right."
+        },
+        {
+          "display": "Each CO has one oxygen atom, and so does each H₂O.",
+          "speak": "Each carbon monoxide has one oxygen atom, and so does each water."
+        },
+        {
+          "display": "The right side has 16 + 18 = 34 oxygen atoms. Each O₂ has 2.",
+          "speak": "The right side has sixteen plus eighteen, which is thirty four oxygen atoms. Each oxygen molecule has two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Count oxygen atoms on the right, then share them into pairs.",
+          "speak": "Not quite. Count oxygen atoms on the right, then share them into pairs."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Oxygen on the right: 16 + 18 = 34 atoms.",
+          "speak": "Oxygen on the right is sixteen plus eighteen, which is thirty four atoms."
+        },
+        {
+          "display": "34 ÷ 2 = 17, so 17O₂.",
+          "speak": "Thirty four divided by two is seventeen, so seventeen oxygen molecules are needed."
+        },
+        {
+          "display": "A generator must always run outdoors, away from windows and doors.",
+          "speak": "A generator must always run outdoors, away from windows and doors."
+        }
+      ],
+      "calculation": {
+        "expression": "(a*1 + b*1)/m",
+        "quantities": {
+          "a": {
+            "value": "16",
+            "unit": ""
+          },
+          "b": {
+            "value": "18",
+            "unit": ""
+          },
+          "m": {
+            "value": "2",
+            "unit": "",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "17",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Balance a symbol equation",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Write the equation from words",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Write the ionic equation",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Find the first mistake in the working",
+      "stage": 6,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_conserve",
+      "representation": "particle_view",
+      "targets_scene": "sc_conserve",
+      "scene": {
+        "id": "sc_rp_conserve",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Watch the atoms: H–H and Cl–Cl swap partners and become H–Cl and H–Cl. Four atoms in, four atoms out.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Picture one hydrogen molecule and one chlorine molecule. That is two hydrogen atoms and two chlorine atoms, in two pairs."
+          },
+          {
+            "id": "s2",
+            "speak": "The pairs break apart. Each hydrogen atom joins with a chlorine atom."
+          },
+          {
+            "id": "s3",
+            "speak": "Now there are two new molecules, each with one hydrogen and one chlorine. Count again: still two and two. Only the partners changed."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "a1",
+                "display": "H–H   Cl–Cl",
+                "note": "2 H and 2 Cl"
+              },
+              {
+                "id": "a2",
+                "display": "H   H   Cl   Cl",
+                "note": "bonds break"
+              },
+              {
+                "id": "a3",
+                "display": "H–Cl   H–Cl",
+                "note": "2 H and 2 Cl"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "a1",
+            "on_word": "hydrogen"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "a2",
+            "on_word": "break"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "a3",
+            "on_word": "new"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_numbers",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_numbers",
+      "scene": {
+        "id": "sc_rp_numbers",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "2H, H₂ and 2H₂ are three different things.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare three terms. The first has a big two and no small number. It means two separate hydrogen atoms."
+          },
+          {
+            "id": "s2",
+            "speak": "The second has only a small two. It means one molecule, made of two hydrogen atoms joined together."
+          },
+          {
+            "id": "s3",
+            "speak": "The third has both. It means two molecules with two atoms each, so four atoms altogether."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "t",
+                "label": "Term"
+              },
+              {
+                "id": "m",
+                "label": "Meaning"
+              },
+              {
+                "id": "n",
+                "label": "H atoms"
+              }
+            ],
+            "rows": [
+              {
+                "id": "b1",
+                "cells": [
+                  "2H",
+                  "two separate atoms",
+                  "2"
+                ]
+              },
+              {
+                "id": "b2",
+                "cells": [
+                  "H₂",
+                  "one molecule",
+                  "2"
+                ]
+              },
+              {
+                "id": "b3",
+                "cells": [
+                  "2H₂",
+                  "two molecules",
+                  "4"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "b1",
+            "on_word": "separate"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "b2",
+            "on_word": "molecule"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "b3",
+            "on_word": "four"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_subscript",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_subscript",
+      "scene": {
+        "id": "sc_rp_subscript",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "One small number: CO is a poisonous gas. CO₂ is the gas in fizzy drinks.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Look at two real substances. The first is carbon monoxide, a poisonous gas in generator fumes."
+          },
+          {
+            "id": "s2",
+            "speak": "Add one small two and it becomes carbon dioxide. This is the gas that makes the bubbles in a soft drink."
+          },
+          {
+            "id": "s3",
+            "speak": "So a small number is part of the formula, and the formula tells you the substance. A big number in front only says how many. Two carbon monoxide molecules are still carbon monoxide."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "f",
+                "label": "Written"
+              },
+              {
+                "id": "m",
+                "label": "Meaning"
+              }
+            ],
+            "rows": [
+              {
+                "id": "d1",
+                "cells": [
+                  "CO",
+                  "carbon monoxide, poisonous"
+                ]
+              },
+              {
+                "id": "d2",
+                "cells": [
+                  "CO₂",
+                  "carbon dioxide, a different gas"
+                ]
+              },
+              {
+                "id": "d3",
+                "cells": [
+                  "2CO",
+                  "two molecules, still carbon monoxide"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "d1",
+            "on_word": "poisonous"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "d2",
+            "on_word": "dioxide"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "d3",
+            "on_word": "Two"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_method",
+      "representation": "numbers_first",
+      "targets_scene": "sc_method",
+      "scene": {
+        "id": "sc_rp_method",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Keep a tally. Change one number, then count every element again.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Use a tally table for nitrogen and hydrogen forming ammonia. At the start, nitrogen is two and one. Hydrogen is two and three."
+          },
+          {
+            "id": "s2",
+            "speak": "Put a two in front of ammonia. Nitrogen is now two and two. Hydrogen has changed too: two and six."
+          },
+          {
+            "id": "s3",
+            "speak": "Put a three in front of hydrogen. Hydrogen is six and six. Both rows match, so stop."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "e",
+                "label": "Equation"
+              },
+              {
+                "id": "n",
+                "label": "N left, right"
+              },
+              {
+                "id": "h",
+                "label": "H left, right"
+              }
+            ],
+            "rows": [
+              {
+                "id": "m1",
+                "cells": [
+                  "N₂ + H₂ → NH₃",
+                  "2, 1",
+                  "2, 3"
+                ]
+              },
+              {
+                "id": "m2",
+                "cells": [
+                  "N₂ + H₂ → 2NH₃",
+                  "2, 2",
+                  "2, 6"
+                ]
+              },
+              {
+                "id": "m3",
+                "cells": [
+                  "N₂ + 3H₂ → 2NH₃",
+                  "2, 2",
+                  "6, 6"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "m1",
+            "on_word": "start"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "m2",
+            "on_word": "front"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "m3",
+            "on_word": "six"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_words",
+      "representation": "process_flow",
+      "targets_scene": "sc_words",
+      "scene": {
+        "id": "sc_rp_words",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Four steps in order: names, formulas, coefficients, recount.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Follow the same path each time. Calcium burns in oxygen to form calcium oxide. First write the names."
+          },
+          {
+            "id": "s2",
+            "speak": "Next write the formulas. Calcium is a metal, so it is C A. Oxygen gas is O two. Calcium oxide is C A O."
+          },
+          {
+            "id": "s3",
+            "speak": "Then add coefficients. Two calcium oxide use both oxygen atoms, so two calcium are needed. Last, recount: calcium two and two, oxygen two and two."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "p1",
+                "label": "Names: calcium + oxygen → calcium oxide"
+              },
+              {
+                "id": "p2",
+                "label": "Formulas: Ca + O₂ → CaO"
+              },
+              {
+                "id": "p3",
+                "label": "Coefficients: 2Ca + O₂ → 2CaO"
+              },
+              {
+                "id": "p4",
+                "label": "Recount: Ca 2 = 2, O 2 = 2"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "p1",
+                "to": "p2"
+              },
+              {
+                "id": "e2",
+                "from": "p2",
+                "to": "p3"
+              },
+              {
+                "id": "e3",
+                "from": "p3",
+                "to": "p4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "p1",
+            "on_word": "names"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "p2",
+            "on_word": "formulas"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "p3",
+            "on_word": "coefficients"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "p4",
+            "on_word": "recount"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_states",
+      "representation": "concrete_case",
+      "targets_scene": "sc_states",
+      "scene": {
+        "id": "sc_rp_states",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Common salt in three states: crystals (s), melted (l), stirred into water (aq).",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of common salt. The dry crystals in a packet are solid, so we write s."
+          },
+          {
+            "id": "s2",
+            "speak": "Stir the salt into a cup of water. It dissolves. Now we write a q, for aqueous."
+          },
+          {
+            "id": "s3",
+            "speak": "Dissolved is not the same as melted. Salt melts only at a very high temperature, with no water present. Then we write l, for liquid."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "w",
+                "label": "What you have"
+              },
+              {
+                "id": "s",
+                "label": "Symbol"
+              }
+            ],
+            "rows": [
+              {
+                "id": "g1",
+                "cells": [
+                  "Dry salt crystals",
+                  "NaCl(s)"
+                ]
+              },
+              {
+                "id": "g2",
+                "cells": [
+                  "Salt dissolved in water",
+                  "NaCl(aq)"
+                ]
+              },
+              {
+                "id": "g3",
+                "cells": [
+                  "Melted salt, no water",
+                  "NaCl(l)"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "g1",
+            "on_word": "crystals"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "g2",
+            "on_word": "dissolves"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "g3",
+            "on_word": "melted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_ionic",
+      "representation": "symbolic_walkthrough",
+      "targets_scene": "sc_ionic",
+      "scene": {
+        "id": "sc_rp_ionic",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "List the ions before and after. Cross out any ion on both lists.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Mix copper sulfate solution with sodium hydroxide solution. List the ions before mixing: copper, sulfate, sodium, hydroxide."
+          },
+          {
+            "id": "s2",
+            "speak": "A blue solid forms. It is copper hydroxide. The ions still in solution after mixing are sodium and sulfate. These are on both lists, so cross them out."
+          },
+          {
+            "id": "s3",
+            "speak": "Copper and hydroxide are left. Copper is two plus and hydroxide is one minus, so one copper ion needs two hydroxide ions."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "j1",
+                "display": "Before: Cu²⁺, SO₄²⁻, Na⁺, OH⁻"
+              },
+              {
+                "id": "j2",
+                "display": "After: Cu(OH)₂(s), Na⁺, SO₄²⁻",
+                "note": "cross out Na⁺ and SO₄²⁻"
+              },
+              {
+                "id": "j3",
+                "display": "Cu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)",
+                "note": "charge: 2 − 2 = 0"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "j1",
+            "on_word": "before"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "j2",
+            "on_word": "solid"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "j3",
+            "on_word": "needs"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_worked",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_worked",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Odd number of oxygen atoms? Double everything. Example: ethyne, C₂H₂, the gas used for welding.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A welder burns ethyne, C two H two. Two carbon dioxide and one water balance the carbon and hydrogen."
+          },
+          {
+            "id": "s2",
+            "speak": "Oxygen on the right is four plus one, which is five. Five is odd, and oxygen molecules bring twos."
+          },
+          {
+            "id": "s3",
+            "speak": "So double what you have: two ethyne, four carbon dioxide, two water. Oxygen is now ten. Ten is even, and it needs five oxygen molecules."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "e",
+                "label": "Equation"
+              },
+              {
+                "id": "o",
+                "label": "O on the right"
+              }
+            ],
+            "rows": [
+              {
+                "id": "q1",
+                "cells": [
+                  "C₂H₂ + O₂ → 2CO₂ + H₂O",
+                  "4 + 1 = 5, odd"
+                ]
+              },
+              {
+                "id": "q2",
+                "cells": [
+                  "2C₂H₂ + O₂ → 4CO₂ + 2H₂O",
+                  "8 + 2 = 10, even"
+                ]
+              },
+              {
+                "id": "q3",
+                "cells": [
+                  "2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O",
+                  "10 = 5 × 2"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "q1",
+            "on_word": "Two"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "q2",
+            "on_word": "double"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "q3",
+            "on_word": "five"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.balance_by_changing_subscripts",
+      "status": "candidate",
+      "description": "Balancing an equation by changing formula subscripts (H₂O to H₂O₂) instead of the coefficients.",
+      "source": "Chemistry CDG v0.1, origin candidate, status PROPOSED (not accepted)"
+    },
+    {
+      "id": "misc.diatomic_gas_as_single_atoms",
+      "status": "candidate",
+      "description": "Writing gases such as oxygen or chlorine as single atoms, or counting an O₂ molecule as one atom.",
+      "source": "authoring hypothesis; not listed in the Chemistry CDG v0.1"
+    },
+    {
+      "id": "misc.ionic_equation_ignores_charge",
+      "status": "candidate",
+      "description": "Balancing the atoms of an ionic equation but not the charge, or keeping the spectator ions.",
+      "source": "authoring hypothesis; not listed in the Chemistry CDG v0.1"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, word limits, speak text, cue words and targets, balance_equation keys and distractors, numeric answers",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "chemistry facts, keys, distractors, pedagogy",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-check of every fact, key and alignment claim",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party copies only). The Chemistry CDG v0.1 is PROPOSED and not yet approved by the owner.",
+      "All three misconceptions are candidates and need human review: one is PROPOSED in the CDG, two are author hypotheses.",
+      "The prerequisite lesson kc.symbols_formulae_valency was being written at the same time. Check that it covers bracketed formulas, valencies, polyatomic ions (nitrate, sulfate, hydroxide) and ion charges, which this lesson assumes.",
+      "Not taught here (follow-up): half-equations and redox balancing by electrons or oxidation numbers, reversible arrows, conditions over the arrow, algebraic balancing, solubility rules, nuclear equations, and using coefficients in calculations. The ion state rule says 'ionic compounds and strong acids in solution'; weak acids are not discussed.",
+      "Naming: the lesson uses common names (sulfate, nitrate, nitric acid). Nigerian papers also use IUPAC stock names such as tetraoxosulfate(VI) and trioxonitrate(V); only q_r1 uses one. The owner should choose one naming style for all chemistry lessons.",
+      "slot_b and slot_c use choose_option because balance_equation needs all options to share the same formulas. build_lesson.py proves each key balanced in lowest terms and each slot_b distractor either unbalanced or containing a named wrong formula. That those formulas are chemically wrong needs a human check.",
+      "Contract gap: the validator's formula reader misreads superscript charges after a subscript (SO₄²⁻ is read as charge 42−), so polyatomic ions with subscripts cannot be used in balance_equation. This lesson keeps them in choose_option.",
+      "Contract gap: numbers read from subscripts (q_p1, q_f1, q_r4) are marked shown: false because the validator only finds full-size digits.",
+      "In q_b1 (N), q_b3 (H) and q_b4 (Cl) one distractor has equal atoms but writes a gas as single atoms. In q_d2 the later counts are consistent with the wrong first line. The key depends on 'first mistake'.",
+      "q_d4 calls the product 'iron oxide, Fe₂O₃'. Real rusting also needs water and gives a hydrated oxide; the item does not mention rust.",
+      "q_r2 uses a displacement reaction (zinc and silver ions) that the learner may not have met. The equation is given, so only balancing is tested.",
+      "q_r4 models octane burning only to carbon monoxide. Real incomplete combustion gives a mixture. A human should check the generator safety line.",
+      "sc_worked shows 3½O₂ as a step on the way to whole numbers. The final equation has whole numbers.",
+      "No dependency_application retention item yet: it needs downstream lessons such as kc.reacting_masses_volumes or kc.laws_chemical_combination.",
+      "Independent checker reviews have not been run. Audio not generated. TTS: check spoken formulas, for example 'C A, bracket, N O three, close bracket, two', and 'a q'."
+    ]
+  }
+}
