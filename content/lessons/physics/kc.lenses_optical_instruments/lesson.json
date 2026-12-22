@@ -1,0 +1,5011 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Thin lenses: images, the lens formula and magnification",
+  "lesson_id": "lesson.lenses_optical_instruments",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.lenses_optical_instruments",
+  "prerequisite_kcs": [
+    "kc.refraction_tir_prisms",
+    "kc.change_of_subject"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Waves, sound and light: 'Thin lenses', J and W, Covered)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Use ray diagrams to explain how converging and diverging lenses form images.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Predict whether an image is real or virtual, upright or upside down, larger or smaller, from the type of lens and the place of the object.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "O3",
+      "text": "Use the thin lens formula, with signs, to find an image distance, an object distance or a focal length.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Use magnification to find the size of an image.",
+      "bloom": "apply"
+    }
+  ],
+  "assets": [
+    {
+      "id": "phy.focus",
+      "path": "physics/kc.lenses_optical_instruments/focus.svg",
+      "sha256": "8eae799608969e81559e5e967a1d47d89005fe080b54e3e55830b42adb785f17",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Five parallel rays meet a converging lens. After the lens they all bend towards the axis and cross at one point, marked F. The centre of the lens is marked O. A double arrow marks the distance f from O to F.",
+        "speak": "Five parallel rays meet a converging lens. After the lens they all bend towards the axis and cross at one point, marked F. The centre of the lens is marked O. A double arrow marks the distance f from O to F."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.three_rays",
+      "path": "physics/kc.lenses_optical_instruments/three_rays.svg",
+      "sha256": "a7204004c1e598a9f05ef4f923b493232c1fb37f9fd8050330e7de5309bdfd92",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A ray diagram. An upright object stands beyond two F on the left of a converging lens. Three rays from its tip pass through the lens and cross at one point below the axis on the right. The image there is upside down and half as tall.",
+        "speak": "A ray diagram. An upright object stands beyond two F on the left of a converging lens. Three rays from its tip pass through the lens and cross at one point below the axis on the right. The image there is upside down and half as tall."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.moving_object",
+      "path": "physics/kc.lenses_optical_instruments/moving_object.svg",
+      "sha256": "8e3899d4bc82931f5683e90a001cee60ce1e603622e2ca72fdc2dca1795a9f94",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A converging lens with three objects on the left and their three images on the right. Object one is beyond two F, and its image is small and near F. Object two is at two F, and its image is the same size. Object three is between F and two F, and its image is far away and large. All the images are upside down.",
+        "speak": "A converging lens with three objects on the left and their three images on the right. Object one is beyond two F, and its image is small and near F. Object two is at two F, and its image is the same size. Object three is between F and two F, and its image is far away and large. All the images are upside down."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.magnifier",
+      "path": "physics/kc.lenses_optical_instruments/magnifier.svg",
+      "sha256": "7f325e75e379374600bdb8bb4f838d15b9056e04469ecbd81b591e2523aa310a",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A small object stands between F and a converging lens. The rays spread out after the lens. Dashed lines traced back meet behind the object, at a tall upright image on the same side.",
+        "speak": "A small object stands between F and a converging lens. The rays spread out after the lens. Dashed lines traced back meet behind the object, at a tall upright image on the same side."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.diverging",
+      "path": "physics/kc.lenses_optical_instruments/diverging.svg",
+      "sha256": "397eea813bac05ebb5a77f3815219e9bbfc32d7e00bea492bc63054fc9c64543",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "An object stands on the left of a diverging lens, which is thinner in the middle. The ray parallel to the axis bends away from the axis. A dashed line traces it back to F on the left. The small upright image stands between F and the lens.",
+        "speak": "An object stands on the left of a diverging lens, which is thinner in the middle. The ray parallel to the axis bends away from the axis. A dashed line traces it back to F on the left. The small upright image stands between F and the lens."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.two_views",
+      "path": "physics/kc.lenses_optical_instruments/two_views.svg",
+      "sha256": "46bd9d19fb601aac13c8695f6cd023c49b8a9e291af53d68e067082b51a6c1ac",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Two pictures of the same hand lens. On the left it is close to a newspaper, and the word inside it looks large and upright. On the right it is held up towards a distant hut, and the hut inside it looks small and upside down.",
+        "speak": "Two pictures of the same hand lens. On the left it is close to a newspaper, and the word inside it looks large and upright. On the right it is held up towards a distant hut, and the hut inside it looks small and upside down."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.two_prisms",
+      "path": "physics/kc.lenses_optical_instruments/two_prisms.svg",
+      "sha256": "dd53125bb602beb875bd9a2576521f709611cba4500b61538d60d9af95332455",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Two glass prisms placed base to base, one above the axis and one below it. A ray through each prism bends towards its base. The two rays meet on the axis.",
+        "speak": "Two glass prisms placed base to base, one above the axis and one below it. A ray through each prism bends towards its base. The two rays meet on the axis."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.place_far",
+      "path": "physics/kc.lenses_optical_instruments/place_far.svg",
+      "sha256": "3af5e79f5ecfcdf42522e405d8c94098a350bf32914783b26d398e5393916e11",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A converging lens, with F and two F marked on both sides. The object is on the left, beyond two F.",
+        "speak": "A converging lens, with F and two F marked on both sides. The object is on the left, beyond two F."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.place_middle",
+      "path": "physics/kc.lenses_optical_instruments/place_middle.svg",
+      "sha256": "d1c8ef20cc3f859e56b6ea6aae82be642c51e54867570ace19bdb9a7389dccdf",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A converging lens, with F and two F marked on both sides. The object is on the left, between F and two F.",
+        "speak": "A converging lens, with F and two F marked on both sides. The object is on the left, between F and two F."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.place_near",
+      "path": "physics/kc.lenses_optical_instruments/place_near.svg",
+      "sha256": "428ce83293b3c5a59ae2cb04204413de8b833244731944ab9db82211d53587ef",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A converging lens, with F and two F marked on both sides. The object is on the left, between F and the lens.",
+        "speak": "A converging lens, with F and two F marked on both sides. The object is on the left, between F and the lens."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.place_diverging",
+      "path": "physics/kc.lenses_optical_instruments/place_diverging.svg",
+      "sha256": "6df965f572407fb7e9000e3ed2c2e387bc8dc2fccfcf98f574fce91e4612f5e1",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A diverging lens, with F and two F marked on both sides. The object is on the left, between F and two F.",
+        "speak": "A diverging lens, with F and two F marked on both sides. The object is on the left, between F and two F."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.label_rays",
+      "path": "physics/kc.lenses_optical_instruments/label_rays.svg",
+      "sha256": "145fe61f0e56083268d9961c738bfc3fe16e4d44cd9173ff49cada30f844ea0d",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A ray diagram for a converging lens, with four parts marked by letters. A is the upright arrow on the left. B is the middle point of the lens. C is the point where the ray that came in parallel crosses the axis. D is the upside down arrow on the right.",
+        "speak": "A ray diagram for a converging lens, with four parts marked by letters. A is the upright arrow on the left. B is the middle point of the lens. C is the point where the ray that came in parallel crosses the axis. D is the upside down arrow on the right."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    },
+    {
+      "id": "phy.half_covered",
+      "path": "physics/kc.lenses_optical_instruments/half_covered.svg",
+      "sha256": "e25f7e80593f7878a02ca103ba32e40346c12fac5f40cbf0476f976d3332ade9",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "An object, a converging lens and a screen in a line. A card covers the upper half of the lens.",
+        "speak": "An object, a converging lens and a screen in a line. A card covers the upper half of the lens."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "choose_option",
+      "stem": {
+        "display": "A ray of light passes from air into glass at an angle to the normal. What happens to the ray?",
+        "speak": "A ray of light passes from air into glass at an angle to the normal. What happens to the ray?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "prerequisite_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Recalls refraction from air into glass (kc.refraction_tir_prisms)."
+      },
+      "hints": [
+        {
+          "display": "The normal is the line at right angles to the surface.",
+          "speak": "The normal is the line at right angles to the surface."
+        },
+        {
+          "display": "Light travels more slowly in glass than in air.",
+          "speak": "Light travels more slowly in glass than in air."
+        },
+        {
+          "display": "When light slows down at a surface, does it bend towards the normal or away from it?",
+          "speak": "When light slows down at a surface, does it bend towards the normal or away from it?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Light slows down when it goes from air into glass.",
+          "speak": "Light slows down when it goes from air into glass."
+        },
+        {
+          "display": "So the ray bends towards the normal.",
+          "speak": "So the ray bends towards the normal."
+        }
+      ],
+      "rationale": {
+        "display": "Light travels more slowly in glass, so a ray that enters at an angle bends towards the normal.",
+        "speak": "Light travels more slowly in glass, so a ray that enters at an angle bends towards the normal."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "It bends away from the normal",
+          "speak": "It bends away from the normal",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up entering glass with leaving glass."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "It bends towards the normal",
+          "speak": "It bends towards the normal",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "It goes straight on without bending",
+          "speak": "It goes straight on without bending",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks of a ray that enters along the normal."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "It turns back into the air",
+          "speak": "It turns back into the air",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks of total internal reflection, which needs light inside the glass."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 1/x = 1/10 − 1/30.",
+        "speak": "Solve this equation. One over x equals one over ten minus one over thirty."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Subtracts unit fractions and inverts the result (kc.change_of_subject)."
+      },
+      "hints": [
+        {
+          "display": "First work out the right side as one fraction.",
+          "speak": "First work out the right side as one fraction."
+        },
+        {
+          "display": "1/10 is the same as 3/30.",
+          "speak": "One tenth is the same as three thirtieths."
+        },
+        {
+          "display": "1/x = 2/30. Now turn both sides over.",
+          "speak": "One over x equals two over thirty. Now turn both sides over."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/x = 3/30 − 1/30 = 2/30",
+          "speak": "One over x equals three over thirty minus one over thirty, which is two over thirty."
+        },
+        {
+          "display": "x = 30/2 = 15",
+          "speak": "Turn both sides over. So x equals thirty over two, which is fifteen."
+        }
+      ],
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "1/x = 1/10 − 1/30",
+          "lhs": "1/x",
+          "rhs": "1/10-1/30"
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "x = 1/15",
+          "speak": "x equals one over fifteen",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: forgot to turn the fraction over at the end."
+          ],
+          "solutions": [
+            {
+              "x": "1/15"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "display": "x = −20",
+          "speak": "x equals negative twenty",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the bottom numbers."
+          ],
+          "solutions": [
+            {
+              "x": "-20"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "display": "x = 15",
+          "speak": "x equals fifteen",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "15"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "display": "x = 7.5",
+          "speak": "x equals seven point five",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the fractions."
+          ],
+          "solutions": [
+            {
+              "x": "7.5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A candle stands 45 cm from a converging lens of focal length 30 cm. So 1/v = 1/30 − 1/45 = 3/90 − 2/90 = 1/90. Finish the last step: find v in cm.",
+        "speak": "A candle stands forty five centimetres from a converging lens of focal length thirty centimetres. So one over v is one over thirty minus one over forty five, which is one over ninety. Finish the last step. Find v in centimetres."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Inverts 1/v to find the image distance."
+      },
+      "hints": [
+        {
+          "display": "You have 1/v, not v.",
+          "speak": "You have one over v, not v."
+        },
+        {
+          "display": "Turn both sides over.",
+          "speak": "Turn both sides over."
+        },
+        {
+          "display": "1/v = 1/90, so v = 90/1.",
+          "speak": "One over v equals one over ninety, so v is ninety over one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/30 − 1/45",
+          "speak": "One over v equals one over f minus one over u. That is one over thirty, minus one over forty five."
+        },
+        {
+          "display": "1/v = 3/90 − 2/90 = 1/90",
+          "speak": "With ninety at the bottom, that is three over ninety minus two over ninety, which is one over ninety."
+        },
+        {
+          "display": "v = 90/1 = 90 cm",
+          "speak": "Turn it over. So v is ninety centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f-1/u)",
+        "quantities": {
+          "f": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "45",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "90",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A diverging lens has a focal length of 30 cm, so f is −30 cm. An object is 60 cm away. So 1/v = −1/30 − 1/60 = −3/60. Finish the last step: how many cm from the lens is the virtual image? Give the distance without a sign.",
+        "speak": "A diverging lens has a focal length of thirty centimetres, so f is negative thirty. An object is sixty centimetres away. So one over v is negative one over thirty, minus one over sixty, which is negative three over sixty. Finish the last step. How many centimetres from the lens is the virtual image? Give the distance without a sign."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a diverging-lens calculation and reads the sign."
+      },
+      "hints": [
+        {
+          "display": "Turn both sides over.",
+          "speak": "Turn both sides over."
+        },
+        {
+          "display": "v = −60/3. What does the minus sign tell you?",
+          "speak": "So v is negative sixty over three. What does the minus sign tell you?"
+        },
+        {
+          "display": "The minus sign means virtual. The distance is 60 ÷ 3.",
+          "speak": "The minus sign means virtual. The distance is sixty divided by three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = −1/30 − 1/60",
+          "speak": "One over v equals one over f minus one over u. That is negative one over thirty, minus one over sixty."
+        },
+        {
+          "display": "1/v = −2/60 − 1/60 = −3/60",
+          "speak": "With sixty at the bottom, that is negative two over sixty minus one over sixty, which is negative three over sixty."
+        },
+        {
+          "display": "v = −60/3 = −20 cm",
+          "speak": "Turn it over. So v is negative twenty centimetres."
+        },
+        {
+          "display": "The image is virtual, 20 cm from the lens.",
+          "speak": "The image is virtual, twenty centimetres from the lens."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f+1/u)",
+        "quantities": {
+          "f": {
+            "value": "30",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "60",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "20",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a lens and an object. Which words describe the image that this lens forms?",
+        "speak": "The drawing shows a lens and an object. Which words describe the image that this lens forms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts the kind of image from the type of lens and the place of the object."
+      },
+      "hints": [
+        {
+          "display": "First decide which type of lens it is. Look at the thickness in the middle.",
+          "speak": "First decide which type of lens it is. Look at the thickness in the middle."
+        },
+        {
+          "display": "The object is beyond two F. Which of the three numbered objects was like this?",
+          "speak": "The object is beyond two F. Which of the three numbered objects was like this?"
+        },
+        {
+          "display": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?",
+          "speak": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The lens is thicker in the middle, so it is converging. The object is beyond two F.",
+          "speak": "The lens is thicker in the middle, so it is converging. The object is beyond two F."
+        },
+        {
+          "display": "The rays meet between F and two F on the far side, so the image is real, upside down and smaller.",
+          "speak": "The rays meet between F and two F on the far side, so the image is real, upside down and smaller."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.place_far",
+          "hotspots": [
+            {
+              "id": "lens"
+            },
+            {
+              "id": "object"
+            },
+            {
+              "id": "marks"
+            }
+          ]
+        }
+      },
+      "rationale": {
+        "display": "The rays meet between F and two F on the far side, so the image is real, upside down and smaller.",
+        "speak": "The rays meet between F and two F on the far side, so the image is real, upside down and smaller."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Virtual, upright, larger than the object",
+          "speak": "Virtual, upright, larger than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that every lens acts as a magnifying glass."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Real, upside down, larger than the object",
+          "speak": "Real, upside down, larger than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the object as if it were between F and two F of a converging lens."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Real, upside down, smaller than the object",
+          "speak": "Real, upside down, smaller than the object",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Virtual, upright, smaller than the object",
+          "speak": "Virtual, upright, smaller than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up a converging lens with a diverging lens."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a lens and an object. Which words describe the image that this lens forms?",
+        "speak": "The drawing shows a lens and an object. Which words describe the image that this lens forms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts the kind of image from the type of lens and the place of the object."
+      },
+      "hints": [
+        {
+          "display": "First decide which type of lens it is. Look at the thickness in the middle.",
+          "speak": "First decide which type of lens it is. Look at the thickness in the middle."
+        },
+        {
+          "display": "The object is between F and two F. Which of the three numbered objects was like this?",
+          "speak": "The object is between F and two F. Which of the three numbered objects was like this?"
+        },
+        {
+          "display": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?",
+          "speak": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The lens is thicker in the middle, so it is converging. The object is between F and two F.",
+          "speak": "The lens is thicker in the middle, so it is converging. The object is between F and two F."
+        },
+        {
+          "display": "The rays meet beyond two F on the far side, so the image is real, upside down and larger.",
+          "speak": "The rays meet beyond two F on the far side, so the image is real, upside down and larger."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.place_middle",
+          "hotspots": [
+            {
+              "id": "lens"
+            },
+            {
+              "id": "object"
+            },
+            {
+              "id": "marks"
+            }
+          ]
+        }
+      },
+      "rationale": {
+        "display": "The rays meet beyond two F on the far side, so the image is real, upside down and larger.",
+        "speak": "The rays meet beyond two F on the far side, so the image is real, upside down and larger."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Real, upside down, larger than the object",
+          "speak": "Real, upside down, larger than the object",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "Virtual, upright, larger than the object",
+          "speak": "Virtual, upright, larger than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that every lens acts as a magnifying glass."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Virtual, upright, smaller than the object",
+          "speak": "Virtual, upright, smaller than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up a converging lens with a diverging lens."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Real, upside down, smaller than the object",
+          "speak": "Real, upside down, smaller than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the object as if it were beyond two F of a converging lens."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a lens and an object. Which words describe the image that this lens forms?",
+        "speak": "The drawing shows a lens and an object. Which words describe the image that this lens forms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts the kind of image from the type of lens and the place of the object."
+      },
+      "hints": [
+        {
+          "display": "First decide which type of lens it is. Look at the thickness in the middle.",
+          "speak": "First decide which type of lens it is. Look at the thickness in the middle."
+        },
+        {
+          "display": "The object is closer to the lens than F. What happens to the rays after the lens?",
+          "speak": "The object is closer to the lens than F. What happens to the rays after the lens?"
+        },
+        {
+          "display": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?",
+          "speak": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The lens is thicker in the middle, so it is converging. The object is closer than F.",
+          "speak": "The lens is thicker in the middle, so it is converging. The object is closer than F."
+        },
+        {
+          "display": "The rays spread after the lens. Traced back, they give a virtual, upright, larger image, as in a magnifying glass.",
+          "speak": "The rays spread after the lens. Traced back, they give a virtual, upright, larger image, as in a magnifying glass."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.place_near",
+          "hotspots": [
+            {
+              "id": "lens"
+            },
+            {
+              "id": "object"
+            },
+            {
+              "id": "marks"
+            }
+          ]
+        }
+      },
+      "rationale": {
+        "display": "The rays spread after the lens. Traced back, they give a virtual, upright, larger image, as in a magnifying glass.",
+        "speak": "The rays spread after the lens. Traced back, they give a virtual, upright, larger image, as in a magnifying glass."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Real, upside down, larger than the object",
+          "speak": "Real, upside down, larger than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the object as if it were between F and two F of a converging lens."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Real, upside down, smaller than the object",
+          "speak": "Real, upside down, smaller than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the object as if it were beyond two F of a converging lens."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Virtual, upright, smaller than the object",
+          "speak": "Virtual, upright, smaller than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: mixes up a converging lens with a diverging lens."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Virtual, upright, larger than the object",
+          "speak": "Virtual, upright, larger than the object",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "The drawing shows a lens and an object. Which words describe the image that this lens forms?",
+        "speak": "The drawing shows a lens and an object. Which words describe the image that this lens forms?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Predicts the kind of image from the type of lens and the place of the object."
+      },
+      "hints": [
+        {
+          "display": "First decide which type of lens it is. Look at the thickness in the middle.",
+          "speak": "First decide which type of lens it is. Look at the thickness in the middle."
+        },
+        {
+          "display": "This lens is thinner in the middle. Does the place of the object change the kind of image it gives?",
+          "speak": "This lens is thinner in the middle. Does the place of the object change the kind of image it gives?"
+        },
+        {
+          "display": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?",
+          "speak": "Now picture the ray that comes in parallel and the ray through the centre. Do they meet, or do they spread?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The lens is thinner in the middle, so it is diverging. It spreads rays apart.",
+          "speak": "The lens is thinner in the middle, so it is diverging. It spreads rays apart."
+        },
+        {
+          "display": "A diverging lens gives a virtual, upright, smaller image of a real object, wherever the object stands.",
+          "speak": "A diverging lens gives a virtual, upright, smaller image of a real object, wherever the object stands."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.place_diverging",
+          "hotspots": [
+            {
+              "id": "lens"
+            },
+            {
+              "id": "object"
+            },
+            {
+              "id": "marks"
+            }
+          ]
+        }
+      },
+      "rationale": {
+        "display": "A diverging lens gives a virtual, upright, smaller image of a real object, wherever the object stands.",
+        "speak": "A diverging lens gives a virtual, upright, smaller image of a real object, wherever the object stands."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Real, upside down, smaller than the object",
+          "speak": "Real, upside down, smaller than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the object as if it were beyond two F of a converging lens."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Virtual, upright, smaller than the object",
+          "speak": "Virtual, upright, smaller than the object",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Real, upside down, larger than the object",
+          "speak": "Real, upside down, larger than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats the object as if it were between F and two F of a converging lens."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Virtual, upright, larger than the object",
+          "speak": "Virtual, upright, larger than the object",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that every lens acts as a magnifying glass."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A candle is 24 cm from a converging lens of focal length 8 cm. How many cm from the lens is the image?",
+        "speak": "A candle is twenty four centimetres from a converging lens of focal length eight centimetres. How many centimetres from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the lens formula to find a real image distance."
+      },
+      "hints": [
+        {
+          "display": "Write down f and u first. Which one is the focal length?",
+          "speak": "Write down f and u first. Which one is the focal length?"
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "1/v = 3/24 − 1/24 = 2/24. Now turn it over.",
+          "speak": "With twenty four at the bottom, that is three over twenty four minus one over twenty four, which is two over twenty four. Now turn it over."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/8 − 1/24",
+          "speak": "One over v equals one over f minus one over u. That is one over eight, minus one over twenty four."
+        },
+        {
+          "display": "1/v = 3/24 − 1/24 = 2/24",
+          "speak": "With twenty four at the bottom, that is three over twenty four minus one over twenty four, which is two over twenty four."
+        },
+        {
+          "display": "v = 24/2 = 12 cm",
+          "speak": "Turn it over. So v is twelve centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f-1/u)",
+        "quantities": {
+          "f": {
+            "value": "8",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "24",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A small bulb is 20 cm from a converging lens of focal length 15 cm. How many cm from the lens is the image?",
+        "speak": "A small bulb is twenty centimetres from a converging lens of focal length fifteen centimetres. How many centimetres from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the lens formula to find a real image distance."
+      },
+      "hints": [
+        {
+          "display": "Write down f and u first. Which one is the focal length?",
+          "speak": "Write down f and u first. Which one is the focal length?"
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "1/v = 4/60 − 3/60 = 1/60. Now turn it over.",
+          "speak": "With sixty at the bottom, that is four over sixty minus three over sixty, which is one over sixty. Now turn it over."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/15 − 1/20",
+          "speak": "One over v equals one over f minus one over u. That is one over fifteen, minus one over twenty."
+        },
+        {
+          "display": "1/v = 4/60 − 3/60 = 1/60",
+          "speak": "With sixty at the bottom, that is four over sixty minus three over sixty, which is one over sixty."
+        },
+        {
+          "display": "v = 60/1 = 60 cm",
+          "speak": "Turn it over. So v is sixty centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f-1/u)",
+        "quantities": {
+          "f": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "20",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "60",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b3",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A torch bulb is 60 cm from a converging lens of focal length 12 cm. How many cm from the lens is the image?",
+        "speak": "A torch bulb is sixty centimetres from a converging lens of focal length twelve centimetres. How many centimetres from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the lens formula to find a real image distance."
+      },
+      "hints": [
+        {
+          "display": "Write down f and u first. Which one is the focal length?",
+          "speak": "Write down f and u first. Which one is the focal length?"
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "1/v = 5/60 − 1/60 = 4/60. Now turn it over.",
+          "speak": "With sixty at the bottom, that is five over sixty minus one over sixty, which is four over sixty. Now turn it over."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/12 − 1/60",
+          "speak": "One over v equals one over f minus one over u. That is one over twelve, minus one over sixty."
+        },
+        {
+          "display": "1/v = 5/60 − 1/60 = 4/60",
+          "speak": "With sixty at the bottom, that is five over sixty minus one over sixty, which is four over sixty."
+        },
+        {
+          "display": "v = 60/4 = 15 cm",
+          "speak": "Turn it over. So v is fifteen centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f-1/u)",
+        "quantities": {
+          "f": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "60",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "15",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b4",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A lamp is 36 cm from a converging lens of focal length 20 cm. How many cm from the lens is the image?",
+        "speak": "A lamp is thirty six centimetres from a converging lens of focal length twenty centimetres. How many centimetres from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Uses the lens formula to find a real image distance."
+      },
+      "hints": [
+        {
+          "display": "Write down f and u first. Which one is the focal length?",
+          "speak": "Write down f and u first. Which one is the focal length?"
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "1/v = 9/180 − 5/180 = 4/180. Now turn it over.",
+          "speak": "With one hundred and eighty at the bottom, that is nine over one hundred and eighty minus five over one hundred and eighty, which is four over one hundred and eighty. Now turn it over."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/20 − 1/36",
+          "speak": "One over v equals one over f minus one over u. That is one over twenty, minus one over thirty six."
+        },
+        {
+          "display": "1/v = 9/180 − 5/180 = 4/180",
+          "speak": "With one hundred and eighty at the bottom, that is nine over one hundred and eighty minus five over one hundred and eighty, which is four over one hundred and eighty."
+        },
+        {
+          "display": "v = 180/4 = 45 cm",
+          "speak": "Turn it over. So v is forty five centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f-1/u)",
+        "quantities": {
+          "f": {
+            "value": "20",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "36",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "45",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A stamp is 12 cm from a converging lens of focal length 20 cm. How far from the lens is the image?",
+        "speak": "A stamp is twelve centimetres from a converging lens of focal length twenty centimetres. How far from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Uses signs in the lens formula to find how far away a virtual image is."
+      },
+      "hints": [
+        {
+          "display": "Decide the sign of f before you put in any numbers.",
+          "speak": "Decide the sign of f before you put in any numbers."
+        },
+        {
+          "display": "f is +20 cm. Expect a negative v, because the object is closer than F.",
+          "speak": "f is positive twenty centimetres. Expect a negative v, because the object is closer than F."
+        },
+        {
+          "display": "1/v = 3/60 − 5/60 = −2/60. Turn it over, then give the distance.",
+          "speak": "With sixty at the bottom, that is three over sixty minus five over sixty, which is negative two over sixty. Turn it over, then give the distance."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/20 − 1/12",
+          "speak": "One over v equals one over f minus one over u. That is one over twenty, minus one over twelve."
+        },
+        {
+          "display": "1/v = 3/60 − 5/60 = −2/60",
+          "speak": "With sixty at the bottom, that is three over sixty minus five over sixty, which is negative two over sixty."
+        },
+        {
+          "display": "v = −60/2 = −30 cm",
+          "speak": "Turn it over. So v is negative thirty centimetres."
+        },
+        {
+          "display": "The image is virtual, 30 cm from the lens, on the same side as the object.",
+          "speak": "The image is virtual, thirty centimetres from the lens, on the same side as the object."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/u-1/f)",
+        "quantities": {
+          "f": {
+            "value": "20",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "12",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "30",
+        "unit": "cm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "7.5 cm",
+          "speak": "seven point five centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two fractions, as for a diverging lens."
+          ],
+          "value": "7.5",
+          "unit": "cm",
+          "error_expression": "1/(1/f+1/u)"
+        },
+        {
+          "id": "b",
+          "display": "30 cm",
+          "speak": "thirty centimetres",
+          "correct": true,
+          "value": "30",
+          "unit": "cm"
+        },
+        {
+          "id": "c",
+          "display": "8 cm",
+          "speak": "eight centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the distances themselves, not the fractions."
+          ],
+          "value": "8",
+          "unit": "cm",
+          "error_expression": "f-u"
+        },
+        {
+          "id": "d",
+          "display": "32 cm",
+          "speak": "thirty two centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the distances themselves."
+          ],
+          "value": "32",
+          "unit": "cm",
+          "error_expression": "f+u"
+        }
+      ]
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A pencil is 30 cm from a diverging lens of focal length 20 cm. How far from the lens is the image?",
+        "speak": "A pencil is thirty centimetres from a diverging lens of focal length twenty centimetres. How far from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Uses signs in the lens formula to find how far away a virtual image is."
+      },
+      "hints": [
+        {
+          "display": "Decide the sign of f before you put in any numbers.",
+          "speak": "Decide the sign of f before you put in any numbers."
+        },
+        {
+          "display": "The lens is diverging, so f is −20 cm.",
+          "speak": "The lens is diverging, so f is negative twenty centimetres."
+        },
+        {
+          "display": "1/v = −3/60 − 2/60 = −5/60. Turn it over, then give the distance.",
+          "speak": "With sixty at the bottom, that is negative three over sixty minus two over sixty, which is negative five over sixty. Turn it over, then give the distance."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = −1/20 − 1/30",
+          "speak": "One over v equals one over f minus one over u. That is negative one over twenty, minus one over thirty."
+        },
+        {
+          "display": "1/v = −3/60 − 2/60 = −5/60",
+          "speak": "With sixty at the bottom, that is negative three over sixty minus two over sixty, which is negative five over sixty."
+        },
+        {
+          "display": "v = −60/5 = −12 cm",
+          "speak": "Turn it over. So v is negative twelve centimetres."
+        },
+        {
+          "display": "The image is virtual, 12 cm from the lens, on the same side as the object.",
+          "speak": "The image is virtual, twelve centimetres from the lens, on the same side as the object."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f+1/u)",
+        "quantities": {
+          "f": {
+            "value": "20",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "30",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "cm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "60 cm",
+          "speak": "sixty centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used a positive f, as for a converging lens."
+          ],
+          "value": "60",
+          "unit": "cm",
+          "error_expression": "1/(1/f-1/u)"
+        },
+        {
+          "id": "b",
+          "display": "10 cm",
+          "speak": "ten centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the distances themselves, not the fractions."
+          ],
+          "value": "10",
+          "unit": "cm",
+          "error_expression": "u-f"
+        },
+        {
+          "id": "c",
+          "display": "12 cm",
+          "speak": "twelve centimetres",
+          "correct": true,
+          "value": "12",
+          "unit": "cm"
+        },
+        {
+          "id": "d",
+          "display": "50 cm",
+          "speak": "fifty centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the distances themselves."
+          ],
+          "value": "50",
+          "unit": "cm",
+          "error_expression": "f+u"
+        }
+      ]
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "An ant is 16 cm from a converging lens of focal length 24 cm. How far from the lens is the image?",
+        "speak": "An ant is sixteen centimetres from a converging lens of focal length twenty four centimetres. How far from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Uses signs in the lens formula to find how far away a virtual image is."
+      },
+      "hints": [
+        {
+          "display": "Decide the sign of f before you put in any numbers.",
+          "speak": "Decide the sign of f before you put in any numbers."
+        },
+        {
+          "display": "f is +24 cm. Expect a negative v, because the object is closer than F.",
+          "speak": "f is positive twenty four centimetres. Expect a negative v, because the object is closer than F."
+        },
+        {
+          "display": "1/v = 2/48 − 3/48 = −1/48. Turn it over, then give the distance.",
+          "speak": "With forty eight at the bottom, that is two over forty eight minus three over forty eight, which is negative one over forty eight. Turn it over, then give the distance."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/24 − 1/16",
+          "speak": "One over v equals one over f minus one over u. That is one over twenty four, minus one over sixteen."
+        },
+        {
+          "display": "1/v = 2/48 − 3/48 = −1/48",
+          "speak": "With forty eight at the bottom, that is two over forty eight minus three over forty eight, which is negative one over forty eight."
+        },
+        {
+          "display": "v = −48/1 = −48 cm",
+          "speak": "Turn it over. So v is negative forty eight centimetres."
+        },
+        {
+          "display": "The image is virtual, 48 cm from the lens, on the same side as the object.",
+          "speak": "The image is virtual, forty eight centimetres from the lens, on the same side as the object."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/u-1/f)",
+        "quantities": {
+          "f": {
+            "value": "24",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "16",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "48",
+        "unit": "cm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "9.6 cm",
+          "speak": "nine point six centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two fractions, as for a diverging lens."
+          ],
+          "value": "9.6",
+          "unit": "cm",
+          "error_expression": "1/(1/f+1/u)"
+        },
+        {
+          "id": "b",
+          "display": "8 cm",
+          "speak": "eight centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the distances themselves, not the fractions."
+          ],
+          "value": "8",
+          "unit": "cm",
+          "error_expression": "f-u"
+        },
+        {
+          "id": "c",
+          "display": "40 cm",
+          "speak": "forty centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the distances themselves."
+          ],
+          "value": "40",
+          "unit": "cm",
+          "error_expression": "f+u"
+        },
+        {
+          "id": "d",
+          "display": "48 cm",
+          "speak": "forty eight centimetres",
+          "correct": true,
+          "value": "48",
+          "unit": "cm"
+        }
+      ]
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A key is 36 cm from a diverging lens of focal length 12 cm. How far from the lens is the image?",
+        "speak": "A key is thirty six centimetres from a diverging lens of focal length twelve centimetres. How far from the lens is the image?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Uses signs in the lens formula to find how far away a virtual image is."
+      },
+      "hints": [
+        {
+          "display": "Decide the sign of f before you put in any numbers.",
+          "speak": "Decide the sign of f before you put in any numbers."
+        },
+        {
+          "display": "The lens is diverging, so f is −12 cm.",
+          "speak": "The lens is diverging, so f is negative twelve centimetres."
+        },
+        {
+          "display": "1/v = −3/36 − 1/36 = −4/36. Turn it over, then give the distance.",
+          "speak": "With thirty six at the bottom, that is negative three over thirty six minus one over thirty six, which is negative four over thirty six. Turn it over, then give the distance."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = −1/12 − 1/36",
+          "speak": "One over v equals one over f minus one over u. That is negative one over twelve, minus one over thirty six."
+        },
+        {
+          "display": "1/v = −3/36 − 1/36 = −4/36",
+          "speak": "With thirty six at the bottom, that is negative three over thirty six minus one over thirty six, which is negative four over thirty six."
+        },
+        {
+          "display": "v = −36/4 = −9 cm",
+          "speak": "Turn it over. So v is negative nine centimetres."
+        },
+        {
+          "display": "The image is virtual, 9 cm from the lens, on the same side as the object.",
+          "speak": "The image is virtual, nine centimetres from the lens, on the same side as the object."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/f+1/u)",
+        "quantities": {
+          "f": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "36",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "9",
+        "unit": "cm"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "9 cm",
+          "speak": "nine centimetres",
+          "correct": true,
+          "value": "9",
+          "unit": "cm"
+        },
+        {
+          "id": "b",
+          "display": "18 cm",
+          "speak": "eighteen centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used a positive f, as for a converging lens."
+          ],
+          "value": "18",
+          "unit": "cm",
+          "error_expression": "1/(1/f-1/u)"
+        },
+        {
+          "id": "c",
+          "display": "24 cm",
+          "speak": "twenty four centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: subtracted the distances themselves, not the fractions."
+          ],
+          "value": "24",
+          "unit": "cm",
+          "error_expression": "u-f"
+        },
+        {
+          "id": "d",
+          "display": "48 cm",
+          "speak": "forty eight centimetres",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the distances themselves."
+          ],
+          "value": "48",
+          "unit": "cm",
+          "error_expression": "f+u"
+        }
+      ]
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A candle flame 3 cm tall stands 18 cm from a converging lens of focal length 12 cm. How many cm tall is its image?",
+        "speak": "A candle flame three centimetres tall stands eighteen centimetres from a converging lens of focal length twelve centimetres. How many centimetres tall is its image?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds an image distance, then a magnification, then an image height."
+      },
+      "hints": [
+        {
+          "display": "You need the magnification, and for that you need v. So find v first.",
+          "speak": "You need the magnification, and for that you need v. So find v first."
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "v = 36 cm. Now m = v ÷ u, and image height = m × object height.",
+          "speak": "v is thirty six centimetres. Now the magnification is v divided by u, and the image height is the magnification times the object height."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/12 − 1/18",
+          "speak": "One over v equals one over f minus one over u. That is one over twelve, minus one over eighteen."
+        },
+        {
+          "display": "1/v = 3/36 − 2/36 = 1/36",
+          "speak": "With thirty six at the bottom, that is three over thirty six minus two over thirty six, which is one over thirty six."
+        },
+        {
+          "display": "v = 36/1 = 36 cm",
+          "speak": "Turn it over. So v is thirty six centimetres."
+        },
+        {
+          "display": "m = v ÷ u = 36 ÷ 18 = 2",
+          "speak": "The magnification is thirty six divided by eighteen, which is two."
+        },
+        {
+          "display": "image height = 2 × 3 = 6 cm",
+          "speak": "The image height is two times three, which is six centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "h*(1/(1/f-1/u))/u",
+        "quantities": {
+          "h": {
+            "value": "3",
+            "unit": "cm"
+          },
+          "f": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "18",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": "cm",
+        "accept_units": [
+          "mm",
+          "m"
+        ]
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A bulb 2 cm tall stands 25 cm from a converging lens of focal length 20 cm. How many cm tall is its image?",
+        "speak": "A bulb two centimetres tall stands twenty five centimetres from a converging lens of focal length twenty centimetres. How many centimetres tall is its image?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds an image distance, then a magnification, then an image height."
+      },
+      "hints": [
+        {
+          "display": "You need the magnification, and for that you need v. So find v first.",
+          "speak": "You need the magnification, and for that you need v. So find v first."
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "v = 100 cm. Now m = v ÷ u, and image height = m × object height.",
+          "speak": "v is one hundred centimetres. Now the magnification is v divided by u, and the image height is the magnification times the object height."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/20 − 1/25",
+          "speak": "One over v equals one over f minus one over u. That is one over twenty, minus one over twenty five."
+        },
+        {
+          "display": "1/v = 5/100 − 4/100 = 1/100",
+          "speak": "With one hundred at the bottom, that is five over one hundred minus four over one hundred, which is one over one hundred."
+        },
+        {
+          "display": "v = 100/1 = 100 cm",
+          "speak": "Turn it over. So v is one hundred centimetres."
+        },
+        {
+          "display": "m = v ÷ u = 100 ÷ 25 = 4",
+          "speak": "The magnification is one hundred divided by twenty five, which is four."
+        },
+        {
+          "display": "image height = 4 × 2 = 8 cm",
+          "speak": "The image height is four times two, which is eight centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "h*(1/(1/f-1/u))/u",
+        "quantities": {
+          "h": {
+            "value": "2",
+            "unit": "cm"
+          },
+          "f": {
+            "value": "20",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "25",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "8",
+        "unit": "cm",
+        "accept_units": [
+          "mm",
+          "m"
+        ]
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A bottle 6 cm tall stands 60 cm from a converging lens of focal length 15 cm. How many cm tall is its image?",
+        "speak": "A bottle six centimetres tall stands sixty centimetres from a converging lens of focal length fifteen centimetres. How many centimetres tall is its image?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds an image distance, then a magnification, then an image height."
+      },
+      "hints": [
+        {
+          "display": "You need the magnification, and for that you need v. So find v first.",
+          "speak": "You need the magnification, and for that you need v. So find v first."
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "v = 20 cm. Now m = v ÷ u, and image height = m × object height.",
+          "speak": "v is twenty centimetres. Now the magnification is v divided by u, and the image height is the magnification times the object height."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/15 − 1/60",
+          "speak": "One over v equals one over f minus one over u. That is one over fifteen, minus one over sixty."
+        },
+        {
+          "display": "1/v = 4/60 − 1/60 = 3/60",
+          "speak": "With sixty at the bottom, that is four over sixty minus one over sixty, which is three over sixty."
+        },
+        {
+          "display": "v = 60/3 = 20 cm",
+          "speak": "Turn it over. So v is twenty centimetres."
+        },
+        {
+          "display": "m = v ÷ u = 20 ÷ 60 = 1/3",
+          "speak": "The magnification is twenty divided by sixty, which is one third."
+        },
+        {
+          "display": "image height = 1/3 × 6 = 2 cm",
+          "speak": "The image height is one third times six, which is two centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "h*(1/(1/f-1/u))/u",
+        "quantities": {
+          "h": {
+            "value": "6",
+            "unit": "cm"
+          },
+          "f": {
+            "value": "15",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "60",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "2",
+        "unit": "cm",
+        "accept_units": [
+          "mm",
+          "m"
+        ]
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A toy 12 cm tall stands 50 cm from a converging lens of focal length 10 cm. How many cm tall is its image?",
+        "speak": "A toy twelve centimetres tall stands fifty centimetres from a converging lens of focal length ten centimetres. How many centimetres tall is its image?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "application",
+        "expected_evidence": "Finds an image distance, then a magnification, then an image height."
+      },
+      "hints": [
+        {
+          "display": "You need the magnification, and for that you need v. So find v first.",
+          "speak": "You need the magnification, and for that you need v. So find v first."
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v, so 1/v = 1/f − 1/u.",
+          "speak": "Use one over f equals one over u plus one over v. So one over v equals one over f minus one over u."
+        },
+        {
+          "display": "v = 12.5 cm. Now m = v ÷ u, and image height = m × object height.",
+          "speak": "v is twelve point five centimetres. Now the magnification is v divided by u, and the image height is the magnification times the object height."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/v = 1/f − 1/u = 1/10 − 1/50",
+          "speak": "One over v equals one over f minus one over u. That is one over ten, minus one over fifty."
+        },
+        {
+          "display": "1/v = 5/50 − 1/50 = 4/50",
+          "speak": "With fifty at the bottom, that is five over fifty minus one over fifty, which is four over fifty."
+        },
+        {
+          "display": "v = 50/4 = 12.5 cm",
+          "speak": "Turn it over. So v is twelve point five centimetres."
+        },
+        {
+          "display": "m = v ÷ u = 12.5 ÷ 50 = 0.25",
+          "speak": "The magnification is twelve point five divided by fifty, which is zero point two five."
+        },
+        {
+          "display": "image height = 0.25 × 12 = 3 cm",
+          "speak": "The image height is zero point two five times twelve, which is three centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "h*(1/(1/f-1/u))/u",
+        "quantities": {
+          "h": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "f": {
+            "value": "10",
+            "unit": "cm"
+          },
+          "u": {
+            "value": "50",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "cm",
+        "accept_units": [
+          "mm",
+          "m"
+        ]
+      },
+      "input_tolerance": "0.01"
+    },
+    {
+      "id": "q_r1",
+      "stage": 1,
+      "bloom": "remember",
+      "format": "label_diagram",
+      "stem": {
+        "display": "Name the parts A, B, C and D of this ray diagram.",
+        "speak": "Name the parts A, B, C and D of this ray diagram."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Names the parts of a ray diagram after a delay."
+      },
+      "hints": [
+        {
+          "display": "The light starts from the object.",
+          "speak": "The light starts from the object."
+        },
+        {
+          "display": "The ray through B carries straight on. The ray that came in parallel crosses the axis at C.",
+          "speak": "The ray through B carries straight on. The ray that came in parallel crosses the axis at C."
+        },
+        {
+          "display": "A is where the light starts. D is where the rays meet.",
+          "speak": "A is where the light starts. D is where the rays meet."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "A is the object. D is the image, where the rays meet.",
+          "speak": "A is the object. D is the image, where the rays meet."
+        },
+        {
+          "display": "B is the optical centre, the middle of the lens. C is the principal focus.",
+          "speak": "B is the optical centre, the middle of the lens. C is the principal focus."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.label_rays",
+          "hotspots": [
+            {
+              "id": "part_a"
+            },
+            {
+              "id": "part_b"
+            },
+            {
+              "id": "part_c"
+            },
+            {
+              "id": "part_d"
+            }
+          ]
+        }
+      },
+      "labels": [
+        {
+          "id": "l1",
+          "hotspot": "part_a",
+          "display": "Object",
+          "speak": "Object"
+        },
+        {
+          "id": "l2",
+          "hotspot": "part_b",
+          "display": "Optical centre",
+          "speak": "Optical centre"
+        },
+        {
+          "id": "l3",
+          "hotspot": "part_c",
+          "display": "Principal focus",
+          "speak": "Principal focus"
+        },
+        {
+          "id": "l4",
+          "hotspot": "part_d",
+          "display": "Image",
+          "speak": "Image"
+        }
+      ],
+      "distractor_labels": [
+        {
+          "id": "l5",
+          "display": "Focal length",
+          "speak": "Focal length"
+        },
+        {
+          "id": "l6",
+          "display": "Principal axis",
+          "speak": "Principal axis"
+        }
+      ]
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "An object is 20 cm from a converging lens of focal length 12 cm. Musa finds v in cm. Which line has the first error?",
+        "speak": "An object is twenty centimetres from a converging lens of focal length twelve centimetres. Musa finds v in centimetres. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Spots a result that was not turned over, after a delay."
+      },
+      "hints": [
+        {
+          "display": "Line 1 puts the numbers into 1/f = 1/u + 1/v, which is right.",
+          "speak": "Line one puts the numbers into the lens formula, which is right."
+        },
+        {
+          "display": "Check the subtraction, then look closely at what is on the left side of each line.",
+          "speak": "Check the subtraction, then look closely at what is on the left side of each line."
+        },
+        {
+          "display": "Compare lines 3 and 4. One side was turned over. What about the other side?",
+          "speak": "Compare lines three and four. One side was turned over. What about the other side?"
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is right: 5/60 − 3/60 = 2/60",
+          "speak": "Line three is right. Five over sixty minus three over sixty is two over sixty."
+        },
+        {
+          "display": "Line 4 is wrong. Turn both sides over: v = 60/2 = 30 cm",
+          "speak": "Line four is wrong. Turn both sides over. So v is sixty over two, which is thirty centimetres."
+        }
+      ],
+      "variables": [
+        "v"
+      ],
+      "step_kind": "equation",
+      "pivot": "v",
+      "first_wrong_step": 4,
+      "steps": [
+        {
+          "display": "1/12 = 1/20 + 1/v",
+          "speak": "one over twelve equals one over twenty plus one over v",
+          "lhs": "1/12",
+          "rhs": "1/20+1/v"
+        },
+        {
+          "display": "1/v = 1/12 − 1/20",
+          "speak": "one over v equals one over twelve minus one over twenty",
+          "lhs": "1/v",
+          "rhs": "1/12-1/20"
+        },
+        {
+          "display": "1/v = 2/60",
+          "speak": "one over v equals two over sixty",
+          "lhs": "1/v",
+          "rhs": "2/60"
+        },
+        {
+          "display": "v = 2/60",
+          "speak": "v equals two over sixty",
+          "lhs": "v",
+          "rhs": "2/60"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A candle is 24 cm from a converging lens. A sharp image of it falls on a screen 48 cm from the lens, on the other side. Find the focal length in cm.",
+        "speak": "A candle is twenty four centimetres from a converging lens. A sharp image of it falls on a screen forty eight centimetres from the lens, on the other side. Find the focal length in centimetres."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Works back from u and v to the focal length after a delay."
+      },
+      "hints": [
+        {
+          "display": "Which letters stand for these two distances?",
+          "speak": "Which letters stand for these two distances?"
+        },
+        {
+          "display": "Use 1/f = 1/u + 1/v.",
+          "speak": "Use one over f equals one over u plus one over v."
+        },
+        {
+          "display": "1/f = 2/48 + 1/48 = 3/48. Now turn it over.",
+          "speak": "One over f is two over forty eight plus one over forty eight, which is three over forty eight. Now turn it over."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "1/f = 1/24 + 1/48 = 3/48",
+          "speak": "One over f is one over twenty four plus one over forty eight, which is three over forty eight."
+        },
+        {
+          "display": "f = 48/3 = 16 cm",
+          "speak": "Turn it over. The focal length is forty eight over three, which is sixteen centimetres."
+        }
+      ],
+      "calculation": {
+        "expression": "1/(1/u+1/v)",
+        "quantities": {
+          "u": {
+            "value": "24",
+            "unit": "cm"
+          },
+          "v": {
+            "value": "48",
+            "unit": "cm"
+          }
+        }
+      },
+      "answer": {
+        "value": "16",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A school projector has a converging lens of focal length 12 cm. The picture on the screen must be 3 times as tall as the slide. How many cm from the lens should the slide be?",
+        "speak": "A school projector has a converging lens of focal length twelve centimetres. The picture on the screen must be three times as tall as the slide. How many centimetres from the lens should the slide be?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Combines magnification with the lens formula to find an object distance in a new setting."
+      },
+      "hints": [
+        {
+          "display": "The picture is on a screen, so it is real. What does the magnification tell you about v and u?",
+          "speak": "The picture is on a screen, so it is real. What does the magnification tell you about v and u?"
+        },
+        {
+          "display": "v = 3u. Put this into 1/f = 1/u + 1/v.",
+          "speak": "v is three times u. Put this into the lens formula."
+        },
+        {
+          "display": "1/12 = 1/u + 1/(3u) = 4/(3u). So 3u = 48.",
+          "speak": "One over twelve equals four over three u. So three u equals forty eight."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 3, so v = 3u",
+          "speak": "The magnification is three, so v is three times u."
+        },
+        {
+          "display": "1/12 = 1/u + 1/(3u) = 4/(3u)",
+          "speak": "One over twelve equals one over u plus one over three u, which is four over three u."
+        },
+        {
+          "display": "3u = 48, so u = 16 cm",
+          "speak": "Three u equals forty eight, so u is sixteen centimetres."
+        },
+        {
+          "display": "This lies between F and two F, as a projector needs.",
+          "speak": "This lies between F and two F, as a projector needs."
+        }
+      ],
+      "calculation": {
+        "expression": "f*(1+1/m)",
+        "quantities": {
+          "f": {
+            "value": "12",
+            "unit": "cm"
+          },
+          "m": {
+            "value": "3",
+            "unit": "1"
+          }
+        }
+      },
+      "answer": {
+        "value": "16",
+        "unit": "cm",
+        "accept_units": [
+          "m",
+          "mm"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r5",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A converging lens forms a sharp image of an object on a screen. Then a card is placed over the upper half of the lens. What is seen on the screen?",
+        "speak": "A converging lens forms a sharp image of an object on a screen. Then a card is placed over the upper half of the lens. What is seen on the screen?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses the idea that every part of the lens sends light to each image point."
+      },
+      "hints": [
+        {
+          "display": "Think of the tip of the object. How many rays from it go through the lens?",
+          "speak": "Think of the tip of the object. How many rays from it go through the lens?"
+        },
+        {
+          "display": "Do any rays from the tip still pass through the lower half?",
+          "speak": "Do any rays from the tip still pass through the lower half?"
+        },
+        {
+          "display": "The rays that still pass go to the same image points as before. There are fewer of them.",
+          "speak": "The rays that still pass go to the same image points as before. There are fewer of them."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Light from every point of the object still passes through the lower half of the lens.",
+          "speak": "Light from every point of the object still passes through the lower half of the lens."
+        },
+        {
+          "display": "Those rays meet at the same places as before, so the whole image is still there. Less light arrives, so it is dimmer.",
+          "speak": "Those rays meet at the same places as before, so the whole image is still there. Less light arrives, so it is dimmer."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.half_covered",
+          "hotspots": [
+            {
+              "id": "lens"
+            },
+            {
+              "id": "card"
+            },
+            {
+              "id": "object"
+            },
+            {
+              "id": "screen"
+            }
+          ]
+        }
+      },
+      "rationale": {
+        "display": "Each part of the lens sends light to every point of the image. Covering half removes light, not part of the image.",
+        "speak": "Each part of the lens sends light to every point of the image. Covering half removes light, not part of the image."
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "Only the upper half of the image",
+          "speak": "Only the upper half of the image",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that each half of the lens makes half of the image."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Only the lower half of the image",
+          "speak": "Only the lower half of the image",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that each half of the lens makes the opposite half of the image."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "The whole image, but dimmer",
+          "speak": "The whole image, but dimmer",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "No image at all",
+          "speak": "No image at all",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks that an image needs the whole lens, or the ray that comes in parallel at the top."
+          ]
+        }
+      ]
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "never: this lesson has no hook scene",
+      "skip_when": "always: this lesson has no hook scene"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and how a lens bends light",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_focus",
+          "sc_rays"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Real and virtual images",
+        "scene_ids": [
+          "sc_real",
+          "sc_positions",
+          "sc_virtual",
+          "sc_diverging"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "The lens formula and magnification",
+        "scene_ids": [
+          "sc_formula",
+          "sc_signs",
+          "sc_magnify",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_worked",
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.refraction_tir_prisms",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O1",
+        "O3"
+      ],
+      "caption": "Warm-up: two quick questions.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we begin, here are two quick questions. One is about light entering glass. One is about fractions. They show me where to start."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "One hand lens gives two very different views.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Your grandmother reads a newspaper with a hand lens. She holds it close to the page. The words look large and upright."
+        },
+        {
+          "id": "s2",
+          "speak": "Now she holds the same lens up, far from her eye, and looks across at a distant hut. The hut looks small and upside down."
+        },
+        {
+          "id": "s3",
+          "speak": "It is the same lens. Only the place of the object has changed. By the end of this lesson you can explain both views."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.two_views",
+          "hotspots": [
+            {
+              "id": "near_page"
+            },
+            {
+              "id": "far_door"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "near_page",
+          "on_word": "page"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "far_door",
+          "on_word": "hut"
+        }
+      ]
+    },
+    {
+      "id": "sc_focus",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A converging lens brings rays parallel to its axis together at the principal focus, F.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A converging lens is thicker in the middle than at its edges. The line through its centre is called the principal axis."
+        },
+        {
+          "id": "s2",
+          "speak": "Rays that arrive parallel to the axis bend as they pass through the glass. They all meet at one point, F. This point is the principal focus."
+        },
+        {
+          "id": "s3",
+          "speak": "The distance from the centre of the lens to F is the focal length, f. There is an F on each side, at the same distance."
+        },
+        {
+          "id": "s4",
+          "speak": "A warning: never look at the sun through a lens. It gathers sunlight at one point and can blind you."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.focus",
+          "hotspots": [
+            {
+              "id": "lens"
+            },
+            {
+              "id": "rays_in"
+            },
+            {
+              "id": "rays_out"
+            },
+            {
+              "id": "principal_focus"
+            },
+            {
+              "id": "optical_centre"
+            },
+            {
+              "id": "focal_length"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "lens",
+          "on_word": "lens"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "rays_in",
+          "on_word": "parallel"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "rays_out",
+          "on_word": "bend"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "principal_focus",
+          "on_word": "F"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "focal_length",
+          "on_word": "length"
+        }
+      ]
+    },
+    {
+      "id": "sc_rays",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Draw two of these three rays from the tip of the object. The image tip is where they cross.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Light leaves the tip of an object in all directions. Three of those rays have paths that we can draw with a ruler."
+        },
+        {
+          "id": "s2",
+          "speak": "The red ray goes in parallel to the axis. It comes out through F on the far side."
+        },
+        {
+          "id": "s3",
+          "speak": "The green ray goes through the centre of the lens. It carries straight on."
+        },
+        {
+          "id": "s4",
+          "speak": "The blue ray goes through F on the near side. It comes out parallel to the axis."
+        },
+        {
+          "id": "s5",
+          "speak": "They cross at the tip of the image. Every other ray from that tip which passes through the lens arrives there too."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.three_rays",
+          "hotspots": [
+            {
+              "id": "object"
+            },
+            {
+              "id": "ray_parallel"
+            },
+            {
+              "id": "ray_centre"
+            },
+            {
+              "id": "ray_focus"
+            },
+            {
+              "id": "image"
+            },
+            {
+              "id": "lens"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "object",
+          "on_word": "object"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "trace",
+          "target": "ray_parallel",
+          "on_word": "red"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "trace",
+          "target": "ray_centre",
+          "on_word": "green"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "trace",
+          "target": "ray_focus",
+          "on_word": "blue"
+        },
+        {
+          "id": "c5",
+          "segment": "s5",
+          "action": "show",
+          "target": "image",
+          "on_word": "image"
+        }
+      ]
+    },
+    {
+      "id": "sc_real",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "A real image: light truly meets there, so a screen can catch it. Here it is upside down.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Look at the same drawing again. After the lens, the rays really do meet at the image."
+        },
+        {
+          "id": "s2",
+          "speak": "Put a sheet of white paper there and a sharp picture appears on it. An image that can be caught on a screen is called a real image."
+        },
+        {
+          "id": "s3",
+          "speak": "The tip of the object is above the axis, but the tip of the image is below it. So this real image is upside down. We also say inverted."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.three_rays",
+          "hotspots": [
+            {
+              "id": "object"
+            },
+            {
+              "id": "ray_parallel"
+            },
+            {
+              "id": "ray_centre"
+            },
+            {
+              "id": "ray_focus"
+            },
+            {
+              "id": "image"
+            },
+            {
+              "id": "lens"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "pulse",
+          "target": "image",
+          "on_word": "meet"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "image",
+          "on_word": "screen"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "object",
+          "on_word": "above"
+        }
+      ]
+    },
+    {
+      "id": "sc_positions",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "As an object moves in towards F, its real image moves away and grows.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Here are three places for the object, and the image that belongs to each. Two F means twice the focal length from the lens."
+        },
+        {
+          "id": "s2",
+          "speak": "Object one is beyond two F. Its image is smaller than the object. A camera works like this."
+        },
+        {
+          "id": "s3",
+          "speak": "Object two is at two F. Its image is also at two F, and is the same size."
+        },
+        {
+          "id": "s4",
+          "speak": "Object three is between F and two F. Its image is beyond two F, and is larger. A projector works like this."
+        },
+        {
+          "id": "s5",
+          "speak": "With the object exactly at F, the rays come out parallel, so they never meet. We say the image is at infinity."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.moving_object",
+          "hotspots": [
+            {
+              "id": "object_1"
+            },
+            {
+              "id": "object_2"
+            },
+            {
+              "id": "object_3"
+            },
+            {
+              "id": "image_1"
+            },
+            {
+              "id": "image_2"
+            },
+            {
+              "id": "image_3"
+            },
+            {
+              "id": "lens"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "object_1",
+          "on_word": "one"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "image_1",
+          "on_word": "image"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "object_2",
+          "on_word": "two"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "image_2",
+          "on_word": "image"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "object_3",
+          "on_word": "three"
+        },
+        {
+          "id": "c6",
+          "segment": "s4",
+          "action": "show",
+          "target": "image_3",
+          "on_word": "image"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "The object moves closer to F. Will its image move closer to the lens, or farther away?",
+          "speak": "The object moves closer to F. Will its image move closer to the lens, or farther away?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_virtual",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Object closer than F: the image is virtual, upright and larger. This is a magnifying glass.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now the object is between F and a converging lens. After the lens the rays spread apart, so they never meet."
+        },
+        {
+          "id": "s2",
+          "speak": "Your eye receives these spreading rays. They seem to come from a point behind the object. Trace them back, with dashed lines, to find it."
+        },
+        {
+          "id": "s3",
+          "speak": "That is where the image seems to be. No light really meets there, so a screen catches nothing. This is a virtual image."
+        },
+        {
+          "id": "s4",
+          "speak": "It is upright and larger than the object. Your grandmother sees this kind of image on her newspaper."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.magnifier",
+          "hotspots": [
+            {
+              "id": "object"
+            },
+            {
+              "id": "ray_parallel"
+            },
+            {
+              "id": "ray_centre"
+            },
+            {
+              "id": "traced_back"
+            },
+            {
+              "id": "image"
+            },
+            {
+              "id": "lens"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "ray_parallel",
+          "on_word": "rays"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "ray_centre",
+          "on_word": "rays"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "trace",
+          "target": "traced_back",
+          "on_word": "Trace"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "image",
+          "on_word": "image"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "highlight",
+          "target": "image",
+          "on_word": "larger"
+        }
+      ]
+    },
+    {
+      "id": "sc_diverging",
+      "kind": "concept",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "A diverging lens spreads rays. Its image of a real object is always virtual, upright and smaller.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A diverging lens is thinner in the middle than at its edges. It spreads light out."
+        },
+        {
+          "id": "s2",
+          "speak": "The red ray comes in parallel to the axis. It bends away from the axis, as if it had come from F on the near side."
+        },
+        {
+          "id": "s3",
+          "speak": "The green ray goes straight through the centre. The two rays never meet on the far side."
+        },
+        {
+          "id": "s4",
+          "speak": "Trace the red ray back. It crosses the green ray at the image. For any real object, this image is virtual, upright, smaller, and closer to the lens than the object."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.diverging",
+          "hotspots": [
+            {
+              "id": "object"
+            },
+            {
+              "id": "ray_parallel"
+            },
+            {
+              "id": "ray_centre"
+            },
+            {
+              "id": "traced_back"
+            },
+            {
+              "id": "focus"
+            },
+            {
+              "id": "image"
+            },
+            {
+              "id": "lens"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "lens",
+          "on_word": "lens"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "trace",
+          "target": "ray_parallel",
+          "on_word": "red"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "trace",
+          "target": "ray_centre",
+          "on_word": "green"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "trace",
+          "target": "traced_back",
+          "on_word": "Trace"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "image",
+          "on_word": "image"
+        }
+      ]
+    },
+    {
+      "id": "sc_formula",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "The lens formula: 1/f = 1/u + 1/v. All three distances start from the lens.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A drawing gives a rough answer. A formula gives an exact one. Call the distance from the lens to the object u, and the distance from the lens to the image v."
+        },
+        {
+          "id": "s2",
+          "speak": "The formula says: one over f equals one over u plus one over v."
+        },
+        {
+          "id": "s3",
+          "speak": "To find v, take one over u from both sides. One over v equals one over f minus one over u."
+        },
+        {
+          "id": "s4",
+          "speak": "Take a focal length of ten centimetres and an object thirty centimetres away. That is your warm-up equation, so v is fifteen centimetres. The last step is to turn the fraction over."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "m1",
+              "display": "1/f = 1/u + 1/v",
+              "note": "f: focal length, u: object distance, v: image distance"
+            },
+            {
+              "id": "m2",
+              "display": "1/v = 1/f − 1/u",
+              "note": "to find v"
+            },
+            {
+              "id": "m3",
+              "display": "1/v = 1/10 − 1/30 = 2/30",
+              "note": "f = 10 cm, u = 30 cm"
+            },
+            {
+              "id": "m4",
+              "display": "v = 30/2 = 15 cm",
+              "note": "turn the fraction over"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "m1",
+          "on_word": "formula"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "m2",
+          "on_word": "find"
+        },
+        {
+          "id": "c3",
+          "segment": "s4",
+          "action": "show",
+          "target": "m3",
+          "on_word": "ten"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "m4",
+          "on_word": "fifteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_signs",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Real is positive. A virtual image has a negative v. A diverging lens has a negative f.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The formula also works for virtual images, if we use signs. The rule is: real is positive, virtual is negative."
+        },
+        {
+          "id": "s2",
+          "speak": "A converging lens has a real focus, so f is positive. A diverging lens has a virtual focus, so f is negative."
+        },
+        {
+          "id": "s3",
+          "speak": "Try a converging lens of focal length ten centimetres, with an object six centimetres away. One over v is three thirtieths minus five thirtieths. That is negative two thirtieths."
+        },
+        {
+          "id": "s4",
+          "speak": "So v is negative fifteen centimetres. The minus sign tells you that the image is virtual. It is fifteen centimetres from the lens, on the same side as the object."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "g1",
+              "display": "converging lens: f is +    diverging lens: f is −",
+              "note": "real is positive"
+            },
+            {
+              "id": "g2",
+              "display": "real image: v is +    virtual image: v is −",
+              "note": "virtual is negative"
+            },
+            {
+              "id": "g3",
+              "display": "1/v = 1/10 − 1/6 = 3/30 − 5/30 = −2/30",
+              "note": "f = 10 cm, u = 6 cm"
+            },
+            {
+              "id": "g4",
+              "display": "v = −15 cm",
+              "note": "virtual, 15 cm from the lens"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "g2",
+          "on_word": "virtual"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "g1",
+          "on_word": "positive"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "g3",
+          "on_word": "thirtieths"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "g4",
+          "on_word": "fifteen"
+        }
+      ]
+    },
+    {
+      "id": "sc_magnify",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Magnification compares the image with the object: m = image height ÷ object height = v ÷ u.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Magnification tells you how many times as tall as the object the image is. It is image height divided by object height."
+        },
+        {
+          "id": "s2",
+          "speak": "It is also equal to image distance divided by object distance. In this lesson we use sizes only, and leave out any minus sign."
+        },
+        {
+          "id": "s3",
+          "speak": "In our example, v was fifteen and u was thirty. Fifteen divided by thirty is zero point five. So the image is half as tall as the object."
+        },
+        {
+          "id": "s4",
+          "speak": "An object eight centimetres tall would have an image four centimetres tall."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "k1",
+              "display": "m = image height ÷ object height",
+              "note": "a number with no unit"
+            },
+            {
+              "id": "k2",
+              "display": "m = v ÷ u",
+              "note": "sizes only"
+            },
+            {
+              "id": "k3",
+              "display": "m = 15 ÷ 30 = 0.5",
+              "note": "u = 30 cm, v = 15 cm"
+            },
+            {
+              "id": "k4",
+              "display": "0.5 × 8 = 4 cm",
+              "note": "object 8 cm tall"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "k1",
+          "on_word": "height"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "k2",
+          "on_word": "distance"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "k3",
+          "on_word": "half"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "k4",
+          "on_word": "four"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "Our drawings use a perfect thin lens. A real hand lens is thicker and less exact.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The hand lens helped us to begin. But our drawings differ from the lens in her hand."
+        },
+        {
+          "id": "s2",
+          "speak": "We bend each ray once, at the centre line. In real glass, a ray bends twice, once at each surface."
+        },
+        {
+          "id": "s3",
+          "speak": "The formula is for a thin lens, and for rays close to the axis. Near the edge of a thick lens, the view can look bent, blurred, or coloured."
+        },
+        {
+          "id": "s4",
+          "speak": "Also, looking through a lens does not tell you where the image is. For that you need a ray diagram, or the formula."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Hand lens versus drawing",
+          "lines": [
+            "Real glass bends a ray twice; we draw one bend",
+            "The formula is for thin lenses and rays near the axis",
+            "Looking does not tell you the image distance"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "twice"
+        },
+        {
+          "id": "c2",
+          "segment": "s3",
+          "action": "show",
+          "target": "line2",
+          "on_word": "thin"
+        },
+        {
+          "id": "c3",
+          "segment": "s4",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Looking"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3",
+        "O4",
+        "O2"
+      ],
+      "caption": "Worked example: find v first, then m, then the height of the image.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A bulb four centimetres tall stands fifteen centimetres from a converging lens. The focal length is ten centimetres. Find the image."
+        },
+        {
+          "id": "s2",
+          "speak": "One over v is one over ten minus one over fifteen. As thirtieths, that is three minus two, so one thirtieth."
+        },
+        {
+          "id": "s3",
+          "speak": "Turn it over. So v is thirty centimetres. It is positive, so the image is real, and upside down."
+        },
+        {
+          "id": "s4",
+          "speak": "The magnification is thirty divided by fifteen, which is two. Two times four is eight, so the image is eight centimetres tall."
+        },
+        {
+          "id": "s5",
+          "speak": "Does it fit? The object is between F and two F, so a larger, real image is what we expect."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "f = 10 cm, u = 15 cm, bulb 4 cm tall"
+            },
+            {
+              "id": "w1",
+              "display": "1/v = 1/10 − 1/15 = 3/30 − 2/30 = 1/30",
+              "note": "formula"
+            },
+            {
+              "id": "w2",
+              "display": "v = 30 cm",
+              "note": "positive, so real"
+            },
+            {
+              "id": "w3",
+              "display": "m = v ÷ u = 30 ÷ 15 = 2",
+              "note": "magnification"
+            },
+            {
+              "id": "w4",
+              "display": "image height = 2 × 4 = 8 cm",
+              "note": "check: object between F and 2F, so larger"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "bulb"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "thirtieths"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "thirty"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3",
+          "on_word": "magnification"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "eight"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "The first is a converging lens. The second is a diverging lens, so watch the signs."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "Converging: 1/v = 1/90 → v = ? cm",
+            "Diverging: 1/v = −3/60 → distance = ? cm"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "converging"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "diverging"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "signs"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: picture the rays, then use the formula with signs.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: a converging lens gives a real image when the object is beyond F, and a virtual, larger one when the object is closer than F."
+        },
+        {
+          "id": "s2",
+          "speak": "Two: a diverging lens gives a virtual, upright, smaller image of a real object."
+        },
+        {
+          "id": "s3",
+          "speak": "Three: one over f equals one over u plus one over v. Real is positive. Virtual is negative. Four: magnification is v divided by u."
+        },
+        {
+          "id": "s4",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Converging: real beyond F, virtual inside F",
+            "Diverging: virtual, upright, smaller",
+            "1/f = 1/u + 1/v, real is positive",
+            "m = v ÷ u = image height ÷ object height"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "converging"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "diverging"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Kind of image from a drawing",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Distance of a real image",
+      "stage": 3,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Distance of a virtual image, with signs",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Height of an image in several steps",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_prisms",
+      "representation": "analogy",
+      "targets_scene": "sc_focus",
+      "scene": {
+        "id": "sc_rp_prisms",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Think of a converging lens as two prisms, base to base.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You have met prisms. A glass prism in air bends a ray towards its base, the thick end."
+          },
+          {
+            "id": "s2",
+            "speak": "Put two prisms base to base. The upper one bends its ray down. The lower one bends its ray up. The two rays cross."
+          },
+          {
+            "id": "s3",
+            "speak": "A converging lens is like many thin slices of prism, with the thick part in the middle. Its curved faces make all the parallel rays cross at the same place, F."
+          }
+        ],
+        "visual": {
+          "template": "labelled_diagram",
+          "params": {
+            "asset": "phy.two_prisms",
+            "hotspots": [
+              {
+                "id": "prism_top"
+              },
+              {
+                "id": "prism_bottom"
+              },
+              {
+                "id": "ray_top"
+              },
+              {
+                "id": "ray_bottom"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "prism_top",
+            "on_word": "prism"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "trace",
+            "target": "ray_top",
+            "on_word": "down"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "prism_bottom",
+            "on_word": "lower"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "trace",
+            "target": "ray_bottom",
+            "on_word": "up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_draw",
+      "representation": "process_flow",
+      "targets_scene": "sc_rays",
+      "scene": {
+        "id": "sc_rp_draw",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Draw it in four moves with a pencil and a ruler.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take a pencil and a ruler. First draw the axis and the lens. Mark F on both sides, at the same distance."
+          },
+          {
+            "id": "s2",
+            "speak": "Next, draw the object as an arrow standing on the axis."
+          },
+          {
+            "id": "s3",
+            "speak": "From the tip, draw one ray parallel to the axis, then through the far F. Draw another straight through the centre of the lens."
+          },
+          {
+            "id": "s4",
+            "speak": "Where they cross, mark the tip of the image. Join it to the axis with a straight line. That is the image."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n1",
+                "label": "Axis, lens, F on both sides"
+              },
+              {
+                "id": "n2",
+                "label": "Object arrow on the axis"
+              },
+              {
+                "id": "n3",
+                "label": "Two rays from the tip: parallel then through F; straight through the centre"
+              },
+              {
+                "id": "n4",
+                "label": "Rays cross: tip of the image"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n1",
+                "to": "n2"
+              },
+              {
+                "id": "e2",
+                "from": "n2",
+                "to": "n3"
+              },
+              {
+                "id": "e3",
+                "from": "n3",
+                "to": "n4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "axis"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "arrow"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "parallel"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "n4",
+            "on_word": "cross"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_paper",
+      "representation": "concrete_case",
+      "targets_scene": "sc_real",
+      "scene": {
+        "id": "sc_rp_paper",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Try it: catch the window on a sheet of paper.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Stand in a dim room, far from a bright window. Hold a hand lens facing the window, with white paper behind it. Do not do this if the sun is in the window."
+          },
+          {
+            "id": "s2",
+            "speak": "Move the paper slowly back and forth. At one distance, a small, sharp picture of the window appears on the paper, upside down."
+          },
+          {
+            "id": "s3",
+            "speak": "The light has truly met on the paper. That is what real means. Take the paper away and the light still meets there."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Window on paper",
+            "lines": [
+              "Lens between the window and the paper",
+              "One distance gives a sharp picture, upside down",
+              "Light meets on the paper: a real image"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "paper"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "sharp"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "line3",
+            "on_word": "real"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_positions",
+      "scene": {
+        "id": "sc_rp_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "With f = 10 cm, watch the numbers as the object comes closer.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Take a focal length of ten centimetres. So F is at ten, and two F is at twenty."
+          },
+          {
+            "id": "s2",
+            "speak": "With the object at thirty, the image is at fifteen, half as tall. With the object at twenty, the image is at twenty, the same size."
+          },
+          {
+            "id": "s3",
+            "speak": "Bring the object to fifteen. The image moves out to thirty and is twice as tall. At twelve, it is at sixty, and five times as tall."
+          },
+          {
+            "id": "s4",
+            "speak": "The object came closer. The image went away and grew."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_u",
+                "label": "Object distance (cm)"
+              },
+              {
+                "id": "c_v",
+                "label": "Image distance (cm)"
+              },
+              {
+                "id": "c_m",
+                "label": "Image height ÷ object height"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_30",
+                "cells": [
+                  "30",
+                  "15",
+                  "0.5"
+                ]
+              },
+              {
+                "id": "r_20",
+                "cells": [
+                  "20",
+                  "20",
+                  "1"
+                ]
+              },
+              {
+                "id": "r_15",
+                "cells": [
+                  "15",
+                  "30",
+                  "2"
+                ]
+              },
+              {
+                "id": "r_12",
+                "cells": [
+                  "12",
+                  "60",
+                  "5"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_30",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_20",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_15",
+            "on_word": "fifteen"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_12",
+            "on_word": "twelve"
+          },
+          {
+            "id": "c5",
+            "segment": "s4",
+            "action": "highlight",
+            "target": "c_m",
+            "on_word": "grew"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_two_kinds",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_virtual",
+      "scene": {
+        "id": "sc_rp_two_kinds",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Two tests tell a real image from a virtual one: the screen, and the rays.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Put the two kinds of image side by side. First, ask what the rays do after the lens. For a real image they meet. For a virtual image they spread."
+          },
+          {
+            "id": "s2",
+            "speak": "Second, ask what a screen shows. A real image appears on a screen. A virtual image does not. You must look through the lens to see it."
+          },
+          {
+            "id": "s3",
+            "speak": "Third, for one lens and a real object, a real image is upside down, and a virtual image is upright."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_q",
+                "label": "Question"
+              },
+              {
+                "id": "c_r",
+                "label": "Real image"
+              },
+              {
+                "id": "c_v",
+                "label": "Virtual image"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_rays",
+                "cells": [
+                  "Rays after the lens",
+                  "meet",
+                  "spread"
+                ]
+              },
+              {
+                "id": "r_screen",
+                "cells": [
+                  "On a screen",
+                  "appears",
+                  "does not appear"
+                ]
+              },
+              {
+                "id": "r_way",
+                "cells": [
+                  "Which way up",
+                  "upside down",
+                  "upright"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_rays",
+            "on_word": "rays"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_screen",
+            "on_word": "screen"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_way",
+            "on_word": "upright"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_spectacles",
+      "representation": "concrete_case",
+      "targets_scene": "sc_diverging",
+      "scene": {
+        "id": "sc_rp_spectacles",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Spectacles for short sight use diverging lenses. Things look small and upright through them.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Ask a friend who wears spectacles for short sight to lend them to you for a minute. The lenses are diverging, thinner in the middle."
+          },
+          {
+            "id": "s2",
+            "speak": "Hold them above this page. The words look smaller, and they are the right way up."
+          },
+          {
+            "id": "s3",
+            "speak": "Lift them higher. The words look smaller still, but never turn upside down. Try to catch a picture on paper, and none appears."
+          },
+          {
+            "id": "s4",
+            "speak": "Small, upright, and not on a screen. That is what a diverging lens gives."
+          }
+        ],
+        "visual": {
+          "template": "text_card",
+          "params": {
+            "title": "Through a diverging lens",
+            "lines": [
+              "Thinner in the middle",
+              "Words look smaller and upright",
+              "At any height, never upside down",
+              "No picture on paper: virtual"
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "line1",
+            "on_word": "thinner"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "line2",
+            "on_word": "smaller"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "line3",
+            "on_word": "never"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "line4",
+            "on_word": "screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_test_v",
+      "representation": "substitution_test",
+      "targets_scene": "sc_formula",
+      "scene": {
+        "id": "sc_rp_test_v",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Test an answer: 1/u and 1/v must add up to 1/f.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can test any answer. Use a focal length of ten and an object distance of thirty. One over u plus one over v must give one over ten."
+          },
+          {
+            "id": "s2",
+            "speak": "Suppose someone says v is twenty, because thirty minus ten is twenty. One over thirty plus one over twenty is one over twelve. That fails."
+          },
+          {
+            "id": "s3",
+            "speak": "Now try fifteen. One over thirty plus two over thirty is three over thirty. That is one over ten, so fifteen is right."
+          },
+          {
+            "id": "s4",
+            "speak": "The fractions add up. The distances themselves do not."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_t",
+                "label": "Try v (cm)"
+              },
+              {
+                "id": "c_s",
+                "label": "1/u + 1/v"
+              },
+              {
+                "id": "c_r",
+                "label": "Is it 1/10?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_20",
+                "cells": [
+                  "20",
+                  "1/30 + 1/20 = 1/12",
+                  "no"
+                ]
+              },
+              {
+                "id": "r_15",
+                "cells": [
+                  "15",
+                  "1/30 + 1/15 = 1/10",
+                  "yes"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_20",
+            "on_word": "twenty"
+          },
+          {
+            "id": "c2",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_15",
+            "on_word": "fifteen"
+          },
+          {
+            "id": "c3",
+            "segment": "s4",
+            "action": "highlight",
+            "target": "c_s",
+            "on_word": "fractions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_minus",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_signs",
+      "scene": {
+        "id": "sc_rp_minus",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "A full calculation for a diverging lens: put in the sign of f at the start.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "A diverging lens has a focal length of ten centimetres. An object is forty centimetres away. Where is the image?"
+          },
+          {
+            "id": "s2",
+            "speak": "Write f as negative ten, because the lens is diverging. Then one over v is negative one over ten, minus one over forty."
+          },
+          {
+            "id": "s3",
+            "speak": "In fortieths, that is negative four minus one, which is negative five. So one over v is negative five over forty."
+          },
+          {
+            "id": "s4",
+            "speak": "Turn it over. So v is negative eight centimetres. The image is virtual, eight centimetres from the lens. That is closer than the object, as a diverging lens should give."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "d1",
+                "display": "f = −10 cm, u = 40 cm",
+                "note": "diverging, so f is negative"
+              },
+              {
+                "id": "d2",
+                "display": "1/v = −1/10 − 1/40",
+                "note": "1/v = 1/f − 1/u"
+              },
+              {
+                "id": "d3",
+                "display": "1/v = −4/40 − 1/40 = −5/40",
+                "note": "same bottom number"
+              },
+              {
+                "id": "d4",
+                "display": "v = −40/5 = −8 cm",
+                "note": "virtual, 8 cm from the lens"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "d1",
+            "on_word": "negative"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "d2",
+            "on_word": "over"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "d3",
+            "on_word": "fortieths"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "d4",
+            "on_word": "eight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_triangles",
+      "representation": "diagram",
+      "targets_scene": "sc_magnify",
+      "scene": {
+        "id": "sc_rp_triangles",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "The ray through the centre makes two triangles of the same shape.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Draw only the ray through the centre of the lens. It makes a triangle on each side."
+          },
+          {
+            "id": "s2",
+            "speak": "On the left, the triangle is thirty centimetres long and ten centimetres tall. On the right, it is fifteen centimetres long."
+          },
+          {
+            "id": "s3",
+            "speak": "The two triangles have the same shape. The right one is half as long, so it is also half as tall, five centimetres."
+          },
+          {
+            "id": "s4",
+            "speak": "That is why the heights compare in the same way as the distances."
+          }
+        ],
+        "visual": {
+          "template": "geometric_figure",
+          "params": {
+            "points": {
+              "A": [
+                -30,
+                0
+              ],
+              "B": [
+                -30,
+                10
+              ],
+              "O": [
+                0,
+                0
+              ],
+              "C": [
+                15,
+                0
+              ],
+              "D": [
+                15,
+                -5
+              ]
+            },
+            "segments": [
+              {
+                "id": "obj",
+                "from": "A",
+                "to": "B"
+              },
+              {
+                "id": "u_line",
+                "from": "A",
+                "to": "O"
+              },
+              {
+                "id": "ray_in",
+                "from": "B",
+                "to": "O"
+              },
+              {
+                "id": "ray_out",
+                "from": "O",
+                "to": "D"
+              },
+              {
+                "id": "v_line",
+                "from": "O",
+                "to": "C"
+              },
+              {
+                "id": "img",
+                "from": "C",
+                "to": "D"
+              }
+            ],
+            "lengths": [
+              {
+                "id": "len_u",
+                "segment": "u_line",
+                "value": 30,
+                "label": "u = 30 cm"
+              },
+              {
+                "id": "len_obj",
+                "segment": "obj",
+                "value": 10,
+                "label": "10 cm"
+              },
+              {
+                "id": "len_v",
+                "segment": "v_line",
+                "value": 15,
+                "label": "v = 15 cm"
+              },
+              {
+                "id": "len_img",
+                "segment": "img",
+                "value": 5,
+                "label": "5 cm"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "trace",
+            "target": "ray_in",
+            "on_word": "ray"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "trace",
+            "target": "ray_out",
+            "on_word": "triangle"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "len_u",
+            "on_word": "thirty"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "show",
+            "target": "len_obj",
+            "on_word": "ten"
+          },
+          {
+            "id": "c5",
+            "segment": "s2",
+            "action": "show",
+            "target": "len_v",
+            "on_word": "fifteen"
+          },
+          {
+            "id": "c6",
+            "segment": "s3",
+            "action": "show",
+            "target": "len_img",
+            "on_word": "five"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_path",
+      "representation": "process_flow",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_path",
+        "kind": "repair",
+        "objective_ids": [
+          "O3",
+          "O4"
+        ],
+        "caption": "Four questions in order solve most lens problems.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Most lens problems follow one path. First ask: is the lens converging or diverging? That gives the sign of f."
+          },
+          {
+            "id": "s2",
+            "speak": "Next, put the numbers into the formula and find one over v. Then turn it over to get v."
+          },
+          {
+            "id": "s3",
+            "speak": "Now read the sign. Positive means real and upside down. Negative means virtual and upright."
+          },
+          {
+            "id": "s4",
+            "speak": "If a size is asked for, divide v by u, then multiply by the height of the object."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n1",
+                "label": "Type of lens: sign of f"
+              },
+              {
+                "id": "n2",
+                "label": "1/v = 1/f − 1/u, then turn over"
+              },
+              {
+                "id": "n3",
+                "label": "Sign of v: + real, − virtual"
+              },
+              {
+                "id": "n4",
+                "label": "m = v ÷ u, then × object height"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e1",
+                "from": "n1",
+                "to": "n2"
+              },
+              {
+                "id": "e2",
+                "from": "n2",
+                "to": "n3"
+              },
+              {
+                "id": "e3",
+                "from": "n3",
+                "to": "n4"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n1",
+            "on_word": "sign"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "n2",
+            "on_word": "formula"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "n3",
+            "on_word": "Positive"
+          },
+          {
+            "id": "c4",
+            "segment": "s4",
+            "action": "show",
+            "target": "n4",
+            "on_word": "size"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.half_lens_half_image",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.lenses_optical_instruments",
+      "description": "Believes that covering half of a lens removes half of the image."
+    },
+    {
+      "id": "misc.reciprocal_not_inverted",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.lenses_optical_instruments",
+      "description": "Works out 1/v and gives it as v, or adds and subtracts the distances instead of their reciprocals."
+    },
+    {
+      "id": "misc.diverging_focal_length_positive",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.lenses_optical_instruments",
+      "description": "Uses a positive focal length for a diverging lens."
+    },
+    {
+      "id": "misc.lens_always_magnifies",
+      "status": "candidate",
+      "source": "authoring hypothesis; GLM Physics CDG v0.5.1 lists none for kc.lenses_optical_instruments",
+      "description": "Believes that a converging lens always gives a larger, upright image, wherever the object is."
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-21"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, unit and dimension checks of every calculation and error_expression, SVG hashes and hotspots",
+        "result": "pass",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, every REVIEW item, the drawings",
+        "result": "pending",
+        "date": "2026-12-21"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent re-derivation of every calculation, sign convention, wording of definitions, alignment",
+        "result": "pending",
+        "date": "2026-12-21"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "SIGN CONVENTION, decision for the owner: the CDG names the method 'lens_formula_cartesian', but this lesson uses 'real is positive' (1/f = 1/u + 1/v), which the author understands to be usual in Nigerian WAEC and JAMB textbooks. No textbook was looked up. Every question asks for a distance without a sign, so the keys are the same in both conventions, but sc_formula, sc_signs, q_f2 and the walkthroughs would need rewording.",
+      "The CDG lists no misconception for this KC. The four in this lesson are candidates written by the author and need human review.",
+      "Optical instruments appear only as uses of an object position (camera, projector, magnifying glass). The eye, sight defects, microscopes, telescopes and power in dioptres belong to kc.optical_instruments_eye in the CDG.",
+      "Not taught here, follow-up needed: solving by scale drawing on graph paper (CDG method.ray_diagram_graphical, which also needs kc.loci_and_construction), graphs of 1/v against 1/u, experiments for f, combined lenses, the lens maker's formula, virtual objects, and a sign for m.",
+      "kc.loci_and_construction is a CDG prerequisite of the scale-drawing method only. It is not in prerequisite_kcs because that method is left out.",
+      "One detour only is allowed by the contract. It goes to kc.refraction_tir_prisms, although q_p2 tests kc.change_of_subject.",
+      "The kc.refraction_tir_prisms lesson was not finished when this was written. rp_prisms assumes that it shows a prism bending a ray towards its base.",
+      "The drawings need a human's visual check, and the app must be able to draw SVG assets, which CONTRACT_V1_1 says it does not do yet. The slot A drawings have the lens type and the object place in their alt text, so a learner using a screen reader can still answer.",
+      "The drawings show rays that bend once and stretch heights compared with distances. sc_deanchor says that real lenses bend a ray twice.",
+      "sc_positions shows three object places and mentions the object at F in one sentence, which makes it a dense scene. A reviewer should decide whether to split it.",
+      "Safety: sc_focus warns against looking at the sun through a lens. A reviewer should confirm the wording. rp_paper and rp_spectacles suggest small activities at home; neither uses sunlight focused on purpose, but the window must not face the sun.",
+      "16 main scenes, two more than the usual 10 to 14, because virtual images, diverging lenses and signs each have their own scene.",
+      "text_card and symbolic_steps are v1 app-registry templates, so the validator does not check their cue targets; the app must confirm them.",
+      "No dependency_application items yet: they belong with kc.optical_instruments_eye and kc.practical_mechanics_optics."
+    ]
+  }
+}
