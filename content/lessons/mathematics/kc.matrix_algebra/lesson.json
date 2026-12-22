@@ -1,0 +1,5761 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "mathematics",
+  "title": "Matrices and determinants",
+  "lesson_id": "lesson.matrix_algebra",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.matrix_algebra",
+  "prerequisite_kcs": [
+    "kc.linear_equations_one_var"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "GLM_Math_CDG syllabus coverage matrix (Algebra: Matrices & determinants (2×2), J,W, covered)",
+      "GLM_Math_CDG exam-frequency data (JAMB: 5 primary and 0 secondary of 176 items; WAEC: 0 of 32 sub-part items in the sample)"
+    ],
+    "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "State the order of a matrix, find an entry from its row and column, and add, subtract and multiply by a number.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O2",
+      "text": "Multiply two matrices, row by column, and know that AB and BA are usually different.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Find the determinant of a 2 × 2 matrix and use it, or the word singular, to find an unknown entry.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Find the inverse of a 2 × 2 matrix and use determinants to solve a pair of linear equations.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O5",
+      "text": "Find the first wrong line in determinant working.",
+      "bloom": "analyze"
+    }
+  ],
+  "assets": [
+    {
+      "id": "maths.matrix_algebra.rows_columns",
+      "path": "mathematics/kc.matrix_algebra/rows_columns.svg",
+      "sha256": "4c3869b8c7994f1390c56a15cdd4ee538cbf5c31e030350435d44d68bd88d1d9",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A matrix M with top row 5, 2, 6 and bottom row 3, 4, 1. Row 1 and column 3 are shaded and meet at 6. Its order is 2 × 3.",
+        "speak": "A matrix M with top row five, two, six and bottom row three, four, one. Row one and column three are shaded and meet at six. Its order is two by three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.add_scale",
+      "path": "mathematics/kc.matrix_algebra/add_scale.svg",
+      "sha256": "2b2f367d0612993e7d6c0723bd34435e14188f9fed78133c88abe1dd9c9287eb",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Two matrices are added position by position: −1 and 6 in the top right give 5. Below, 2 times a matrix doubles all four entries.",
+        "speak": "Two matrices are added position by position. Negative one and six in the top right give five. Below, two times a matrix doubles all four entries."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.row_by_column",
+      "path": "mathematics/kc.matrix_algebra/row_by_column.svg",
+      "sha256": "e2dbc808e12a795cb1156c854795eff56526a413e77e4199cd0b02e501c123ab",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Row 1 of A, which is 2, 1, meets column 1 of B, which is 4, 2. 2 × 4 + 1 × 2 = 10 goes in the top left of the answer.",
+        "speak": "Row one of A, which is two, one, meets column one of B, which is four, two. Two times four plus one times two is ten, and it goes in the top left of the answer."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.product_grid",
+      "path": "mathematics/kc.matrix_algebra/product_grid.svg",
+      "sha256": "d3d303a93cd2acea7b48bf40a5efb1db554fd00c4bc60a67b0888aff1dc3ec12",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A is written on the left and B on top. Each box is where a row of A meets a column of B: 10 and 7 in the top row, 20 and 23 in the bottom row.",
+        "speak": "A is written on the left and B on top. Each box is where a row of A meets a column of B. Ten and seven are in the top row, twenty and twenty three in the bottom row."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.determinant",
+      "path": "mathematics/kc.matrix_algebra/determinant.svg",
+      "sha256": "6ccf685f303e9569a440c0c781280b3467dc0d1f28cde1fdab98ede497f2d9e0",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "N has top row 5, 3 and bottom row 2, 4. Multiply 5 by 4, multiply 3 by 2, and subtract: 20 − 6 = 14.",
+        "speak": "N has top row five, three and bottom row two, four. Multiply five by four, multiply three by two, and subtract. Twenty minus six is fourteen."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.inverse",
+      "path": "mathematics/kc.matrix_algebra/inverse.svg",
+      "sha256": "4d772402886a823de51b15827b9956dd93224131178579e096fc1aaa2c882793",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "To invert A with top row 3, 1 and bottom row 4, 2: swap 3 and 2, change the signs of 1 and 4, then divide by the determinant 2. The inverse has top row 1, −0.5 and bottom row −2, 1.5.",
+        "speak": "To invert A with top row three, one and bottom row four, two, swap three and two, change the signs of one and four, then divide by the determinant, two. The inverse has top row one, negative zero point five and bottom row negative two, one point five."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.cramer",
+      "path": "mathematics/kc.matrix_algebra/cramer.svg",
+      "sha256": "fae2420cd2e11a6b8c4ffdb8d186011740218e3c6da4758448407af3717dea27",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Three determinants for 3x + 2y = 16 and x + 4y = 12. D is 10. In Dx the numbers 16 and 12 replace the x column, giving 40. In Dy they replace the y column, giving 20. So x = 4 and y = 2.",
+        "speak": "Three determinants for three x plus two y equals sixteen, and x plus four y equals twelve. D is ten. In D x, the numbers sixteen and twelve replace the x column, giving forty. In D y, they replace the y column, giving twenty. So x is four and y is two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.two_orders",
+      "path": "mathematics/kc.matrix_algebra/two_orders.svg",
+      "sha256": "0864cab9b990004825e63aec8c4c5a789c66c2ab565b46acd69bd7394ea582bc",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "On the left, a matrix with 2 rows and 3 columns, order 2 × 3. On the right, a matrix with 3 rows and 2 columns, order 3 × 2.",
+        "speak": "On the left, a matrix with two rows and three columns, order two by three. On the right, a matrix with three rows and two columns, order three by two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_g1",
+      "path": "mathematics/kc.matrix_algebra/m_q_g1.svg",
+      "sha256": "64099d7f6515ab03421cd332cb3d288e188d97d7150d7bec96a272136404c447",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "P has top row 2, 5 and bottom row −1, 4. Q has top row 3, −2 and bottom row 6, 1.",
+        "speak": "P has top row two, five and bottom row negative one, four. Q has top row three, negative two and bottom row six, one."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_g2",
+      "path": "mathematics/kc.matrix_algebra/m_q_g2.svg",
+      "sha256": "a4e8ea22dfee04d5b88e770420528847360d7ac4e5cd0ef07896fe80c22bf6e3",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "C has top row 1, 3 and bottom row 2, −1. D has top row 4, 0 and bottom row 5, 2.",
+        "speak": "C has top row one, three and bottom row two, negative one. D has top row four, zero and bottom row five, two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_f1",
+      "path": "mathematics/kc.matrix_algebra/m_q_f1.svg",
+      "sha256": "ca3598395dca20763a5bfe3972c353cc333220429fdf219c9901e5f86054a51c",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 2, −3 and bottom row 4, 5.",
+        "speak": "A has top row two, negative three and bottom row four, five."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_f2",
+      "path": "mathematics/kc.matrix_algebra/m_q_f2.svg",
+      "sha256": "46dd0c46ddf33dcf0216d759041abe4685b6a2024c25c1b3ad649b9a3d4698df",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 5, 3 and bottom row 2, 2.",
+        "speak": "A has top row five, three and bottom row two, two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_a1",
+      "path": "mathematics/kc.matrix_algebra/m_q_a1.svg",
+      "sha256": "e75b273b1a48fd4abaa066574a4858402ed679557c9df513bc2fccb08bc7a0a0",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 3, −1 and bottom row 2, 4. B has top row 5, 2 and bottom row 1, −3.",
+        "speak": "A has top row three, negative one and bottom row two, four. B has top row five, two and bottom row one, negative three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_a2",
+      "path": "mathematics/kc.matrix_algebra/m_q_a2.svg",
+      "sha256": "446f62ec96ba28b980577d34b8b5ca6e9135e57ffa3a47a83745185655bc4915",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 2, 5 and bottom row −3, 1. B has top row 4, −1 and bottom row 6, 3.",
+        "speak": "A has top row two, five and bottom row negative three, one. B has top row four, negative one and bottom row six, three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_a3",
+      "path": "mathematics/kc.matrix_algebra/m_q_a3.svg",
+      "sha256": "9259b5d673b5eee332050be74e4ed284d41e16f47566776a28cff16cf703197d",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 1, −2 and bottom row 5, 3. B has top row 6, 4 and bottom row −1, 2.",
+        "speak": "A has top row one, negative two and bottom row five, three. B has top row six, four and bottom row negative one, two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_a4",
+      "path": "mathematics/kc.matrix_algebra/m_q_a4.svg",
+      "sha256": "ba65d3dd65feb1099fa223e65741f748927b102bce315623bf4c80e39158c59e",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row −4, 3 and bottom row 2, 6. B has top row 2, 7 and bottom row 5, 1.",
+        "speak": "A has top row negative four, three and bottom row two, six. B has top row two, seven and bottom row five, one."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_b1",
+      "path": "mathematics/kc.matrix_algebra/m_q_b1.svg",
+      "sha256": "b6bd6cc2a1a578e25e50b2d6aba83d5ec4a86c343d0f358dfb5e441f13f0a516",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row x, 6 and bottom row 2, 3.",
+        "speak": "A has top row x, six and bottom row two, three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_b2",
+      "path": "mathematics/kc.matrix_algebra/m_q_b2.svg",
+      "sha256": "8b3c106d3db1bfbf1bc4ac6c504cc314bb81da17641f5ee719450782980c69b6",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 2, 5 and bottom row 4, x.",
+        "speak": "A has top row two, five and bottom row four, x."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_b3",
+      "path": "mathematics/kc.matrix_algebra/m_q_b3.svg",
+      "sha256": "aa87389bc6f26b9b1390ec71569a383359a4b5d979c085cebea2a9087c0c5fb6",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row x, −6 and bottom row 4, 8.",
+        "speak": "A has top row x, negative six and bottom row four, eight."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_b4",
+      "path": "mathematics/kc.matrix_algebra/m_q_b4.svg",
+      "sha256": "8a2f25e4bec47c2a4ededf7b73d16f6441458c2960b1f7e17055921e56f1cfd9",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 7, x and bottom row 2, 3.",
+        "speak": "A has top row seven, x and bottom row two, three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_c1",
+      "path": "mathematics/kc.matrix_algebra/m_q_c1.svg",
+      "sha256": "33bcca29eac7c67d540144c3232daa3cdda9600cdac13cc2dc6a9804550add82",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row x, 4 and bottom row −3, 2.",
+        "speak": "A has top row x, four and bottom row negative three, two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_c2",
+      "path": "mathematics/kc.matrix_algebra/m_q_c2.svg",
+      "sha256": "423f6c67f11ab9ce1b62dba2eb9b0438846c54c2ad7dbb81779ab055247b5831",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row x + 1, 2 and bottom row 5, 3.",
+        "speak": "A has top row x plus one, two and bottom row five, three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_c3",
+      "path": "mathematics/kc.matrix_algebra/m_q_c3.svg",
+      "sha256": "4b9acece0fd280767da36240c08847aa6f3b9521a710951c72cb89d7c9a83a64",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 5, x and bottom row 2, 4.",
+        "speak": "A has top row five, x and bottom row two, four."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_c4",
+      "path": "mathematics/kc.matrix_algebra/m_q_c4.svg",
+      "sha256": "b48a2f2f73c0a418c0a98e978dc461db65c729b602f0cc94b3c30c824e15b6f4",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 4, −2 and bottom row x + 3, 3.",
+        "speak": "A has top row four, negative two and bottom row x plus three, three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_d1",
+      "path": "mathematics/kc.matrix_algebra/m_q_d1.svg",
+      "sha256": "0739936b50537f0b16f958431832ec2aa7ffd79c5bbe297f646f19c8620ed69a",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 4, 2 and bottom row 3, 4.",
+        "speak": "A has top row four, two and bottom row three, four."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_d2",
+      "path": "mathematics/kc.matrix_algebra/m_q_d2.svg",
+      "sha256": "6311767c50cbd4258de67a8d2f94e7fed32f276ee073f64a6798d549e72504f3",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 7, 3 and bottom row 4, 2.",
+        "speak": "A has top row seven, three and bottom row four, two."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_d3",
+      "path": "mathematics/kc.matrix_algebra/m_q_d3.svg",
+      "sha256": "e7769e0a0e8d310383d42412c5b829d35987168f880185d62bcff63362d22f44",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 6, −1 and bottom row 2, 3.",
+        "speak": "A has top row six, negative one and bottom row two, three."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_d4",
+      "path": "mathematics/kc.matrix_algebra/m_q_d4.svg",
+      "sha256": "37c635672a5280e15492bdf652f6fc3caf96b2353382731112d458b1cf12a809",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 2, −3 and bottom row 4, −1.",
+        "speak": "A has top row two, negative three and bottom row four, negative one."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_r1",
+      "path": "mathematics/kc.matrix_algebra/m_q_r1.svg",
+      "sha256": "6420ddc356b1fd5fa87d1ebfe9ddac8c8fdb12e91925d99a49e178a7301c2386",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row −2, 7 and bottom row −3, 4.",
+        "speak": "A has top row negative two, seven and bottom row negative three, four."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_r2",
+      "path": "mathematics/kc.matrix_algebra/m_q_r2.svg",
+      "sha256": "5739ab94dfd166126bc0239550ccc79490a042a6fbf9eb4e36842eb4bc4581e8",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A has top row 1, 4 and bottom row −2, 5. B has top row 2, −1 and bottom row 3, 6.",
+        "speak": "A has top row one, four and bottom row negative two, five. B has top row two, negative one and bottom row three, six."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    },
+    {
+      "id": "maths.matrix_algebra.m_q_r4",
+      "path": "mathematics/kc.matrix_algebra/m_q_r4.svg",
+      "sha256": "c13c84e169f0448156b94b815b27eecd161291f2cee8e6bf6e5a3beffb70d310",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "S has top row 5, 2 and bottom row 3, 4. P is a column with top entry 60 and bottom entry 40.",
+        "speak": "S has top row five, two and bottom row three, four. P is a column with top entry sixty and bottom entry forty."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Drawn by build_lesson.py for this lesson."
+      }
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "This lesson has no separate hook scene. The prediction on sc_multiply is part of that concept scene and is shown to every learner.",
+      "skip_when": "Not applicable: there is no hook scene to skip."
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up and what a matrix is",
+        "scene_ids": [
+          "sc_probe",
+          "sc_anchor",
+          "sc_matrix",
+          "sc_add"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Multiplying matrices",
+        "scene_ids": [
+          "sc_multiply",
+          "sc_worked_product",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Determinants and inverses",
+        "scene_ids": [
+          "sc_det",
+          "sc_singular",
+          "sc_inverse",
+          "sc_worked_cramer"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.linear_equations_one_var",
+      "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.integer_arithmetic; see qa.outstanding_issues)",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2",
+        "O3"
+      ],
+      "caption": "Quick warm-up: one equation to solve and one calculation with a negative number.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two quick questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Bags sold at two shops. Each row is a shop. Each column is a type of food.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A trader has one shop in Aba and one in Enugu. This table shows the bags sold in one day."
+        },
+        {
+          "id": "s2",
+          "speak": "Read across a row to see one shop. Aba sold five bags of rice, two of beans and six of garri."
+        },
+        {
+          "id": "s3",
+          "speak": "Read down a column to see one type of food. For rice, that is five in Aba and three in Enugu. Every number has its own place, fixed by its row and its column."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "shop",
+              "label": "Shop"
+            },
+            {
+              "id": "rice",
+              "label": "Rice"
+            },
+            {
+              "id": "beans",
+              "label": "Beans"
+            },
+            {
+              "id": "garri",
+              "label": "Garri"
+            }
+          ],
+          "rows": [
+            {
+              "id": "aba",
+              "cells": [
+                "Aba",
+                "5",
+                "2",
+                "6"
+              ]
+            },
+            {
+              "id": "enugu",
+              "cells": [
+                "Enugu",
+                "3",
+                "4",
+                "1"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "shop",
+          "on_word": "table"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "aba",
+          "on_word": "row"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "rice",
+          "on_word": "column"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "enugu",
+          "on_word": "Enugu"
+        }
+      ]
+    },
+    {
+      "id": "sc_matrix",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "A matrix is numbers in rows and columns. Its order is rows × columns. M is a 2 × 3 matrix.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Take away the headings and keep the numbers in their places, inside brackets. This is a matrix. Each number in it is called an entry."
+        },
+        {
+          "id": "s2",
+          "speak": "Rows go across and columns go down. The entry in row one, column three is six."
+        },
+        {
+          "id": "s3",
+          "speak": "The order of a matrix gives its size. Count the rows first, then the columns. M has two rows and three columns, so its order is two by three. A two by two matrix is called a square matrix."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.rows_columns",
+          "hotspots": [
+            {
+              "id": "matrix"
+            },
+            {
+              "id": "row1"
+            },
+            {
+              "id": "col3"
+            },
+            {
+              "id": "entry"
+            },
+            {
+              "id": "order"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "matrix",
+          "on_word": "matrix"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "row1",
+          "on_word": "row"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "col3",
+          "on_word": "column"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "entry",
+          "on_word": "six"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "show",
+          "target": "order",
+          "on_word": "order"
+        }
+      ]
+    },
+    {
+      "id": "sc_add",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Add or subtract entries in the same position. A number in front multiplies every entry.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "To add two matrices, add the entries in the same position. In the top right, negative one plus six is five. Do this for all four positions."
+        },
+        {
+          "id": "s2",
+          "speak": "Subtracting works in the same way. Both matrices must have the same order, or some entries have no partner."
+        },
+        {
+          "id": "s3",
+          "speak": "A number in front multiplies every entry. Two times this matrix doubles all four entries, not only the first one."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.add_scale",
+          "hotspots": [
+            {
+              "id": "first"
+            },
+            {
+              "id": "second"
+            },
+            {
+              "id": "sum"
+            },
+            {
+              "id": "scalar"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "first",
+          "on_word": "matrices"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "second",
+          "on_word": "position"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "show",
+          "target": "sum",
+          "on_word": "five"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "scalar",
+          "on_word": "front"
+        }
+      ],
+      "question_ids": [
+        "q_g1"
+      ]
+    },
+    {
+      "id": "sc_multiply",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "To multiply matrices, take a row of the first with a column of the second.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Multiplying two matrices does not work position by position. Guess the top left entry of this answer before I show it."
+        },
+        {
+          "id": "s2",
+          "speak": "Take the first row of A, two, one, and the first column of B, four, two. Multiply in pairs, then add. Two times four is eight. One times two is two. Eight plus two is ten."
+        },
+        {
+          "id": "s3",
+          "speak": "Every number in the row needs a partner in the column. So the number of columns in A must equal the number of rows in B."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.row_by_column",
+          "hotspots": [
+            {
+              "id": "row1"
+            },
+            {
+              "id": "col1"
+            },
+            {
+              "id": "work"
+            },
+            {
+              "id": "entry"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "row1",
+          "on_word": "row"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "col1",
+          "on_word": "column"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "work",
+          "on_word": "add"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "entry",
+          "on_word": "ten"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "col1",
+          "on_word": "partner"
+        }
+      ],
+      "predict": {
+        "prompt": {
+          "display": "What is the top left entry of AB?",
+          "speak": "What is the top left entry of A B?"
+        },
+        "reveal_cue": "c4"
+      }
+    },
+    {
+      "id": "sc_worked_product",
+      "kind": "worked",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Each box is one row of A with one column of B. AB has top row 10, 7 and bottom row 20, 23.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now find all four entries. Write A on the left and B on top. Each box is where a row of A meets a column of B."
+        },
+        {
+          "id": "s2",
+          "speak": "Row one with column one gave ten. Row one with column two is two times one, plus one times five. That is seven."
+        },
+        {
+          "id": "s3",
+          "speak": "Row two with column one is three times four, plus four times two, which is twenty. Row two with column two is three times one, plus four times five, which is twenty three."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.product_grid",
+          "hotspots": [
+            {
+              "id": "p11"
+            },
+            {
+              "id": "p12"
+            },
+            {
+              "id": "p21"
+            },
+            {
+              "id": "p22"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "p11",
+          "on_word": "ten"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "p12",
+          "on_word": "seven"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "p21",
+          "on_word": "twenty"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "p22",
+          "on_word": "five"
+        }
+      ],
+      "question_ids": [
+        "q_g2"
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1",
+        "O2"
+      ],
+      "caption": "A sales table only holds counts. A matrix can hold negative numbers, and AB is usually not BA.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The sales table helped us see rows, columns and positions. But it has limits. A shop cannot sell a negative number of bags, while the entries of a matrix can be negative, zero or fractions."
+        },
+        {
+          "id": "s2",
+          "speak": "A table has headings that tell you what each number means. A matrix has none, so the position is all you have."
+        },
+        {
+          "id": "s3",
+          "speak": "With ordinary numbers, two times three equals three times two. With matrices, order matters. The top left entry of A B was ten. For B A it is eleven."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the sales table stops",
+          "lines": [
+            "A table counts bags. Matrix entries can be negative or fractions.",
+            "A matrix has no headings. Position is all you have.",
+            "AB and BA are usually different: here 10 and 11 in the top left."
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "negative"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "headings"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "line3",
+          "on_word": "order"
+        }
+      ]
+    },
+    {
+      "id": "sc_det",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Determinant of a 2 × 2 matrix: multiply along each diagonal, then subtract. |N| = 5 × 4 − 3 × 2 = 14.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Every square matrix has one special number, called its determinant. We write it with two straight lines, or as det N."
+        },
+        {
+          "id": "s2",
+          "speak": "Start at the top left and multiply down the main diagonal. Five times four is twenty. Then multiply the other two entries. Three times two is six."
+        },
+        {
+          "id": "s3",
+          "speak": "Subtract in that order. Twenty minus six is fourteen. If the top row is a, b and the bottom row is c, d, the determinant is a d minus b c."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.determinant",
+          "hotspots": [
+            {
+              "id": "down"
+            },
+            {
+              "id": "up"
+            },
+            {
+              "id": "result"
+            },
+            {
+              "id": "rule"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "trace",
+          "target": "down",
+          "on_word": "diagonal"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "trace",
+          "target": "up",
+          "on_word": "other"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "result",
+          "on_word": "Subtract"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "rule",
+          "on_word": "determinant"
+        }
+      ]
+    },
+    {
+      "id": "sc_singular",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "A matrix is singular when its determinant is 0. Here 4x − 12 = 0, so x = 3.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "When the determinant is zero, the matrix is called singular. Exam questions use this word to give you an equation."
+        },
+        {
+          "id": "s2",
+          "speak": "Suppose the top row is x, six and the bottom row is two, four, and the matrix is singular. The determinant is x times four, minus six times two. That is four x minus twelve."
+        },
+        {
+          "id": "s3",
+          "speak": "Singular means this is zero. Four x minus twelve equals zero, so four x is twelve, and x is three."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "s0",
+              "display": "top row x, 6; bottom row 2, 4",
+              "note": "singular"
+            },
+            {
+              "id": "s1",
+              "display": "x × 4 − 6 × 2 = 0",
+              "note": "determinant = 0"
+            },
+            {
+              "id": "s2",
+              "display": "4x − 12 = 0"
+            },
+            {
+              "id": "s3",
+              "display": "4x = 12, so x = 3"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "show",
+          "target": "s0",
+          "on_word": "Suppose"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "s1",
+          "on_word": "determinant"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "s2",
+          "on_word": "Four"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "s3",
+          "on_word": "three"
+        }
+      ]
+    },
+    {
+      "id": "sc_inverse",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Inverse of a 2 × 2 matrix: swap a and d, change the signs of b and c, then divide by the determinant.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Multiply A by its inverse and you get the identity matrix, with ones down the main diagonal and zeros elsewhere. Here is how to find the inverse of A."
+        },
+        {
+          "id": "s2",
+          "speak": "The determinant of A is six minus four, which is two. Swap the three and the two. Keep the one and the four in place, but change their signs."
+        },
+        {
+          "id": "s3",
+          "speak": "Now divide every entry by the determinant, two. That gives one, negative zero point five, then negative two, one point five."
+        },
+        {
+          "id": "s4",
+          "speak": "If the determinant is zero you cannot divide, so a singular matrix has no inverse."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.inverse",
+          "hotspots": [
+            {
+              "id": "start"
+            },
+            {
+              "id": "swap"
+            },
+            {
+              "id": "signs"
+            },
+            {
+              "id": "result"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "start",
+          "on_word": "find"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "swap",
+          "on_word": "Swap"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "signs",
+          "on_word": "signs"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "show",
+          "target": "result",
+          "on_word": "divide"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked_cramer",
+      "kind": "worked",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Solve 3x + 2y = 16 and x + 4y = 12 with three determinants.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Determinants can solve a pair of equations. Take three x plus two y equals sixteen, and x plus four y equals twelve. The numbers with x and y make a matrix. Its determinant, D, is twelve minus two, which is ten."
+        },
+        {
+          "id": "s2",
+          "speak": "For x, put sixteen and twelve in place of the x column. The determinant is forty. Forty divided by ten is four, so x is four."
+        },
+        {
+          "id": "s3",
+          "speak": "For y, put them in place of the y column. The determinant is twenty, so y is two. Check in the first equation. Twelve plus four is sixteen."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.cramer",
+          "hotspots": [
+            {
+              "id": "d"
+            },
+            {
+              "id": "dx"
+            },
+            {
+              "id": "dy"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "d",
+          "on_word": "determinant"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "dx",
+          "on_word": "place"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "dy",
+          "on_word": "place"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Your turn. Most of the working is done. You finish it.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Your turn now. In each question I have started the working, and you finish the last step."
+        },
+        {
+          "id": "s2",
+          "speak": "Watch the signs. Taking away a negative number is the same as adding."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h0",
+              "display": "1. Read the matrix by rows"
+            },
+            {
+              "id": "h1",
+              "display": "2. Finish the last step"
+            },
+            {
+              "id": "h2",
+              "display": "3. Check the signs"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "h0",
+          "on_word": "started"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "enable_input",
+          "target": "h1",
+          "on_word": "finish"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "h2",
+          "on_word": "signs"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O2",
+        "O3",
+        "O4",
+        "O5"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Add by position. Multiply row by column. Determinant: ad − bc. Singular means the determinant is 0.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: order means rows, then columns. Add and subtract entries in the same position. Two: to multiply, take a row of the first with a column of the second."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: the determinant is a d minus b c, and it is zero for a singular matrix. Four: for the inverse, swap, change signs, then divide by the determinant."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "Order: rows × columns. Add by position.",
+            "Multiply: row of the first × column of the second",
+            "Determinant: ad − bc. Singular: ad − bc = 0",
+            "Inverse: swap, change signs, divide by the determinant"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "solve_equation",
+      "stem": {
+        "display": "Solve 4x − 12 = 8.",
+        "speak": "Solve four x minus twelve equals eight."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Solves a two-step linear equation, as needed when a determinant gives an equation in x."
+      },
+      "hints": [
+        {
+          "display": "Undo the −12 first.",
+          "speak": "Undo the minus twelve first."
+        },
+        {
+          "display": "Add 12 to both sides: 4x = 20.",
+          "speak": "Add twelve to both sides. Four x equals twenty."
+        },
+        {
+          "display": "Divide both sides by 4.",
+          "speak": "Divide both sides by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Add 12 to both sides, then divide by 4.",
+          "speak": "Not quite. Add twelve to both sides, then divide by four."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "4x = 20",
+          "speak": "Four x equals twenty."
+        },
+        {
+          "display": "x = 5",
+          "speak": "x equals five."
+        }
+      ],
+      "variables": [
+        "x"
+      ],
+      "equations": [
+        {
+          "display": "4x − 12 = 8",
+          "lhs": "4*x-12",
+          "rhs": "8"
+        }
+      ],
+      "options": [
+        {
+          "id": "o1",
+          "display": "x = −1",
+          "speak": "x equals negative one",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "-1"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: subtracted 12 from 8 instead of adding it."
+          ]
+        },
+        {
+          "id": "o2",
+          "display": "x = 5",
+          "speak": "x equals five",
+          "correct": true,
+          "solutions": [
+            {
+              "x": "5"
+            }
+          ]
+        },
+        {
+          "id": "o3",
+          "display": "x = 20",
+          "speak": "x equals twenty",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "20"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: found 4x = 20 and did not divide by 4."
+          ]
+        },
+        {
+          "id": "o4",
+          "display": "x = 16",
+          "speak": "x equals sixteen",
+          "correct": false,
+          "solutions": [
+            {
+              "x": "16"
+            }
+          ],
+          "possible_interpretations": [
+            "Possible: subtracted 4 from 20 instead of dividing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Work out 3 × 4 − (−2) × 5.",
+        "speak": "Work out three times four, minus, negative two times five."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies with a negative number and then subtracts a negative product."
+      },
+      "hints": [
+        {
+          "display": "Do both multiplications before you subtract.",
+          "speak": "Do both multiplications before you subtract."
+        },
+        {
+          "display": "3 × 4 = 12 and (−2) × 5 = −10.",
+          "speak": "Three times four is twelve, and negative two times five is negative ten."
+        },
+        {
+          "display": "12 − (−10) is 12 + 10.",
+          "speak": "Twelve minus negative ten is twelve plus ten."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply first, then subtract. Subtracting a negative number adds.",
+          "speak": "Not quite. Multiply first, then subtract. Subtracting a negative number adds."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "12 − (−10)",
+          "speak": "Twelve minus negative ten."
+        },
+        {
+          "display": "= 12 + 10 = 22",
+          "speak": "That is twelve plus ten, twenty two."
+        }
+      ],
+      "calculation": {
+        "expression": "a*b-c*d",
+        "quantities": {
+          "a": {
+            "value": "3",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          },
+          "c": {
+            "value": "-2",
+            "unit": ""
+          },
+          "d": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "22",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "70",
+          "speak": "seventy",
+          "correct": false,
+          "value": "70",
+          "possible_interpretations": [
+            "Possible: worked from left to right instead of multiplying first."
+          ],
+          "error_expression": "(a*b-c)*d"
+        },
+        {
+          "id": "o2",
+          "display": "9",
+          "speak": "nine",
+          "correct": false,
+          "value": "9",
+          "possible_interpretations": [
+            "Possible: added −2 and 5 instead of multiplying them."
+          ],
+          "error_expression": "a*b-(c+d)"
+        },
+        {
+          "id": "o3",
+          "display": "22",
+          "speak": "twenty two",
+          "correct": true,
+          "value": "22"
+        },
+        {
+          "id": "o4",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "value": "2",
+          "possible_interpretations": [
+            "Possible: lost the negative sign and worked out 12 − 10."
+          ],
+          "error_expression": "a*b+c*d"
+        }
+      ]
+    },
+    {
+      "id": "q_g1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "P has top row 2, 5 and bottom row −1, 4. Q has top row 3, −2 and bottom row 6, 1. Find the entry in the top row, right column of 2P − Q.",
+        "speak": "P has top row two, five and bottom row negative one, four. Q has top row three, negative two and bottom row six, one. Find the entry in the top row, right column of two P minus Q."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Multiplies an entry by the number in front and subtracts the entry in the same position."
+      },
+      "hints": [
+        {
+          "display": "Find the top right entry of P and of Q.",
+          "speak": "Find the top right entry of P and of Q."
+        },
+        {
+          "display": "They are 5 and −2. Double the 5.",
+          "speak": "They are five and negative two. Double the five."
+        },
+        {
+          "display": "10 − (−2)",
+          "speak": "Ten minus negative two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Double the entry of P, then subtract the entry of Q in the same position.",
+          "speak": "Not quite. Double the entry of P, then subtract the entry of Q in the same position."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 × 5 = 10",
+          "speak": "Two times five is ten."
+        },
+        {
+          "display": "10 − (−2) = 12",
+          "speak": "Ten minus negative two is twelve."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_g1",
+          "hotspots": [
+            {
+              "id": "P"
+            },
+            {
+              "id": "Q"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "2*b-f",
+        "quantities": {
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          },
+          "c": {
+            "value": "-1",
+            "unit": ""
+          },
+          "d": {
+            "value": "4",
+            "unit": ""
+          },
+          "e": {
+            "value": "3",
+            "unit": ""
+          },
+          "f": {
+            "value": "-2",
+            "unit": ""
+          },
+          "g": {
+            "value": "6",
+            "unit": ""
+          },
+          "h": {
+            "value": "1",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "value": "8",
+          "possible_interpretations": [
+            "Possible: lost the negative sign of −2."
+          ],
+          "error_expression": "2*b+f"
+        },
+        {
+          "id": "o2",
+          "display": "7",
+          "speak": "seven",
+          "correct": false,
+          "value": "7",
+          "possible_interpretations": [
+            "Possible: did not multiply the entry of P by 2."
+          ],
+          "error_expression": "b-f"
+        },
+        {
+          "id": "o3",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "value": "14",
+          "possible_interpretations": [
+            "Possible: multiplied the entry of Q by 2 as well."
+          ],
+          "error_expression": "2*b-2*f"
+        },
+        {
+          "id": "o4",
+          "display": "12",
+          "speak": "twelve",
+          "correct": true,
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "id": "q_g2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "C has top row 1, 3 and bottom row 2, −1. D has top row 4, 0 and bottom row 5, 2. Find the entry in the bottom row, left column of CD.",
+        "speak": "C has top row one, three and bottom row two, negative one. D has top row four, zero and bottom row five, two. Find the entry in the bottom row, left column of C D."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the right row and column, multiplies in pairs and adds, with hints allowed."
+      },
+      "hints": [
+        {
+          "display": "Use one row of C and one column of D.",
+          "speak": "Use one row of C and one column of D."
+        },
+        {
+          "display": "Use the bottom row of C and the left column of D.",
+          "speak": "Use the bottom row of C and the left column of D."
+        },
+        {
+          "display": "2 × 4 + (−1) × 5",
+          "speak": "Two times four, plus negative one times five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use the bottom row of C and the left column of D. Multiply in pairs, then add.",
+          "speak": "Not quite. Use the bottom row of C and the left column of D. Multiply in pairs, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom row of C is 2, −1. The left column of D is 4, 5.",
+          "speak": "The bottom row of C is two, negative one. The left column of D is four, five."
+        },
+        {
+          "display": "2 × 4 + (−1) × 5 = 8 + (−5) = 3",
+          "speak": "Two times four, plus negative one times five, is eight plus negative five, which is three."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_g2",
+          "hotspots": [
+            {
+              "id": "C"
+            },
+            {
+              "id": "D"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "c*e+d*g",
+        "quantities": {
+          "a": {
+            "value": "1",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "-1",
+            "unit": ""
+          },
+          "e": {
+            "value": "4",
+            "unit": ""
+          },
+          "f": {
+            "value": "0",
+            "unit": ""
+          },
+          "g": {
+            "value": "5",
+            "unit": ""
+          },
+          "h": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "13",
+          "speak": "thirteen",
+          "correct": false,
+          "value": "13",
+          "possible_interpretations": [
+            "Possible: subtracted the two products instead of adding them."
+          ],
+          "error_expression": "c*e-d*g"
+        },
+        {
+          "id": "o2",
+          "display": "3",
+          "speak": "three",
+          "correct": true,
+          "value": "3"
+        },
+        {
+          "id": "o3",
+          "display": "10",
+          "speak": "ten",
+          "correct": false,
+          "value": "10",
+          "possible_interpretations": [
+            "Possible: multiplied the two entries in the same position."
+          ],
+          "error_expression": "c*g"
+        },
+        {
+          "id": "o4",
+          "display": "9",
+          "speak": "nine",
+          "correct": false,
+          "value": "9",
+          "possible_interpretations": [
+            "Possible: multiplied in the other order, DC."
+          ],
+          "error_expression": "g*a+h*c"
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A has top row 2, −3 and bottom row 4, 5. |A| = 2 × 5 − (−3) × 4 = 10 − (−12). Finish it: type the determinant of A.",
+        "speak": "A has top row two, negative three and bottom row four, five. The determinant of A is two times five, minus, negative three times four. That is ten minus negative twelve. Finish it. Type the determinant of A."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Finishes a determinant by subtracting a negative product."
+      },
+      "hints": [
+        {
+          "display": "Only one subtraction is left.",
+          "speak": "Only one subtraction is left."
+        },
+        {
+          "display": "Taking away −12 is the same as adding 12.",
+          "speak": "Taking away negative twelve is the same as adding twelve."
+        },
+        {
+          "display": "10 + 12",
+          "speak": "Ten plus twelve."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Subtracting −12 is the same as adding 12.",
+          "speak": "Not quite. Subtracting negative twelve is the same as adding twelve."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "10 − (−12) = 10 + 12 = 22",
+          "speak": "Ten minus negative twelve is ten plus twelve, which is twenty two."
+        },
+        {
+          "display": "A likely slip is −2, from working out 10 − 12.",
+          "speak": "A likely slip is negative two, from working out ten minus twelve."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_f1",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a*d-b*c",
+        "quantities": {
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "-3",
+            "unit": ""
+          },
+          "c": {
+            "value": "4",
+            "unit": ""
+          },
+          "d": {
+            "value": "5",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "22",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 5, 3 and bottom row 2, 2. |A| = 4. After swapping and changing signs, the rows are 2, −3 and −2, 5. Finish it: what is the bottom right entry of A⁻¹?",
+        "speak": "A has top row five, three and bottom row two, two. The determinant of A is four. After swapping and changing signs, the rows are two, negative three and negative two, five. Finish it. What is the bottom right entry of the inverse of A?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Divides by the determinant as the last step in finding an inverse."
+      },
+      "hints": [
+        {
+          "display": "One step is left: divide every entry by the determinant.",
+          "speak": "One step is left. Divide every entry by the determinant."
+        },
+        {
+          "display": "The bottom right entry is now 5.",
+          "speak": "The bottom right entry is now five."
+        },
+        {
+          "display": "5 ÷ 4",
+          "speak": "Five divided by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Divide the bottom right entry, 5, by the determinant, 4.",
+          "speak": "Not quite. Divide the bottom right entry, five, by the determinant, four."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "5 ÷ 4 = 1.25",
+          "speak": "Five divided by four is one point two five."
+        },
+        {
+          "display": "A⁻¹ has rows 0.5, −0.75 and −0.5, 1.25.",
+          "speak": "The inverse has rows zero point five, negative zero point seven five and negative zero point five, one point two five."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_f2",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a/(a*d-b*c)",
+        "quantities": {
+          "a": {
+            "value": "5",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "1.25",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5",
+          "speak": "five",
+          "correct": false,
+          "value": "5",
+          "possible_interpretations": [
+            "Possible: did not divide by the determinant."
+          ],
+          "error_expression": "a"
+        },
+        {
+          "id": "o2",
+          "display": "20",
+          "speak": "twenty",
+          "correct": false,
+          "value": "20",
+          "possible_interpretations": [
+            "Possible: multiplied by the determinant instead of dividing."
+          ],
+          "error_expression": "a*(a*d-b*c)"
+        },
+        {
+          "id": "o3",
+          "display": "0.5",
+          "speak": "zero point five",
+          "correct": false,
+          "value": "0.5",
+          "possible_interpretations": [
+            "Possible: used the bottom right entry of A without swapping."
+          ],
+          "error_expression": "d/(a*d-b*c)"
+        },
+        {
+          "id": "o4",
+          "display": "1.25",
+          "speak": "one point two five",
+          "correct": true,
+          "value": "1.25"
+        }
+      ]
+    },
+    {
+      "id": "q_a1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 3, −1 and bottom row 2, 4. B has top row 5, 2 and bottom row 1, −3. Find the entry in the bottom row, left column of AB.",
+        "speak": "A has top row three, negative one and bottom row two, four. B has top row five, two and bottom row one, negative three. Find the entry in the bottom row, left column of A B."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the right row and column, multiplies in pairs and adds, without help."
+      },
+      "hints": [
+        {
+          "display": "Use one row of A and one column of B.",
+          "speak": "Use one row of A and one column of B."
+        },
+        {
+          "display": "Use the bottom row of A and the left column of B.",
+          "speak": "Use the bottom row of A and the left column of B."
+        },
+        {
+          "display": "2 × 5 + 4 × 1",
+          "speak": "Two times five, plus four times one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use the bottom row of A and the left column of B. Multiply in pairs, then add.",
+          "speak": "Not quite. Use the bottom row of A and the left column of B. Multiply in pairs, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom row of A is 2, 4. The left column of B is 5, 1.",
+          "speak": "The bottom row of A is two, four. The left column of B is five, one."
+        },
+        {
+          "display": "2 × 5 + 4 × 1 = 10 + 4 = 14",
+          "speak": "Two times five, plus four times one, is ten plus four, which is fourteen."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_a1",
+          "hotspots": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "c*e+d*g",
+        "quantities": {
+          "a": {
+            "value": "3",
+            "unit": ""
+          },
+          "b": {
+            "value": "-1",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "4",
+            "unit": ""
+          },
+          "e": {
+            "value": "5",
+            "unit": ""
+          },
+          "f": {
+            "value": "2",
+            "unit": ""
+          },
+          "g": {
+            "value": "1",
+            "unit": ""
+          },
+          "h": {
+            "value": "-3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "14",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": true,
+          "value": "14"
+        },
+        {
+          "id": "o2",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "value": "2",
+          "possible_interpretations": [
+            "Possible: multiplied the two entries in the same position."
+          ],
+          "error_expression": "c*g"
+        },
+        {
+          "id": "o3",
+          "display": "−3",
+          "speak": "negative three",
+          "correct": false,
+          "value": "-3",
+          "possible_interpretations": [
+            "Possible: multiplied in the other order, BA."
+          ],
+          "error_expression": "g*a+h*c"
+        },
+        {
+          "id": "o4",
+          "display": "6",
+          "speak": "six",
+          "correct": false,
+          "value": "6",
+          "possible_interpretations": [
+            "Possible: subtracted the two products instead of adding them."
+          ],
+          "error_expression": "c*e-d*g"
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 2, 5 and bottom row −3, 1. B has top row 4, −1 and bottom row 6, 3. Find the entry in the top row, right column of AB.",
+        "speak": "A has top row two, five and bottom row negative three, one. B has top row four, negative one and bottom row six, three. Find the entry in the top row, right column of A B."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the right row and column, multiplies in pairs and adds, without help."
+      },
+      "hints": [
+        {
+          "display": "Use one row of A and one column of B.",
+          "speak": "Use one row of A and one column of B."
+        },
+        {
+          "display": "Use the top row of A and the right column of B.",
+          "speak": "Use the top row of A and the right column of B."
+        },
+        {
+          "display": "2 × (−1) + 5 × 3",
+          "speak": "Two times negative one, plus five times three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use the top row of A and the right column of B. Multiply in pairs, then add.",
+          "speak": "Not quite. Use the top row of A and the right column of B. Multiply in pairs, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The top row of A is 2, 5. The right column of B is −1, 3.",
+          "speak": "The top row of A is two, five. The right column of B is negative one, three."
+        },
+        {
+          "display": "2 × (−1) + 5 × 3 = −2 + 15 = 13",
+          "speak": "Two times negative one, plus five times three, is negative two plus fifteen, which is thirteen."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_a2",
+          "hotspots": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a*f+b*h",
+        "quantities": {
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          },
+          "c": {
+            "value": "-3",
+            "unit": ""
+          },
+          "d": {
+            "value": "1",
+            "unit": ""
+          },
+          "e": {
+            "value": "4",
+            "unit": ""
+          },
+          "f": {
+            "value": "-1",
+            "unit": ""
+          },
+          "g": {
+            "value": "6",
+            "unit": ""
+          },
+          "h": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "13",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "19",
+          "speak": "nineteen",
+          "correct": false,
+          "value": "19",
+          "possible_interpretations": [
+            "Possible: multiplied in the other order, BA."
+          ],
+          "error_expression": "e*b+f*d"
+        },
+        {
+          "id": "o2",
+          "display": "−17",
+          "speak": "negative seventeen",
+          "correct": false,
+          "value": "-17",
+          "possible_interpretations": [
+            "Possible: subtracted the two products instead of adding them."
+          ],
+          "error_expression": "a*f-b*h"
+        },
+        {
+          "id": "o3",
+          "display": "13",
+          "speak": "thirteen",
+          "correct": true,
+          "value": "13"
+        },
+        {
+          "id": "o4",
+          "display": "−5",
+          "speak": "negative five",
+          "correct": false,
+          "value": "-5",
+          "possible_interpretations": [
+            "Possible: multiplied the two entries in the same position."
+          ],
+          "error_expression": "b*f"
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 1, −2 and bottom row 5, 3. B has top row 6, 4 and bottom row −1, 2. Find the entry in the bottom row, right column of AB.",
+        "speak": "A has top row one, negative two and bottom row five, three. B has top row six, four and bottom row negative one, two. Find the entry in the bottom row, right column of A B."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the right row and column, multiplies in pairs and adds, without help."
+      },
+      "hints": [
+        {
+          "display": "Use one row of A and one column of B.",
+          "speak": "Use one row of A and one column of B."
+        },
+        {
+          "display": "Use the bottom row of A and the right column of B.",
+          "speak": "Use the bottom row of A and the right column of B."
+        },
+        {
+          "display": "5 × 4 + 3 × 2",
+          "speak": "Five times four, plus three times two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use the bottom row of A and the right column of B. Multiply in pairs, then add.",
+          "speak": "Not quite. Use the bottom row of A and the right column of B. Multiply in pairs, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The bottom row of A is 5, 3. The right column of B is 4, 2.",
+          "speak": "The bottom row of A is five, three. The right column of B is four, two."
+        },
+        {
+          "display": "5 × 4 + 3 × 2 = 20 + 6 = 26",
+          "speak": "Five times four, plus three times two, is twenty plus six, which is twenty six."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_a3",
+          "hotspots": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "c*f+d*h",
+        "quantities": {
+          "a": {
+            "value": "1",
+            "unit": ""
+          },
+          "b": {
+            "value": "-2",
+            "unit": ""
+          },
+          "c": {
+            "value": "5",
+            "unit": ""
+          },
+          "d": {
+            "value": "3",
+            "unit": ""
+          },
+          "e": {
+            "value": "6",
+            "unit": ""
+          },
+          "f": {
+            "value": "4",
+            "unit": ""
+          },
+          "g": {
+            "value": "-1",
+            "unit": ""
+          },
+          "h": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "26",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6",
+          "speak": "six",
+          "correct": false,
+          "value": "6",
+          "possible_interpretations": [
+            "Possible: multiplied the two entries in the same position."
+          ],
+          "error_expression": "d*h"
+        },
+        {
+          "id": "o2",
+          "display": "8",
+          "speak": "eight",
+          "correct": false,
+          "value": "8",
+          "possible_interpretations": [
+            "Possible: multiplied in the other order, BA."
+          ],
+          "error_expression": "g*b+h*d"
+        },
+        {
+          "id": "o3",
+          "display": "14",
+          "speak": "fourteen",
+          "correct": false,
+          "value": "14",
+          "possible_interpretations": [
+            "Possible: subtracted the two products instead of adding them."
+          ],
+          "error_expression": "c*f-d*h"
+        },
+        {
+          "id": "o4",
+          "display": "26",
+          "speak": "twenty six",
+          "correct": true,
+          "value": "26"
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row −4, 3 and bottom row 2, 6. B has top row 2, 7 and bottom row 5, 1. Find the entry in the top row, left column of AB.",
+        "speak": "A has top row negative four, three and bottom row two, six. B has top row two, seven and bottom row five, one. Find the entry in the top row, left column of A B."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Chooses the right row and column, multiplies in pairs and adds, without help."
+      },
+      "hints": [
+        {
+          "display": "Use one row of A and one column of B.",
+          "speak": "Use one row of A and one column of B."
+        },
+        {
+          "display": "Use the top row of A and the left column of B.",
+          "speak": "Use the top row of A and the left column of B."
+        },
+        {
+          "display": "−4 × 2 + 3 × 5",
+          "speak": "Negative four times two, plus three times five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Use the top row of A and the left column of B. Multiply in pairs, then add.",
+          "speak": "Not quite. Use the top row of A and the left column of B. Multiply in pairs, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The top row of A is −4, 3. The left column of B is 2, 5.",
+          "speak": "The top row of A is negative four, three. The left column of B is two, five."
+        },
+        {
+          "display": "−4 × 2 + 3 × 5 = −8 + 15 = 7",
+          "speak": "Negative four times two, plus three times five, is negative eight plus fifteen, which is seven."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_a4",
+          "hotspots": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a*e+b*g",
+        "quantities": {
+          "a": {
+            "value": "-4",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "6",
+            "unit": ""
+          },
+          "e": {
+            "value": "2",
+            "unit": ""
+          },
+          "f": {
+            "value": "7",
+            "unit": ""
+          },
+          "g": {
+            "value": "5",
+            "unit": ""
+          },
+          "h": {
+            "value": "1",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "7",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−23",
+          "speak": "negative twenty three",
+          "correct": false,
+          "value": "-23",
+          "possible_interpretations": [
+            "Possible: subtracted the two products instead of adding them."
+          ],
+          "error_expression": "a*e-b*g"
+        },
+        {
+          "id": "o2",
+          "display": "7",
+          "speak": "seven",
+          "correct": true,
+          "value": "7"
+        },
+        {
+          "id": "o3",
+          "display": "−8",
+          "speak": "negative eight",
+          "correct": false,
+          "value": "-8",
+          "possible_interpretations": [
+            "Possible: multiplied the two entries in the same position."
+          ],
+          "error_expression": "a*e"
+        },
+        {
+          "id": "o4",
+          "display": "6",
+          "speak": "six",
+          "correct": false,
+          "value": "6",
+          "possible_interpretations": [
+            "Possible: multiplied in the other order, BA."
+          ],
+          "error_expression": "e*a+f*c"
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row x, 6 and bottom row 2, 3. A is singular. Find x.",
+        "speak": "A has top row x, six and bottom row two, three. A is singular. Find x."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a fact about the determinant into an equation and solves it for the unknown entry, without help."
+      },
+      "hints": [
+        {
+          "display": "Singular means the determinant is 0.",
+          "speak": "Singular means the determinant is zero."
+        },
+        {
+          "display": "3x − 6 × 2 = 0",
+          "speak": "Three x minus six times two equals zero."
+        },
+        {
+          "display": "3x − 12 = 0",
+          "speak": "Three x minus twelve equals zero."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write ad − bc, set it equal to the given value, then solve for x.",
+          "speak": "Not quite. Write a d minus b c, set it equal to the given value, then solve for x."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3x − 6 × 2 = 0",
+          "speak": "Three x minus six times two equals zero."
+        },
+        {
+          "display": "3x − 12 = 0",
+          "speak": "Three x minus twelve equals zero."
+        },
+        {
+          "display": "3x = 12, so x = 4",
+          "speak": "Three x equals twelve, so x is four."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_b1",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "b*c/d",
+        "quantities": {
+          "b": {
+            "value": "6",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "4",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−4",
+          "speak": "negative four",
+          "correct": false,
+          "value": "-4",
+          "possible_interpretations": [
+            "Possible: added the two products instead of subtracting them."
+          ],
+          "error_expression": "-b*c/d"
+        },
+        {
+          "id": "o2",
+          "display": "12",
+          "speak": "twelve",
+          "correct": false,
+          "value": "12",
+          "possible_interpretations": [
+            "Possible: did not do the last step, dividing by the number with x."
+          ],
+          "error_expression": "b*c"
+        },
+        {
+          "id": "o3",
+          "display": "9",
+          "speak": "nine",
+          "correct": false,
+          "value": "9",
+          "possible_interpretations": [
+            "Possible: paired the entries wrongly, x with 2 and 6 with 3."
+          ],
+          "error_expression": "b*d/c"
+        },
+        {
+          "id": "o4",
+          "display": "4",
+          "speak": "four",
+          "correct": true,
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "id": "q_b2",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 2, 5 and bottom row 4, x. The determinant of A is 6. Find x.",
+        "speak": "A has top row two, five and bottom row four, x. The determinant of A is six. Find x."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a fact about the determinant into an equation and solves it for the unknown entry, without help."
+      },
+      "hints": [
+        {
+          "display": "Write the determinant as ad − bc.",
+          "speak": "Write the determinant as a d minus b c."
+        },
+        {
+          "display": "2x − 5 × 4 = 6",
+          "speak": "Two x minus five times four equals six."
+        },
+        {
+          "display": "2x − 20 = 6",
+          "speak": "Two x minus twenty equals six."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write ad − bc, set it equal to the given value, then solve for x.",
+          "speak": "Not quite. Write a d minus b c, set it equal to the given value, then solve for x."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2x − 5 × 4 = 6",
+          "speak": "Two x minus five times four equals six."
+        },
+        {
+          "display": "2x − 20 = 6",
+          "speak": "Two x minus twenty equals six."
+        },
+        {
+          "display": "2x = 26, so x = 13",
+          "speak": "Two x equals twenty six, so x is thirteen."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_b2",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "(k+b*c)/a",
+        "quantities": {
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "5",
+            "unit": ""
+          },
+          "c": {
+            "value": "4",
+            "unit": ""
+          },
+          "k": {
+            "value": "6",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "13",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "value": "3",
+          "possible_interpretations": [
+            "Possible: used only the product with x and left out 5 × 4."
+          ],
+          "error_expression": "k/a"
+        },
+        {
+          "id": "o2",
+          "display": "13",
+          "speak": "thirteen",
+          "correct": true,
+          "value": "13"
+        },
+        {
+          "id": "o3",
+          "display": "−7",
+          "speak": "negative seven",
+          "correct": false,
+          "value": "-7",
+          "possible_interpretations": [
+            "Possible: added the two products instead of subtracting them."
+          ],
+          "error_expression": "(k-b*c)/a"
+        },
+        {
+          "id": "o4",
+          "display": "26",
+          "speak": "twenty six",
+          "correct": false,
+          "value": "26",
+          "possible_interpretations": [
+            "Possible: did not do the last step, dividing by the number with x."
+          ],
+          "error_expression": "k+b*c"
+        }
+      ]
+    },
+    {
+      "id": "q_b3",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row x, −6 and bottom row 4, 8. A is singular. Find x.",
+        "speak": "A has top row x, negative six and bottom row four, eight. A is singular. Find x."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a fact about the determinant into an equation and solves it for the unknown entry, without help."
+      },
+      "hints": [
+        {
+          "display": "Singular means the determinant is 0.",
+          "speak": "Singular means the determinant is zero."
+        },
+        {
+          "display": "8x − (−6) × 4 = 0",
+          "speak": "Eight x minus negative six, times four equals zero."
+        },
+        {
+          "display": "8x + 24 = 0",
+          "speak": "Eight x plus twenty four equals zero."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write ad − bc, set it equal to the given value, then solve for x.",
+          "speak": "Not quite. Write a d minus b c, set it equal to the given value, then solve for x."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "8x − (−6) × 4 = 0",
+          "speak": "Eight x minus negative six, times four equals zero."
+        },
+        {
+          "display": "8x + 24 = 0",
+          "speak": "Eight x plus twenty four equals zero."
+        },
+        {
+          "display": "8x = −24, so x = −3",
+          "speak": "Eight x equals negative twenty four, so x is negative three."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_b3",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "b*c/d",
+        "quantities": {
+          "b": {
+            "value": "-6",
+            "unit": ""
+          },
+          "c": {
+            "value": "4",
+            "unit": ""
+          },
+          "d": {
+            "value": "8",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-3",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "−24",
+          "speak": "negative twenty four",
+          "correct": false,
+          "value": "-24",
+          "possible_interpretations": [
+            "Possible: did not do the last step, dividing by the number with x."
+          ],
+          "error_expression": "b*c"
+        },
+        {
+          "id": "o2",
+          "display": "−12",
+          "speak": "negative twelve",
+          "correct": false,
+          "value": "-12",
+          "possible_interpretations": [
+            "Possible: paired the entries wrongly, x with 4 and −6 with 8."
+          ],
+          "error_expression": "b*d/c"
+        },
+        {
+          "id": "o3",
+          "display": "−3",
+          "speak": "negative three",
+          "correct": true,
+          "value": "-3"
+        },
+        {
+          "id": "o4",
+          "display": "3",
+          "speak": "three",
+          "correct": false,
+          "value": "3",
+          "possible_interpretations": [
+            "Possible: lost the negative sign of −6."
+          ],
+          "error_expression": "-b*c/d"
+        }
+      ]
+    },
+    {
+      "id": "q_b4",
+      "stage": 6,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 7, x and bottom row 2, 3. The determinant of A is 9. Find x.",
+        "speak": "A has top row seven, x and bottom row two, three. The determinant of A is nine. Find x."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Turns a fact about the determinant into an equation and solves it for the unknown entry, without help."
+      },
+      "hints": [
+        {
+          "display": "Write the determinant as ad − bc.",
+          "speak": "Write the determinant as a d minus b c."
+        },
+        {
+          "display": "7 × 3 − 2x = 9",
+          "speak": "Seven times three minus two x equals nine."
+        },
+        {
+          "display": "21 − 2x = 9",
+          "speak": "Twenty one minus two x equals nine."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write ad − bc, set it equal to the given value, then solve for x.",
+          "speak": "Not quite. Write a d minus b c, set it equal to the given value, then solve for x."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "7 × 3 − 2x = 9",
+          "speak": "Seven times three minus two x equals nine."
+        },
+        {
+          "display": "21 − 2x = 9",
+          "speak": "Twenty one minus two x equals nine."
+        },
+        {
+          "display": "2x = 12, so x = 6",
+          "speak": "Two x equals twelve, so x is six."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_b4",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "(a*d-k)/c",
+        "quantities": {
+          "a": {
+            "value": "7",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "3",
+            "unit": ""
+          },
+          "k": {
+            "value": "9",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "6",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "6",
+          "speak": "six",
+          "correct": true,
+          "value": "6"
+        },
+        {
+          "id": "o2",
+          "display": "−6",
+          "speak": "negative six",
+          "correct": false,
+          "value": "-6",
+          "possible_interpretations": [
+            "Possible: subtracted in the wrong order and used 2x − 21."
+          ],
+          "error_expression": "(k-a*d)/c"
+        },
+        {
+          "id": "o3",
+          "display": "15",
+          "speak": "fifteen",
+          "correct": false,
+          "value": "15",
+          "possible_interpretations": [
+            "Possible: added 9 to 21 instead of subtracting it."
+          ],
+          "error_expression": "(a*d+k)/c"
+        },
+        {
+          "id": "o4",
+          "display": "12",
+          "speak": "twelve",
+          "correct": false,
+          "value": "12",
+          "possible_interpretations": [
+            "Possible: did not do the last step, dividing by the number with x."
+          ],
+          "error_expression": "a*d-k"
+        }
+      ]
+    },
+    {
+      "id": "q_c1",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A has top row x, 4 and bottom row −3, 2. The determinant of A is 20. Ngozi solved for x. Line 1 is correct. Which line is the first wrong one?",
+        "speak": "A has top row x, four and bottom row negative three, two. The determinant of A is twenty. Ngozi solved for x. Line one is correct. Which line is the first wrong one?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line of determinant working that does not follow from the line before."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the one above it.",
+          "speak": "Compare each line with the one above it."
+        },
+        {
+          "display": "Check every sign and every bracket.",
+          "speak": "Check every sign and every bracket."
+        },
+        {
+          "display": "Look closely at how line 2 comes from line 1.",
+          "speak": "Look closely at how line two comes from line one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly.",
+          "speak": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 2 is wrong: 4 × (−3) is −12, and taking away −12 adds 12. It should be 2x + 12 = 20.",
+          "speak": "Line two is wrong. Four times negative three is negative twelve, and taking away negative twelve adds twelve. It should be two x plus twelve equals twenty."
+        },
+        {
+          "display": "The correct answer is x = 4.",
+          "speak": "The correct answer is x equals four."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_c1",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "2x − 4 × (−3) = 20",
+          "speak": "two x minus four times negative three, equals twenty",
+          "lhs": "2*x - 4 * (-3)",
+          "rhs": "20"
+        },
+        {
+          "display": "2x − 12 = 20",
+          "speak": "two x minus twelve equals twenty",
+          "lhs": "2*x - 12",
+          "rhs": "20"
+        },
+        {
+          "display": "2x = 32",
+          "speak": "two x equals thirty two",
+          "lhs": "2*x",
+          "rhs": "32"
+        },
+        {
+          "display": "x = 16",
+          "speak": "x equals sixteen",
+          "lhs": "x",
+          "rhs": "16"
+        }
+      ],
+      "first_wrong_step": 2
+    },
+    {
+      "id": "q_c2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A has top row x + 1, 2 and bottom row 5, 3. The determinant of A is 5. Tunde solved for x. Line 1 is correct. Which line is the first wrong one?",
+        "speak": "A has top row x plus one, two and bottom row five, three. The determinant of A is five. Tunde solved for x. Line one is correct. Which line is the first wrong one?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line of determinant working that does not follow from the line before."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the one above it.",
+          "speak": "Compare each line with the one above it."
+        },
+        {
+          "display": "Check every sign and every bracket.",
+          "speak": "Check every sign and every bracket."
+        },
+        {
+          "display": "Look closely at how line 4 comes from line 3.",
+          "speak": "Look closely at how line four comes from line three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly.",
+          "speak": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 4 is wrong: add 7 to both sides, so 3x = 12.",
+          "speak": "Line four is wrong. Add seven to both sides, so three x equals twelve."
+        },
+        {
+          "display": "The correct answer is x = 4.",
+          "speak": "The correct answer is x equals four."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_c2",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "3(x + 1) − 2 × 5 = 5",
+          "speak": "three times the bracket x plus one, minus two times five equals five",
+          "lhs": "3*(x + 1) - 2 * 5",
+          "rhs": "5"
+        },
+        {
+          "display": "3x + 3 − 10 = 5",
+          "speak": "three x plus three minus ten equals five",
+          "lhs": "3*x + 3 - 10",
+          "rhs": "5"
+        },
+        {
+          "display": "3x − 7 = 5",
+          "speak": "three x minus seven equals five",
+          "lhs": "3*x - 7",
+          "rhs": "5"
+        },
+        {
+          "display": "3x = −2",
+          "speak": "three x equals negative two",
+          "lhs": "3*x",
+          "rhs": "-2"
+        }
+      ],
+      "first_wrong_step": 4
+    },
+    {
+      "id": "q_c3",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A has top row 5, x and bottom row 2, 4. The determinant of A is 14. Amina solved for x. Line 1 is correct. Which line is the first wrong one?",
+        "speak": "A has top row five, x and bottom row two, four. The determinant of A is fourteen. Amina solved for x. Line one is correct. Which line is the first wrong one?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line of determinant working that does not follow from the line before."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the one above it.",
+          "speak": "Compare each line with the one above it."
+        },
+        {
+          "display": "Check every sign and every bracket.",
+          "speak": "Check every sign and every bracket."
+        },
+        {
+          "display": "Look closely at how line 3 comes from line 2.",
+          "speak": "Look closely at how line three comes from line two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly.",
+          "speak": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is wrong: 20 − 14 is 6, so 2x = 6.",
+          "speak": "Line three is wrong. Twenty minus fourteen is six, so two x equals six."
+        },
+        {
+          "display": "The correct answer is x = 3.",
+          "speak": "The correct answer is x equals three."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_c3",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "5 × 4 − 2x = 14",
+          "speak": "five times four minus two x equals fourteen",
+          "lhs": "5 * 4 - 2*x",
+          "rhs": "14"
+        },
+        {
+          "display": "20 − 2x = 14",
+          "speak": "twenty minus two x equals fourteen",
+          "lhs": "20 - 2*x",
+          "rhs": "14"
+        },
+        {
+          "display": "2x = −6",
+          "speak": "two x equals negative six",
+          "lhs": "2*x",
+          "rhs": "-6"
+        },
+        {
+          "display": "x = −3",
+          "speak": "x equals negative three",
+          "lhs": "x",
+          "rhs": "-3"
+        }
+      ],
+      "first_wrong_step": 3
+    },
+    {
+      "id": "q_c4",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "A has top row 4, −2 and bottom row x + 3, 3. The determinant of A is 26. Emeka solved for x. Line 1 is correct. Which line is the first wrong one?",
+        "speak": "A has top row four, negative two and bottom row x plus three, three. The determinant of A is twenty six. Emeka solved for x. Line one is correct. Which line is the first wrong one?"
+      },
+      "evidence": {
+        "objective_id": "O5",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Finds the first line of determinant working that does not follow from the line before."
+      },
+      "hints": [
+        {
+          "display": "Compare each line with the one above it.",
+          "speak": "Compare each line with the one above it."
+        },
+        {
+          "display": "Check every sign and every bracket.",
+          "speak": "Check every sign and every bracket."
+        },
+        {
+          "display": "Look closely at how line 3 comes from line 2.",
+          "speak": "Look closely at how line three comes from line two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly.",
+          "speak": "Not quite. Work from one line to the next and see where a sign or a number changes wrongly."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Line 3 is wrong: 2 must multiply the 3 as well, so it should be 12 + 2x + 6 = 26.",
+          "speak": "Line three is wrong. Two must multiply the three as well, so it should be twelve plus two x plus six equals twenty six."
+        },
+        {
+          "display": "The correct answer is x = 4.",
+          "speak": "The correct answer is x equals four."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_c4",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "steps": [
+        {
+          "display": "4 × 3 − (−2)(x + 3) = 26",
+          "speak": "four times three minus negative two, times the bracket x plus three, equals twenty six",
+          "lhs": "4 * 3 - (-2)*(x + 3)",
+          "rhs": "26"
+        },
+        {
+          "display": "12 + 2(x + 3) = 26",
+          "speak": "twelve plus two times the bracket x plus three, equals twenty six",
+          "lhs": "12 + 2*(x + 3)",
+          "rhs": "26"
+        },
+        {
+          "display": "12 + 2x + 3 = 26",
+          "speak": "twelve plus two x plus three equals twenty six",
+          "lhs": "12 + 2*x + 3",
+          "rhs": "26"
+        },
+        {
+          "display": "2x = 11",
+          "speak": "two x equals eleven",
+          "lhs": "2*x",
+          "rhs": "11"
+        }
+      ],
+      "first_wrong_step": 3
+    },
+    {
+      "id": "q_d1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 4, 2 and bottom row 3, 4. Find the entry in the top row, right column of A⁻¹.",
+        "speak": "A has top row four, two and bottom row three, four. Find the entry in the top row, right column of the inverse of A."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the determinant, moves or changes the sign of the right entry, and divides, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the determinant first.",
+          "speak": "Find the determinant first."
+        },
+        {
+          "display": "|A| = 16 − 6 = 10",
+          "speak": "The determinant of A is sixteen minus six, which is ten."
+        },
+        {
+          "display": "Keep 2 in its place and change its sign. It becomes −2.",
+          "speak": "Keep two in its place and change its sign. It becomes negative two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant.",
+          "speak": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "|A| = 16 − 6 = 10",
+          "speak": "The determinant of A is sixteen minus six, which is ten."
+        },
+        {
+          "display": "Keep 2 in its place and change its sign. It becomes −2.",
+          "speak": "Keep two in its place and change its sign. It becomes negative two."
+        },
+        {
+          "display": "−2 ÷ 10 = −0.2",
+          "speak": "Negative two divided by ten is negative zero point two."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_d1",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "-b/(a*d-b*c)",
+        "quantities": {
+          "a": {
+            "value": "4",
+            "unit": ""
+          },
+          "b": {
+            "value": "2",
+            "unit": ""
+          },
+          "c": {
+            "value": "3",
+            "unit": ""
+          },
+          "d": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-0.2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "0.2",
+          "speak": "zero point two",
+          "correct": false,
+          "value": "0.2",
+          "possible_interpretations": [
+            "Possible: did not change the sign."
+          ],
+          "error_expression": "b/(a*d-b*c)"
+        },
+        {
+          "id": "o2",
+          "display": "−0.3",
+          "speak": "negative zero point three",
+          "correct": false,
+          "value": "-0.3",
+          "possible_interpretations": [
+            "Possible: swapped the other two entries as well as changing their signs."
+          ],
+          "error_expression": "-c/(a*d-b*c)"
+        },
+        {
+          "id": "o3",
+          "display": "−0.2",
+          "speak": "negative zero point two",
+          "correct": true,
+          "value": "-0.2"
+        },
+        {
+          "id": "o4",
+          "display": "−2",
+          "speak": "negative two",
+          "correct": false,
+          "value": "-2",
+          "possible_interpretations": [
+            "Possible: did not divide by the determinant."
+          ],
+          "error_expression": "-b"
+        }
+      ]
+    },
+    {
+      "id": "q_d2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 7, 3 and bottom row 4, 2. Find the entry in the top row, left column of A⁻¹.",
+        "speak": "A has top row seven, three and bottom row four, two. Find the entry in the top row, left column of the inverse of A."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the determinant, moves or changes the sign of the right entry, and divides, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the determinant first.",
+          "speak": "Find the determinant first."
+        },
+        {
+          "display": "|A| = 14 − 12 = 2",
+          "speak": "The determinant of A is fourteen minus twelve, which is two."
+        },
+        {
+          "display": "Swap 7 and 2. The entry in this place becomes 2.",
+          "speak": "Swap seven and two. The entry in this place becomes two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant.",
+          "speak": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "|A| = 14 − 12 = 2",
+          "speak": "The determinant of A is fourteen minus twelve, which is two."
+        },
+        {
+          "display": "Swap 7 and 2. The entry in this place becomes 2.",
+          "speak": "Swap seven and two. The entry in this place becomes two."
+        },
+        {
+          "display": "2 ÷ 2 = 1",
+          "speak": "Two divided by two is one."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_d2",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "d/(a*d-b*c)",
+        "quantities": {
+          "a": {
+            "value": "7",
+            "unit": ""
+          },
+          "b": {
+            "value": "3",
+            "unit": ""
+          },
+          "c": {
+            "value": "4",
+            "unit": ""
+          },
+          "d": {
+            "value": "2",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "1",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "1",
+          "speak": "one",
+          "correct": true,
+          "value": "1"
+        },
+        {
+          "id": "o2",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "value": "2",
+          "possible_interpretations": [
+            "Possible: did not divide by the determinant."
+          ],
+          "error_expression": "d"
+        },
+        {
+          "id": "o3",
+          "display": "3.5",
+          "speak": "three point five",
+          "correct": false,
+          "value": "3.5",
+          "possible_interpretations": [
+            "Possible: did not swap the two entries on the main diagonal."
+          ],
+          "error_expression": "a/(a*d-b*c)"
+        },
+        {
+          "id": "o4",
+          "display": "−1",
+          "speak": "negative one",
+          "correct": false,
+          "value": "-1",
+          "possible_interpretations": [
+            "Possible: changed the sign of an entry on the main diagonal."
+          ],
+          "error_expression": "-(d)/(a*d-b*c)"
+        }
+      ]
+    },
+    {
+      "id": "q_d3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 6, −1 and bottom row 2, 3. Find the entry in the bottom row, left column of A⁻¹.",
+        "speak": "A has top row six, negative one and bottom row two, three. Find the entry in the bottom row, left column of the inverse of A."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the determinant, moves or changes the sign of the right entry, and divides, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the determinant first.",
+          "speak": "Find the determinant first."
+        },
+        {
+          "display": "|A| = 18 − (−2) = 20",
+          "speak": "The determinant of A is eighteen minus negative two, which is twenty."
+        },
+        {
+          "display": "Keep 2 in its place and change its sign. It becomes −2.",
+          "speak": "Keep two in its place and change its sign. It becomes negative two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant.",
+          "speak": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "|A| = 18 − (−2) = 20",
+          "speak": "The determinant of A is eighteen minus negative two, which is twenty."
+        },
+        {
+          "display": "Keep 2 in its place and change its sign. It becomes −2.",
+          "speak": "Keep two in its place and change its sign. It becomes negative two."
+        },
+        {
+          "display": "−2 ÷ 20 = −0.1",
+          "speak": "Negative two divided by twenty is negative zero point one."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_d3",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "-c/(a*d-b*c)",
+        "quantities": {
+          "a": {
+            "value": "6",
+            "unit": ""
+          },
+          "b": {
+            "value": "-1",
+            "unit": ""
+          },
+          "c": {
+            "value": "2",
+            "unit": ""
+          },
+          "d": {
+            "value": "3",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-0.1",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "0.05",
+          "speak": "zero point zero five",
+          "correct": false,
+          "value": "0.05",
+          "possible_interpretations": [
+            "Possible: swapped the other two entries as well as changing their signs."
+          ],
+          "error_expression": "-b/(a*d-b*c)"
+        },
+        {
+          "id": "o2",
+          "display": "−0.1",
+          "speak": "negative zero point one",
+          "correct": true,
+          "value": "-0.1"
+        },
+        {
+          "id": "o3",
+          "display": "−2",
+          "speak": "negative two",
+          "correct": false,
+          "value": "-2",
+          "possible_interpretations": [
+            "Possible: did not divide by the determinant."
+          ],
+          "error_expression": "-c"
+        },
+        {
+          "id": "o4",
+          "display": "0.1",
+          "speak": "zero point one",
+          "correct": false,
+          "value": "0.1",
+          "possible_interpretations": [
+            "Possible: did not change the sign."
+          ],
+          "error_expression": "c/(a*d-b*c)"
+        }
+      ]
+    },
+    {
+      "id": "q_d4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 2, −3 and bottom row 4, −1. Find the entry in the bottom row, right column of A⁻¹.",
+        "speak": "A has top row two, negative three and bottom row four, negative one. Find the entry in the bottom row, right column of the inverse of A."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the determinant, moves or changes the sign of the right entry, and divides, without help."
+      },
+      "hints": [
+        {
+          "display": "Find the determinant first.",
+          "speak": "Find the determinant first."
+        },
+        {
+          "display": "|A| = −2 − (−12) = 10",
+          "speak": "The determinant of A is negative two minus negative twelve, which is ten."
+        },
+        {
+          "display": "Swap 2 and −1. The entry in this place becomes 2.",
+          "speak": "Swap two and negative one. The entry in this place becomes two."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant.",
+          "speak": "Not quite. Find the determinant, swap or change the sign, then divide by the determinant."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "|A| = −2 − (−12) = 10",
+          "speak": "The determinant of A is negative two minus negative twelve, which is ten."
+        },
+        {
+          "display": "Swap 2 and −1. The entry in this place becomes 2.",
+          "speak": "Swap two and negative one. The entry in this place becomes two."
+        },
+        {
+          "display": "2 ÷ 10 = 0.2",
+          "speak": "Two divided by ten is zero point two."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_d4",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a/(a*d-b*c)",
+        "quantities": {
+          "a": {
+            "value": "2",
+            "unit": ""
+          },
+          "b": {
+            "value": "-3",
+            "unit": ""
+          },
+          "c": {
+            "value": "4",
+            "unit": ""
+          },
+          "d": {
+            "value": "-1",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "0.2",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "2",
+          "speak": "two",
+          "correct": false,
+          "value": "2",
+          "possible_interpretations": [
+            "Possible: did not divide by the determinant."
+          ],
+          "error_expression": "a"
+        },
+        {
+          "id": "o2",
+          "display": "−0.1",
+          "speak": "negative zero point one",
+          "correct": false,
+          "value": "-0.1",
+          "possible_interpretations": [
+            "Possible: did not swap the two entries on the main diagonal."
+          ],
+          "error_expression": "d/(a*d-b*c)"
+        },
+        {
+          "id": "o3",
+          "display": "−0.2",
+          "speak": "negative zero point two",
+          "correct": false,
+          "value": "-0.2",
+          "possible_interpretations": [
+            "Possible: changed the sign of an entry on the main diagonal."
+          ],
+          "error_expression": "-(a)/(a*d-b*c)"
+        },
+        {
+          "id": "o4",
+          "display": "0.2",
+          "speak": "zero point two",
+          "correct": true,
+          "value": "0.2"
+        }
+      ]
+    },
+    {
+      "id": "q_r1",
+      "stage": 3,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A has top row −2, 7 and bottom row −3, 4. Type the determinant of A.",
+        "speak": "A has top row negative two, seven and bottom row negative three, four. Type the determinant of A."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls ad − bc and keeps the signs right after a delay."
+      },
+      "hints": [
+        {
+          "display": "Multiply along each diagonal.",
+          "speak": "Multiply along each diagonal."
+        },
+        {
+          "display": "(−2) × 4 = −8 and 7 × (−3) = −21",
+          "speak": "Negative two times four is negative eight, and seven times negative three is negative twenty one."
+        },
+        {
+          "display": "−8 − (−21)",
+          "speak": "Negative eight minus negative twenty one."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Find both products with their signs, then subtract.",
+          "speak": "Not quite. Find both products with their signs, then subtract."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "−8 − (−21) = −8 + 21",
+          "speak": "Negative eight minus negative twenty one is negative eight plus twenty one."
+        },
+        {
+          "display": "|A| = 13",
+          "speak": "The determinant is thirteen."
+        },
+        {
+          "display": "A likely slip is −29, from adding −8 and −21.",
+          "speak": "A likely slip is negative twenty nine, from adding negative eight and negative twenty one."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_r1",
+          "hotspots": [
+            {
+              "id": "A"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "a*d-b*c",
+        "quantities": {
+          "a": {
+            "value": "-2",
+            "unit": ""
+          },
+          "b": {
+            "value": "7",
+            "unit": ""
+          },
+          "c": {
+            "value": "-3",
+            "unit": ""
+          },
+          "d": {
+            "value": "4",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "13",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A has top row 1, 4 and bottom row −2, 5. B has top row 2, −1 and bottom row 3, 6. Find the entry in the bottom row, left column of 3A − 2B.",
+        "speak": "A has top row one, four and bottom row negative two, five. B has top row two, negative one and bottom row three, six. Find the entry in the bottom row, left column of three A minus two B."
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Recalls that the number in front multiplies every entry and that matrices are subtracted by position."
+      },
+      "hints": [
+        {
+          "display": "Use the bottom left entries of A and B.",
+          "speak": "Use the bottom left entries of A and B."
+        },
+        {
+          "display": "They are −2 and 3.",
+          "speak": "They are negative two and three."
+        },
+        {
+          "display": "3 × (−2) − 2 × 3",
+          "speak": "Three times negative two, minus two times three."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply each entry by the number in front, then subtract.",
+          "speak": "Not quite. Multiply each entry by the number in front, then subtract."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 × (−2) = −6 and 2 × 3 = 6",
+          "speak": "Three times negative two is negative six, and two times three is six."
+        },
+        {
+          "display": "−6 − 6 = −12",
+          "speak": "Negative six minus six is negative twelve."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_r2",
+          "hotspots": [
+            {
+              "id": "A"
+            },
+            {
+              "id": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "3*c-2*g",
+        "quantities": {
+          "a": {
+            "value": "1",
+            "unit": ""
+          },
+          "b": {
+            "value": "4",
+            "unit": ""
+          },
+          "c": {
+            "value": "-2",
+            "unit": ""
+          },
+          "d": {
+            "value": "5",
+            "unit": ""
+          },
+          "e": {
+            "value": "2",
+            "unit": ""
+          },
+          "f": {
+            "value": "-1",
+            "unit": ""
+          },
+          "g": {
+            "value": "3",
+            "unit": ""
+          },
+          "h": {
+            "value": "6",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "-12",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "0",
+          "speak": "zero",
+          "correct": false,
+          "value": "0",
+          "possible_interpretations": [
+            "Possible: lost the negative sign or added the two products."
+          ],
+          "error_expression": "3*c+2*g"
+        },
+        {
+          "id": "o2",
+          "display": "−5",
+          "speak": "negative five",
+          "correct": false,
+          "value": "-5",
+          "possible_interpretations": [
+            "Possible: subtracted the entries without multiplying first."
+          ],
+          "error_expression": "c-g"
+        },
+        {
+          "id": "o3",
+          "display": "−9",
+          "speak": "negative nine",
+          "correct": false,
+          "value": "-9",
+          "possible_interpretations": [
+            "Possible: multiplied the entry of A by 3 but not the entry of B by 2."
+          ],
+          "error_expression": "3*c-g"
+        },
+        {
+          "id": "o4",
+          "display": "−12",
+          "speak": "negative twelve",
+          "correct": true,
+          "value": "-12"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "At a shop in Onitsha, 5 exercise books and 2 pens cost 2600 naira. 3 exercise books and 4 pens cost 2400 naira. Use determinants to find the cost of one exercise book, in naira.",
+        "speak": "At a shop in Onitsha, five exercise books and two pens cost two thousand six hundred naira. Three exercise books and four pens cost two thousand four hundred naira. Use determinants to find the cost of one exercise book, in naira."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Writes a story as two equations and solves for one unknown with determinants."
+      },
+      "hints": [
+        {
+          "display": "Let a book cost x and a pen cost y: 5x + 2y = 2600 and 3x + 4y = 2400.",
+          "speak": "Let a book cost x and a pen cost y. Five x plus two y equals two thousand six hundred, and three x plus four y equals two thousand four hundred."
+        },
+        {
+          "display": "D = 5 × 4 − 2 × 3 = 14",
+          "speak": "D is five times four, minus two times three, which is fourteen."
+        },
+        {
+          "display": "For x, replace the column 5, 3 with 2600, 2400.",
+          "speak": "For x, replace the column five, three with two thousand six hundred, two thousand four hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Write two equations, find D, then replace the x column with the totals.",
+          "speak": "Not quite. Write two equations, find D, then replace the x column with the totals."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "D = 20 − 6 = 14",
+          "speak": "D is twenty minus six, which is fourteen."
+        },
+        {
+          "display": "Dx = 2600 × 4 − 2 × 2400 = 10400 − 4800 = 5600",
+          "speak": "D x is two thousand six hundred times four, minus two times two thousand four hundred. That is ten thousand four hundred minus four thousand eight hundred, which is five thousand six hundred."
+        },
+        {
+          "display": "x = 5600 ÷ 14 = 400. Check with a pen at 300: 2000 + 600 = 2600.",
+          "speak": "x is five thousand six hundred divided by fourteen, which is four hundred. Check with a pen at three hundred. Two thousand plus six hundred is two thousand six hundred."
+        }
+      ],
+      "calculation": {
+        "expression": "(p*d-b*r)/(a*d-b*c)",
+        "quantities": {
+          "a": {
+            "value": "5",
+            "unit": ""
+          },
+          "b": {
+            "value": "2",
+            "unit": ""
+          },
+          "c": {
+            "value": "3",
+            "unit": ""
+          },
+          "d": {
+            "value": "4",
+            "unit": ""
+          },
+          "p": {
+            "value": "2600",
+            "unit": ""
+          },
+          "r": {
+            "value": "2400",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "400",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "5600",
+          "speak": "five thousand six hundred",
+          "correct": false,
+          "value": "5600",
+          "possible_interpretations": [
+            "Possible: stopped at Dx and did not divide by D."
+          ],
+          "error_expression": "p*d-b*r"
+        },
+        {
+          "id": "o2",
+          "display": "200",
+          "speak": "two hundred",
+          "correct": false,
+          "value": "200",
+          "possible_interpretations": [
+            "Possible: subtracted the two totals."
+          ],
+          "error_expression": "p-r"
+        },
+        {
+          "id": "o3",
+          "display": "400",
+          "speak": "four hundred",
+          "correct": true,
+          "value": "400"
+        },
+        {
+          "id": "o4",
+          "display": "300",
+          "speak": "three hundred",
+          "correct": false,
+          "value": "300",
+          "possible_interpretations": [
+            "Possible: found the cost of a pen, y, instead of a book."
+          ],
+          "error_expression": "(a*r-p*c)/(a*d-b*c)"
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "S shows bags sold. The top row is Aba: 5 rice, 2 beans. The bottom row is Enugu: 3 rice, 4 beans. P is a column of prices in thousands of naira: 60 for a bag of rice, 40 for a bag of beans. Find the bottom entry of SP, the total for Enugu in thousands of naira.",
+        "speak": "S shows bags sold. The top row is Aba, five rice, two beans. The bottom row is Enugu, three rice, four beans. P is a column of prices in thousands of naira, sixty for a bag of rice and forty for a bag of beans. Find the bottom entry of S P, the total for Enugu in thousands of naira."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Uses row by column with a column matrix and connects the product to a real total."
+      },
+      "hints": [
+        {
+          "display": "Enugu is the bottom row of S.",
+          "speak": "Enugu is the bottom row of S."
+        },
+        {
+          "display": "Multiply the row 3, 4 by the column 60, 40.",
+          "speak": "Multiply the row three, four by the column sixty, forty."
+        },
+        {
+          "display": "3 × 60 + 4 × 40",
+          "speak": "Three times sixty, plus four times forty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Multiply the bottom row of S by the column P in pairs, then add.",
+          "speak": "Not quite. Multiply the bottom row of S by the column P in pairs, then add."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "3 × 60 + 4 × 40 = 180 + 160 = 340",
+          "speak": "Three times sixty, plus four times forty, is one hundred and eighty plus one hundred and sixty, which is three hundred and forty."
+        },
+        {
+          "display": "The total for Enugu is 340 thousand naira.",
+          "speak": "The total for Enugu is three hundred and forty thousand naira."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "maths.matrix_algebra.m_q_r4",
+          "hotspots": [
+            {
+              "id": "S"
+            },
+            {
+              "id": "P"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "c*p+d*r",
+        "quantities": {
+          "a": {
+            "value": "5",
+            "unit": ""
+          },
+          "b": {
+            "value": "2",
+            "unit": ""
+          },
+          "c": {
+            "value": "3",
+            "unit": ""
+          },
+          "d": {
+            "value": "4",
+            "unit": ""
+          },
+          "p": {
+            "value": "60",
+            "unit": ""
+          },
+          "r": {
+            "value": "40",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "340",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "o1",
+          "display": "700",
+          "speak": "seven hundred",
+          "correct": false,
+          "value": "700",
+          "possible_interpretations": [
+            "Possible: added the bags and added the prices before multiplying."
+          ],
+          "error_expression": "(c+d)*(p+r)"
+        },
+        {
+          "id": "o2",
+          "display": "340",
+          "speak": "three hundred and forty",
+          "correct": true,
+          "value": "340"
+        },
+        {
+          "id": "o3",
+          "display": "380",
+          "speak": "three hundred and eighty",
+          "correct": false,
+          "value": "380",
+          "possible_interpretations": [
+            "Possible: used the top row, which is the Aba shop."
+          ],
+          "error_expression": "a*p+b*r"
+        },
+        {
+          "id": "o4",
+          "display": "280",
+          "speak": "two hundred and eighty",
+          "correct": false,
+          "value": "280",
+          "possible_interpretations": [
+            "Possible: used the beans column of S instead of the Enugu row."
+          ],
+          "error_expression": "b*p+d*r"
+        }
+      ]
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "One entry of a product",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Unknown entry from the determinant",
+      "stage": 6,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Find the first wrong line",
+      "stage": 4,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "One entry of an inverse",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_matrix_orders",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_matrix",
+      "scene": {
+        "id": "sc_rp_matrix_orders",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "The same six numbers in two shapes. Left: 2 × 3. Right: 3 × 2. Rows are always counted first.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare these two matrices. They hold the same six numbers, but not in the same shape."
+          },
+          {
+            "id": "s2",
+            "speak": "The left one has two rows across and three columns down, so its order is two by three."
+          },
+          {
+            "id": "s3",
+            "speak": "The right one has three rows and two columns, so its order is three by two. On the left, row one, column three is six. The right one has no column three."
+          }
+        ],
+        "visual": {
+          "template": "labelled_diagram",
+          "params": {
+            "asset": "maths.matrix_algebra.two_orders",
+            "hotspots": [
+              {
+                "id": "wide"
+              },
+              {
+                "id": "tall"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "wide",
+            "on_word": "two"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "show",
+            "target": "tall",
+            "on_word": "matrices"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "wide",
+            "on_word": "left"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "tall",
+            "on_word": "right"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_add_weeks",
+      "representation": "concrete_case",
+      "targets_scene": "sc_add",
+      "scene": {
+        "id": "sc_rp_add_weeks",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Monday plus Tuesday, place by place. Rice in Aba joins rice in Aba, not beans in Enugu.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of the two shops on two days. On Monday, Aba sold five bags of rice. On Tuesday, it sold one. The total for rice in Aba is six."
+          },
+          {
+            "id": "s2",
+            "speak": "You add rice in Aba to rice in Aba, never to beans in Enugu. That is what same position means."
+          },
+          {
+            "id": "s3",
+            "speak": "If a shop sells twice as much as on Monday, every number doubles, not only the first one."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "place",
+                "label": "Place in the table"
+              },
+              {
+                "id": "mon",
+                "label": "Monday"
+              },
+              {
+                "id": "tue",
+                "label": "Tuesday"
+              },
+              {
+                "id": "tot",
+                "label": "Monday + Tuesday"
+              },
+              {
+                "id": "two",
+                "label": "2 × Monday"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r1",
+                "cells": [
+                  "Aba, rice",
+                  "5",
+                  "1",
+                  "6",
+                  "10"
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "Aba, beans",
+                  "2",
+                  "3",
+                  "5",
+                  "4"
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "Enugu, rice",
+                  "3",
+                  "2",
+                  "5",
+                  "6"
+                ]
+              },
+              {
+                "id": "r4",
+                "cells": [
+                  "Enugu, beans",
+                  "4",
+                  "0",
+                  "4",
+                  "8"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r1",
+            "on_word": "rice"
+          },
+          {
+            "id": "c2",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "tot",
+            "on_word": "total"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "place",
+            "on_word": "position"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "two",
+            "on_word": "twice"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_multiply_shopping",
+      "representation": "concrete_case",
+      "targets_scene": "sc_multiply",
+      "scene": {
+        "id": "sc_rp_multiply_shopping",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Row = how many. Column = price of each. Multiply in pairs, then add: 2 × 4 + 1 × 2 = 10.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of a shopping list. You buy two exercise books and one pen. That is the row, two, one."
+          },
+          {
+            "id": "s2",
+            "speak": "The prices are four hundred naira for a book and two hundred naira for a pen. In hundreds, that is the column, four, two."
+          },
+          {
+            "id": "s3",
+            "speak": "Match each amount with its price and multiply. Two times four is eight. One times two is two. The bill is the sum, ten hundreds, which is one thousand naira. Row by column does the same thing."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "item",
+                "label": "Item"
+              },
+              {
+                "id": "row",
+                "label": "How many (row)"
+              },
+              {
+                "id": "col",
+                "label": "Price in hundreds (column)"
+              },
+              {
+                "id": "cost",
+                "label": "Cost"
+              }
+            ],
+            "rows": [
+              {
+                "id": "i1",
+                "cells": [
+                  "Exercise book",
+                  "2",
+                  "4",
+                  "2 × 4 = 8"
+                ]
+              },
+              {
+                "id": "i2",
+                "cells": [
+                  "Pen",
+                  "1",
+                  "2",
+                  "1 × 2 = 2"
+                ]
+              },
+              {
+                "id": "sum",
+                "cells": [
+                  "Bill",
+                  "",
+                  "",
+                  "8 + 2 = 10"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "row",
+            "on_word": "row"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "col",
+            "on_word": "column"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "i1",
+            "on_word": "eight"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "i2",
+            "on_word": "One"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "sum",
+            "on_word": "bill"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_product_table",
+      "representation": "numbers_first",
+      "targets_scene": "sc_worked_product",
+      "scene": {
+        "id": "sc_rp_product_table",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "The place in the answer tells you which row of A and which column of B to use.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "List the four places in the answer, one at a time. The place tells you what to use."
+          },
+          {
+            "id": "s2",
+            "speak": "For the top row, right column, use the top row of A and the right column of B. That is two, one with one, five. The answer is seven."
+          },
+          {
+            "id": "s3",
+            "speak": "For the bottom row, left column, use the bottom row of A and the left column of B. That is three, four with four, two. The answer is twenty."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "place",
+                "label": "Place in AB"
+              },
+              {
+                "id": "ra",
+                "label": "Row of A"
+              },
+              {
+                "id": "cb",
+                "label": "Column of B"
+              },
+              {
+                "id": "work",
+                "label": "Work"
+              }
+            ],
+            "rows": [
+              {
+                "id": "t1",
+                "cells": [
+                  "top left",
+                  "2, 1",
+                  "4, 2",
+                  "8 + 2 = 10"
+                ]
+              },
+              {
+                "id": "t2",
+                "cells": [
+                  "top right",
+                  "2, 1",
+                  "1, 5",
+                  "2 + 5 = 7"
+                ]
+              },
+              {
+                "id": "t3",
+                "cells": [
+                  "bottom left",
+                  "3, 4",
+                  "4, 2",
+                  "12 + 8 = 20"
+                ]
+              },
+              {
+                "id": "t4",
+                "cells": [
+                  "bottom right",
+                  "3, 4",
+                  "1, 5",
+                  "3 + 20 = 23"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "place",
+            "on_word": "places"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "t2",
+            "on_word": "right"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "t3",
+            "on_word": "left"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_det_contrast",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_det",
+      "scene": {
+        "id": "sc_rp_det_contrast",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "One sign changes the answer: 3 − 8 = −5, but 3 − (−8) = 11.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Compare two matrices that differ in one sign. The first has top row three, two and bottom row four, one. The products are three and eight. Three minus eight is negative five."
+          },
+          {
+            "id": "s2",
+            "speak": "In the second, the two is negative two. Now the products are three and negative eight. Three minus negative eight is three plus eight, which is eleven."
+          },
+          {
+            "id": "s3",
+            "speak": "Work out each product with its sign first. Then subtract."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "m",
+                "label": "Matrix"
+              },
+              {
+                "id": "ad",
+                "label": "a × d"
+              },
+              {
+                "id": "bc",
+                "label": "b × c"
+              },
+              {
+                "id": "det",
+                "label": "ad − bc"
+              }
+            ],
+            "rows": [
+              {
+                "id": "e1",
+                "cells": [
+                  "top row 3, 2; bottom row 4, 1",
+                  "3",
+                  "8",
+                  "3 − 8 = −5"
+                ]
+              },
+              {
+                "id": "e2",
+                "cells": [
+                  "top row 3, −2; bottom row 4, 1",
+                  "3",
+                  "−8",
+                  "3 − (−8) = 11"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "e1",
+            "on_word": "first"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "e2",
+            "on_word": "second"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "bc",
+            "on_word": "sign"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "det",
+            "on_word": "subtract"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_singular_try",
+      "representation": "substitution_test",
+      "targets_scene": "sc_singular",
+      "scene": {
+        "id": "sc_rp_singular_try",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Try values of x in the matrix with top row x, 6 and bottom row 2, 4. Only x = 3 gives 0.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Test some values of x. If x is one, the determinant is four minus twelve, which is negative eight. That is not zero."
+          },
+          {
+            "id": "s2",
+            "speak": "If x is two, it is eight minus twelve, negative four. If x is three, it is twelve minus twelve, which is zero."
+          },
+          {
+            "id": "s3",
+            "speak": "So the matrix is singular only when x is three. The equation finds this value without trying numbers."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "x",
+                "label": "x"
+              },
+              {
+                "id": "calc",
+                "label": "4x − 12"
+              },
+              {
+                "id": "say",
+                "label": "Singular?"
+              }
+            ],
+            "rows": [
+              {
+                "id": "v1",
+                "cells": [
+                  "1",
+                  "4 − 12 = −8",
+                  "No"
+                ]
+              },
+              {
+                "id": "v2",
+                "cells": [
+                  "2",
+                  "8 − 12 = −4",
+                  "No"
+                ]
+              },
+              {
+                "id": "v3",
+                "cells": [
+                  "3",
+                  "12 − 12 = 0",
+                  "Yes"
+                ]
+              },
+              {
+                "id": "v4",
+                "cells": [
+                  "4",
+                  "16 − 12 = 4",
+                  "No"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "v2",
+            "on_word": "two"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "v3",
+            "on_word": "three"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "v3",
+            "on_word": "singular"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_inverse_check",
+      "representation": "substitution_test",
+      "targets_scene": "sc_inverse",
+      "scene": {
+        "id": "sc_rp_inverse_check",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Test the inverse: A × A⁻¹ must have 1, 0 in the top row and 0, 1 in the bottom row.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "You can test an inverse by multiplying. Use the rows of A, three, one and four, two. The columns of the inverse are one, negative two and negative zero point five, one point five."
+          },
+          {
+            "id": "s2",
+            "speak": "Top left: three times one, plus one times negative two, is one. Top right: negative one point five plus one point five is zero."
+          },
+          {
+            "id": "s3",
+            "speak": "Bottom left: four minus four is zero. Bottom right: negative two plus three is one. We get the identity matrix, so the inverse is right."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "place",
+                "label": "Place in A × A⁻¹"
+              },
+              {
+                "id": "work",
+                "label": "Row × column"
+              },
+              {
+                "id": "res",
+                "label": "Entry"
+              }
+            ],
+            "rows": [
+              {
+                "id": "k1",
+                "cells": [
+                  "top left",
+                  "3 × 1 + 1 × (−2)",
+                  "1"
+                ]
+              },
+              {
+                "id": "k2",
+                "cells": [
+                  "top right",
+                  "3 × (−0.5) + 1 × 1.5",
+                  "0"
+                ]
+              },
+              {
+                "id": "k3",
+                "cells": [
+                  "bottom left",
+                  "4 × 1 + 2 × (−2)",
+                  "0"
+                ]
+              },
+              {
+                "id": "k4",
+                "cells": [
+                  "bottom right",
+                  "4 × (−0.5) + 2 × 1.5",
+                  "1"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "k1",
+            "on_word": "left"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "k2",
+            "on_word": "right"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "k3",
+            "on_word": "left"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "k4",
+            "on_word": "right"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "res",
+            "on_word": "identity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_cramer_inverse",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_worked_cramer",
+      "scene": {
+        "id": "sc_rp_cramer_inverse",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Another way: multiply the inverse by the column 16, 12, then divide by 10.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Here is another way to solve the same equations. The matrix has top row three, two and bottom row one, four. Its determinant is ten."
+          },
+          {
+            "id": "s2",
+            "speak": "Swap and change signs. The rows are four, negative two and negative one, three. Multiply each row by the column sixteen, twelve."
+          },
+          {
+            "id": "s3",
+            "speak": "The first row gives sixty four minus twenty four, which is forty. The second gives negative sixteen plus thirty six, which is twenty. Divide both by ten. x is four and y is two."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "z0",
+                "display": "top row 3, 2; bottom row 1, 4",
+                "note": "determinant 12 − 2 = 10"
+              },
+              {
+                "id": "z1",
+                "display": "top row 4, −2; bottom row −1, 3",
+                "note": "swap, change signs"
+              },
+              {
+                "id": "z2",
+                "display": "4 × 16 − 2 × 12 = 40",
+                "note": "first row × column"
+              },
+              {
+                "id": "z3",
+                "display": "−1 × 16 + 3 × 12 = 20",
+                "note": "second row × column"
+              },
+              {
+                "id": "z4",
+                "display": "x = 40 ÷ 10 = 4,   y = 20 ÷ 10 = 2"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "z0",
+            "on_word": "matrix"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "z1",
+            "on_word": "Swap"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "z2",
+            "on_word": "first"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "z3",
+            "on_word": "second"
+          },
+          {
+            "id": "c5",
+            "segment": "s3",
+            "action": "show",
+            "target": "z4",
+            "on_word": "Divide"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.matrix_product_by_position",
+      "description": "Multiplying matrices position by position, as in addition, instead of row by column.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconceptions for kc.matrix_algebra; needs human review"
+    },
+    {
+      "id": "misc.matrix_product_commutes",
+      "description": "Treating AB and BA as the same matrix.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconceptions for kc.matrix_algebra; needs human review"
+    },
+    {
+      "id": "misc.determinant_sign",
+      "description": "Adding the two products of a determinant, or losing the sign when the second product is negative.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconceptions for kc.matrix_algebra; needs human review"
+    },
+    {
+      "id": "misc.inverse_missing_step",
+      "description": "Leaving out one step of the inverse: the swap, the sign change or the division by the determinant.",
+      "status": "candidate",
+      "source": "authoring hypothesis; the CDG lists no misconceptions for kc.matrix_algebra; needs human review"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-22"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, words-only speak, every choose_value and numeric_answer key and error_expression, solve_equation, every step_error_spotting line, asset hashes and hotspots",
+        "result": "pass",
+        "date": "2026-12-22"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, diagram intent",
+        "result": "pending",
+        "date": "2026-12-22"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent maths re-derivation and alignment claims",
+        "result": "pending",
+        "date": "2026-12-22"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read.",
+      "All four misconceptions are author candidates (the CDG lists none for kc.matrix_algebra). They need human review.",
+      "Contract gap: no question format or template holds a matrix. Questions ask for one entry (so code can check it), give the entries in words such as top row 2, 3, and show the matrix in exam notation as an SVG. A matrix format and template would be better, and would let the learner give a whole matrix.",
+      "The lesson never asks the learner for a whole product or inverse, only one chosen entry. A follow-up should.",
+      "prereq_detour names one KC only (kc.linear_equations_one_var). A wrong q_p2 points to kc.integer_arithmetic, which the CDG does not list as a prerequisite of this KC.",
+      "Using determinants to solve two equations is modelled once and tested only in q_r3 (transfer). It touches kc.simultaneous_linear_equations, which is not a listed prerequisite.",
+      "This KC is broad. Not taught here, proposed for follow-up: transpose, equal matrices with unknown entries, powers such as A², zero and diagonal matrices, products of other non-square matrices, matrix equations such as AX = B, and transformations as matrices. 3 × 3 work belongs to kc.matrices_3x3.",
+      "The rules for the determinant and the inverse are shown and tested, not proved.",
+      "slot_b, slot_d and q_f2 use decimals or whole numbers because the validator cannot read fraction option values. Exam answers often use fractions.",
+      "step_error_spotting has no options, so hypotheses for a wrong choice cannot be logged per answer. In slot_c, line 1 is given as correct, so the determinant rule itself is tested in slot_b, not there.",
+      "q_f1 and q_r1 are typed, so likely slips appear only in the walkthrough.",
+      "Prices in q_r3, q_r4 and the shopping repair are made up.",
+      "The prediction on sc_multiply has no evidence block; the app logs it as productive_challenge.",
+      "No dependency_application item yet: it needs the kc.matrices_3x3 lesson.",
+      "TTS: matrices are spoken as top row and bottom row, and AB as A B. These need a listening check.",
+      "The SVG diagrams need a human accuracy check. Question matrices are drawn from the same numbers as the answer key. The app must be able to show SVG; the question text also works without the picture.",
+      "Independent checker reviews have not been run. Audio is not generated."
+    ]
+  }
+}
