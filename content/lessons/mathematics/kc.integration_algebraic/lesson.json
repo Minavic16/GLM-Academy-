@@ -1,0 +1,5011 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Integration of powers of x",
+ "lesson_id": "lesson.integration_algebraic",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.integration_algebraic",
+ "prerequisite_kcs": [
+  "kc.differentiation_algebraic",
+  "kc.indices_laws"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG (kc.integration_algebraic, tm.integrate_polynomial, method.antiderivative_power_plus_c; coverage matrix: Calculus, Integration (algebraic), J,W, covered)",
+   "GLM_Math_CDG exam-frequency data (JAMB: 3 primary and 1 secondary of 176 items; WAEC: 0 of 32 sub-part items in the sample)"
+  ],
+  "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain integration as undoing differentiation, and why an integral needs + c.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Integrate a polynomial term by term with the power rule.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Rewrite roots, fractions, products and quotients as separate powers of x before integrating, and know that the rule fails for x⁻¹.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Find c, and the equation for y, from dy/dx and one pair of values.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O5",
+   "text": "Find the first wrong line in integration working.",
+   "bloom": "analyze"
+  }
+ ],
+ "assets": [
+  {
+   "id": "maths.integration_algebraic.tanks",
+   "path": "mathematics/kc.integration_algebraic/tanks.svg",
+   "sha256": "dfeceb0a5a48c7bd2a8e8da11f4c6e0e48b94aa87bbbbbafd835b94426ef737f",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two tanks after 4 minutes. Each tap runs at 5 litres each minute, so each tank gains 20 litres. Tank A started with 10 litres and tank B with 30 litres.",
+    "speak": "Two tanks after four minutes. Each tap runs at five litres each minute, so each tank gains twenty litres. Tank A started with ten litres and tank B with thirty litres."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.integration_algebraic.there_and_back",
+   "path": "mathematics/kc.integration_algebraic/there_and_back.svg",
+   "sha256": "103241bcfd6165a2667287faadef8448282906b5552a07790ebaac6ba510317e",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Differentiating takes x³ to 3x². Integrating goes back from 3x² to x³. Below: ∫ 3x² dx = x³ + c.",
+    "speak": "Differentiating takes x cubed to three x squared. Integrating goes back from three x squared to x cubed. Below, the integral of three x squared is x cubed plus c."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.integration_algebraic.same_gradient",
+   "path": "mathematics/kc.integration_algebraic/same_gradient.svg",
+   "sha256": "e62e20eb05fec6f62ac11c5e6d8d1f693b3884b00bfa962a3e73cad8ee1121da",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Three curves, y = x² + 3, y = x² and y = x² − 3. At x = 1 the three short tangent lines are parallel, each with gradient 2.",
+    "speak": "Three curves, y equals x squared plus three, y equals x squared, and y equals x squared minus three. Where x is one, the three short tangent lines are parallel, each with gradient two."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.integration_algebraic.undo_moves",
+   "path": "mathematics/kc.integration_algebraic/undo_moves.svg",
+   "sha256": "2eed1fd1de89120b8ec047807837469712279efa7c95e671d43096c2b9f2d4ef",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Top row, differentiate x³: multiply by the power 3, then take 1 from the power, giving 3x². Bottom row, integrate 3x², right to left: add 1 to the power, then divide by the new power 3, giving x³.",
+    "speak": "Top row, differentiate x cubed. Multiply by the power, three, then take one from the power, giving three x squared. Bottom row, integrate three x squared, from right to left. Add one to the power, then divide by the new power, three, giving x cubed."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.integration_algebraic.one_point",
+   "path": "mathematics/kc.integration_algebraic/one_point.svg",
+   "sha256": "074865453ca4d04255df40173c8cf22f8181e5189cf7716af14cb3d763b5a66e",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Three curves of y = 2x² + 3x + c, for c = 3, c = −1 and c = −3. Only the curve with c = −1 passes through the point (1, 4).",
+    "speak": "Three curves of y equals two x squared plus three x plus c, for c equals three, negative one and negative three. Only the curve with c equal to negative one passes through the point one, four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "This lesson has no separate hook scene. The prediction on sc_plus_c is part of that concept scene and is shown to every learner.",
+   "skip_when": "Not applicable: there is no hook scene to skip."
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and going back",
+    "scene_ids": [
+     "sc_probe",
+     "sc_anchor",
+     "sc_reverse",
+     "sc_plus_c"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "The power rule",
+    "scene_ids": [
+     "sc_deanchor",
+     "sc_power_rule",
+     "sc_terms",
+     "sc_worked"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Rewrite first, and find c",
+    "scene_ids": [
+     "sc_rewrite",
+     "sc_minus_one",
+     "sc_find_c",
+     "sc_faded"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Check",
+    "scene_ids": [
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.differentiation_algebraic",
+   "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.indices_laws; see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1",
+    "O3"
+   ],
+   "caption": "Quick warm-up: one derivative and one power of x.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Same tap, same time. Each tank gains 20 litres. The final amount also depends on the start.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Two water tanks fill from the same kind of tap. Each tap gives five litres every minute."
+    },
+    {
+     "id": "s2",
+     "speak": "After four minutes, each tank has gained twenty litres. The tap tells you that much."
+    },
+    {
+     "id": "s3",
+     "speak": "But how much water is in each tank now? You cannot say from the tap alone. Tank A started with ten litres and tank B with thirty. You need the starting amount too."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.integration_algebraic.tanks",
+     "hotspots": [
+      {
+       "id": "tank_a_tap"
+      },
+      {
+       "id": "tank_b_tap"
+      },
+      {
+       "id": "tank_a_added"
+      },
+      {
+       "id": "tank_b_added"
+      },
+      {
+       "id": "tank_a"
+      },
+      {
+       "id": "tank_b"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "tank_a_tap",
+     "on_word": "tap"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "tank_b_tap",
+     "on_word": "tap"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "tank_a_added",
+     "on_word": "gained"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "tank_b_added",
+     "on_word": "gained"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "tank_a",
+     "on_word": "ten"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "tank_b",
+     "on_word": "thirty"
+    }
+   ]
+  },
+  {
+   "id": "sc_reverse",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Integrating undoes differentiating. ∫ 3x² dx asks: what was differentiated to give 3x²?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "When you differentiate x cubed, you get three x squared. Differentiating tells you how fast something changes."
+    },
+    {
+     "id": "s2",
+     "speak": "Integrating goes the other way. You start with three x squared and ask, what did I differentiate to get this?"
+    },
+    {
+     "id": "s3",
+     "speak": "This tall sign means integrate. The d x at the end tells you that x is the variable. We read it as, the integral of three x squared, with respect to x."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.integration_algebraic.there_and_back",
+     "hotspots": [
+      {
+       "id": "function"
+      },
+      {
+       "id": "derivative"
+      },
+      {
+       "id": "forward"
+      },
+      {
+       "id": "back"
+      },
+      {
+       "id": "notation"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "function",
+     "on_word": "cubed"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "forward",
+     "on_word": "differentiate"
+    },
+    {
+     "id": "c3",
+     "segment": "s1",
+     "action": "show",
+     "target": "derivative",
+     "on_word": "three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "back",
+     "on_word": "other"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "notation",
+     "on_word": "sign"
+    }
+   ]
+  },
+  {
+   "id": "sc_plus_c",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "x² + 3, x² and x² − 3 all have derivative 2x. So ∫ 2x dx = x² + c.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "What do you differentiate to get two x? x squared is one answer. Are there others?"
+    },
+    {
+     "id": "s2",
+     "speak": "x squared plus three also gives two x, because the derivative of a number is zero. So does x squared minus three. The curves sit at different heights, but at each x they have the same gradient."
+    },
+    {
+     "id": "s3",
+     "speak": "Going back, you cannot tell which number was there. So we write plus c. The letter c stands for any constant, like the unknown starting amount in the tank."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.integration_algebraic.same_gradient",
+     "hotspots": [
+      {
+       "id": "axes"
+      },
+      {
+       "id": "mid"
+      },
+      {
+       "id": "up"
+      },
+      {
+       "id": "down"
+      },
+      {
+       "id": "tangents"
+      },
+      {
+       "id": "same"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "axes",
+     "on_word": "differentiate"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "mid",
+     "on_word": "squared"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "up",
+     "on_word": "three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "down",
+     "on_word": "minus"
+    },
+    {
+     "id": "c5",
+     "segment": "s2",
+     "action": "show",
+     "target": "tangents",
+     "on_word": "gradient"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "show",
+     "target": "same",
+     "on_word": "which"
+    }
+   ],
+   "question_ids": [
+    "q_g1"
+   ],
+   "predict": {
+    "prompt": {
+     "display": "Name another function whose derivative is 2x.",
+     "speak": "Name another function whose derivative is two x."
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "The tank has limits: c can be negative, and most rates are not steady.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The tank helped us see why c is needed. But the picture has limits."
+    },
+    {
+     "id": "s2",
+     "speak": "A tank cannot start with less than no water. In an integral, c can be negative, zero or a fraction."
+    },
+    {
+     "id": "s3",
+     "speak": "The tap ran at one steady rate. Most functions you integrate, like three x squared, change as x changes. So multiplying a rate by a time will not work. We need a rule for powers of x."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "tank",
+       "label": "Water tank"
+      },
+      {
+       "id": "integral",
+       "label": "Integral"
+      }
+     ],
+     "rows": [
+      {
+       "id": "d1",
+       "cells": [
+        "Starting amount is never below 0",
+        "c can be negative, zero or a fraction"
+       ]
+      },
+      {
+       "id": "d2",
+       "cells": [
+        "Tap runs at one steady rate",
+        "The rate can change as x changes"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "negative"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "steady"
+    }
+   ]
+  },
+  {
+   "id": "sc_power_rule",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "To integrate a power of x: add 1 to the power, then divide by the new power. Then write + c.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Look at the two moves when you differentiate x cubed. Multiply by the power, three. Then take one from the power."
+    },
+    {
+     "id": "s2",
+     "speak": "To go back, undo the last move first. Add one to the power, which gives x cubed again. Then divide by the new power, three."
+    },
+    {
+     "id": "s3",
+     "speak": "The same rule gives x to the power four. Add one, so the power is five. Divide by five. The integral is x to the power five, over five, plus c."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.integration_algebraic.undo_moves",
+     "hotspots": [
+      {
+       "id": "down"
+      },
+      {
+       "id": "back"
+      },
+      {
+       "id": "rule"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "down",
+     "on_word": "two"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "back",
+     "on_word": "back"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "rule",
+     "on_word": "rule"
+    }
+   ]
+  },
+  {
+   "id": "sc_terms",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Integrate one term at a time. Numbers in front stay. A number alone gains an x: ∫ 5 dx = 5x + c.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A number in front of x stays and multiplies. For six x squared, integrate x squared and keep the six. Six over three is two, so you get two x cubed."
+    },
+    {
+     "id": "s2",
+     "speak": "A number alone gains an x. The integral of five is five x, because the derivative of five x is five."
+    },
+    {
+     "id": "s3",
+     "speak": "If there are several terms, integrate each one and keep its sign. One c is enough for the whole answer."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "t0",
+       "display": "∫ 6x² dx = 6 × x³/3 + c = 2x³ + c",
+       "note": "the 6 stays"
+      },
+      {
+       "id": "t1",
+       "display": "∫ 5 dx = 5x + c",
+       "note": "a number alone gains an x"
+      },
+      {
+       "id": "t2",
+       "display": "∫ (6x² + 5) dx = 2x³ + 5x + c",
+       "note": "each term, then one c"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "t0",
+     "on_word": "six"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "t1",
+     "on_word": "alone"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "t2",
+     "on_word": "several"
+    }
+   ],
+   "question_ids": [
+    "q_g2"
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "∫ (6x² − 4x + 5) dx = 2x³ − 2x² + 5x + c. Differentiate your answer to check it.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Integrate six x squared, minus four x, plus five. Take one term at a time."
+    },
+    {
+     "id": "s2",
+     "speak": "Six x squared gives six x cubed over three. Four x gives four x squared over two. Five gives five x. Keep the signs, then write plus c."
+    },
+    {
+     "id": "s3",
+     "speak": "Simplify. Two x cubed, minus two x squared, plus five x, plus c."
+    },
+    {
+     "id": "s4",
+     "speak": "Now check, as in the warm up. Differentiate the answer. You get six x squared, minus four x, plus five. That is what we started with, so the answer is right."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "∫ (6x² − 4x + 5) dx"
+      },
+      {
+       "id": "w1",
+       "display": "= 6x³/3 − 4x²/2 + 5x + c",
+       "note": "add 1 to the power, divide by the new power"
+      },
+      {
+       "id": "w2",
+       "display": "= 2x³ − 2x² + 5x + c",
+       "note": "simplify"
+      },
+      {
+       "id": "w3",
+       "display": "derivative: 6x² − 4x + 5 ✓",
+       "note": "check"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "Integrate"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "gives"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "Simplify"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w3",
+     "on_word": "Differentiate"
+    }
+   ]
+  },
+  {
+   "id": "sc_rewrite",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "The rule works on separate powers of x. Rewrite roots, fractions, products and quotients first.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The rule needs a sum of powers of x. Some questions hide the powers, so rewrite before you integrate."
+    },
+    {
+     "id": "s2",
+     "speak": "The square root of x is x to the power a half. One over x squared is x to the power negative two."
+    },
+    {
+     "id": "s3",
+     "speak": "For a product, expand the brackets first. For a fraction with x underneath, divide every term on top by x."
+    },
+    {
+     "id": "s4",
+     "speak": "Never integrate the parts of a product separately and multiply. Integrals do not work that way."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "see",
+       "label": "You see"
+      },
+      {
+       "id": "write",
+       "label": "Rewrite as"
+      },
+      {
+       "id": "get",
+       "label": "Integral"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "√x",
+        "x^(1/2)",
+        "(2/3)x^(3/2) + c"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "1/x²",
+        "x⁻²",
+        "−x⁻¹ + c = −1/x + c"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "x(x + 2)",
+        "x² + 2x",
+        "x³/3 + x² + c"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "(2x² + 3x)/x",
+        "2x + 3",
+        "x² + 3x + c"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "r1",
+     "on_word": "root"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r2",
+     "on_word": "over"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r3",
+     "on_word": "product"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "r4",
+     "on_word": "fraction"
+    }
+   ],
+   "question_ids": [
+    "q_g3"
+   ]
+  },
+  {
+   "id": "sc_minus_one",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "The power rule works for every power except −1. For x⁻¹ it would divide by 0.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The rule works for positive powers, negative powers and fractions. But one power breaks it."
+    },
+    {
+     "id": "s2",
+     "speak": "Try x to the power negative one, which is one over x. Add one to the power and you get zero. Then you must divide by zero, which is not possible."
+    },
+    {
+     "id": "s3",
+     "speak": "So do not use this rule for one over x. Its integral is a different kind of function, which you meet in a later topic."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "m0",
+       "display": "x⁻³ → x⁻²/(−2)",
+       "note": "works"
+      },
+      {
+       "id": "m1",
+       "display": "x⁻² → x⁻¹/(−1)",
+       "note": "works"
+      },
+      {
+       "id": "m2",
+       "display": "x⁻¹ → x⁰/0",
+       "note": "cannot divide by 0"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "m0",
+     "on_word": "negative"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "m1",
+     "on_word": "works"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "m2",
+     "on_word": "zero"
+    }
+   ]
+  },
+  {
+   "id": "sc_find_c",
+   "kind": "worked",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "dy/dx = 4x + 3 and y = 4 when x = 1. Integrate, put in the values, then solve for c.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Sometimes the question gives you enough to find c. Here d y by d x is four x plus three, and y is four when x is one."
+    },
+    {
+     "id": "s2",
+     "speak": "Integrate first. y equals two x squared plus three x plus c."
+    },
+    {
+     "id": "s3",
+     "speak": "Now put in x equals one and y equals four. Four equals two plus three plus c. So four equals five plus c, and c is negative one."
+    },
+    {
+     "id": "s4",
+     "speak": "Write the full answer. y equals two x squared plus three x minus one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "c0",
+       "display": "dy/dx = 4x + 3;   y = 4 when x = 1"
+      },
+      {
+       "id": "c1",
+       "display": "y = 2x² + 3x + c",
+       "note": "integrate"
+      },
+      {
+       "id": "c2",
+       "display": "4 = 2(1)² + 3(1) + c",
+       "note": "put in x = 1, y = 4"
+      },
+      {
+       "id": "c3",
+       "display": "4 = 5 + c, so c = −1",
+       "note": "solve"
+      },
+      {
+       "id": "c4",
+       "display": "y = 2x² + 3x − 1"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "c0",
+     "on_word": "enough"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "c1",
+     "on_word": "Integrate"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "c2",
+     "on_word": "put"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "c3",
+     "on_word": "negative"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "c4",
+     "on_word": "full"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O4"
+   ],
+   "caption": "Your turn. The first steps are done. You finish each one.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Your turn now. In each question I have started the working, and you finish the last step."
+    },
+    {
+     "id": "s2",
+     "speak": "In the first, simplify an answer. In the second, find c. Remember that c can be negative."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "h0",
+       "display": "1. Read the working so far"
+      },
+      {
+       "id": "h1",
+       "display": "2. Finish the last step"
+      },
+      {
+       "id": "h2",
+       "display": "3. Check by differentiating"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "h0",
+     "on_word": "started"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "h1",
+     "on_word": "finish"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "h2",
+     "on_word": "Remember"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Add 1 to the power, divide by the new power, write + c. Check by differentiating.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: integrating undoes differentiating, so check by differentiating your answer. Two: add one to the power, then divide by the new power."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: rewrite roots, fractions and brackets as separate powers first. Four: write plus c. If you know one point, use it to find c."
+    },
+    {
+     "id": "s3",
+     "speak": "I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Integrating undoes differentiating",
+      "∫ xⁿ dx = xⁿ⁺¹/(n + 1) + c, for n not equal to −1",
+      "Rewrite as separate powers first",
+      "Write + c. One point gives its value."
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "y = 2x³ − 5x. Find the value of dy/dx when x = 2.",
+    "speak": "y equals two x cubed minus five x. Find the value of d y by d x when x is two."
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates a polynomial term by term and substitutes a value."
+   },
+   "hints": [
+    {
+     "display": "Differentiate each term first.",
+     "speak": "Differentiate each term first."
+    },
+    {
+     "display": "dy/dx = 6x² − 5",
+     "speak": "d y by d x is six x squared minus five."
+    },
+    {
+     "display": "6 × 4 − 5",
+     "speak": "Six times four, minus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply by the power and take 1 from the power, then put in x = 2.",
+     "speak": "Not quite. Multiply by the power and take one from the power, then put in x equals two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 6x² − 5",
+     "speak": "d y by d x is six x squared minus five."
+    },
+    {
+     "display": "6 × 4 − 5 = 24 − 5 = 19",
+     "speak": "Six times four, minus five, is twenty four minus five, which is nineteen."
+    }
+   ],
+   "calculation": {
+    "expression": "a*n*x**(n-1)-b",
+    "quantities": {
+     "a": {
+      "value": "2",
+      "unit": ""
+     },
+     "n": {
+      "value": "3",
+      "unit": ""
+     },
+     "b": {
+      "value": "5",
+      "unit": ""
+     },
+     "x": {
+      "value": "2",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "19",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": false,
+     "value": "24",
+     "error_expression": "a*n*x**(n-1)",
+     "possible_interpretations": [
+      "Possible: dropped the −5, treating 5x as a constant."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "error_expression": "a*x**(n-1)-b",
+     "possible_interpretations": [
+      "Possible: took 1 from the power but did not multiply by it."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": true,
+     "value": "19"
+    },
+    {
+     "id": "o4",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "error_expression": "a*x**n-b*x",
+     "possible_interpretations": [
+      "Possible: put x = 2 into y without differentiating."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Write 6/x² as a power of x with no fraction.",
+    "speak": "Write six over x squared as a power of x with no fraction."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Writes a reciprocal power with a negative index."
+   },
+   "hints": [
+    {
+     "display": "Think of the rule for negative powers.",
+     "speak": "Think of the rule for negative powers."
+    },
+    {
+     "display": "1/x² = x⁻²",
+     "speak": "One over x squared is x to the power negative two."
+    },
+    {
+     "display": "Keep the 6 in front.",
+     "speak": "Keep the six in front."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. A power below the line becomes a negative power. The 6 does not change.",
+     "speak": "Not quite. A power below the line becomes a negative power. The six does not change."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "1/x² = x⁻²",
+     "speak": "One over x squared is x to the power negative two."
+    },
+    {
+     "display": "6/x² = 6 × x⁻² = 6x⁻²",
+     "speak": "Six over x squared is six x to the power negative two."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "6/x²",
+    "expression": "6/x**2"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "6x²",
+     "speak": "six x squared",
+     "correct": false,
+     "expression": "6*x**2",
+     "possible_interpretations": [
+      "Possible: moved the power up without changing its sign."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "6x⁻²",
+     "speak": "six x to the power negative two",
+     "correct": true,
+     "expression": "6*x**(-2)"
+    },
+    {
+     "id": "o3",
+     "display": "−6x²",
+     "speak": "negative six x squared",
+     "correct": false,
+     "expression": "-6*x**2",
+     "possible_interpretations": [
+      "Possible: made the number negative instead of the power."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "6⁻¹x⁻²",
+     "speak": "six to the power negative one, times x to the power negative two",
+     "correct": false,
+     "expression": "6**(-1)*x**(-2)",
+     "possible_interpretations": [
+      "Possible: gave the 6 a negative power as well."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g1",
+   "stage": 1,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "Why does ∫ 2x dx need + c?",
+    "speak": "Why does the integral of two x need plus c?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Explains the constant of integration by the derivative of a constant being zero."
+   },
+   "hints": [
+    {
+     "display": "Differentiate x² + 3 and x² − 3.",
+     "speak": "Differentiate x squared plus three, and x squared minus three."
+    },
+    {
+     "display": "Both give 2x.",
+     "speak": "Both give two x."
+    },
+    {
+     "display": "What happens to a number when you differentiate it?",
+     "speak": "What happens to a number when you differentiate it?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Think about what happens to a number when you differentiate it.",
+     "speak": "Not quite. Think about what happens to a number when you differentiate it."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The derivative of any number is 0.",
+     "speak": "The derivative of any number is zero."
+    },
+    {
+     "display": "So x² + 3, x² and x² − 3 all have derivative 2x, and + c covers them all.",
+     "speak": "So x squared plus three, x squared, and x squared minus three all have derivative two x, and plus c covers them all."
+    }
+   ],
+   "rationale": {
+    "display": "A constant has derivative 0, so many functions share the derivative 2x and differ only by a constant.",
+    "speak": "A constant has derivative zero, so many functions share the derivative two x and differ only by a constant."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "The derivative of c is 2x.",
+     "speak": "The derivative of c is two x.",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: treats c as the part that produces the integrand."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Without it, you could not divide by the new power.",
+     "speak": "Without it, you could not divide by the new power.",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: sees c as part of the division step."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Functions that differ by a number have the same derivative.",
+     "speak": "Functions that differ by a number have the same derivative.",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "The power of x went up by 1.",
+     "speak": "The power of x went up by one.",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: links c to the change in the power."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "∫ 12x³ dx = kx⁴ + c. Find k.",
+    "speak": "The integral of twelve x cubed is k x to the power four, plus c. Find k."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Divides the number in front by the new power."
+   },
+   "hints": [
+    {
+     "display": "The new power is 4.",
+     "speak": "The new power is four."
+    },
+    {
+     "display": "Divide 12 by the new power.",
+     "speak": "Divide twelve by the new power."
+    },
+    {
+     "display": "12 ÷ 4",
+     "speak": "Twelve divided by four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide 12 by the new power, 4.",
+     "speak": "Not quite. Divide twelve by the new power, four."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "12x⁴/4 = 3x⁴",
+     "speak": "Twelve x to the power four, over four, is three x to the power four."
+    },
+    {
+     "display": "k = 3. Check: the derivative of 3x⁴ is 12x³.",
+     "speak": "k is three. Check. The derivative of three x to the power four is twelve x cubed."
+    }
+   ],
+   "calculation": {
+    "expression": "a/(n+1)",
+    "quantities": {
+     "a": {
+      "value": "12",
+      "unit": ""
+     },
+     "n": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "error_expression": "a",
+     "possible_interpretations": [
+      "Possible: raised the power but did not divide."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "a/n",
+     "possible_interpretations": [
+      "Possible: divided by the old power, 3."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "48",
+     "speak": "forty eight",
+     "correct": false,
+     "value": "48",
+     "error_expression": "a*(n+1)",
+     "possible_interpretations": [
+      "Possible: multiplied by the new power instead of dividing."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "id": "q_g3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "You want ∫ (2x − 1)(x + 3) dx. First rewrite (2x − 1)(x + 3) as separate powers of x.",
+    "speak": "You want the integral of the bracket two x minus one, times the bracket x plus three. First rewrite the product as separate powers of x."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Expands a product correctly before integrating."
+   },
+   "hints": [
+    {
+     "display": "Multiply each term in the first bracket by each term in the second.",
+     "speak": "Multiply each term in the first bracket by each term in the second."
+    },
+    {
+     "display": "The x terms are 6x and −x.",
+     "speak": "The x terms are six x and negative x."
+    },
+    {
+     "display": "2x² + 6x − x − 3",
+     "speak": "Two x squared plus six x minus x minus three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply every pair of terms, then add the x terms.",
+     "speak": "Not quite. Multiply every pair of terms, then add the x terms."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2x² + 6x − x − 3",
+     "speak": "Two x squared, plus six x, minus x, minus three."
+    },
+    {
+     "display": "= 2x² + 5x − 3",
+     "speak": "That is two x squared plus five x minus three."
+    },
+    {
+     "display": "Now each term can be integrated by the power rule.",
+     "speak": "Now each term can be integrated by the power rule."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(2x − 1)(x + 3)",
+    "expression": "(2*x-1)*(x+3)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2x² − 3",
+     "speak": "two x squared minus three",
+     "correct": false,
+     "expression": "2*x**2-3",
+     "possible_interpretations": [
+      "Possible: multiplied only the first terms and the last terms."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2x² + 7x − 3",
+     "speak": "two x squared plus seven x minus three",
+     "correct": false,
+     "expression": "2*x**2+7*x-3",
+     "possible_interpretations": [
+      "Possible: added x instead of subtracting it."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "2x² + 2x − 3",
+     "speak": "two x squared plus two x minus three",
+     "correct": false,
+     "expression": "2*x**2+2*x-3",
+     "possible_interpretations": [
+      "Possible: worked out 3x − x and missed the 2 in 2x × 3."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "2x² + 5x − 3",
+     "speak": "two x squared plus five x minus three",
+     "correct": true,
+     "expression": "2*x**2+5*x-3"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "∫ (9x² − 8x + 2) dx = 9x³/3 − 8x²/2 + 2x + c. Finish it: choose the simplified answer.",
+    "speak": "The integral of nine x squared minus eight x plus two is nine x cubed over three, minus eight x squared over two, plus two x, plus c. Finish it. Choose the simplified answer."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Completes an integral by dividing each coefficient by its new power and keeping c."
+   },
+   "hints": [
+    {
+     "display": "Work out each division.",
+     "speak": "Work out each division."
+    },
+    {
+     "display": "9 ÷ 3 = 3 and 8 ÷ 2 = 4",
+     "speak": "Nine divided by three is three, and eight divided by two is four."
+    },
+    {
+     "display": "Keep 2x and c as they are.",
+     "speak": "Keep two x and c as they are."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Do the two divisions. Leave 2x and c as they are.",
+     "speak": "Not quite. Do the two divisions. Leave two x and c as they are."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "9x³/3 = 3x³ and 8x²/2 = 4x²",
+     "speak": "Nine x cubed over three is three x cubed, and eight x squared over two is four x squared."
+    },
+    {
+     "display": "Answer: 3x³ − 4x² + 2x + c",
+     "speak": "The answer is three x cubed minus four x squared plus two x plus c."
+    }
+   ],
+   "variables": [
+    "x",
+    "c"
+   ],
+   "target": {
+    "display": "9x³/3 − 8x²/2 + 2x + c",
+    "expression": "9*x**3/3-8*x**2/2+2*x+c"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3x³ − 4x² + 2x",
+     "speak": "three x cubed minus four x squared plus two x",
+     "correct": false,
+     "expression": "3*x**3-4*x**2+2*x",
+     "possible_interpretations": [
+      "Possible: left out c."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "3x³ − 4x² + 2 + c",
+     "speak": "three x cubed minus four x squared plus two plus c",
+     "correct": false,
+     "expression": "3*x**3-4*x**2+2+c",
+     "possible_interpretations": [
+      "Possible: lost the x in the last term."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "3x³ − 4x² + 2x + c",
+     "speak": "three x cubed minus four x squared plus two x plus c",
+     "correct": true,
+     "expression": "3*x**3-4*x**2+2*x+c"
+    },
+    {
+     "id": "o4",
+     "display": "9x³ − 8x² + 2x + c",
+     "speak": "nine x cubed minus eight x squared plus two x plus c",
+     "correct": false,
+     "expression": "9*x**3-8*x**2+2*x+c",
+     "possible_interpretations": [
+      "Possible: dropped the divisions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "dy/dx = 4x + 1, and y = 9 when x = 2. Integrating gives y = 2x² + x + c, so 9 = 8 + 2 + c. Finish it: type the value of c.",
+    "speak": "d y by d x is four x plus one, and y is nine when x is two. Integrating gives y equals two x squared plus x plus c, so nine equals eight plus two plus c. Finish it. Type the value of c."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Solves for the constant of integration, accepting a negative value."
+   },
+   "hints": [
+    {
+     "display": "Add 8 and 2.",
+     "speak": "Add eight and two."
+    },
+    {
+     "display": "9 = 10 + c",
+     "speak": "Nine equals ten plus c."
+    },
+    {
+     "display": "Take 10 from both sides.",
+     "speak": "Take ten from both sides."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. 9 = 10 + c. Take 10 from both sides.",
+     "speak": "Not quite. Nine equals ten plus c. Take ten from both sides."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "9 = 10 + c",
+     "speak": "Nine equals ten plus c."
+    },
+    {
+     "display": "c = 9 − 10 = −1",
+     "speak": "c is nine minus ten, which is negative one."
+    },
+    {
+     "display": "A likely slip is 1, from 10 − 9.",
+     "speak": "A likely slip is one, from ten minus nine."
+    }
+   ],
+   "calculation": {
+    "expression": "y-(a/2*x**2+b*x)",
+    "quantities": {
+     "a": {
+      "value": "4",
+      "unit": ""
+     },
+     "b": {
+      "value": "1",
+      "unit": ""
+     },
+     "x": {
+      "value": "2",
+      "unit": ""
+     },
+     "y": {
+      "value": "9",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-1",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_a1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Find ∫ (8x³ − 6x + 9) dx.",
+    "speak": "Find the integral of eight x cubed minus six x plus nine, with respect to x."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates a polynomial term by term and writes the constant, without help."
+   },
+   "hints": [
+    {
+     "display": "Take one term at a time.",
+     "speak": "Take one term at a time."
+    },
+    {
+     "display": "Add 1 to each power, then divide by the new power.",
+     "speak": "Add one to each power, then divide by the new power."
+    },
+    {
+     "display": "The first term is 8x⁴/4, and 9 becomes 9x.",
+     "speak": "The first term is eight x to the power four, over four, and nine becomes nine x."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add 1 to each power, divide by the new power, and write + c.",
+     "speak": "Not quite. Add one to each power, divide by the new power, and write plus c."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "= 8x⁴/4 − 6x²/2 + 9x + c",
+     "speak": "Eight x to the power four over four, minus six x squared over two, plus nine x, plus c."
+    },
+    {
+     "display": "= 2x⁴ − 3x² + 9x + c",
+     "speak": "Two x to the power four minus three x squared plus nine x plus c."
+    },
+    {
+     "display": "Check: the derivative is 8x³ − 6x + 9.",
+     "speak": "Check. The derivative is eight x cubed minus six x plus nine."
+    }
+   ],
+   "rationale": {
+    "display": "The derivative of 2x⁴ − 3x² + 9x + c is 8x³ − 6x + 9, and c is needed for the general answer.",
+    "speak": "The derivative of two x to the power four minus three x squared plus nine x plus c is eight x cubed minus six x plus nine, and c is needed for the general answer."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2x⁴ − 3x² + 9x",
+     "speak": "two x to the power four minus three x squared plus nine x",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the constant c."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2x⁴ − 3x² + 9 + c",
+     "speak": "two x to the power four minus three x squared plus nine plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left the number alone unchanged instead of giving it an x."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "2x⁴ − 3x² + 9x + c",
+     "speak": "two x to the power four minus three x squared plus nine x plus c",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "8x⁴ − 6x² + 9x + c",
+     "speak": "eight x to the power four minus six x squared plus nine x plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: raised each power but did not divide by it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Find ∫ (15x⁴ + 4x − 7) dx.",
+    "speak": "Find the integral of fifteen x to the power four plus four x minus seven, with respect to x."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates a polynomial term by term and writes the constant, without help."
+   },
+   "hints": [
+    {
+     "display": "Take one term at a time.",
+     "speak": "Take one term at a time."
+    },
+    {
+     "display": "Add 1 to each power, then divide by the new power.",
+     "speak": "Add one to each power, then divide by the new power."
+    },
+    {
+     "display": "The first term is 15x⁵/5, and −7 becomes −7x.",
+     "speak": "The first term is fifteen x to the power five, over five, and negative seven becomes negative seven x."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add 1 to each power, divide by the new power, and write + c.",
+     "speak": "Not quite. Add one to each power, divide by the new power, and write plus c."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "= 15x⁵/5 + 4x²/2 − 7x + c",
+     "speak": "Fifteen x to the power five over five, plus four x squared over two, minus seven x, plus c."
+    },
+    {
+     "display": "= 3x⁵ + 2x² − 7x + c",
+     "speak": "Three x to the power five plus two x squared minus seven x plus c."
+    },
+    {
+     "display": "Check: the derivative is 15x⁴ + 4x − 7.",
+     "speak": "Check. The derivative is fifteen x to the power four plus four x minus seven."
+    }
+   ],
+   "rationale": {
+    "display": "The derivative of 3x⁵ + 2x² − 7x + c is 15x⁴ + 4x − 7, and c is needed for the general answer.",
+    "speak": "The derivative of three x to the power five plus two x squared minus seven x plus c is fifteen x to the power four plus four x minus seven, and c is needed for the general answer."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3x⁵ + 2x² − 7x + c",
+     "speak": "three x to the power five plus two x squared minus seven x plus c",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "3x⁵ + 2x² − 7 + c",
+     "speak": "three x to the power five plus two x squared minus seven plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left the number alone unchanged instead of giving it an x."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "15x⁵ + 4x² − 7x + c",
+     "speak": "fifteen x to the power five plus four x squared minus seven x plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: raised each power but did not divide by it."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "60x³ + 4 + c",
+     "speak": "sixty x cubed plus four plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: differentiated instead of integrating."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Find ∫ (12x² − 10x + 3) dx.",
+    "speak": "Find the integral of twelve x squared minus ten x plus three, with respect to x."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates a polynomial term by term and writes the constant, without help."
+   },
+   "hints": [
+    {
+     "display": "Take one term at a time.",
+     "speak": "Take one term at a time."
+    },
+    {
+     "display": "Add 1 to each power, then divide by the new power.",
+     "speak": "Add one to each power, then divide by the new power."
+    },
+    {
+     "display": "The first term is 12x³/3, and 3 becomes 3x.",
+     "speak": "The first term is twelve x cubed, over three, and three becomes three x."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add 1 to each power, divide by the new power, and write + c.",
+     "speak": "Not quite. Add one to each power, divide by the new power, and write plus c."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "= 12x³/3 − 10x²/2 + 3x + c",
+     "speak": "Twelve x cubed over three, minus ten x squared over two, plus three x, plus c."
+    },
+    {
+     "display": "= 4x³ − 5x² + 3x + c",
+     "speak": "Four x cubed minus five x squared plus three x plus c."
+    },
+    {
+     "display": "Check: the derivative is 12x² − 10x + 3.",
+     "speak": "Check. The derivative is twelve x squared minus ten x plus three."
+    }
+   ],
+   "rationale": {
+    "display": "The derivative of 4x³ − 5x² + 3x + c is 12x² − 10x + 3, and c is needed for the general answer.",
+    "speak": "The derivative of four x cubed minus five x squared plus three x plus c is twelve x squared minus ten x plus three, and c is needed for the general answer."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4x³ − 5x² + 3x",
+     "speak": "four x cubed minus five x squared plus three x",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the constant c."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "4x³ − 5x² + 3x + c",
+     "speak": "four x cubed minus five x squared plus three x plus c",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "24x − 10 + c",
+     "speak": "twenty four x minus ten plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: differentiated instead of integrating."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "4x³ − 5x² + 3 + c",
+     "speak": "four x cubed minus five x squared plus three plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left the number alone unchanged instead of giving it an x."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "Find ∫ (10x⁴ − 9x² − 2) dx.",
+    "speak": "Find the integral of ten x to the power four minus nine x squared minus two, with respect to x."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates a polynomial term by term and writes the constant, without help."
+   },
+   "hints": [
+    {
+     "display": "Take one term at a time.",
+     "speak": "Take one term at a time."
+    },
+    {
+     "display": "Add 1 to each power, then divide by the new power.",
+     "speak": "Add one to each power, then divide by the new power."
+    },
+    {
+     "display": "The first term is 10x⁵/5, and −2 becomes −2x.",
+     "speak": "The first term is ten x to the power five, over five, and negative two becomes negative two x."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add 1 to each power, divide by the new power, and write + c.",
+     "speak": "Not quite. Add one to each power, divide by the new power, and write plus c."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "= 10x⁵/5 − 9x³/3 − 2x + c",
+     "speak": "Ten x to the power five over five, minus nine x cubed over three, minus two x, plus c."
+    },
+    {
+     "display": "= 2x⁵ − 3x³ − 2x + c",
+     "speak": "Two x to the power five minus three x cubed minus two x plus c."
+    },
+    {
+     "display": "Check: the derivative is 10x⁴ − 9x² − 2.",
+     "speak": "Check. The derivative is ten x to the power four minus nine x squared minus two."
+    }
+   ],
+   "rationale": {
+    "display": "The derivative of 2x⁵ − 3x³ − 2x + c is 10x⁴ − 9x² − 2, and c is needed for the general answer.",
+    "speak": "The derivative of two x to the power five minus three x cubed minus two x plus c is ten x to the power four minus nine x squared minus two, and c is needed for the general answer."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "10x⁵ − 9x³ − 2x + c",
+     "speak": "ten x to the power five minus nine x cubed minus two x plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: raised each power but did not divide by it."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2x⁵ − 3x³ − 2 + c",
+     "speak": "two x to the power five minus three x cubed minus two plus c",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left the number alone unchanged instead of giving it an x."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "2x⁵ − 3x³ − 2x",
+     "speak": "two x to the power five minus three x cubed minus two x",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: left out the constant c."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "2x⁵ − 3x³ − 2x + c",
+     "speak": "two x to the power five minus three x cubed minus two x plus c",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "∫ 6√x dx = kx^(3/2) + c. Find k.",
+    "speak": "The integral of six times the square root of x is k x to the power three over two, plus c. Find k."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Rewrites the integrand as separate powers of x, then uses the power rule, without help."
+   },
+   "hints": [
+    {
+     "display": "Rewrite it as separate powers of x first.",
+     "speak": "Rewrite it as separate powers of x first."
+    },
+    {
+     "display": "√x = x^(1/2)",
+     "speak": "The square root of x is x to the power a half."
+    },
+    {
+     "display": "6 ÷ 3/2 = 6 × 2/3",
+     "speak": "Six divided by three over two is six times two over three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Rewrite as separate powers of x, then add 1 to the power and divide by the new power.",
+     "speak": "Not quite. Rewrite as separate powers of x, then add one to the power and divide by the new power."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6√x = 6x^(1/2)",
+     "speak": "Six times the square root of x is six x to the power a half."
+    },
+    {
+     "display": "New power: 1/2 + 1 = 3/2",
+     "speak": "The new power is a half plus one, which is three over two."
+    },
+    {
+     "display": "k = 6 ÷ 3/2 = 6 × 2/3 = 4",
+     "speak": "k is six divided by three over two. That is six times two over three, which is four."
+    }
+   ],
+   "calculation": {
+    "expression": "a/(1/2+1)",
+    "quantities": {
+     "a": {
+      "value": "6",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "4",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "9",
+     "speak": "nine",
+     "correct": false,
+     "value": "9",
+     "error_expression": "a*(1/2+1)",
+     "possible_interpretations": [
+      "Possible: multiplied by three over two instead of dividing."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "error_expression": "a",
+     "possible_interpretations": [
+      "Possible: did not divide by the new power."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "error_expression": "a/(1/2)",
+     "possible_interpretations": [
+      "Possible: divided by the old power, a half."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "∫ 8/x³ dx = k/x² + c. Find k.",
+    "speak": "The integral of eight over x cubed is k over x squared, plus c. Find k."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Rewrites the integrand as separate powers of x, then uses the power rule, without help."
+   },
+   "hints": [
+    {
+     "display": "Rewrite it as separate powers of x first.",
+     "speak": "Rewrite it as separate powers of x first."
+    },
+    {
+     "display": "8/x³ = 8x⁻³",
+     "speak": "Eight over x cubed is eight x to the power negative three."
+    },
+    {
+     "display": "The new power is −3 + 1 = −2.",
+     "speak": "The new power is negative three plus one, which is negative two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Rewrite as separate powers of x, then add 1 to the power and divide by the new power.",
+     "speak": "Not quite. Rewrite as separate powers of x, then add one to the power and divide by the new power."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "8/x³ = 8x⁻³",
+     "speak": "Eight over x cubed is eight x to the power negative three."
+    },
+    {
+     "display": "8x⁻²/(−2) = −4x⁻²",
+     "speak": "Eight x to the power negative two, over negative two, is negative four x to the power negative two."
+    },
+    {
+     "display": "= −4/x², so k = −4",
+     "speak": "That is negative four over x squared, so k is negative four."
+    }
+   ],
+   "calculation": {
+    "expression": "a/(-n+1)",
+    "quantities": {
+     "a": {
+      "value": "8",
+      "unit": ""
+     },
+     "n": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-4",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "error_expression": "a/(n+1)",
+     "possible_interpretations": [
+      "Possible: integrated x³ below the line and divided by 4."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−4",
+     "speak": "negative four",
+     "correct": true,
+     "value": "-4"
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "a/(n-1)",
+     "possible_interpretations": [
+      "Possible: lost the negative sign of the new power."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "value": "-2",
+     "error_expression": "a/(-n-1)",
+     "possible_interpretations": [
+      "Possible: took 1 from the power, giving −4, instead of adding 1."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "∫ (x + 3)(x + 5) dx = x³/3 + kx² + 15x + c. Find k.",
+    "speak": "The integral of the bracket x plus three, times the bracket x plus five, is x cubed over three, plus k x squared, plus fifteen x, plus c. Find k."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Rewrites the integrand as separate powers of x, then uses the power rule, without help."
+   },
+   "hints": [
+    {
+     "display": "Rewrite it as separate powers of x first.",
+     "speak": "Rewrite it as separate powers of x first."
+    },
+    {
+     "display": "Expand: the x terms are 5x and 3x.",
+     "speak": "Expand. The x terms are five x and three x."
+    },
+    {
+     "display": "The x term is 8x. Its integral is 8x²/2.",
+     "speak": "The x term is eight x. Its integral is eight x squared over two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Rewrite as separate powers of x, then add 1 to the power and divide by the new power.",
+     "speak": "Not quite. Rewrite as separate powers of x, then add one to the power and divide by the new power."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(x + 3)(x + 5) = x² + 8x + 15",
+     "speak": "The product is x squared plus eight x plus fifteen."
+    },
+    {
+     "display": "Integrate 8x: 8x²/2 = 4x²",
+     "speak": "Integrate eight x. Eight x squared over two is four x squared."
+    },
+    {
+     "display": "k = 4",
+     "speak": "k is four."
+    }
+   ],
+   "calculation": {
+    "expression": "(p+r)/2",
+    "quantities": {
+     "p": {
+      "value": "3",
+      "unit": ""
+     },
+     "r": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "4",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "16",
+     "speak": "sixteen",
+     "correct": false,
+     "value": "16",
+     "error_expression": "(p+r)*2",
+     "possible_interpretations": [
+      "Possible: multiplied by the new power instead of dividing."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "(r-p)/2",
+     "possible_interpretations": [
+      "Possible: subtracted 3 from 5 when expanding."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    },
+    {
+     "id": "o4",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "value": "8",
+     "error_expression": "p+r",
+     "possible_interpretations": [
+      "Possible: found 8x but did not divide by the new power."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "∫ (6x³ + 12x²)/x dx = 2x³ + kx² + c. Find k.",
+    "speak": "The integral of six x cubed plus twelve x squared, all over x, is two x cubed, plus k x squared, plus c. Find k."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Rewrites the integrand as separate powers of x, then uses the power rule, without help."
+   },
+   "hints": [
+    {
+     "display": "Rewrite it as separate powers of x first.",
+     "speak": "Rewrite it as separate powers of x first."
+    },
+    {
+     "display": "Divide each term on top by x.",
+     "speak": "Divide each term on top by x."
+    },
+    {
+     "display": "You get 6x² + 12x. Integrate 12x.",
+     "speak": "You get six x squared plus twelve x. Integrate twelve x."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Rewrite as separate powers of x, then add 1 to the power and divide by the new power.",
+     "speak": "Not quite. Rewrite as separate powers of x, then add one to the power and divide by the new power."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(6x³ + 12x²)/x = 6x² + 12x",
+     "speak": "Divide each term by x. That gives six x squared plus twelve x."
+    },
+    {
+     "display": "Integrate 12x: 12x²/2 = 6x²",
+     "speak": "Integrate twelve x. Twelve x squared over two is six x squared."
+    },
+    {
+     "display": "k = 6",
+     "speak": "k is six."
+    }
+   ],
+   "calculation": {
+    "expression": "b/2",
+    "quantities": {
+     "b": {
+      "value": "12",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "6",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "6",
+     "speak": "six",
+     "correct": true,
+     "value": "6"
+    },
+    {
+     "id": "o2",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "error_expression": "b",
+     "possible_interpretations": [
+      "Possible: divided by x but did not divide by the new power."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "b/3",
+     "possible_interpretations": [
+      "Possible: integrated 12x² without dividing by x first."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": false,
+     "value": "24",
+     "error_expression": "b*2",
+     "possible_interpretations": [
+      "Possible: multiplied by the new power instead of dividing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "dy/dx = 6x² − 2x, and y = 4 when x = 1. Find y when x = 2.",
+    "speak": "d y by d x is six x squared minus two x, and y is four when x is one. Find y when x is two."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates, uses the given pair to find c, and uses the full equation, without help."
+   },
+   "hints": [
+    {
+     "display": "Integrate first and write + c.",
+     "speak": "Integrate first and write plus c."
+    },
+    {
+     "display": "y = 2x³ − x² + c",
+     "speak": "y equals two x cubed minus x squared plus c."
+    },
+    {
+     "display": "Put in x = 1 and y = 4 to find c.",
+     "speak": "Put in x equals one and y equals four to find c."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Integrate, find c from the given values, then put in the new x.",
+     "speak": "Not quite. Integrate, find c from the given values, then put in the new x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "y = 2x³ − x² + c",
+     "speak": "y equals two x cubed minus x squared plus c."
+    },
+    {
+     "display": "4 = 1 + c, so c = 3",
+     "speak": "Four equals one plus c, so c is three."
+    },
+    {
+     "display": "When x = 2: y = 12 + 3 = 15",
+     "speak": "When x is two, y is twelve plus three, which is fifteen."
+    }
+   ],
+   "calculation": {
+    "expression": "(a/3*q**3-b/2*q**2)+r-(a/3*p**3-b/2*p**2)",
+    "quantities": {
+     "a": {
+      "value": "6",
+      "unit": ""
+     },
+     "b": {
+      "value": "2",
+      "unit": ""
+     },
+     "p": {
+      "value": "1",
+      "unit": ""
+     },
+     "r": {
+      "value": "4",
+      "unit": ""
+     },
+     "q": {
+      "value": "2",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "15",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "20",
+     "speak": "twenty",
+     "correct": false,
+     "value": "20",
+     "error_expression": "a*q**2-b*q**1",
+     "possible_interpretations": [
+      "Possible: put x into dy/dx without integrating."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": true,
+     "value": "15"
+    },
+    {
+     "id": "o3",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "error_expression": "(a/3*q**3-b/2*q**2)",
+     "possible_interpretations": [
+      "Possible: left out c."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "16",
+     "speak": "sixteen",
+     "correct": false,
+     "value": "16",
+     "error_expression": "(a/3*q**3-b/2*q**2)+r",
+     "possible_interpretations": [
+      "Possible: used the given y value as c."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "dy/dx = 4x + 3, and y = 2 when x = 1. Find y when x = 3.",
+    "speak": "d y by d x is four x plus three, and y is two when x is one. Find y when x is three."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates, uses the given pair to find c, and uses the full equation, without help."
+   },
+   "hints": [
+    {
+     "display": "Integrate first and write + c.",
+     "speak": "Integrate first and write plus c."
+    },
+    {
+     "display": "y = 2x² + 3x + c",
+     "speak": "y equals two x squared plus three x plus c."
+    },
+    {
+     "display": "Put in x = 1 and y = 2 to find c.",
+     "speak": "Put in x equals one and y equals two to find c."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Integrate, find c from the given values, then put in the new x.",
+     "speak": "Not quite. Integrate, find c from the given values, then put in the new x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "y = 2x² + 3x + c",
+     "speak": "y equals two x squared plus three x plus c."
+    },
+    {
+     "display": "2 = 5 + c, so c = −3",
+     "speak": "Two equals five plus c, so c is negative three."
+    },
+    {
+     "display": "When x = 3: y = 27 − 3 = 24",
+     "speak": "When x is three, y is twenty seven minus three, which is twenty four."
+    }
+   ],
+   "calculation": {
+    "expression": "(a/2*q**2+b/1*q**1)+r-(a/2*p**2+b/1*p**1)",
+    "quantities": {
+     "a": {
+      "value": "4",
+      "unit": ""
+     },
+     "b": {
+      "value": "3",
+      "unit": ""
+     },
+     "p": {
+      "value": "1",
+      "unit": ""
+     },
+     "r": {
+      "value": "2",
+      "unit": ""
+     },
+     "q": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "24",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": true,
+     "value": "24"
+    },
+    {
+     "id": "o2",
+     "display": "27",
+     "speak": "twenty seven",
+     "correct": false,
+     "value": "27",
+     "error_expression": "(a/2*q**2+b/1*q**1)",
+     "possible_interpretations": [
+      "Possible: left out c."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "29",
+     "speak": "twenty nine",
+     "correct": false,
+     "value": "29",
+     "error_expression": "(a/2*q**2+b/1*q**1)+r",
+     "possible_interpretations": [
+      "Possible: used the given y value as c."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "error_expression": "a*q**1+b",
+     "possible_interpretations": [
+      "Possible: put x into dy/dx without integrating."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "dy/dx = 3x² − 8x, and y = −1 when x = 2. Find y when x = 3.",
+    "speak": "d y by d x is three x squared minus eight x, and y is negative one when x is two. Find y when x is three."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates, uses the given pair to find c, and uses the full equation, without help."
+   },
+   "hints": [
+    {
+     "display": "Integrate first and write + c.",
+     "speak": "Integrate first and write plus c."
+    },
+    {
+     "display": "y = x³ − 4x² + c",
+     "speak": "y equals x cubed minus four x squared plus c."
+    },
+    {
+     "display": "Put in x = 2 and y = −1 to find c.",
+     "speak": "Put in x equals two and y equals negative one to find c."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Integrate, find c from the given values, then put in the new x.",
+     "speak": "Not quite. Integrate, find c from the given values, then put in the new x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "y = x³ − 4x² + c",
+     "speak": "y equals x cubed minus four x squared plus c."
+    },
+    {
+     "display": "−1 = −8 + c, so c = 7",
+     "speak": "Negative one equals negative eight plus c, so c is seven."
+    },
+    {
+     "display": "When x = 3: y = −9 + 7 = −2",
+     "speak": "When x is three, y is negative nine plus seven, which is negative two."
+    }
+   ],
+   "calculation": {
+    "expression": "(a/3*q**3-b/2*q**2)+r-(a/3*p**3-b/2*p**2)",
+    "quantities": {
+     "a": {
+      "value": "3",
+      "unit": ""
+     },
+     "b": {
+      "value": "8",
+      "unit": ""
+     },
+     "p": {
+      "value": "2",
+      "unit": ""
+     },
+     "r": {
+      "value": "-1",
+      "unit": ""
+     },
+     "q": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-2",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−10",
+     "speak": "negative ten",
+     "correct": false,
+     "value": "-10",
+     "error_expression": "(a/3*q**3-b/2*q**2)+r",
+     "possible_interpretations": [
+      "Possible: used the given y value as c."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "error_expression": "a*q**2-b*q**1",
+     "possible_interpretations": [
+      "Possible: put x into dy/dx without integrating."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": true,
+     "value": "-2"
+    },
+    {
+     "id": "o4",
+     "display": "−9",
+     "speak": "negative nine",
+     "correct": false,
+     "value": "-9",
+     "error_expression": "(a/3*q**3-b/2*q**2)",
+     "possible_interpretations": [
+      "Possible: left out c."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "dy/dx = 8x − 5, and y = 10 when x = 2. Find y when x = 3.",
+    "speak": "d y by d x is eight x minus five, and y is ten when x is two. Find y when x is three."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Integrates, uses the given pair to find c, and uses the full equation, without help."
+   },
+   "hints": [
+    {
+     "display": "Integrate first and write + c.",
+     "speak": "Integrate first and write plus c."
+    },
+    {
+     "display": "y = 4x² − 5x + c",
+     "speak": "y equals four x squared minus five x plus c."
+    },
+    {
+     "display": "Put in x = 2 and y = 10 to find c.",
+     "speak": "Put in x equals two and y equals ten to find c."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Integrate, find c from the given values, then put in the new x.",
+     "speak": "Not quite. Integrate, find c from the given values, then put in the new x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "y = 4x² − 5x + c",
+     "speak": "y equals four x squared minus five x plus c."
+    },
+    {
+     "display": "10 = 6 + c, so c = 4",
+     "speak": "Ten equals six plus c, so c is four."
+    },
+    {
+     "display": "When x = 3: y = 21 + 4 = 25",
+     "speak": "When x is three, y is twenty one plus four, which is twenty five."
+    }
+   ],
+   "calculation": {
+    "expression": "(a/2*q**2-b/1*q**1)+r-(a/2*p**2-b/1*p**1)",
+    "quantities": {
+     "a": {
+      "value": "8",
+      "unit": ""
+     },
+     "b": {
+      "value": "5",
+      "unit": ""
+     },
+     "p": {
+      "value": "2",
+      "unit": ""
+     },
+     "r": {
+      "value": "10",
+      "unit": ""
+     },
+     "q": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "25",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "21",
+     "speak": "twenty one",
+     "correct": false,
+     "value": "21",
+     "error_expression": "(a/2*q**2-b/1*q**1)",
+     "possible_interpretations": [
+      "Possible: left out c."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "31",
+     "speak": "thirty one",
+     "correct": false,
+     "value": "31",
+     "error_expression": "(a/2*q**2-b/1*q**1)+r",
+     "possible_interpretations": [
+      "Possible: used the given y value as c."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": false,
+     "value": "19",
+     "error_expression": "a*q**1-b",
+     "possible_interpretations": [
+      "Possible: put x into dy/dx without integrating."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "25",
+     "speak": "twenty five",
+     "correct": true,
+     "value": "25"
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Musa worked out ∫ x(x + 4) dx. Which line is the first wrong one?",
+    "speak": "Musa worked out the integral of x times the bracket x plus four. Line one is the question. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of an integration that does not follow from the line before."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "Ask what was done: rewriting, integrating or simplifying.",
+     "speak": "Ask what was done: rewriting, integrating or simplifying."
+    },
+    {
+     "display": "Look closely at how line 2 comes from line 1.",
+     "speak": "Look closely at how line two comes from line one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Compare each line with the one above it and check one move at a time.",
+     "speak": "Not quite. Compare each line with the one above it and check one move at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: the integral of a product is not the product of the integrals.",
+     "speak": "Line two is wrong. The integral of a product is not the product of the integrals."
+    },
+    {
+     "display": "Expand first: ∫ (x² + 4x) dx = x³/3 + 2x² + c.",
+     "speak": "Expand first. The integral of x squared plus four x is x cubed over three, plus two x squared, plus c."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: ∫ x(x + 4) dx"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: = ∫ x dx × ∫ (x + 4) dx"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: = x²/2 × (x²/2 + 4x) + c"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: = x⁴/4 + 2x³ + c"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 2 is wrong: the integral of a product is not the product of the integrals.",
+    "speak": "Line two is wrong. The integral of a product is not the product of the integrals."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: accepted splitting the product and looked for a slip in the powers."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: accepted splitting the product and checked only the multiplying."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no wrong line",
+     "speak": "There is no wrong line",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: believes a product can be integrated part by part."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Ngozi worked out ∫ (3x² + 4) dx. Which line is the first wrong one?",
+    "speak": "Ngozi worked out the integral of three x squared plus four. Line one is the question. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of an integration that does not follow from the line before."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "Ask what was done: rewriting, integrating or simplifying.",
+     "speak": "Ask what was done: rewriting, integrating or simplifying."
+    },
+    {
+     "display": "Look closely at how line 3 comes from line 2.",
+     "speak": "Look closely at how line three comes from line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Compare each line with the one above it and check one move at a time.",
+     "speak": "Not quite. Compare each line with the one above it and check one move at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong: ∫ 4 dx is 4x, not 4.",
+     "speak": "Line three is wrong. The integral of four is four x, not four."
+    },
+    {
+     "display": "The answer is x³ + 4x + c.",
+     "speak": "The answer is x cubed plus four x plus c."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: ∫ (3x² + 4) dx"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: = ∫ 3x² dx + ∫ 4 dx"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: = x³ + 4 + c"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: = x³ + c"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 3 is wrong: ∫ 4 dx is 4x, not 4.",
+    "speak": "Line three is wrong. The integral of four is four x, not four."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks a sum cannot be split into separate integrals."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: noticed that the 4 disappeared but not that it should have been 4x."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no wrong line",
+     "speak": "There is no wrong line",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: believes a number alone does not change when it is integrated."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Tunde worked out ∫ 5/x² dx. Which line is the first wrong one?",
+    "speak": "Tunde worked out the integral of five over x squared. Line one is the question. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of an integration that does not follow from the line before."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "Ask what was done: rewriting, integrating or simplifying.",
+     "speak": "Ask what was done: rewriting, integrating or simplifying."
+    },
+    {
+     "display": "Look closely at how line 4 comes from line 3.",
+     "speak": "Look closely at how line four comes from line three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Compare each line with the one above it and check one move at a time.",
+     "speak": "Not quite. Compare each line with the one above it and check one move at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong: 5 divided by −1 is −5, so the sign was lost.",
+     "speak": "Line four is wrong. Five divided by negative one is negative five, so the sign was lost."
+    },
+    {
+     "display": "The answer is −5/x + c.",
+     "speak": "The answer is negative five over x, plus c."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: ∫ 5/x² dx"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: = ∫ 5x⁻² dx"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: = 5x⁻¹/(−1) + c"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: = 5/x + c"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 4 is wrong: 5 divided by −1 is −5, so the sign was lost.",
+    "speak": "Line four is wrong. Five divided by negative one is negative five, so the sign was lost."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: unsure that 5/x² can be written as 5x⁻²."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected the new power to be −3 instead of −1."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "There is no wrong line",
+     "speak": "There is no wrong line",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not see the slip."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Amina worked out ∫ (x + 3)² dx. Which line is the first wrong one?",
+    "speak": "Amina worked out the integral of the bracket x plus three, all squared. Line one is the question. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of an integration that does not follow from the line before."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "Ask what was done: rewriting, integrating or simplifying.",
+     "speak": "Ask what was done: rewriting, integrating or simplifying."
+    },
+    {
+     "display": "Look closely at how line 3 comes from line 2.",
+     "speak": "Look closely at how line three comes from line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Compare each line with the one above it and check one move at a time.",
+     "speak": "Not quite. Compare each line with the one above it and check one move at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong: it divides by the old powers, 2 and 1, instead of the new powers, 3 and 2.",
+     "speak": "Line three is wrong. It divides by the old powers, two and one, instead of the new powers, three and two."
+    },
+    {
+     "display": "The answer is x³/3 + 3x² + 9x + c.",
+     "speak": "The answer is x cubed over three, plus three x squared, plus nine x, plus c."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: ∫ (x + 3)² dx"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: = ∫ (x² + 6x + 9) dx"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: = x³/2 + 6x²/1 + 9x + c"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: = x³/2 + 6x² + 9x + c"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 3 is wrong: it divides by the old powers, 2 and 1, instead of the new powers, 3 and 2.",
+    "speak": "Line three is wrong. It divides by the old powers, two and one, instead of the new powers, three and two."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected (x + 3)² to be x² + 9."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: checked only the last simplification."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no wrong line",
+     "speak": "There is no wrong line",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: believes you divide by the old power."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "dy/dx = 20x⁴, so y = kx⁵ + c. Type the value of k.",
+    "speak": "d y by d x is twenty x to the power four, so y is k x to the power five, plus c. Type the value of k."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Recalls that the coefficient is divided by the new power after a delay."
+   },
+   "hints": [
+    {
+     "display": "Integrate 20x⁴.",
+     "speak": "Integrate twenty x to the power four."
+    },
+    {
+     "display": "The new power is 5.",
+     "speak": "The new power is five."
+    },
+    {
+     "display": "20 ÷ 5",
+     "speak": "Twenty divided by five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide 20 by the new power.",
+     "speak": "Not quite. Divide twenty by the new power."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "20x⁵/5 = 4x⁵, so k = 4",
+     "speak": "Twenty x to the power five, over five, is four x to the power five. So k is four."
+    },
+    {
+     "display": "Likely slips are 5, from dividing by 4, and 20, from not dividing.",
+     "speak": "Likely slips are five, from dividing by four, and twenty, from not dividing."
+    }
+   ],
+   "calculation": {
+    "expression": "a/(n+1)",
+    "quantities": {
+     "a": {
+      "value": "20",
+      "unit": ""
+     },
+     "n": {
+      "value": "4",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "4",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "dy/dx = 6x − 4, and y = 7 when x = 2. So y = 3x² − 4x + c. Bola put in the values to find c. Line 1 is correct. Which line is the first wrong one?",
+    "speak": "d y by d x is six x minus four, and y is seven when x is two. So y equals three x squared minus four x plus c. Bola put in the values to find c. Line one is correct. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Checks the working for the constant of integration line by line after a delay."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "Which part does the power 2 belong to?",
+     "speak": "Which part does the power two belong to?"
+    },
+    {
+     "display": "Square the 2 first, then multiply by 3.",
+     "speak": "Square the two first, then multiply by three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work from one line to the next. Do the power before multiplying.",
+     "speak": "Not quite. Work from one line to the next. Do the power before multiplying."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: 3 × 2² is 3 × 4 = 12, not 36.",
+     "speak": "Line two is wrong. Three times two squared is three times four, which is twelve, not thirty six."
+    },
+    {
+     "display": "12 − 8 + c = 7, so c = 3.",
+     "speak": "Twelve minus eight plus c is seven, so c is three."
+    }
+   ],
+   "variables": [
+    "c"
+   ],
+   "step_kind": "equation",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "3 × 2² − 4 × 2 + c = 7",
+     "speak": "three times two squared, minus four times two, plus c, equals seven",
+     "lhs": "3*2**2-4*2+c",
+     "rhs": "7"
+    },
+    {
+     "display": "36 − 8 + c = 7",
+     "speak": "thirty six minus eight plus c equals seven",
+     "lhs": "36-8+c",
+     "rhs": "7"
+    },
+    {
+     "display": "28 + c = 7",
+     "speak": "twenty eight plus c equals seven",
+     "lhs": "28+c",
+     "rhs": "7"
+    },
+    {
+     "display": "c = −21",
+     "speak": "c equals negative twenty one",
+     "lhs": "c",
+     "rhs": "-21"
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Water flows into a tank at a rate of 6t + 4 litres per minute, where t is the time in minutes. The tank had 50 litres at t = 0. How many litres are in it when t = 5?",
+    "speak": "Water flows into a tank at a rate of six t plus four litres per minute, where t is the time in minutes. The tank had fifty litres at the start. How many litres are in it when t is five?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Integrates a changing rate and uses the starting amount as the constant."
+   },
+   "hints": [
+    {
+     "display": "Integrate the rate to get the amount.",
+     "speak": "Integrate the rate to get the amount."
+    },
+    {
+     "display": "Amount = 3t² + 4t + c",
+     "speak": "The amount is three t squared plus four t plus c."
+    },
+    {
+     "display": "At t = 0 the amount is 50, so c = 50.",
+     "speak": "At the start the amount is fifty, so c is fifty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Integrate the rate, use the starting amount to find c, then put in t = 5.",
+     "speak": "Not quite. Integrate the rate, use the starting amount to find c, then put in t equals five."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Amount = 3t² + 4t + c, and c = 50",
+     "speak": "The amount is three t squared plus four t plus c, and c is fifty."
+    },
+    {
+     "display": "3 × 25 + 4 × 5 + 50 = 75 + 20 + 50 = 145",
+     "speak": "Three times twenty five, plus four times five, plus fifty, is seventy five plus twenty plus fifty. That is one hundred and forty five."
+    }
+   ],
+   "calculation": {
+    "expression": "a/2*t**2+b*t+s",
+    "quantities": {
+     "a": {
+      "value": "6",
+      "unit": ""
+     },
+     "b": {
+      "value": "4",
+      "unit": ""
+     },
+     "s": {
+      "value": "50",
+      "unit": ""
+     },
+     "t": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "145",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "220",
+     "speak": "two hundred and twenty",
+     "correct": false,
+     "value": "220",
+     "error_expression": "(a*t+b)*t+s",
+     "possible_interpretations": [
+      "Possible: treated the final rate as steady for all 5 minutes."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "34",
+     "speak": "thirty four",
+     "correct": false,
+     "value": "34",
+     "error_expression": "a*t+b",
+     "possible_interpretations": [
+      "Possible: gave the rate at t = 5, not the amount."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "145",
+     "speak": "one hundred and forty five",
+     "correct": true,
+     "value": "145"
+    },
+    {
+     "id": "o4",
+     "display": "95",
+     "speak": "ninety five",
+     "correct": false,
+     "value": "95",
+     "error_expression": "a/2*t**2+b*t",
+     "possible_interpretations": [
+      "Possible: left out the starting amount."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A tailor in Aba sews n uniforms. Profit P, in naira, changes at the rate dP/dn = 800 − 20n. If no uniforms are sewn, there is a loss of 5000 naira, so P = −5000 when n = 0. Find P when n = 30.",
+    "speak": "A tailor in Aba sews n uniforms. Profit P, in naira, changes at the rate d P by d n equals eight hundred minus twenty n. If no uniforms are sewn, there is a loss of five thousand naira, so P is negative five thousand when n is zero. Find P when n is thirty."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Integrates with new letters and gives meaning to a negative constant."
+   },
+   "hints": [
+    {
+     "display": "Integrate 800 − 20n with respect to n.",
+     "speak": "Integrate eight hundred minus twenty n, with respect to n."
+    },
+    {
+     "display": "P = 800n − 10n² + c",
+     "speak": "P equals eight hundred n minus ten n squared plus c."
+    },
+    {
+     "display": "When n = 0, P = −5000, so c = −5000.",
+     "speak": "When n is zero, P is negative five thousand, so c is negative five thousand."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Integrate, use P = −5000 at n = 0 to find c, then put in n = 30.",
+     "speak": "Not quite. Integrate, use P equals negative five thousand at n equals zero to find c, then put in n equals thirty."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "P = 800n − 10n² − 5000",
+     "speak": "P equals eight hundred n minus ten n squared minus five thousand."
+    },
+    {
+     "display": "P = 24000 − 9000 − 5000 = 10000",
+     "speak": "P is twenty four thousand minus nine thousand minus five thousand, which is ten thousand."
+    },
+    {
+     "display": "The profit is 10000 naira.",
+     "speak": "The profit is ten thousand naira."
+    }
+   ],
+   "calculation": {
+    "expression": "a*n-b/2*n**2+s",
+    "quantities": {
+     "a": {
+      "value": "800",
+      "unit": ""
+     },
+     "b": {
+      "value": "20",
+      "unit": ""
+     },
+     "n": {
+      "value": "30",
+      "unit": ""
+     },
+     "s": {
+      "value": "-5000",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "10000",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "200",
+     "speak": "two hundred",
+     "correct": false,
+     "value": "200",
+     "error_expression": "a-b*n",
+     "possible_interpretations": [
+      "Possible: put n = 30 into the rate without integrating."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "10000",
+     "speak": "ten thousand",
+     "correct": true,
+     "value": "10000"
+    },
+    {
+     "id": "o3",
+     "display": "15000",
+     "speak": "fifteen thousand",
+     "correct": false,
+     "value": "15000",
+     "error_expression": "a*n-b/2*n**2",
+     "possible_interpretations": [
+      "Possible: left out the constant, −5000."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "20000",
+     "speak": "twenty thousand",
+     "correct": false,
+     "value": "20000",
+     "error_expression": "a*n-b/2*n**2-s",
+     "possible_interpretations": [
+      "Possible: added 5000 instead of taking it away."
+     ]
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Integrate a polynomial",
+   "stage": 3,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Rewrite, then integrate",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Use a known value to find c",
+   "stage": 6,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_reverse",
+   "representation": "numbers_first",
+   "targets_scene": "sc_reverse",
+   "scene": {
+    "id": "sc_rp_reverse",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Read across to differentiate. Read back to integrate.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is a list of functions and their derivatives. Read across from left to right. That is differentiating."
+     },
+     {
+      "id": "s2",
+      "speak": "Now cover the left column. You see only four x cubed. Which function gave it? Look back to the left. It was x to the power four."
+     },
+     {
+      "id": "s3",
+      "speak": "Integrating is reading the table backwards. The plus c is there because a number could have been lost on the way."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "f",
+        "label": "Function"
+       },
+       {
+        "id": "d",
+        "label": "Derivative"
+       }
+      ],
+      "rows": [
+       {
+        "id": "a1",
+        "cells": [
+         "x²",
+         "2x"
+        ]
+       },
+       {
+        "id": "a2",
+        "cells": [
+         "x³",
+         "3x²"
+        ]
+       },
+       {
+        "id": "a3",
+        "cells": [
+         "x⁴",
+         "4x³"
+        ]
+       },
+       {
+        "id": "a4",
+        "cells": [
+         "5x",
+         "5"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "d",
+      "on_word": "derivatives"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "hide",
+      "target": "f",
+      "on_word": "cover"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "a3",
+      "on_word": "four"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "f",
+      "on_word": "back"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "f",
+      "on_word": "backwards"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_plus_c",
+   "representation": "symbolic_walkthrough",
+   "targets_scene": "sc_plus_c",
+   "scene": {
+    "id": "sc_rp_plus_c",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Differentiate three functions. The number at the end always becomes 0.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Differentiate x squared plus seven. x squared gives two x and seven gives zero. The answer is two x."
+     },
+     {
+      "id": "s2",
+      "speak": "Differentiate x squared minus ten. Again you get two x, because the ten also gives zero."
+     },
+     {
+      "id": "s3",
+      "speak": "Now suppose someone shows you only two x. Was the lost number seven or negative ten? Nothing tells you. So write x squared plus c, which covers every case."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "p0",
+        "display": "x² + 7 → 2x + 0 = 2x"
+       },
+       {
+        "id": "p1",
+        "display": "x² − 10 → 2x − 0 = 2x"
+       },
+       {
+        "id": "p2",
+        "display": "2x → x² + c",
+        "note": "the number is unknown"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "p0",
+      "on_word": "seven"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "p1",
+      "on_word": "ten"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "p2",
+      "on_word": "plus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_power_rule",
+   "representation": "substitution_test",
+   "targets_scene": "sc_power_rule",
+   "scene": {
+    "id": "sc_rp_power_rule",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Test each guess for ∫ x⁴ dx by differentiating it. Only x⁵/5 gives x⁴.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "We want a function whose derivative is x to the power four. Test some guesses."
+     },
+     {
+      "id": "s2",
+      "speak": "Guess x to the power five. Its derivative is five x to the power four. That is five times too big."
+     },
+     {
+      "id": "s3",
+      "speak": "Guess x to the power five over four. That gives five over four, times x to the power four. Still not right."
+     },
+     {
+      "id": "s4",
+      "speak": "Guess x to the power five over five. The fives cancel and you get x to the power four. So divide by the new power, not the old one."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "guess",
+        "label": "Guess"
+       },
+       {
+        "id": "der",
+        "label": "Its derivative"
+       },
+       {
+        "id": "ok",
+        "label": "Is it x⁴?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "g1",
+        "cells": [
+         "x⁵",
+         "5x⁴",
+         "No"
+        ]
+       },
+       {
+        "id": "g2",
+        "cells": [
+         "x⁵/4",
+         "5x⁴/4",
+         "No"
+        ]
+       },
+       {
+        "id": "g3",
+        "cells": [
+         "x⁵/5",
+         "x⁴",
+         "Yes"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "g1",
+      "on_word": "Guess"
+     },
+     {
+      "id": "c2",
+      "segment": "s3",
+      "action": "show",
+      "target": "g2",
+      "on_word": "Guess"
+     },
+     {
+      "id": "c3",
+      "segment": "s4",
+      "action": "show",
+      "target": "g3",
+      "on_word": "Guess"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_terms",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_terms",
+   "scene": {
+    "id": "sc_rp_terms",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Differentiate 5 and you get 0. Integrate 5 and you get 5x + c.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Compare what happens to the number five in each direction."
+     },
+     {
+      "id": "s2",
+      "speak": "Differentiate five and it becomes zero. Differentiate five x and it becomes five."
+     },
+     {
+      "id": "s3",
+      "speak": "Now go back. If the derivative is five, the function was five x, plus some constant. So five does not stay as five, and it does not vanish. It becomes five x."
+     },
+     {
+      "id": "s4",
+      "speak": "You can also see five as five times x to the power zero. Add one to the power and you get five x."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "start",
+        "label": "Start with"
+       },
+       {
+        "id": "diff",
+        "label": "Differentiate"
+       },
+       {
+        "id": "int",
+        "label": "Integrate"
+       }
+      ],
+      "rows": [
+       {
+        "id": "k1",
+        "cells": [
+         "5",
+         "0",
+         "5x + c"
+        ]
+       },
+       {
+        "id": "k2",
+        "cells": [
+         "5x",
+         "5",
+         "5x²/2 + c"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "k1",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "k2",
+      "on_word": "becomes"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "int",
+      "on_word": "back"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "One row for each term: ∫ (8x³ + 3x² − 2) dx = 2x⁴ + x³ − 2x + c.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is a new example with one row for each term. Integrate eight x cubed, plus three x squared, minus two."
+     },
+     {
+      "id": "s2",
+      "speak": "First row. The power three becomes four. Eight divided by four is two, so we get two x to the power four."
+     },
+     {
+      "id": "s3",
+      "speak": "Second row. The power two becomes three. Three divided by three is one, so we get x cubed."
+     },
+     {
+      "id": "s4",
+      "speak": "Third row. The number negative two becomes negative two x. Put the rows together and write plus c once."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "term",
+        "label": "Term"
+       },
+       {
+        "id": "new",
+        "label": "New power"
+       },
+       {
+        "id": "div",
+        "label": "Divide"
+       },
+       {
+        "id": "res",
+        "label": "Result"
+       }
+      ],
+      "rows": [
+       {
+        "id": "e1",
+        "cells": [
+         "8x³",
+         "4",
+         "8 ÷ 4 = 2",
+         "2x⁴"
+        ]
+       },
+       {
+        "id": "e2",
+        "cells": [
+         "3x²",
+         "3",
+         "3 ÷ 3 = 1",
+         "x³"
+        ]
+       },
+       {
+        "id": "e3",
+        "cells": [
+         "−2",
+         "1",
+         "−2 ÷ 1 = −2",
+         "−2x"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "term",
+      "on_word": "term"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "e1",
+      "on_word": "row"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "e2",
+      "on_word": "row"
+     },
+     {
+      "id": "c4",
+      "segment": "s4",
+      "action": "show",
+      "target": "e3",
+      "on_word": "row"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "res",
+      "on_word": "together"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_rewrite",
+   "representation": "substitution_test",
+   "targets_scene": "sc_rewrite",
+   "scene": {
+    "id": "sc_rp_rewrite",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Test two methods for ∫ x(x + 2) dx at x = 1. The derivative of the answer must be 3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "We want to integrate x times, x plus two. Where x is one, this is one times three, which is three. So the derivative of a correct answer must be three there."
+     },
+     {
+      "id": "s2",
+      "speak": "Method one integrates each part and multiplies. Its derivative works out as x cubed plus three x squared. Where x is one, that is four. Wrong."
+     },
+     {
+      "id": "s3",
+      "speak": "Method two expands first. x squared plus two x gives x cubed over three, plus x squared. Its derivative is x squared plus two x. Where x is one, that is three. Correct."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "m",
+        "label": "Method"
+       },
+       {
+        "id": "a",
+        "label": "Answer"
+       },
+       {
+        "id": "d",
+        "label": "Derivative"
+       },
+       {
+        "id": "v",
+        "label": "At x = 1"
+       }
+      ],
+      "rows": [
+       {
+        "id": "goal",
+        "cells": [
+         "Question",
+         "",
+         "x(x + 2)",
+         "3"
+        ]
+       },
+       {
+        "id": "b1",
+        "cells": [
+         "Multiply two integrals",
+         "(x²/2)(x²/2 + 2x) + c",
+         "x³ + 3x²",
+         "4 ✗"
+        ]
+       },
+       {
+        "id": "b2",
+        "cells": [
+         "Expand first",
+         "x³/3 + x² + c",
+         "x² + 2x",
+         "3 ✓"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "goal",
+      "on_word": "three"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "b1",
+      "on_word": "Method"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "b2",
+      "on_word": "Method"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_minus_one",
+   "representation": "numbers_first",
+   "targets_scene": "sc_minus_one",
+   "scene": {
+    "id": "sc_rp_minus_one",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Go down the powers one at a time. At −1 the new power is 0, so you cannot divide.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Go down the powers one step at a time and watch the number you divide by."
+     },
+     {
+      "id": "s2",
+      "speak": "For power two, the new power is three, so divide by three. For power one, divide by two. For power zero, divide by one."
+     },
+     {
+      "id": "s3",
+      "speak": "For power negative one, the new power is zero. You cannot divide by zero, so stop."
+     },
+     {
+      "id": "s4",
+      "speak": "Below that it works again. For power negative two, the new power is negative one, so divide by negative one."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "old",
+        "label": "Power"
+       },
+       {
+        "id": "new",
+        "label": "New power"
+       },
+       {
+        "id": "say",
+        "label": "Divide by"
+       }
+      ],
+      "rows": [
+       {
+        "id": "n2",
+        "cells": [
+         "2",
+         "3",
+         "3"
+        ]
+       },
+       {
+        "id": "n1",
+        "cells": [
+         "1",
+         "2",
+         "2"
+        ]
+       },
+       {
+        "id": "n0",
+        "cells": [
+         "0",
+         "1",
+         "1"
+        ]
+       },
+       {
+        "id": "nm1",
+        "cells": [
+         "−1",
+         "0",
+         "not possible"
+        ]
+       },
+       {
+        "id": "nm2",
+        "cells": [
+         "−2",
+         "−1",
+         "−1"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "n2",
+      "on_word": "two"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "n1",
+      "on_word": "one"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "n0",
+      "on_word": "zero"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "nm1",
+      "on_word": "negative"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "show",
+      "target": "nm2",
+      "on_word": "again"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_find_c",
+   "representation": "graph",
+   "targets_scene": "sc_find_c",
+   "scene": {
+    "id": "sc_rp_find_c",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Every value of c gives a curve. The point (1, 4) lies on only one of these: c = −1.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "When d y by d x is four x plus three, y is two x squared plus three x plus c. Each value of c gives its own curve, one above the other."
+     },
+     {
+      "id": "s2",
+      "speak": "Now mark the point where x is one and y is four. Only one curve can pass through it."
+     },
+     {
+      "id": "s3",
+      "speak": "At x equals one, two x squared plus three x is five. We need four, so the curve must come down by one. That is why c is negative one."
+     }
+    ],
+    "visual": {
+     "template": "labelled_diagram",
+     "params": {
+      "asset": "maths.integration_algebraic.one_point",
+      "hotspots": [
+       {
+        "id": "axes"
+       },
+       {
+        "id": "others"
+       },
+       {
+        "id": "chosen"
+       },
+       {
+        "id": "point"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "axes",
+      "on_word": "four"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "others",
+      "on_word": "curve"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "point",
+      "on_word": "point"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "chosen",
+      "on_word": "down"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.integral_no_division",
+   "description": "Raising the power without dividing by the new power, or dividing by the old power.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.integration_algebraic; needs human review"
+  },
+  {
+   "id": "misc.integral_missing_constant",
+   "description": "Leaving out c, or using a given y value as c.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.integration_algebraic; needs human review"
+  },
+  {
+   "id": "misc.integral_of_constant",
+   "description": "Leaving a constant unchanged, or turning it into zero, when integrating.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.integration_algebraic; needs human review"
+  },
+  {
+   "id": "misc.integral_of_product",
+   "description": "Integrating the factors of a product separately and multiplying the results.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.integration_algebraic; needs human review"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-22"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, words-only speak, every choose_value and numeric_answer key and error_expression, expression_equivalence, step_error_spotting, asset hashes and hotspots",
+    "result": "pass",
+    "date": "2026-12-22"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-22"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-22"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read.",
+   "All four misconceptions are author candidates (the CDG lists none for this KC). They need human review.",
+   "Contract gap: no question format holds an integral. slot_a (whole integral) and slot_d (first wrong line) use choose_option, so the validator lists them as REVIEW. build_lesson.py proves every key and distractor by differentiating with sympy. An integral_equivalence format, and an integral step kind for step_error_spotting, would close the gap.",
+   "Definite integrals and area are not taught here: the CDG gives method.definite_integral_evaluation to kc.area_under_curve. Many exam items on integration use limits, so that lesson should follow this one.",
+   "Not taught here, proposed for follow-up: integrating (ax + b) to a power by substitution, the integral of 1/x, and integrals of trigonometric functions (kc.trig_calculus). sc_minus_one says only that the power rule fails for 1/x.",
+   "slot_b covers four kinds of rewriting (root, negative power, product, quotient), one in each variant. One correct answer gives evidence for that kind only.",
+   "slot_b and q_g2 show the form of the answer and ask for k, so they do not test the new power or the constant c. slot_a does.",
+   "In q_a1, q_a3 and q_a4 one option is the key without c. It targets a common slip, but a test-wise learner may use the pair to narrow the choice.",
+   "The quotient (2x² + 3x)/x and the integrals with x below the line assume x is not 0. The lesson does not tell the learner this.",
+   "Fractional powers are written x^(1/2) and x^(3/2) because Unicode has no clean raised fraction. The app should typeset them. Fractions such as x³/3 are inline for the same reason.",
+   "prereq_detour names one KC only (kc.differentiation_algebraic). A wrong q_p2 points to kc.indices_laws.",
+   "The power rule is shown by undoing differentiation and by testing, not proved for every power.",
+   "q_f2, q_r1 and q_r2 have no answer options, so likely slips appear only in the walkthrough. The number input must accept a minus sign.",
+   "Four original SVG scenes plus one repair use labelled_diagram, which needs the app's SVG renderer (CONTRACT_V1_1 section 5).",
+   "The profit model and prices in q_r4 are made up.",
+   "No dependency_application item yet: kc.area_under_curve and kc.trig_calculus lessons are not written.",
+   "TTS: d y by d x, and 'the integral of', need a listening check. Audio is not generated. Independent checker reviews have not been run."
+  ]
+ }
+}

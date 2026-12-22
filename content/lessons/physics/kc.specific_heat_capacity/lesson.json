@@ -1,0 +1,4533 @@
+{
+  "contract": "quira.lesson.v1.1",
+  "subject": "physics",
+  "title": "Specific heat capacity",
+  "lesson_id": "lesson.specific_heat_capacity",
+  "version": "0.1.0",
+  "status": "DRAFT",
+  "kc": "kc.specific_heat_capacity",
+  "prerequisite_kcs": [
+    "kc.thermometry_scales",
+    "kc.work_energy_power",
+    "kc.electrical_energy_power"
+  ],
+  "exams": [
+    "JAMB",
+    "WAEC"
+  ],
+  "alignment": {
+    "level": "provisional_third_party",
+    "sources": [
+      "jambsyllabus.com/physics",
+      "waecsyllabus.com/physics",
+      "GLM Physics CDG v0.5.1 syllabus coverage matrix (Heat: 'Heat capacity & calorimetry', J and W, Covered)"
+    ],
+    "note": "Third-party syllabus sources only, as listed in the CDG. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+  },
+  "voice": {
+    "profile": "neutral",
+    "locale": "en"
+  },
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Tell heat from temperature, and use the meaning of specific heat capacity to compare substances.",
+      "bloom": "understand"
+    },
+    {
+      "id": "O2",
+      "text": "Use Q = mcΔθ to find heat, mass, specific heat capacity or a temperature, and find the heat capacity of a body with C = mc.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O3",
+      "text": "Use the method of mixtures: heat lost by hot bodies = heat gained by cold bodies.",
+      "bloom": "apply"
+    },
+    {
+      "id": "O4",
+      "text": "Use electrical heating, IVt = Pt = mcΔθ, and say how heat loss affects the result.",
+      "bloom": "analyze"
+    }
+  ],
+  "flow": {
+    "loop_cap": 2,
+    "hook_policy": {
+      "optional": true,
+      "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+      "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+    },
+    "batches": [
+      {
+        "id": "b1",
+        "title": "Warm-up, heat and temperature",
+        "scene_ids": [
+          "sc_probe",
+          "sc_hook",
+          "sc_anchor",
+          "sc_heat_temp"
+        ]
+      },
+      {
+        "id": "b2",
+        "title": "Specific heat capacity",
+        "scene_ids": [
+          "sc_shc",
+          "sc_formula",
+          "sc_capacity",
+          "sc_deanchor"
+        ]
+      },
+      {
+        "id": "b3",
+        "title": "Two methods and a worked example",
+        "scene_ids": [
+          "sc_mixtures",
+          "sc_electrical",
+          "sc_losses",
+          "sc_worked"
+        ]
+      },
+      {
+        "id": "b4",
+        "title": "Your turn and check",
+        "scene_ids": [
+          "sc_faded",
+          "sc_check",
+          "sc_summary"
+        ]
+      }
+    ],
+    "session_pass": {
+      "questions_required": 4,
+      "hints_allowed": false,
+      "require_non_routine_format": true,
+      "capture_confidence": true
+    },
+    "status_labels": {
+      "on_session_pass": "checked_today",
+      "mastered_requires": [
+        "retention_check",
+        "transfer_check"
+      ]
+    },
+    "retention_schedule": "config",
+    "prereq_detour": {
+      "kc": "kc.thermometry_scales",
+      "trigger": "any warm-up probe incorrect",
+      "return_to": "sc_anchor"
+    }
+  },
+  "scenes": [
+    {
+      "id": "sc_probe",
+      "kind": "probe",
+      "objective_ids": [
+        "O2",
+        "O4"
+      ],
+      "caption": "Quick warm-up: one question on temperature change, one on energy from a heater.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Before we start, here are two quick questions. One is on temperature change and one is on the energy from a heater. They show me what you already know, so I can begin in the right place."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Warm-up",
+          "body": "Two questions: temperature change and energy."
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "questions"
+        }
+      ],
+      "question_ids": [
+        "q_p1",
+        "q_p2"
+      ]
+    },
+    {
+      "id": "sc_hook",
+      "kind": "hook",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Guess first: 1 kg of water and 1 kg of oil get the same heat. Which one gets hotter?",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Two pots stand on identical burners. One holds one kilogram of water. The other holds one kilogram of groundnut oil."
+        },
+        {
+          "id": "s2",
+          "speak": "Both start at the same temperature, and both are heated for the same short time. So they receive about the same heat."
+        },
+        {
+          "id": "s3",
+          "speak": "Make a guess. Is the water hotter, is the oil hotter, or are they equal? Hold on to your guess. We come back to it soon."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.two_pots",
+          "hotspots": [
+            {
+              "id": "water_pot"
+            },
+            {
+              "id": "oil_pot"
+            },
+            {
+              "id": "same_heat"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "water_pot",
+          "on_word": "water"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "oil_pot",
+          "on_word": "oil"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "same_heat",
+          "on_word": "same"
+        }
+      ],
+      "optional": true,
+      "predict": {
+        "prompt": {
+          "display": "Which is hotter after the same heating: the water, the oil, or neither?",
+          "speak": "Which is hotter after the same heating: the water, the oil, or neither?"
+        },
+        "reveal_cue": "c3"
+      }
+    },
+    {
+      "id": "sc_anchor",
+      "kind": "anchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Pour the same water into two containers. The level rises by different amounts.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Pour three cups of water into a narrow container. The level rises a lot. Pour three cups into a wide container. The level rises only a little."
+        },
+        {
+          "id": "s2",
+          "speak": "The amount poured in is the same, but the rise in level is different. The amount and the level are two different things."
+        },
+        {
+          "id": "s3",
+          "speak": "Keep this picture in mind. The water poured in will stand for heat. The level will stand for temperature."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.containers",
+          "hotspots": [
+            {
+              "id": "narrow"
+            },
+            {
+              "id": "wide"
+            },
+            {
+              "id": "captions"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "narrow",
+          "on_word": "narrow"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "wide",
+          "on_word": "wide"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "captions",
+          "on_word": "level"
+        }
+      ]
+    },
+    {
+      "id": "sc_heat_temp",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Heat is energy transferred, in joules. Temperature is how hot a body is, in °C or K.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Heat is energy that moves from a hotter body to a colder one. We measure it in joules. Temperature tells how hot a body is. We measure it in kelvins or degrees Celsius."
+        },
+        {
+          "id": "s2",
+          "speak": "The cup of water is hotter, at ninety degrees. The bucket is only at forty degrees."
+        },
+        {
+          "id": "s3",
+          "speak": "Yet if both began at twenty five degrees, the bucket needed about nine times as much heat, because it holds far more water. Hotter does not always mean more heat."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.cup_bucket",
+          "hotspots": [
+            {
+              "id": "cup"
+            },
+            {
+              "id": "bucket"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "cup",
+          "on_word": "cup"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "bucket",
+          "on_word": "bucket"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "pulse",
+          "target": "bucket",
+          "on_word": "nine"
+        }
+      ]
+    },
+    {
+      "id": "sc_shc",
+      "kind": "concept",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Specific heat capacity, c: the heat needed to raise the temperature of 1 kg of a substance by 1 K.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The specific heat capacity of a substance is the heat needed to raise the temperature of one kilogram of it by one kelvin. Its symbol is c. Its unit is joules per kilogram per kelvin."
+        },
+        {
+          "id": "s2",
+          "speak": "Water needs about four thousand two hundred joules. Cooking oil needs only about two thousand. The metals in this table need even less."
+        },
+        {
+          "id": "s3",
+          "speak": "So for the same mass and the same heat, the oil gets hotter than the water. A large c means a small temperature rise."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_sub",
+              "label": "Substance"
+            },
+            {
+              "id": "c_val",
+              "label": "c in J/(kg K), rounded"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_w",
+              "cells": [
+                "water",
+                "4200"
+              ]
+            },
+            {
+              "id": "r_o",
+              "cells": [
+                "groundnut oil",
+                "about 2000"
+              ]
+            },
+            {
+              "id": "r_al",
+              "cells": [
+                "aluminium",
+                "900"
+              ]
+            },
+            {
+              "id": "r_fe",
+              "cells": [
+                "iron",
+                "460"
+              ]
+            },
+            {
+              "id": "r_cu",
+              "cells": [
+                "copper",
+                "400"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "c_val",
+          "on_word": "unit"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_w",
+          "on_word": "Water"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_o",
+          "on_word": "oil"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_al",
+          "on_word": "metals"
+        },
+        {
+          "id": "c5",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_fe",
+          "on_word": "metals"
+        },
+        {
+          "id": "c6",
+          "segment": "s2",
+          "action": "show",
+          "target": "r_cu",
+          "on_word": "metals"
+        },
+        {
+          "id": "c7",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "r_o",
+          "on_word": "hotter"
+        }
+      ]
+    },
+    {
+      "id": "sc_formula",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Heat = mass × specific heat capacity × temperature change: Q = mcΔθ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One kilogram needs c joules for each kelvin. So multiply c by the mass, and by the change in temperature. Heat equals m times c times the temperature change."
+        },
+        {
+          "id": "s2",
+          "speak": "The sign with a triangle and theta means the temperature change: the final temperature minus the starting temperature."
+        },
+        {
+          "id": "s3",
+          "speak": "Example. Two kilograms of water warm from thirty to forty degrees Celsius. The change is ten kelvins. Two times four thousand two hundred times ten is eighty four thousand joules."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "f1",
+              "display": "Q = mcΔθ",
+              "note": "J = kg × J/(kg K) × K"
+            },
+            {
+              "id": "f2",
+              "display": "Δθ = θ₂ − θ₁",
+              "note": "change, not final temperature"
+            },
+            {
+              "id": "f3",
+              "display": "Q = 2 × 4200 × (40 − 30) = 84 000 J",
+              "note": "2 kg of water, 30 °C → 40 °C"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "f1",
+          "on_word": "equals"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "f2",
+          "on_word": "change"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "f3",
+          "on_word": "Example"
+        }
+      ]
+    },
+    {
+      "id": "sc_capacity",
+      "kind": "concept",
+      "objective_ids": [
+        "O2"
+      ],
+      "caption": "Heat capacity C = mc is for one whole body: the heat that raises it by 1 K. Its unit is J/K.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Specific heat capacity belongs to a substance. Sometimes we want the value for one whole object, such as a pot. That is its heat capacity, capital C."
+        },
+        {
+          "id": "s2",
+          "speak": "Heat capacity is mass times specific heat capacity. An aluminium pot of mass zero point five kilograms has a heat capacity of zero point five times nine hundred, which is four hundred and fifty joules per kelvin."
+        },
+        {
+          "id": "s3",
+          "speak": "Check the unit in a question. Joules per kelvin means the mass is already included."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "h1",
+              "display": "c: for 1 kg of a substance",
+              "note": "J/(kg K)"
+            },
+            {
+              "id": "h2",
+              "display": "C = mc: for the whole body",
+              "note": "J/K"
+            },
+            {
+              "id": "h3",
+              "display": "C = 0.5 × 900 = 450 J/K",
+              "note": "0.5 kg aluminium pot; then Q = CΔθ"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "h1",
+          "on_word": "substance"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "h2",
+          "on_word": "capital"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "h3",
+          "on_word": "aluminium"
+        }
+      ]
+    },
+    {
+      "id": "sc_deanchor",
+      "kind": "deanchor",
+      "objective_ids": [
+        "O1"
+      ],
+      "caption": "Where the container picture stops: a body does not hold a store of heat, as a container holds water.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "The container picture has limits. Water is a substance that you can store. Heat is not a substance. It is energy on the move, from hot to cold. What a hot body has is internal energy."
+        },
+        {
+          "id": "s2",
+          "speak": "Also, the width of a container is one thing. For a body, two things matter: how much of it there is, and what it is made of."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Where the picture stops",
+          "lines": [
+            "heat is energy transferred, not a stored liquid",
+            "two things matter: mass m and substance c"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "limits"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "energy"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "two"
+        }
+      ]
+    },
+    {
+      "id": "sc_mixtures",
+      "kind": "concept",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Method of mixtures: heat lost by the hot body = heat gained by the cold bodies, if none escapes.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Drop a hot metal block into cold water in a copper cup. This cup is called a calorimeter. The block cools. The water and the cup warm up, until all are at one final temperature."
+        },
+        {
+          "id": "s2",
+          "speak": "If no heat escapes, the heat lost by the block equals the heat gained by the water and the cup together."
+        },
+        {
+          "id": "s3",
+          "speak": "The heats are equal. The temperature changes are usually not. Lagging round the cup and a lid on top help to keep heat in."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.mixtures",
+          "hotspots": [
+            {
+              "id": "block"
+            },
+            {
+              "id": "water"
+            },
+            {
+              "id": "calorimeter"
+            },
+            {
+              "id": "lagging"
+            },
+            {
+              "id": "lid"
+            },
+            {
+              "id": "thermometer"
+            },
+            {
+              "id": "stirrer"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "block",
+          "on_word": "block"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "water",
+          "on_word": "water"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "calorimeter",
+          "on_word": "cup"
+        },
+        {
+          "id": "c4",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "lagging",
+          "on_word": "Lagging"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "lid",
+          "on_word": "lid"
+        }
+      ]
+    },
+    {
+      "id": "sc_electrical",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "Electrical method: energy from the heater = heat gained by the block. IVt = Pt = mcΔθ.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "A heater can also supply the heat. Its energy is current times voltage times time, or power times time, with the time in seconds."
+        },
+        {
+          "id": "s2",
+          "speak": "If no heat escapes, this energy equals m times c times the temperature change of the block."
+        },
+        {
+          "id": "s3",
+          "speak": "Example. A fifty watt heater runs for one hundred and eighty seconds. It supplies nine thousand joules. A one kilogram aluminium block warms by ten kelvins. So c is nine thousand divided by ten, which is nine hundred."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.electrical",
+          "hotspots": [
+            {
+              "id": "heater"
+            },
+            {
+              "id": "ammeter"
+            },
+            {
+              "id": "voltmeter"
+            },
+            {
+              "id": "block"
+            },
+            {
+              "id": "thermometer"
+            },
+            {
+              "id": "lagging"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "heater",
+          "on_word": "heater"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "ammeter",
+          "on_word": "current"
+        },
+        {
+          "id": "c3",
+          "segment": "s1",
+          "action": "highlight",
+          "target": "voltmeter",
+          "on_word": "voltage"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "block",
+          "on_word": "block"
+        },
+        {
+          "id": "c5",
+          "segment": "s3",
+          "action": "highlight",
+          "target": "thermometer",
+          "on_word": "warms"
+        }
+      ]
+    },
+    {
+      "id": "sc_losses",
+      "kind": "concept",
+      "objective_ids": [
+        "O4"
+      ],
+      "caption": "If heat escapes, the block warms less than it should, so the calculated c comes out too large.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "In a real experiment some heat escapes to the air. The heater still supplies nine thousand joules, but the block warms by only nine kelvins, not ten."
+        },
+        {
+          "id": "s2",
+          "speak": "Now c works out as nine thousand divided by nine, which is one thousand. That is larger than the true value of nine hundred."
+        },
+        {
+          "id": "s3",
+          "speak": "This is why we lag the block. Lagging is a material that conducts heat poorly, such as cotton wool."
+        }
+      ],
+      "visual": {
+        "template": "table",
+        "params": {
+          "columns": [
+            {
+              "id": "c_case",
+              "label": "1 kg aluminium block"
+            },
+            {
+              "id": "c_e",
+              "label": "Energy supplied"
+            },
+            {
+              "id": "c_r",
+              "label": "Rise"
+            },
+            {
+              "id": "c_c",
+              "label": "Calculated c"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r_ideal",
+              "cells": [
+                "no heat escapes",
+                "9000 J",
+                "10 K",
+                "900"
+              ]
+            },
+            {
+              "id": "r_real",
+              "cells": [
+                "some heat escapes",
+                "9000 J",
+                "9 K",
+                "1000, too large"
+              ]
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "r_ideal",
+          "on_word": "supplies"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "r_real",
+          "on_word": "only"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "highlight",
+          "target": "c_c",
+          "on_word": "larger"
+        }
+      ]
+    },
+    {
+      "id": "sc_worked",
+      "kind": "worked",
+      "objective_ids": [
+        "O3"
+      ],
+      "caption": "Write heat lost = heat gained, and find each temperature change before you put in numbers.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "An iron block of mass zero point two kilograms at eighty degrees goes into water at twenty degrees. The water and its copper cup are zero point one kilograms each. All end at thirty degrees. Find c for iron."
+        },
+        {
+          "id": "s2",
+          "speak": "Find each change, as in the warm-up. The water and the cup rise by ten kelvins. The block falls by fifty kelvins."
+        },
+        {
+          "id": "s3",
+          "speak": "The water gains four thousand two hundred joules and the cup gains four hundred. Together that is four thousand six hundred joules."
+        },
+        {
+          "id": "s4",
+          "speak": "The block lost the same heat. Zero point two times fifty is ten. So c is four thousand six hundred divided by ten, which is four hundred and sixty."
+        }
+      ],
+      "visual": {
+        "template": "symbolic_steps",
+        "params": {
+          "steps": [
+            {
+              "id": "w0",
+              "display": "Iron: 0.2 kg, 80 °C → 30 °C. Water 0.1 kg, copper cup 0.1 kg: 20 °C → 30 °C"
+            },
+            {
+              "id": "w1",
+              "display": "Rise = 30 − 20 = 10 K;  fall = 80 − 30 = 50 K",
+              "note": "changes first"
+            },
+            {
+              "id": "w2",
+              "display": "Gained = 0.1 × 4200 × 10 + 0.1 × 400 × 10 = 4600 J",
+              "note": "water + cup"
+            },
+            {
+              "id": "w3",
+              "display": "Lost = 0.2 × c × 50 = 10c",
+              "note": "iron block"
+            },
+            {
+              "id": "w4",
+              "display": "10c = 4600, so c = 460 J/(kg K)",
+              "note": "lost = gained"
+            }
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "w0",
+          "on_word": "iron"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "w1",
+          "on_word": "change"
+        },
+        {
+          "id": "c3",
+          "segment": "s3",
+          "action": "show",
+          "target": "w2",
+          "on_word": "gains"
+        },
+        {
+          "id": "c4",
+          "segment": "s4",
+          "action": "show",
+          "target": "w3",
+          "on_word": "lost"
+        },
+        {
+          "id": "c5",
+          "segment": "s4",
+          "action": "show",
+          "target": "w4",
+          "on_word": "divided"
+        }
+      ]
+    },
+    {
+      "id": "sc_faded",
+      "kind": "faded",
+      "objective_ids": [
+        "O3",
+        "O4"
+      ],
+      "caption": "Your turn: finish the last step of each.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Now it is your turn. I have done the first steps of two problems. You finish the last step of each."
+        },
+        {
+          "id": "s2",
+          "speak": "The first mixes hot and cold water. The second warms water with an electric heater."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Your turn",
+          "lines": [
+            "4θ = 140, so θ = ? °C",
+            "Δθ = 21 000 ÷ 2100 = ? K"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "turn"
+        },
+        {
+          "id": "c2",
+          "segment": "s2",
+          "action": "show",
+          "target": "line1",
+          "on_word": "first"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line2",
+          "on_word": "second"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "enable_input",
+          "target": "line2",
+          "on_word": "heater"
+        }
+      ],
+      "question_ids": [
+        "q_f1",
+        "q_f2"
+      ]
+    },
+    {
+      "id": "sc_check",
+      "kind": "check",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Four questions. The check counts if you use no hints.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Check",
+          "body": "Four questions"
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "title",
+          "on_word": "Four"
+        }
+      ]
+    },
+    {
+      "id": "sc_summary",
+      "kind": "summary",
+      "objective_ids": [
+        "O1",
+        "O2",
+        "O3",
+        "O4"
+      ],
+      "caption": "Remember: heat is energy, Q = mcΔθ uses the change, and heat lost = heat gained if none escapes.",
+      "narration": [
+        {
+          "id": "s1",
+          "speak": "One: heat is energy in joules. Temperature is how hot a body is. Two: heat equals mass times specific heat capacity times the temperature change."
+        },
+        {
+          "id": "s2",
+          "speak": "Three: in a mixture with no heat loss, heat lost equals heat gained. Four: for a heater, power times time equals the heat gained. If heat escapes, c comes out too large."
+        },
+        {
+          "id": "s3",
+          "speak": "I will bring this back later, so it stays with you."
+        }
+      ],
+      "visual": {
+        "template": "text_card",
+        "params": {
+          "title": "Remember",
+          "lines": [
+            "heat (J) is not temperature (°C or K)",
+            "Q = mcΔθ;  C = mc",
+            "heat lost = heat gained",
+            "IVt = Pt = mcΔθ; heat loss → c too large"
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "c1",
+          "segment": "s1",
+          "action": "show",
+          "target": "line1",
+          "on_word": "One"
+        },
+        {
+          "id": "c2",
+          "segment": "s1",
+          "action": "show",
+          "target": "line2",
+          "on_word": "Two"
+        },
+        {
+          "id": "c3",
+          "segment": "s2",
+          "action": "show",
+          "target": "line3",
+          "on_word": "Three"
+        },
+        {
+          "id": "c4",
+          "segment": "s2",
+          "action": "show",
+          "target": "line4",
+          "on_word": "Four"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_p1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "Water in a pot warms from 25 °C to 75 °C. What is its temperature change in kelvin?",
+        "speak": "Water in a pot warms from twenty five degrees Celsius to seventy five degrees Celsius. What is its temperature change in kelvin?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Knows that a change of one degree Celsius is a change of one kelvin (kc.thermometry_scales)."
+      },
+      "hints": [
+        {
+          "display": "The question asks for a change, not for a temperature.",
+          "speak": "The question asks for a change, not for a temperature."
+        },
+        {
+          "display": "One degree on the Celsius scale is the same size as one kelvin.",
+          "speak": "One degree on the Celsius scale is the same size as one kelvin."
+        },
+        {
+          "display": "75 − 25 = ?",
+          "speak": "Work out seventy five minus twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Change = 75 − 25 = 50 °C",
+          "speak": "The change is seventy five minus twenty five, which is fifty degrees Celsius."
+        },
+        {
+          "display": "A change of 50 °C is a change of 50 K.",
+          "speak": "A change of fifty degrees Celsius is a change of fifty kelvins."
+        }
+      ],
+      "calculation": {
+        "expression": "(b-a)*deg",
+        "quantities": {
+          "a": {
+            "value": "25",
+            "unit": ""
+          },
+          "b": {
+            "value": "75",
+            "unit": ""
+          },
+          "deg": {
+            "value": "1",
+            "unit": "K",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "50",
+        "unit": "K"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "323 K",
+          "speak": "three hundred and twenty three kelvins",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added two hundred and seventy three to a temperature change."
+          ],
+          "value": "323",
+          "unit": "K",
+          "error_expression": "b-a+273"
+        },
+        {
+          "id": "b",
+          "display": "50 K",
+          "speak": "fifty kelvins",
+          "correct": true,
+          "value": "50",
+          "unit": "K"
+        },
+        {
+          "id": "c",
+          "display": "348 K",
+          "speak": "three hundred and forty eight kelvins",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: converted the final temperature instead of finding the change."
+          ],
+          "value": "348",
+          "unit": "K",
+          "error_expression": "b+273"
+        },
+        {
+          "id": "d",
+          "display": "100 K",
+          "speak": "one hundred kelvins",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added the two temperatures."
+          ],
+          "value": "100",
+          "unit": "K",
+          "error_expression": "a+b"
+        }
+      ]
+    },
+    {
+      "id": "q_p2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "An electric heater has a power of 500 W. How much energy does it supply in 2 min?",
+        "speak": "An electric heater has a power of five hundred watts. How much energy does it supply in two minutes?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "prerequisite_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds electrical energy from power and time (kc.electrical_energy_power)."
+      },
+      "hints": [
+        {
+          "display": "One watt is one joule every second.",
+          "speak": "One watt is one joule every second."
+        },
+        {
+          "display": "Change the time to seconds, then multiply by the power.",
+          "speak": "Change the time to seconds, then multiply by the power."
+        },
+        {
+          "display": "500 × 120 = ?",
+          "speak": "Work out five hundred times one hundred and twenty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "t = 2 min = 120 s",
+          "speak": "Two minutes is one hundred and twenty seconds."
+        },
+        {
+          "display": "E = Pt = 500 × 120 = 60 000 J = 60 kJ",
+          "speak": "The energy is five hundred times one hundred and twenty, which is sixty thousand joules, or sixty kilojoules."
+        }
+      ],
+      "calculation": {
+        "expression": "P*t",
+        "quantities": {
+          "P": {
+            "value": "500",
+            "unit": "W"
+          },
+          "t": {
+            "value": "2",
+            "unit": "min"
+          }
+        }
+      },
+      "answer": {
+        "value": "60",
+        "unit": "kJ"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1 kJ",
+          "speak": "one kilojoules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: multiplied by the time in minutes."
+          ],
+          "value": "1",
+          "unit": "kJ",
+          "error_expression": "P*t/60"
+        },
+        {
+          "id": "b",
+          "display": "30 kJ",
+          "speak": "thirty kilojoules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the energy for one minute only."
+          ],
+          "value": "30",
+          "unit": "kJ",
+          "error_expression": "P*t/2"
+        },
+        {
+          "id": "c",
+          "display": "60 kJ",
+          "speak": "sixty kilojoules",
+          "correct": true,
+          "value": "60",
+          "unit": "kJ"
+        },
+        {
+          "id": "d",
+          "display": "0.25 kJ",
+          "speak": "zero point two five kilojoules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: divided the power by the time in minutes."
+          ],
+          "value": "0.25",
+          "unit": "kJ",
+          "error_expression": "P/t*60"
+        }
+      ]
+    },
+    {
+      "id": "q_f1",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Mix 1 kg of water at 80 °C with 3 kg of water at 20 °C. No heat escapes. Lost = gained: 1 × 4200 × (80 − θ) = 3 × 4200 × (θ − 20). Divide by 4200: 80 − θ = 3θ − 60. So 4θ = 140. Finish the last step: θ = ? °C. Type the number only.",
+        "speak": "Mix one kilogram of water at eighty degrees Celsius with three kilograms of water at twenty degrees Celsius. No heat escapes. Set the heat lost equal to the heat gained, and divide both sides by four thousand two hundred. This leaves four times theta equals one hundred and forty, where theta is the final temperature. Finish the last step. What is the final temperature in degrees Celsius? Type the number only."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes a method of mixtures calculation after the equation is set up."
+      },
+      "hints": [
+        {
+          "display": "The equation is already formed. One step is left.",
+          "speak": "The equation is already formed. One step is left."
+        },
+        {
+          "display": "Divide both sides by four.",
+          "speak": "Divide both sides by four."
+        },
+        {
+          "display": "140 ÷ 4 = ?",
+          "speak": "Work out one hundred and forty divided by four."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "θ = 140 ÷ 4 = 35 °C",
+          "speak": "The final temperature is one hundred and forty divided by four, which is thirty five degrees Celsius."
+        },
+        {
+          "display": "Check: 1 × 45 = 3 × 15",
+          "speak": "Check it. The hot water falls by forty five and the cold water rises by fifteen. One times forty five equals three times fifteen."
+        }
+      ],
+      "calculation": {
+        "expression": "(m1*a+m2*b)/(m1+m2)",
+        "quantities": {
+          "m1": {
+            "value": "1",
+            "unit": "kg"
+          },
+          "m2": {
+            "value": "3",
+            "unit": "kg"
+          },
+          "a": {
+            "value": "80",
+            "unit": ""
+          },
+          "b": {
+            "value": "20",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "35",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_f2",
+      "stage": 2,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 100 W heater warms 0.5 kg of water for 210 s. For water, c = 4200 J/(kg K). Energy = 100 × 210 = 21 000 J, and mc = 0.5 × 4200 = 2100 J/K. No heat escapes. Finish the last step: Δθ = 21 000 ÷ 2100 = ? K",
+        "speak": "A one hundred watt heater warms zero point five kilograms of water for two hundred and ten seconds. For water, c is four thousand two hundred joules per kilogram per kelvin. The energy is twenty one thousand joules. The mass times c is two thousand one hundred joules per kelvin. No heat escapes. Finish the last step. How many kelvins does the temperature rise?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "guided_practice",
+        "dimension": "procedural",
+        "expected_evidence": "Completes an electrical heating calculation once the energy and mc are found."
+      },
+      "hints": [
+        {
+          "display": "The energy and the heat capacity are already found.",
+          "speak": "The energy and the heat capacity are already found."
+        },
+        {
+          "display": "Divide the energy by the joules needed for each kelvin.",
+          "speak": "Divide the energy by the joules needed for each kelvin."
+        },
+        {
+          "display": "21 000 ÷ 2100 = ?",
+          "speak": "Work out twenty one thousand divided by two thousand one hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Pt = mcΔθ, so Δθ = Pt ÷ mc",
+          "speak": "Power times time equals m c times the temperature change, so divide by m c."
+        },
+        {
+          "display": "Δθ = 21 000 ÷ 2100 = 10 K",
+          "speak": "The temperature rise is ten kelvins."
+        }
+      ],
+      "calculation": {
+        "expression": "P*t/(m*c)",
+        "quantities": {
+          "P": {
+            "value": "100",
+            "unit": "W"
+          },
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "t": {
+            "value": "210",
+            "unit": "s"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          }
+        }
+      },
+      "answer": {
+        "value": "10",
+        "unit": "K"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_a1",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "How much heat raises the temperature of 500 g of water from 25 °C to 75 °C? For water, c = 4200 J/(kg K).",
+        "speak": "How much heat raises the temperature of five hundred grams of water from twenty five to seventy five degrees Celsius? For water, c is four thousand two hundred joules per kilogram per kelvin."
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the temperature change from two temperatures, then uses the heat equation with SI units."
+      },
+      "hints": [
+        {
+          "display": "Which temperature goes into the formula: the final one, or the change?",
+          "speak": "Which temperature goes into the formula: the final one, or the change?"
+        },
+        {
+          "display": "Change the mass to kilograms. Then multiply mass, c and the temperature change.",
+          "speak": "Change the mass to kilograms. Then multiply mass, c and the temperature change."
+        },
+        {
+          "display": "0.5 × 4200 × 50 = ?",
+          "speak": "Work out zero point five times four thousand two hundred times fifty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "m = 0.5 kg, Δθ = 75 − 25 = 50 K",
+          "speak": "The mass is zero point five kilograms and the change is fifty kelvins."
+        },
+        {
+          "display": "Q = 0.5 × 4200 × 50 = 105 000 J = 105 kJ",
+          "speak": "The heat is one hundred and five thousand joules, or one hundred and five kilojoules."
+        }
+      ],
+      "calculation": {
+        "expression": "m*c*(b-a)*deg",
+        "quantities": {
+          "m": {
+            "value": "500",
+            "unit": "g"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          },
+          "a": {
+            "value": "25",
+            "unit": ""
+          },
+          "b": {
+            "value": "75",
+            "unit": ""
+          },
+          "deg": {
+            "value": "1",
+            "unit": "K",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "105",
+        "unit": "kJ"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "105 kJ",
+          "speak": "one hundred and five kilojoules",
+          "correct": true,
+          "value": "105",
+          "unit": "kJ"
+        },
+        {
+          "id": "b",
+          "display": "157.5 kJ",
+          "speak": "one hundred and fifty seven point five kilojoules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the final temperature instead of the change."
+          ],
+          "value": "157.5",
+          "unit": "kJ",
+          "error_expression": "m*c*b"
+        },
+        {
+          "id": "c",
+          "display": "210 kJ",
+          "speak": "two hundred and ten kilojoules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the mass."
+          ],
+          "value": "210",
+          "unit": "kJ",
+          "error_expression": "c*(b-a)"
+        },
+        {
+          "id": "d",
+          "display": "105000 kJ",
+          "speak": "one hundred and five thousand kilojoules",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left the mass in grams."
+          ],
+          "value": "105000",
+          "unit": "kJ",
+          "error_expression": "m*1000*c*(b-a)"
+        }
+      ]
+    },
+    {
+      "id": "q_a2",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "A metal block of mass 2 kg takes in 36 kJ of heat. Its temperature rises from 30 °C to 75 °C. What is the specific heat capacity of the metal?",
+        "speak": "A metal block of mass two kilograms takes in thirty six kilojoules of heat. Its temperature rises from thirty to seventy five degrees Celsius. What is the specific heat capacity of the metal?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the temperature change from two temperatures, then uses the heat equation with SI units."
+      },
+      "hints": [
+        {
+          "display": "Which temperature goes into the formula: the final one, or the change?",
+          "speak": "Which temperature goes into the formula: the final one, or the change?"
+        },
+        {
+          "display": "Make c the subject: divide the heat in joules by the mass and by the temperature change.",
+          "speak": "Make c the subject: divide the heat in joules by the mass and by the temperature change."
+        },
+        {
+          "display": "36 000 ÷ (2 × 45) = ?",
+          "speak": "Work out thirty six thousand divided by two times forty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Δθ = 75 − 30 = 45 K, Q = 36 000 J",
+          "speak": "The change is forty five kelvins, and the heat is thirty six thousand joules."
+        },
+        {
+          "display": "c = Q ÷ (mΔθ) = 36 000 ÷ 90 = 400 J/(kg K)",
+          "speak": "So c is thirty six thousand divided by ninety, which is four hundred joules per kilogram per kelvin."
+        }
+      ],
+      "calculation": {
+        "expression": "Q/(m*(b-a)*deg)",
+        "quantities": {
+          "m": {
+            "value": "2",
+            "unit": "kg"
+          },
+          "Q": {
+            "value": "36",
+            "unit": "kJ"
+          },
+          "a": {
+            "value": "30",
+            "unit": ""
+          },
+          "b": {
+            "value": "75",
+            "unit": ""
+          },
+          "deg": {
+            "value": "1",
+            "unit": "K",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "400",
+        "unit": "J/(kg K)"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "240 J/(kg K)",
+          "speak": "two hundred and forty joules per kilogram per kelvin",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the final temperature instead of the change."
+          ],
+          "value": "240",
+          "unit": "J/(kg K)",
+          "error_expression": "Q/(m*b)"
+        },
+        {
+          "id": "b",
+          "display": "800 J/(kg K)",
+          "speak": "eight hundred joules per kilogram per kelvin",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: found the heat capacity of the block and left out the mass."
+          ],
+          "value": "800",
+          "unit": "J/(kg K)",
+          "error_expression": "Q/(b-a)"
+        },
+        {
+          "id": "c",
+          "display": "600 J/(kg K)",
+          "speak": "six hundred joules per kilogram per kelvin",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the starting temperature instead of the change."
+          ],
+          "value": "600",
+          "unit": "J/(kg K)",
+          "error_expression": "Q/(m*a)"
+        },
+        {
+          "id": "d",
+          "display": "400 J/(kg K)",
+          "speak": "four hundred joules per kilogram per kelvin",
+          "correct": true,
+          "value": "400",
+          "unit": "J/(kg K)"
+        }
+      ]
+    },
+    {
+      "id": "q_a3",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "An aluminium pot of mass 0.3 kg is at 25 °C. It takes in 8.1 kJ of heat. For aluminium, c = 900 J/(kg K). What is its final temperature?",
+        "speak": "An aluminium pot of mass zero point three kilograms is at twenty five degrees Celsius. It takes in eight point one kilojoules of heat. For aluminium, c is nine hundred joules per kilogram per kelvin. What is its final temperature?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the temperature change from two temperatures, then uses the heat equation with SI units."
+      },
+      "hints": [
+        {
+          "display": "The formula gives the temperature change. The question asks for the final temperature.",
+          "speak": "The formula gives the temperature change. The question asks for the final temperature."
+        },
+        {
+          "display": "Divide the heat in joules by the mass times c. Then add the change to the starting temperature.",
+          "speak": "Divide the heat in joules by the mass times c. Then add the change to the starting temperature."
+        },
+        {
+          "display": "8100 ÷ (0.3 × 900) = 30. Now add 25.",
+          "speak": "The change is thirty. Now add twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Δθ = Q ÷ (mc) = 8100 ÷ 270 = 30 K",
+          "speak": "The change is eight thousand one hundred divided by two hundred and seventy, which is thirty kelvins."
+        },
+        {
+          "display": "θ = 25 + 30 = 55 °C",
+          "speak": "The final temperature is twenty five plus thirty, which is fifty five degrees Celsius."
+        }
+      ],
+      "calculation": {
+        "expression": "a+Q/(m*c*deg)",
+        "quantities": {
+          "m": {
+            "value": "0.3",
+            "unit": "kg"
+          },
+          "Q": {
+            "value": "8.1",
+            "unit": "kJ"
+          },
+          "c": {
+            "value": "900",
+            "unit": "J/(kg K)"
+          },
+          "a": {
+            "value": "25",
+            "unit": ""
+          },
+          "deg": {
+            "value": "1",
+            "unit": "K",
+            "shown": false
+          },
+          "one": {
+            "value": "1",
+            "unit": "kg",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "55",
+        "unit": ""
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "30 °C",
+          "speak": "thirty degrees Celsius",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: gave the temperature change instead of the final temperature."
+          ],
+          "value": "30",
+          "unit": "",
+          "error_expression": "Q/(m*c*deg)"
+        },
+        {
+          "id": "b",
+          "display": "34 °C",
+          "speak": "thirty four degrees Celsius",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the mass."
+          ],
+          "value": "34",
+          "unit": "",
+          "error_expression": "a+Q/(c*deg*one)"
+        },
+        {
+          "id": "c",
+          "display": "55 °C",
+          "speak": "fifty five degrees Celsius",
+          "correct": true,
+          "value": "55",
+          "unit": ""
+        },
+        {
+          "id": "d",
+          "display": "328 °C",
+          "speak": "three hundred and twenty eight degrees Celsius",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: added two hundred and seventy three but kept degrees Celsius."
+          ],
+          "value": "328",
+          "unit": "",
+          "error_expression": "a+Q/(m*c*deg)+273"
+        }
+      ]
+    },
+    {
+      "id": "q_a4",
+      "stage": 4,
+      "bloom": "apply",
+      "format": "choose_value",
+      "stem": {
+        "display": "An electric kettle gives 378 kJ of heat to some water. The water warms from 20 °C to 50 °C. For water, c = 4200 J/(kg K). What is the mass of the water?",
+        "speak": "An electric kettle gives three hundred and seventy eight kilojoules of heat to some water. The water warms from twenty to fifty degrees Celsius. For water, c is four thousand two hundred joules per kilogram per kelvin. What is the mass of the water?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Finds the temperature change from two temperatures, then uses the heat equation with SI units."
+      },
+      "hints": [
+        {
+          "display": "Which temperature goes into the formula: the final one, or the change?",
+          "speak": "Which temperature goes into the formula: the final one, or the change?"
+        },
+        {
+          "display": "Make the mass the subject: divide the heat in joules by c and by the temperature change.",
+          "speak": "Make the mass the subject: divide the heat in joules by c and by the temperature change."
+        },
+        {
+          "display": "378 000 ÷ (4200 × 30) = ?",
+          "speak": "Work out three hundred and seventy eight thousand divided by the product of four thousand two hundred and thirty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Δθ = 50 − 20 = 30 K, Q = 378 000 J",
+          "speak": "The change is thirty kelvins, and the heat is three hundred and seventy eight thousand joules."
+        },
+        {
+          "display": "m = Q ÷ (cΔθ) = 378 000 ÷ 126 000 = 3 kg",
+          "speak": "The mass is three kilograms."
+        }
+      ],
+      "calculation": {
+        "expression": "Q/(c*(b-a)*deg)",
+        "quantities": {
+          "Q": {
+            "value": "378",
+            "unit": "kJ"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          },
+          "a": {
+            "value": "20",
+            "unit": ""
+          },
+          "b": {
+            "value": "50",
+            "unit": ""
+          },
+          "deg": {
+            "value": "1",
+            "unit": "K",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "3",
+        "unit": "kg"
+      },
+      "options": [
+        {
+          "id": "a",
+          "display": "1.8 kg",
+          "speak": "one point eight kilograms",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the final temperature instead of the change."
+          ],
+          "value": "1.8",
+          "unit": "kg",
+          "error_expression": "Q/(c*b)"
+        },
+        {
+          "id": "b",
+          "display": "3 kg",
+          "speak": "three kilograms",
+          "correct": true,
+          "value": "3",
+          "unit": "kg"
+        },
+        {
+          "id": "c",
+          "display": "4.5 kg",
+          "speak": "four point five kilograms",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: used the starting temperature instead of the change."
+          ],
+          "value": "4.5",
+          "unit": "kg",
+          "error_expression": "Q/(c*a)"
+        },
+        {
+          "id": "d",
+          "display": "90 kg",
+          "speak": "ninety kilograms",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: left out the temperature change."
+          ],
+          "value": "90",
+          "unit": "kg",
+          "error_expression": "Q/c"
+        }
+      ]
+    },
+    {
+      "id": "q_b1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "In a flask, 0.2 kg of water at 90 °C is mixed with 0.1 kg of water at 30 °C. No heat escapes, and the flask takes in no heat. What is the final temperature in °C? Type the number only.",
+        "speak": "In a flask, zero point two kilograms of water at ninety degrees Celsius is mixed with zero point one kilograms of water at thirty degrees Celsius. No heat escapes, and the flask takes in no heat. What is the final temperature in degrees Celsius? Type the number only."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets heat lost equal to heat gained, with a separate temperature change for each body."
+      },
+      "hints": [
+        {
+          "display": "No heat escapes, so the heat lost by the hot body equals the heat gained by the cold one.",
+          "speak": "No heat escapes, so the heat lost by the hot body equals the heat gained by the cold one."
+        },
+        {
+          "display": "0.2 × (90 − θ) = 0.1 × (θ − 30). Here c cancels.",
+          "speak": "The hot water falls from ninety to the final temperature. The cold water rises from thirty to it. The value of c is on both sides, so it cancels."
+        },
+        {
+          "display": "18 − 0.2θ = 0.1θ − 3, so 0.3θ = 21. θ = ?",
+          "speak": "This gives zero point three theta equals twenty one. Find theta."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "0.2 × (90 − θ) = 0.1 × (θ − 30)",
+          "speak": "Heat lost equals heat gained, and c cancels."
+        },
+        {
+          "display": "0.3θ = 21, so θ = 70 °C",
+          "speak": "Zero point three theta is twenty one, so the final temperature is seventy degrees Celsius."
+        }
+      ],
+      "calculation": {
+        "expression": "(m1*a+m2*b)/(m1+m2)",
+        "quantities": {
+          "m1": {
+            "value": "0.2",
+            "unit": "kg"
+          },
+          "m2": {
+            "value": "0.1",
+            "unit": "kg"
+          },
+          "a": {
+            "value": "90",
+            "unit": ""
+          },
+          "b": {
+            "value": "30",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "70",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b2",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 0.2 kg metal block at 100 °C is put into 0.15 kg of water at 20 °C. The final temperature is 30 °C. Ignore the container and any heat loss. For water, c = 4200 J/(kg K). What is the specific heat capacity of the metal in J/(kg K)?",
+        "speak": "A zero point two kilogram metal block at one hundred degrees Celsius is put into zero point one five kilograms of water at twenty degrees. The final temperature is thirty degrees. Ignore the container and any heat loss. For water, c is four thousand two hundred joules per kilogram per kelvin. What is the specific heat capacity of the metal, in the same unit?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets heat lost equal to heat gained, with a separate temperature change for each body."
+      },
+      "hints": [
+        {
+          "display": "No heat escapes, so the heat lost by the hot body equals the heat gained by the cold one.",
+          "speak": "No heat escapes, so the heat lost by the hot body equals the heat gained by the cold one."
+        },
+        {
+          "display": "The water rises by ten kelvins. The metal falls by seventy kelvins. Find the heat gained by the water first.",
+          "speak": "The water rises by ten kelvins. The metal falls by seventy kelvins. Find the heat gained by the water first."
+        },
+        {
+          "display": "0.15 × 4200 × 10 = 6300 J, so 0.2 × c × 70 = 6300. c = ?",
+          "speak": "The water gains six thousand three hundred joules. So zero point two times c times seventy is six thousand three hundred. Find c."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Gained by water = 0.15 × 4200 × 10 = 6300 J",
+          "speak": "The water gains six thousand three hundred joules."
+        },
+        {
+          "display": "Lost by metal = 0.2 × c × 70 = 14c",
+          "speak": "The metal loses fourteen times c."
+        },
+        {
+          "display": "c = 6300 ÷ 14 = 450 J/(kg K)",
+          "speak": "So c is four hundred and fifty joules per kilogram per kelvin."
+        }
+      ],
+      "calculation": {
+        "expression": "w*c*(f-b)/(m*(a-f))",
+        "quantities": {
+          "m": {
+            "value": "0.2",
+            "unit": "kg"
+          },
+          "w": {
+            "value": "0.15",
+            "unit": "kg"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          },
+          "a": {
+            "value": "100",
+            "unit": ""
+          },
+          "b": {
+            "value": "20",
+            "unit": ""
+          },
+          "f": {
+            "value": "30",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "450",
+        "unit": "J/(kg K)"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b3",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 0.5 kg copper block at 95 °C is put into 0.1 kg of water at 25 °C. The water is in a copper calorimeter of mass 0.2 kg, also at 25 °C. No heat escapes. Take c = 400 J/(kg K) for copper and c = 4200 J/(kg K) for water. What is the final temperature in °C? Type the number only.",
+        "speak": "A zero point five kilogram copper block at ninety five degrees Celsius is put into zero point one kilograms of water at twenty five degrees. The water is in a copper calorimeter of mass zero point two kilograms, also at twenty five degrees. No heat escapes. Take c as four hundred for copper and four thousand two hundred for water, both in joules per kilogram per kelvin. What is the final temperature in degrees Celsius? Type the number only."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets heat lost equal to heat gained, with a separate temperature change for each body."
+      },
+      "hints": [
+        {
+          "display": "Two things gain heat here: the water and the calorimeter.",
+          "speak": "Two things gain heat here: the water and the calorimeter."
+        },
+        {
+          "display": "Block: mc = 200 J/K. Water + calorimeter: 420 + 80 = 500 J/K.",
+          "speak": "For the block, m times c is two hundred joules per kelvin. For the water and the calorimeter together, it is five hundred."
+        },
+        {
+          "display": "200(95 − θ) = 500(θ − 25), so 700θ = 31 500. θ = ?",
+          "speak": "Set the heats equal. This gives seven hundred theta equals thirty one thousand five hundred. Find theta."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Lost = 0.5 × 400 × (95 − θ) = 200(95 − θ)",
+          "speak": "The block loses two hundred joules for each kelvin it falls."
+        },
+        {
+          "display": "Gained = (0.1 × 4200 + 0.2 × 400)(θ − 25) = 500(θ − 25)",
+          "speak": "The water and calorimeter gain five hundred joules for each kelvin they rise."
+        },
+        {
+          "display": "19 000 + 12 500 = 700θ, so θ = 45 °C",
+          "speak": "Solving gives a final temperature of forty five degrees Celsius."
+        }
+      ],
+      "calculation": {
+        "expression": "(m*k*a+(w*c+v*k)*b)/(m*k+w*c+v*k)",
+        "quantities": {
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "w": {
+            "value": "0.1",
+            "unit": "kg"
+          },
+          "v": {
+            "value": "0.2",
+            "unit": "kg"
+          },
+          "k": {
+            "value": "400",
+            "unit": "J/(kg K)"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          },
+          "a": {
+            "value": "95",
+            "unit": ""
+          },
+          "b": {
+            "value": "25",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "45",
+        "unit": ""
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_b4",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Amaka has 4 kg of water at 85 °C. She wants bath water at 40 °C. What mass of water at 25 °C must she add, in kg? Ignore the bucket and any heat loss.",
+        "speak": "Amaka has four kilograms of water at eighty five degrees Celsius. She wants bath water at forty degrees. What mass of water at twenty five degrees must she add, in kilograms? Ignore the bucket and any heat loss."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "session_check",
+        "dimension": "procedural",
+        "expected_evidence": "Sets heat lost equal to heat gained, with a separate temperature change for each body."
+      },
+      "hints": [
+        {
+          "display": "No heat escapes, so the heat lost by the hot body equals the heat gained by the cold one.",
+          "speak": "No heat escapes, so the heat lost by the hot body equals the heat gained by the cold one."
+        },
+        {
+          "display": "Both are water, so c cancels. The hot water falls by forty five. The cold water rises by fifteen.",
+          "speak": "Both are water, so c cancels. The hot water falls by forty five. The cold water rises by fifteen."
+        },
+        {
+          "display": "4 × 45 = m × 15. m = ?",
+          "speak": "Four times forty five equals m times fifteen. Find m."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Fall = 85 − 40 = 45 K, rise = 40 − 25 = 15 K",
+          "speak": "The hot water falls by forty five kelvins and the cold water rises by fifteen."
+        },
+        {
+          "display": "4 × 45 = m × 15, so m = 180 ÷ 15 = 12 kg",
+          "speak": "So m is one hundred and eighty divided by fifteen, which is twelve kilograms."
+        }
+      ],
+      "calculation": {
+        "expression": "m*(a-f)/(f-b)",
+        "quantities": {
+          "m": {
+            "value": "4",
+            "unit": "kg"
+          },
+          "a": {
+            "value": "85",
+            "unit": ""
+          },
+          "b": {
+            "value": "25",
+            "unit": ""
+          },
+          "f": {
+            "value": "40",
+            "unit": ""
+          }
+        }
+      },
+      "answer": {
+        "value": "12",
+        "unit": "kg"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_c1",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 500 W heater warms 2 kg of cooking oil. The graph shows the temperature rise. No heat escapes. Find the specific heat capacity of the oil in J/(kg K).",
+        "speak": "A five hundred watt heater warms two kilograms of cooking oil. The graph shows the temperature rise. No heat escapes. Find the specific heat capacity of the oil, in joules per kilogram per kelvin."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Reads a time and a temperature rise from a heating graph and uses electrical energy = mc x change."
+      },
+      "hints": [
+        {
+          "display": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line.",
+          "speak": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line."
+        },
+        {
+          "display": "At the end of the line, the time is four hundred seconds and the rise is fifty kelvins.",
+          "speak": "At the end of the line, the time is four hundred seconds and the rise is fifty kelvins."
+        },
+        {
+          "display": "500 × 400 = 200 000 J. 200 000 ÷ (2 × 50) = ?",
+          "speak": "The energy is two hundred thousand joules. Divide it by two times fifty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Pt = 500 × 400 = 200 000 J",
+          "speak": "The heater supplies two hundred thousand joules in four hundred seconds."
+        },
+        {
+          "display": "c = 200 000 ÷ (2 × 50) = 2000 J/(kg K)",
+          "speak": "So c is two hundred thousand divided by one hundred, which is two thousand joules per kilogram per kelvin."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "time",
+            "unit": "s",
+            "min": 0,
+            "max": 500
+          },
+          "y_axis": {
+            "label": "temperature rise",
+            "unit": "K",
+            "min": 0,
+            "max": 60
+          },
+          "series": [
+            {
+              "id": "oil",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  400,
+                  50
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "P/(m*gradient('oil', 0, 400))",
+        "quantities": {
+          "P": {
+            "value": "500",
+            "unit": "W"
+          },
+          "m": {
+            "value": "2",
+            "unit": "kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "2000",
+        "unit": "J/(kg K)"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_c2",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A 50 W heater warms a lagged 1 kg metal block. The graph shows the temperature rise against time in minutes. No heat escapes. Find the specific heat capacity of the metal in J/(kg K).",
+        "speak": "A fifty watt heater warms a lagged metal block of mass one kilogram. The graph shows the temperature rise against time in minutes. No heat escapes. Find the specific heat capacity of the metal, in joules per kilogram per kelvin."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Reads a time and a temperature rise from a heating graph and uses electrical energy = mc x change."
+      },
+      "hints": [
+        {
+          "display": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line.",
+          "speak": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line."
+        },
+        {
+          "display": "At the end of the line, the time is eight minutes, which is four hundred and eighty seconds. The rise is sixty kelvins.",
+          "speak": "At the end of the line, the time is eight minutes, which is four hundred and eighty seconds. The rise is sixty kelvins."
+        },
+        {
+          "display": "50 × 480 = 24 000 J. 24 000 ÷ (1 × 60) = ?",
+          "speak": "The energy is twenty four thousand joules. Divide it by one times sixty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "t = 8 min = 480 s, so Pt = 50 × 480 = 24 000 J",
+          "speak": "Eight minutes is four hundred and eighty seconds, so the energy is twenty four thousand joules."
+        },
+        {
+          "display": "c = 24 000 ÷ (1 × 60) = 400 J/(kg K)",
+          "speak": "So c is twenty four thousand divided by sixty, which is four hundred joules per kilogram per kelvin."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "time",
+            "unit": "min",
+            "min": 0,
+            "max": 10
+          },
+          "y_axis": {
+            "label": "temperature rise",
+            "unit": "K",
+            "min": 0,
+            "max": 80
+          },
+          "series": [
+            {
+              "id": "metal",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  60
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "P/(m*gradient('metal', 0, 8))",
+        "quantities": {
+          "P": {
+            "value": "50",
+            "unit": "W"
+          },
+          "m": {
+            "value": "1",
+            "unit": "kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "400",
+        "unit": "J/(kg K)"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_c3",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A heater warms a 0.5 kg aluminium block. It is switched off when the block is hottest. The graph shows the temperature rise above the starting value. For aluminium, c = 900 J/(kg K). Ignore heat loss while the heater is on. Find the power of the heater in W.",
+        "speak": "A heater warms an aluminium block of mass zero point five kilograms. It is switched off when the block is hottest. The graph shows the temperature rise above the starting value. For aluminium, c is nine hundred joules per kilogram per kelvin. Ignore heat loss while the heater is on. Find the power of the heater in watts."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Reads a time and a temperature rise from a heating graph and uses electrical energy = mc x change."
+      },
+      "hints": [
+        {
+          "display": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line.",
+          "speak": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line."
+        },
+        {
+          "display": "Use only the part where the heater is on. It ends at three hundred seconds, with a rise of thirty kelvins.",
+          "speak": "Use only the part where the heater is on. It ends at three hundred seconds, with a rise of thirty kelvins."
+        },
+        {
+          "display": "0.5 × 900 × 30 = 13 500 J. 13 500 ÷ 300 = ?",
+          "speak": "The block gains thirteen thousand five hundred joules. Divide it by three hundred seconds."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Q = mcΔθ = 0.5 × 900 × 30 = 13 500 J",
+          "speak": "While the heater is on, the block gains thirteen thousand five hundred joules."
+        },
+        {
+          "display": "P = Q ÷ t = 13 500 ÷ 300 = 45 W",
+          "speak": "The power is thirteen thousand five hundred divided by three hundred, which is forty five watts."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "time",
+            "unit": "s",
+            "min": 0,
+            "max": 600
+          },
+          "y_axis": {
+            "label": "temperature rise",
+            "unit": "K",
+            "min": 0,
+            "max": 40
+          },
+          "series": [
+            {
+              "id": "block",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  300,
+                  30
+                ],
+                [
+                  500,
+                  24
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "m*c*gradient('block', 0, 300)",
+        "quantities": {
+          "m": {
+            "value": "0.5",
+            "unit": "kg"
+          },
+          "c": {
+            "value": "900",
+            "unit": "J/(kg K)"
+          }
+        }
+      },
+      "answer": {
+        "value": "45",
+        "unit": "W"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_c4",
+      "stage": 5,
+      "bloom": "analyze",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Identical 210 W heaters warm 1 kg of liquid A and 1 kg of liquid B. The graph shows both temperature rises. No heat escapes. Find the specific heat capacity of the liquid with the larger value, in J/(kg K).",
+        "speak": "Identical two hundred and ten watt heaters warm one kilogram of liquid A and one kilogram of liquid B. The graph shows both temperature rises. No heat escapes. Find the specific heat capacity of the liquid with the larger value, in joules per kilogram per kelvin."
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Reads a time and a temperature rise from a heating graph and uses electrical energy = mc x change."
+      },
+      "hints": [
+        {
+          "display": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line.",
+          "speak": "The heater's energy is power times time in seconds. Read the time and the temperature rise from the same point on the line."
+        },
+        {
+          "display": "A larger specific heat capacity means a smaller rise for the same heat. Which line is less steep?",
+          "speak": "A larger specific heat capacity means a smaller rise for the same heat. Which line is less steep?"
+        },
+        {
+          "display": "Use B: 210 × 400 = 84 000 J. 84 000 ÷ (1 × 20) = ?",
+          "speak": "Use liquid B. The energy is eighty four thousand joules. Divide it by one times twenty."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Both get the same heat, but B warms less, so B has the larger specific heat capacity.",
+          "speak": "Both get the same heat, but B warms less, so B has the larger specific heat capacity."
+        },
+        {
+          "display": "c = 210 × 400 ÷ (1 × 20) = 4200 J/(kg K)",
+          "speak": "Eighty four thousand divided by twenty is four thousand two hundred joules per kilogram per kelvin."
+        }
+      ],
+      "visual": {
+        "template": "xy_graph",
+        "params": {
+          "x_axis": {
+            "label": "time",
+            "unit": "s",
+            "min": 0,
+            "max": 500
+          },
+          "y_axis": {
+            "label": "temperature rise",
+            "unit": "K",
+            "min": 0,
+            "max": 50
+          },
+          "series": [
+            {
+              "id": "liq_a",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  400,
+                  40
+                ]
+              ],
+              "label": "A"
+            },
+            {
+              "id": "liq_b",
+              "points": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  400,
+                  20
+                ]
+              ],
+              "label": "B"
+            }
+          ]
+        }
+      },
+      "calculation": {
+        "expression": "P/(m*gradient('liq_b', 0, 400))",
+        "quantities": {
+          "P": {
+            "value": "210",
+            "unit": "W"
+          },
+          "m": {
+            "value": "1",
+            "unit": "kg"
+          }
+        }
+      },
+      "answer": {
+        "value": "4200",
+        "unit": "J/(kg K)"
+      },
+      "input_tolerance": "0.02"
+    },
+    {
+      "id": "q_d1",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "1 kg of iron and 1 kg of water are both at 25 °C. Each takes in the same small amount of heat. For iron, c = 460 J/(kg K). For water, c = 4200 J/(kg K). What happens?",
+        "speak": "One kilogram of iron and one kilogram of water are both at twenty five degrees Celsius. Each takes in the same small amount of heat. For iron, c is four hundred and sixty. For water, c is four thousand two hundred, in the same unit. What happens?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Separates heat from temperature and uses the meaning of specific heat capacity."
+      },
+      "hints": [
+        {
+          "display": "Heat depends on three things: the mass, the substance and the temperature change.",
+          "speak": "Heat depends on three things: the mass, the substance and the temperature change."
+        },
+        {
+          "display": "The masses and the heats are equal. Which one needs fewer joules for each kelvin?",
+          "speak": "The masses and the heats are equal. Which one needs fewer joules for each kelvin?"
+        },
+        {
+          "display": "Iron needs far fewer joules than water for each kelvin of rise.",
+          "speak": "Iron needs far fewer joules than water for each kelvin of rise."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Each kilogram of iron needs only four hundred and sixty joules for each kelvin. Water needs four thousand two hundred.",
+          "speak": "Each kilogram of iron needs only four hundred and sixty joules for each kelvin. Water needs four thousand two hundred."
+        },
+        {
+          "display": "So the same heat gives the iron a larger temperature rise.",
+          "speak": "So the same heat gives the iron a larger temperature rise."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The water becomes hotter than the iron.",
+          "speak": "The water becomes hotter than the iron.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a larger specific heat capacity means a larger temperature rise."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The iron becomes hotter than the water.",
+          "speak": "The iron becomes hotter than the water.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "Both reach the same temperature.",
+          "speak": "Both reach the same temperature.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats equal heat as equal temperature change."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Neither gets hotter, because the heat is the same.",
+          "speak": "Neither gets hotter, because the heat is the same.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a difference in heat is needed for a temperature change."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "The rise is the heat divided by mass times c, so a smaller c gives a larger rise.",
+        "speak": "The rise is the heat divided by mass times c, so a smaller c gives a larger rise."
+      }
+    },
+    {
+      "id": "q_d2",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A cup holds 0.2 kg of water at 90 °C. A bucket holds 5 kg of water at 50 °C. Both cool to 25 °C. Which gives out more heat?",
+        "speak": "A cup holds zero point two kilograms of water at ninety degrees Celsius. A bucket holds five kilograms of water at fifty degrees. Both cool to twenty five degrees. Which gives out more heat?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Separates heat from temperature and uses the meaning of specific heat capacity."
+      },
+      "hints": [
+        {
+          "display": "Heat depends on three things: the mass, the substance and the temperature change.",
+          "speak": "Heat depends on three things: the mass, the substance and the temperature change."
+        },
+        {
+          "display": "Both are water, so compare mass times temperature fall.",
+          "speak": "Both are water, so compare mass times temperature fall."
+        },
+        {
+          "display": "Cup: 0.2 × 65. Bucket: 5 × 25.",
+          "speak": "For the cup, work out zero point two times sixty five. For the bucket, work out five times twenty five."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Cup: 0.2 × 65 = 13. Bucket: 5 × 25 = 125.",
+          "speak": "The cup gives thirteen and the bucket gives one hundred and twenty five, before multiplying by c."
+        },
+        {
+          "display": "So the bucket gives out more heat, although its water is cooler.",
+          "speak": "So the bucket gives out more heat, although its water is cooler."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The cup, because its water is hotter.",
+          "speak": "The cup, because its water is hotter.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats a higher temperature as more heat."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "The cup, because its temperature falls more.",
+          "speak": "The cup, because its temperature falls more.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: compares only the temperature changes and leaves out the mass."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "The bucket, because its mass is much larger.",
+          "speak": "The bucket, because its mass is much larger.",
+          "correct": true
+        },
+        {
+          "id": "d",
+          "display": "Both the same, because both end at the same temperature.",
+          "speak": "Both the same, because both end at the same temperature.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links the heat given out to the final temperature only."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Heat given out is mass times c times the fall. The bucket's larger mass matters more than the cup's larger fall.",
+        "speak": "Heat given out is mass times c times the fall. The bucket's larger mass matters more than the cup's larger fall."
+      }
+    },
+    {
+      "id": "q_d3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "Two lagged blocks, P and Q, have the same mass. Identical heaters warm each from 25 °C to 75 °C. P takes 2 minutes. Q takes 4 minutes. No heat escapes. What does this show?",
+        "speak": "Two lagged blocks, P and Q, have the same mass. Identical heaters warm each from twenty five to seventy five degrees Celsius. P takes two minutes. Q takes four minutes. No heat escapes. What does this show?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Separates heat from temperature and uses the meaning of specific heat capacity."
+      },
+      "hints": [
+        {
+          "display": "Heat depends on three things: the mass, the substance and the temperature change.",
+          "speak": "Heat depends on three things: the mass, the substance and the temperature change."
+        },
+        {
+          "display": "Which block took in more energy from its heater?",
+          "speak": "Which block took in more energy from its heater?"
+        },
+        {
+          "display": "Q took in twice the energy, for the same mass and the same temperature change.",
+          "speak": "Q took in twice the energy, for the same mass and the same temperature change."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The heaters are identical, so in four minutes Q received twice as much energy as P.",
+          "speak": "The heaters are identical, so in four minutes Q received twice as much energy as P."
+        },
+        {
+          "display": "The mass and the temperature change are equal, so Q needs more joules for each kilogram and each kelvin.",
+          "speak": "The mass and the temperature change are equal, so Q needs more joules for each kilogram and each kelvin."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Q has the larger specific heat capacity.",
+          "speak": "Q has the larger specific heat capacity.",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "display": "P has the larger specific heat capacity.",
+          "speak": "P has the larger specific heat capacity.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: links faster warming with a larger specific heat capacity."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Both took in the same heat, because both reached the same temperature.",
+          "speak": "Both took in the same heat, because both reached the same temperature.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats equal temperature as equal heat."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Q is hotter at the end, because it was heated for longer.",
+          "speak": "Q is hotter at the end, because it was heated for longer.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats more heat as a higher temperature, although both end at the same temperature."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "More heat for the same mass and the same temperature change means a larger specific heat capacity.",
+        "speak": "More heat for the same mass and the same temperature change means a larger specific heat capacity."
+      }
+    },
+    {
+      "id": "q_d4",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "1 kg of aluminium and 1 kg of copper are both at 100 °C. Each is put into its own bowl. The bowls hold equal amounts of water at 25 °C. For aluminium, c = 900 J/(kg K). For copper, c = 400 J/(kg K). No heat escapes. Which water becomes hotter?",
+        "speak": "One kilogram of aluminium and one kilogram of copper are both at one hundred degrees Celsius. Each is put into its own bowl. The bowls hold equal amounts of water at twenty five degrees. For aluminium, c is nine hundred. For copper, c is four hundred, in the same unit. No heat escapes. Which water becomes hotter?"
+      },
+      "evidence": {
+        "objective_id": "O1",
+        "purpose": "session_check",
+        "dimension": "conceptual",
+        "expected_evidence": "Separates heat from temperature and uses the meaning of specific heat capacity."
+      },
+      "hints": [
+        {
+          "display": "Heat depends on three things: the mass, the substance and the temperature change.",
+          "speak": "Heat depends on three things: the mass, the substance and the temperature change."
+        },
+        {
+          "display": "Which metal gives out more joules for each kelvin it cools?",
+          "speak": "Which metal gives out more joules for each kelvin it cools?"
+        },
+        {
+          "display": "Aluminium gives out nine hundred joules for each kelvin. Copper gives out four hundred.",
+          "speak": "Aluminium gives out nine hundred joules for each kelvin. Copper gives out four hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "For each kelvin of cooling, the aluminium gives out more than twice as much heat as the copper.",
+          "speak": "For each kelvin of cooling, the aluminium gives out more than twice as much heat as the copper."
+        },
+        {
+          "display": "So the water with the aluminium gains more heat and ends hotter.",
+          "speak": "So the water with the aluminium gains more heat and ends hotter."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "The water with the copper.",
+          "speak": "The water with the copper.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks a smaller specific heat capacity means more heat is given out."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Both the same, because the metals start at the same temperature.",
+          "speak": "Both the same, because the metals start at the same temperature.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: treats equal temperature as equal heat."
+          ]
+        },
+        {
+          "id": "c",
+          "display": "Both the same, because the metals have equal masses.",
+          "speak": "Both the same, because the metals have equal masses.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: leaves out the specific heat capacity."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "The water with the aluminium.",
+          "speak": "The water with the aluminium.",
+          "correct": true
+        }
+      ],
+      "rationale": {
+        "display": "The metals have the same mass and starting temperature, so the one with the larger c passes more heat to its water.",
+        "speak": "The metals have the same mass and starting temperature, so the one with the larger c passes more heat to its water."
+      }
+    },
+    {
+      "id": "q_r1",
+      "stage": 5,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "A kettle rated 2100 W heats 1.5 kg of water from 30 °C to 100 °C. All the energy goes to the water. For water, c = 4200 J/(kg K). How many seconds does this take?",
+        "speak": "A kettle rated two thousand one hundred watts heats one point five kilograms of water from thirty to one hundred degrees Celsius. All the energy goes to the water. For water, c is four thousand two hundred joules per kilogram per kelvin. How many seconds does this take?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Links electrical energy to the heat equation after a delay, with time as the unknown."
+      },
+      "hints": [
+        {
+          "display": "Set the energy from the kettle equal to the heat gained by the water.",
+          "speak": "Set the energy from the kettle equal to the heat gained by the water."
+        },
+        {
+          "display": "Find the heat gained by the water first. The temperature change is seventy kelvins.",
+          "speak": "Find the heat gained by the water first. The temperature change is seventy kelvins."
+        },
+        {
+          "display": "1.5 × 4200 × 70 = 441 000 J. 441 000 ÷ 2100 = ?",
+          "speak": "The heat is four hundred and forty one thousand joules. Divide it by two thousand one hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Q = 1.5 × 4200 × 70 = 441 000 J",
+          "speak": "The water gains four hundred and forty one thousand joules."
+        },
+        {
+          "display": "t = Q ÷ P = 441 000 ÷ 2100 = 210 s",
+          "speak": "The time is that energy divided by the power, which is two hundred and ten seconds."
+        }
+      ],
+      "calculation": {
+        "expression": "m*c*(b-a)*deg/P",
+        "quantities": {
+          "P": {
+            "value": "2100",
+            "unit": "W"
+          },
+          "m": {
+            "value": "1.5",
+            "unit": "kg"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          },
+          "a": {
+            "value": "30",
+            "unit": ""
+          },
+          "b": {
+            "value": "100",
+            "unit": ""
+          },
+          "deg": {
+            "value": "1",
+            "unit": "K",
+            "shown": false
+          }
+        }
+      },
+      "answer": {
+        "value": "210",
+        "unit": "s",
+        "accept_units": [
+          "min"
+        ]
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r2",
+      "stage": 4,
+      "bloom": "analyze",
+      "format": "step_error_spotting",
+      "stem": {
+        "display": "1 kg of water at 90 °C is mixed with 2 kg of water at 30 °C. No heat escapes. Musa calls the final temperature x °C. Line 1 is right. Which line has the first error?",
+        "speak": "One kilogram of water at ninety degrees Celsius is mixed with two kilograms of water at thirty degrees. No heat escapes. Musa calls the final temperature x degrees Celsius. Line one is right. Which line has the first error?"
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Follows a method of mixtures solution and finds a slip after a delay."
+      },
+      "hints": [
+        {
+          "display": "Line one says heat lost equals heat gained, with c cancelled.",
+          "speak": "Line one says heat lost equals heat gained, with c cancelled."
+        },
+        {
+          "display": "Check each line against the one before it. Look at the bracket.",
+          "speak": "Check each line against the one before it. Look at the bracket."
+        },
+        {
+          "display": "The two in front of the bracket must multiply both terms inside it.",
+          "speak": "The two in front of the bracket must multiply both terms inside it."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "2 × (x − 30) = 2x − 60, not 2x − 30",
+          "speak": "Two times the bracket x minus thirty is two x minus sixty, not two x minus thirty."
+        },
+        {
+          "display": "Line 2 is wrong. Then 150 = 3x, so x = 50 °C.",
+          "speak": "Line two is wrong. The correct work gives three x equals one hundred and fifty, so x is fifty degrees Celsius."
+        }
+      ],
+      "variables": [
+        "x"
+      ],
+      "step_kind": "equation",
+      "first_wrong_step": 2,
+      "steps": [
+        {
+          "display": "1 × (90 − x) = 2 × (x − 30)",
+          "speak": "one times the bracket ninety minus x equals two times the bracket x minus thirty",
+          "lhs": "1*(90-x)",
+          "rhs": "2*(x-30)"
+        },
+        {
+          "display": "90 − x = 2x − 30",
+          "speak": "ninety minus x equals two x minus thirty",
+          "lhs": "90-x",
+          "rhs": "2*x-30"
+        },
+        {
+          "display": "120 = 3x",
+          "speak": "one hundred and twenty equals three x",
+          "lhs": "120",
+          "rhs": "3*x"
+        },
+        {
+          "display": "x = 40",
+          "speak": "x equals forty",
+          "lhs": "x",
+          "rhs": "40"
+        }
+      ]
+    },
+    {
+      "id": "q_r3",
+      "stage": 3,
+      "bloom": "analyze",
+      "format": "label_diagram",
+      "stem": {
+        "display": "The drawing shows the apparatus for the method of mixtures. Label the parts. Two labels are not needed.",
+        "speak": "The drawing shows the apparatus for the method of mixtures. Label the parts. Two labels are not needed."
+      },
+      "evidence": {
+        "objective_id": "O3",
+        "purpose": "retention_check",
+        "dimension": "retention",
+        "expected_evidence": "Identifies the parts of the mixtures apparatus after a delay."
+      },
+      "hints": [
+        {
+          "display": "The cup that holds the water is the calorimeter.",
+          "speak": "The cup that holds the water is the calorimeter."
+        },
+        {
+          "display": "The material between the cup and the outer container keeps heat in.",
+          "speak": "The material between the cup and the outer container keeps heat in."
+        },
+        {
+          "display": "The thermometer has a bulb at its lower end. The block hangs on a thread.",
+          "speak": "The thermometer has a bulb at its lower end. The block hangs on a thread."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "The metal cup is the calorimeter, and lagging fills the space round it.",
+          "speak": "The metal cup is the calorimeter, and lagging fills the space round it."
+        },
+        {
+          "display": "The hot block hangs on a thread. The stirrer is the plain rod with a flat end, and the thermometer has a bulb.",
+          "speak": "The hot block hangs on a thread. The stirrer is the plain rod with a flat end, and the thermometer has a bulb."
+        }
+      ],
+      "visual": {
+        "template": "labelled_diagram",
+        "params": {
+          "asset": "phy.mixtures_plain",
+          "hotspots": [
+            {
+              "id": "calorimeter"
+            },
+            {
+              "id": "lagging"
+            },
+            {
+              "id": "block"
+            },
+            {
+              "id": "stirrer"
+            },
+            {
+              "id": "thermometer"
+            }
+          ]
+        }
+      },
+      "labels": [
+        {
+          "id": "l1",
+          "hotspot": "calorimeter",
+          "display": "Calorimeter",
+          "speak": "Calorimeter"
+        },
+        {
+          "id": "l2",
+          "hotspot": "lagging",
+          "display": "Lagging",
+          "speak": "Lagging"
+        },
+        {
+          "id": "l3",
+          "hotspot": "block",
+          "display": "Hot metal block",
+          "speak": "Hot metal block"
+        },
+        {
+          "id": "l4",
+          "hotspot": "stirrer",
+          "display": "Stirrer",
+          "speak": "Stirrer"
+        },
+        {
+          "id": "l5",
+          "hotspot": "thermometer",
+          "display": "Thermometer",
+          "speak": "Thermometer"
+        }
+      ],
+      "distractor_labels": [
+        {
+          "id": "l6",
+          "display": "Heater",
+          "speak": "Heater"
+        },
+        {
+          "id": "l7",
+          "display": "Ammeter",
+          "speak": "Ammeter"
+        }
+      ]
+    },
+    {
+      "id": "q_r4",
+      "stage": 7,
+      "bloom": "apply",
+      "format": "numeric_answer",
+      "stem": {
+        "display": "Water falls from a height of 210 m. All its potential energy becomes heat in the water. Take g = 10 m/s² and c = 4200 J/(kg K) for water. By how many kelvins does the water warm?",
+        "speak": "Water falls from a height of two hundred and ten metres. All its potential energy becomes heat in the water. Take g as ten metres per second squared, and c as four thousand two hundred joules per kilogram per kelvin. By how many kelvins does the water warm?"
+      },
+      "evidence": {
+        "objective_id": "O2",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Connects potential energy with the heat equation, with no mass given."
+      },
+      "hints": [
+        {
+          "display": "No mass is given. Take one kilogram, or see whether the mass cancels.",
+          "speak": "No mass is given. Take one kilogram, or see whether the mass cancels."
+        },
+        {
+          "display": "mgh = mcΔθ, so gh = cΔθ.",
+          "speak": "Potential energy equals heat gained. The mass is on both sides, so it cancels."
+        },
+        {
+          "display": "10 × 210 ÷ 4200 = ?",
+          "speak": "Work out ten times two hundred and ten, divided by four thousand two hundred."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "mgh = mcΔθ, and m cancels: Δθ = gh ÷ c",
+          "speak": "Set the potential energy equal to the heat gained. The mass cancels."
+        },
+        {
+          "display": "Δθ = 2100 ÷ 4200 = 0.5 K",
+          "speak": "The temperature rise is two thousand one hundred divided by four thousand two hundred, which is zero point five kelvins."
+        }
+      ],
+      "calculation": {
+        "expression": "g*h/c",
+        "quantities": {
+          "h": {
+            "value": "210",
+            "unit": "m"
+          },
+          "g": {
+            "value": "10",
+            "unit": "m/s²"
+          },
+          "c": {
+            "value": "4200",
+            "unit": "J/(kg K)"
+          }
+        }
+      },
+      "answer": {
+        "value": "0.5",
+        "unit": "K"
+      },
+      "input_tolerance": "0"
+    },
+    {
+      "id": "q_r5",
+      "stage": 7,
+      "bloom": "analyze",
+      "format": "choose_option",
+      "stem": {
+        "display": "A student uses the electrical method with a copper block that has no lagging. The meters, the clock, the balance and the thermometer all read correctly. Yet the value of c is larger than the accepted value. Why?",
+        "speak": "A student uses the electrical method with a copper block that has no lagging. The meters, the clock, the balance and the thermometer all read correctly. Yet the value of c is larger than the accepted value. Why?"
+      },
+      "evidence": {
+        "objective_id": "O4",
+        "purpose": "transfer_check",
+        "dimension": "transfer",
+        "expected_evidence": "Explains the direction of the error that heat loss causes in an unfamiliar report."
+      },
+      "hints": [
+        {
+          "display": "Where does the heater's energy go if the block has no lagging?",
+          "speak": "Where does the heater's energy go if the block has no lagging?"
+        },
+        {
+          "display": "Some heat goes to the air. What does that do to the temperature rise?",
+          "speak": "Some heat goes to the air. What does that do to the temperature rise?"
+        },
+        {
+          "display": "In the formula, the temperature rise is on the bottom. A smaller bottom gives a larger answer.",
+          "speak": "In the formula, the temperature rise is on the bottom. A smaller bottom gives a larger answer."
+        }
+      ],
+      "feedback": {
+        "correct": {
+          "display": "Correct.",
+          "speak": "Correct."
+        },
+        "incorrect": {
+          "display": "Not quite. Look at the hints or the walkthrough.",
+          "speak": "Not quite. Look at the hints or the walkthrough."
+        }
+      },
+      "walkthrough": [
+        {
+          "display": "Some of the heater's energy goes to the air, so the block warms less than it would with no loss.",
+          "speak": "Some of the heater's energy goes to the air, so the block warms less than it would with no loss."
+        },
+        {
+          "display": "The formula divides the energy supplied by the mass and the temperature rise. A rise that is too small makes c too large.",
+          "speak": "The formula divides the energy supplied by the mass and the temperature rise. A rise that is too small makes c too large."
+        }
+      ],
+      "options": [
+        {
+          "id": "a",
+          "display": "Heat escaped, so the temperature rise was too large.",
+          "speak": "Heat escaped, so the temperature rise was too large.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: has the effect of heat loss on the temperature rise reversed."
+          ]
+        },
+        {
+          "id": "b",
+          "display": "Heat escaped, so the temperature rise was too small.",
+          "speak": "Heat escaped, so the temperature rise was too small.",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "display": "A block with no lagging has a larger specific heat capacity.",
+          "speak": "A block with no lagging has a larger specific heat capacity.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks lagging changes a property of the copper."
+          ]
+        },
+        {
+          "id": "d",
+          "display": "Heat came in from the cooler air, so the block became too hot.",
+          "speak": "Heat came in from the cooler air, so the block became too hot.",
+          "correct": false,
+          "possible_interpretations": [
+            "Possible: thinks heat flows from colder to hotter bodies."
+          ]
+        }
+      ],
+      "rationale": {
+        "display": "Heat lost to the air reduces the temperature rise, and dividing by a smaller rise gives a larger value of c.",
+        "speak": "Heat lost to the air reduces the temperature rise, and dividing by a smaller rise gives a larger value of c."
+      }
+    }
+  ],
+  "check_slots": [
+    {
+      "id": "slot_a",
+      "label": "Heat, mass, c and temperature",
+      "stage": 4,
+      "format_family": "routine",
+      "variants": [
+        "q_a1",
+        "q_a2",
+        "q_a3",
+        "q_a4"
+      ]
+    },
+    {
+      "id": "slot_b",
+      "label": "Method of mixtures",
+      "stage": 5,
+      "format_family": "routine",
+      "variants": [
+        "q_b1",
+        "q_b2",
+        "q_b3",
+        "q_b4"
+      ]
+    },
+    {
+      "id": "slot_c",
+      "label": "Electrical heating from a graph",
+      "stage": 5,
+      "format_family": "non_routine",
+      "variants": [
+        "q_c1",
+        "q_c2",
+        "q_c3",
+        "q_c4"
+      ]
+    },
+    {
+      "id": "slot_d",
+      "label": "Heat or temperature?",
+      "stage": 3,
+      "format_family": "non_routine",
+      "variants": [
+        "q_d1",
+        "q_d2",
+        "q_d3",
+        "q_d4"
+      ]
+    }
+  ],
+  "repair_library": [
+    {
+      "id": "rp_same_temperature",
+      "representation": "contrast_examples",
+      "targets_scene": "sc_heat_temp",
+      "scene": {
+        "id": "sc_rp_same_temperature",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Same temperature at the end, but twice the heat. Heat and temperature are different.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Two pots of water start at thirty degrees and are warmed to forty degrees. A thermometer reads the same in both."
+          },
+          {
+            "id": "s2",
+            "speak": "The small pot holds one kilogram. It needed forty two thousand joules. The large pot holds two kilograms. It needed eighty four thousand joules."
+          },
+          {
+            "id": "s3",
+            "speak": "The thermometer cannot tell you which pot took in more heat. For that you also need the mass."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_pot",
+                "label": "Pot"
+              },
+              {
+                "id": "c_temp",
+                "label": "Final temperature"
+              },
+              {
+                "id": "c_heat",
+                "label": "Heat taken in"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_small",
+                "cells": [
+                  "1 kg of water",
+                  "40 °C",
+                  "42 000 J"
+                ]
+              },
+              {
+                "id": "r_large",
+                "cells": [
+                  "2 kg of water",
+                  "40 °C",
+                  "84 000 J"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "highlight",
+            "target": "c_temp",
+            "on_word": "thermometer"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_small",
+            "on_word": "small"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_large",
+            "on_word": "large"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "highlight",
+            "target": "c_heat",
+            "on_word": "heat"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_read_unit",
+      "representation": "unit_analysis",
+      "targets_scene": "sc_shc",
+      "scene": {
+        "id": "sc_rp_read_unit",
+        "kind": "repair",
+        "objective_ids": [
+          "O1"
+        ],
+        "caption": "Read the unit aloud: joules, for each kilogram, for each kelvin.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "The unit tells you what c means. Take copper: four hundred joules per kilogram per kelvin."
+          },
+          {
+            "id": "s2",
+            "speak": "Per kilogram means for each kilogram. Per kelvin means for each kelvin of rise. So one kilogram of copper needs four hundred joules to warm by one kelvin."
+          },
+          {
+            "id": "s3",
+            "speak": "Water needs four thousand two hundred joules for the same job. That is why water is slow to warm, and also slow to cool."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "u1",
+                "display": "400 J/(kg K)",
+                "note": "also written 400 J kg⁻¹ K⁻¹"
+              },
+              {
+                "id": "u2",
+                "display": "400 J → 1 kg of copper → 1 K hotter",
+                "note": "for each kg, for each K"
+              },
+              {
+                "id": "u3",
+                "display": "4200 J → 1 kg of water → 1 K hotter",
+                "note": "much more heat for the same rise"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "u1",
+            "on_word": "copper"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "u2",
+            "on_word": "each"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "u3",
+            "on_word": "Water"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_build_up",
+      "representation": "numbers_first",
+      "targets_scene": "sc_formula",
+      "scene": {
+        "id": "sc_rp_build_up",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "Build the formula in three steps: 1 kg by 1 K, then more kelvins, then more kilograms.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Start with one kilogram of water and one kelvin. That needs four thousand two hundred joules."
+          },
+          {
+            "id": "s2",
+            "speak": "Now make the rise ten kelvins. That needs ten times as much: forty two thousand joules."
+          },
+          {
+            "id": "s3",
+            "speak": "Now take three kilograms. That needs three times as much again: one hundred and twenty six thousand joules. You have multiplied mass, c and the temperature change."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_m",
+                "label": "Mass"
+              },
+              {
+                "id": "c_d",
+                "label": "Rise"
+              },
+              {
+                "id": "c_q",
+                "label": "Heat"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_1",
+                "cells": [
+                  "1 kg",
+                  "1 K",
+                  "4200 J"
+                ]
+              },
+              {
+                "id": "r_2",
+                "cells": [
+                  "1 kg",
+                  "10 K",
+                  "4200 × 10 = 42 000 J"
+                ]
+              },
+              {
+                "id": "r_3",
+                "cells": [
+                  "3 kg",
+                  "10 K",
+                  "3 × 42 000 = 126 000 J"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "r_1",
+            "on_word": "one"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_2",
+            "on_word": "ten"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_3",
+            "on_word": "three"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_pot_and_water",
+      "representation": "concrete_case",
+      "targets_scene": "sc_capacity",
+      "scene": {
+        "id": "sc_rp_pot_and_water",
+        "kind": "repair",
+        "objective_ids": [
+          "O2"
+        ],
+        "caption": "A pot and its water warm together, so add their heat capacities.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Boil water for eba, and the pot gets hot too. The fire must warm both of them."
+          },
+          {
+            "id": "s2",
+            "speak": "The aluminium pot takes four hundred and fifty joules for each kelvin. One kilogram of water takes four thousand two hundred joules for each kelvin."
+          },
+          {
+            "id": "s3",
+            "speak": "Together they take four thousand six hundred and fifty joules for each kelvin. That is the heat capacity of the pot with its water."
+          }
+        ],
+        "visual": {
+          "template": "table",
+          "params": {
+            "columns": [
+              {
+                "id": "c_part",
+                "label": "Part"
+              },
+              {
+                "id": "c_cap",
+                "label": "Heat for each kelvin, C = mc"
+              }
+            ],
+            "rows": [
+              {
+                "id": "r_pot",
+                "cells": [
+                  "pot, 0.5 kg aluminium",
+                  "0.5 × 900 = 450 J/K"
+                ]
+              },
+              {
+                "id": "r_wat",
+                "cells": [
+                  "water, 1 kg",
+                  "1 × 4200 = 4200 J/K"
+                ]
+              },
+              {
+                "id": "r_sum",
+                "cells": [
+                  "both",
+                  "4650 J/K"
+                ]
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_pot",
+            "on_word": "pot"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "r_wat",
+            "on_word": "water"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "r_sum",
+            "on_word": "Together"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_energy_path",
+      "representation": "process_flow",
+      "targets_scene": "sc_mixtures",
+      "scene": {
+        "id": "sc_rp_energy_path",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Follow the joules: what leaves the hot block arrives in the water and the cup.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Follow the energy. Suppose four thousand six hundred joules leave the hot block."
+          },
+          {
+            "id": "s2",
+            "speak": "Four thousand two hundred of them go into the water, and four hundred go into the copper cup."
+          },
+          {
+            "id": "s3",
+            "speak": "Add the two arrivals and you get four thousand six hundred again. No joules are missing. So write heat lost on one side, and all the heat gained on the other."
+          }
+        ],
+        "visual": {
+          "template": "process_flow",
+          "params": {
+            "nodes": [
+              {
+                "id": "n_block",
+                "label": "hot block loses 4600 J"
+              },
+              {
+                "id": "n_water",
+                "label": "water gains 4200 J"
+              },
+              {
+                "id": "n_cup",
+                "label": "copper cup gains 400 J"
+              }
+            ],
+            "edges": [
+              {
+                "id": "e_w",
+                "from": "n_block",
+                "to": "n_water"
+              },
+              {
+                "id": "e_c",
+                "from": "n_block",
+                "to": "n_cup"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "n_block",
+            "on_word": "block"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "trace",
+            "target": "e_w",
+            "on_word": "go"
+          },
+          {
+            "id": "c3",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_water",
+            "on_word": "water"
+          },
+          {
+            "id": "c4",
+            "segment": "s2",
+            "action": "trace",
+            "target": "e_c",
+            "on_word": "copper"
+          },
+          {
+            "id": "c5",
+            "segment": "s2",
+            "action": "show",
+            "target": "n_cup",
+            "on_word": "cup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_two_changes",
+      "representation": "worked_calculation",
+      "targets_scene": "sc_worked",
+      "scene": {
+        "id": "sc_rp_two_changes",
+        "kind": "repair",
+        "objective_ids": [
+          "O3"
+        ],
+        "caption": "Twice the mass changes by half as much. The products match, not the changes.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Mix one kilogram of water at seventy degrees with two kilograms at forty degrees. The final temperature is fifty degrees."
+          },
+          {
+            "id": "s2",
+            "speak": "The hot water falls by twenty. The cold water rises by only ten. The changes are not equal."
+          },
+          {
+            "id": "s3",
+            "speak": "Now multiply each by its mass. One times twenty is twenty. Two times ten is twenty. These match, because both are water. For different substances, multiply by c as well."
+          }
+        ],
+        "visual": {
+          "template": "symbolic_steps",
+          "params": {
+            "steps": [
+              {
+                "id": "v1",
+                "display": "1 kg at 70 °C + 2 kg at 40 °C → 50 °C",
+                "note": "both water"
+              },
+              {
+                "id": "v2",
+                "display": "fall = 70 − 50 = 20 K;  rise = 50 − 40 = 10 K",
+                "note": "not equal"
+              },
+              {
+                "id": "v3",
+                "display": "1 × 20 = 2 × 10",
+                "note": "mass × change is equal"
+              },
+              {
+                "id": "v4",
+                "display": "m₁c₁ × fall = m₂c₂ × rise",
+                "note": "for any two substances"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "v1",
+            "on_word": "Mix"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "v2",
+            "on_word": "falls"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "v3",
+            "on_word": "multiply"
+          },
+          {
+            "id": "c4",
+            "segment": "s3",
+            "action": "show",
+            "target": "v4",
+            "on_word": "different"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_heating_graph",
+      "representation": "graph",
+      "targets_scene": "sc_electrical",
+      "scene": {
+        "id": "sc_rp_heating_graph",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "One point on a heating graph gives the time and the temperature rise.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "This graph is for a two kilogram metal block with a sixty watt heater. The line ends at three hundred seconds and a rise of twenty kelvins."
+          },
+          {
+            "id": "s2",
+            "speak": "The heater gives sixty joules every second. In three hundred seconds that is eighteen thousand joules."
+          },
+          {
+            "id": "s3",
+            "speak": "Two kilograms warmed by twenty kelvins. Divide eighteen thousand by two times twenty. The answer is four hundred and fifty joules per kilogram per kelvin."
+          }
+        ],
+        "visual": {
+          "template": "xy_graph",
+          "params": {
+            "x_axis": {
+              "label": "time",
+              "unit": "s",
+              "min": 0,
+              "max": 400
+            },
+            "y_axis": {
+              "label": "temperature rise",
+              "unit": "K",
+              "min": 0,
+              "max": 30
+            },
+            "series": [
+              {
+                "id": "heating",
+                "points": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    300,
+                    20
+                  ]
+                ],
+                "label": "60 W, 2 kg"
+              }
+            ],
+            "markers": [
+              {
+                "id": "m_end",
+                "x": 300,
+                "y": 20,
+                "label": "18 000 J, 20 K"
+              }
+            ]
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "trace",
+            "target": "heating",
+            "on_word": "line"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "show",
+            "target": "m_end",
+            "on_word": "thousand"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "pulse",
+            "target": "m_end",
+            "on_word": "Divide"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rp_leaking_container",
+      "representation": "analogy",
+      "targets_scene": "sc_losses",
+      "scene": {
+        "id": "sc_rp_leaking_container",
+        "kind": "repair",
+        "objective_ids": [
+          "O4"
+        ],
+        "caption": "Pour ten cups into a container that leaks. The level is lower than you expect.",
+        "narration": [
+          {
+            "id": "s1",
+            "speak": "Think of the containers again. You pour ten cups into a container with a small leak. The level rises less than it should."
+          },
+          {
+            "id": "s2",
+            "speak": "You did not see the leak. You know that ten cups went in, and you see a small rise. So you decide that the container is wider than it really is."
+          },
+          {
+            "id": "s3",
+            "speak": "Heat loss does the same. The energy put in is known and the rise is too small, so the specific heat capacity seems larger than it really is."
+          }
+        ],
+        "visual": {
+          "template": "comparison_pair",
+          "params": {
+            "left": "no leak: 10 cups in, full rise",
+            "right": "leak: 10 cups in, smaller rise",
+            "operation": "what would you think?",
+            "reveal": "it seems wider → c seems larger"
+          }
+        },
+        "cues": [
+          {
+            "id": "c1",
+            "segment": "s1",
+            "action": "show",
+            "target": "right",
+            "on_word": "leak"
+          },
+          {
+            "id": "c2",
+            "segment": "s2",
+            "action": "highlight",
+            "target": "operation",
+            "on_word": "decide"
+          },
+          {
+            "id": "c3",
+            "segment": "s3",
+            "action": "show",
+            "target": "reveal",
+            "on_word": "seems"
+          }
+        ]
+      }
+    }
+  ],
+  "retention_items": [
+    {
+      "id": "ret_1",
+      "question_id": "q_r1",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_2",
+      "question_id": "q_r2",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_3",
+      "question_id": "q_r3",
+      "role": "retention_check"
+    },
+    {
+      "id": "ret_4",
+      "question_id": "q_r4",
+      "role": "transfer_check"
+    },
+    {
+      "id": "ret_5",
+      "question_id": "q_r5",
+      "role": "transfer_check"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "misc.heat_equals_temperature",
+      "description": "Conflating heat energy (J) with temperature (K or °C).",
+      "status": "accepted",
+      "source": "GLM Physics CDG v0.5.1"
+    },
+    {
+      "id": "misc.final_temperature_for_change",
+      "description": "Uses the final temperature in Q = mcΔθ instead of the temperature change.",
+      "status": "candidate",
+      "source": "authoring hypothesis; not listed for kc.specific_heat_capacity in GLM Physics CDG v0.5.1"
+    },
+    {
+      "id": "misc.equal_changes_in_mixtures",
+      "description": "Thinks that in a mixture the hot and cold bodies change temperature by equal amounts.",
+      "status": "candidate",
+      "source": "authoring hypothesis; not listed for kc.specific_heat_capacity in GLM Physics CDG v0.5.1"
+    }
+  ],
+  "qa": {
+    "authoring": {
+      "model": "Claude (authoring model)",
+      "date": "2026-12-22"
+    },
+    "reviews": [
+      {
+        "reviewer": "validate_lesson.py",
+        "scope": "schema, references, cue words and targets, speak lint, asset hashes and SVG ids, unit and dimension checks of every calculation, keys and error_expressions, graph gradients, the equation steps in q_r2",
+        "result": "pass",
+        "date": "2026-12-22"
+      },
+      {
+        "reviewer": "first independent checker model (blind solve, then audit)",
+        "scope": "pedagogy, language level, narration accuracy, drawings, every REVIEW item",
+        "result": "pending",
+        "date": "2026-12-22"
+      },
+      {
+        "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+        "scope": "independent physics re-derivation of every calculation, physics facts in narration, alignment",
+        "result": "pending",
+        "date": "2026-12-22"
+      }
+    ],
+    "outstanding_issues": [
+      "Syllabus alignment is provisional (third-party sources listed in the CDG only; official JAMB and WAEC documents not read).",
+      "Contract gap: the validator refuses °C as a unit. Temperatures are plain numbers in the calculations, and a hidden quantity of 1 K gives their differences a unit. Answers that are temperatures (q_f1, q_a3, q_b1, q_b3) carry no unit; the stem names °C and options show it. The app should show °C beside the input box.",
+      "misc.heat_equals_temperature is accepted in the CDG. The other two misconceptions are candidates written by the author and need human review.",
+      "Specific heat capacities are rounded school values: water 4200, groundnut oil about 2000 (published values vary), aluminium 900, iron 460, copper 400 J/(kg K). A human should confirm them.",
+      "Not taught here, follow-up needed: latent heat (kc.latent_heat_phase_change), cooling corrections and cooling curves, specific heat capacity of a liquid by electrical heating or continuous flow, the full practical write-up with precautions, water equivalent, and everyday effects of water's large value (land and sea breeze, engine cooling).",
+      "Heat capacity C = mc (sc_capacity) has no check slot of its own. It is used inside q_b3 and appears as a distractor in q_a2.",
+      "Unit notation: the lesson writes J/(kg K). Exam papers often print J kg⁻¹ K⁻¹; this form is shown only in the repair rp_read_unit. Owner to choose one house style.",
+      "Symbols: Δθ is used for temperature change and is always spoken as 'temperature change'. Some papers use ΔT or θ alone.",
+      "q_d1 to q_d4 and q_r5 are choose_option and q_r3 is label_diagram. They show as REVIEW lines and need a human's confirmation.",
+      "Only one prereq_detour fits the schema. It points to kc.thermometry_scales, but q_p2 tests kc.electrical_energy_power. The app should route a wrong q_p2 there.",
+      "kc.electrical_energy_power had no lesson in the shared folder when this was written. It should be available before this lesson ships.",
+      "Slot C needs gridlines fine enough to read the end of each line, and a text alternative for learners who cannot see the graph. All graphs are idealised, not measured data. In q_c3 the cooling part shows heat loss, while the stem says to ignore loss during heating.",
+      "The six SVG drawings are original schematics, not to scale, and need a human look. The app needs an SVG renderer. q_r3 needs an audio path for learners who cannot see it.",
+      "The two-pots hook assumes identical pots and equal heat to both liquids, which is only roughly true on a real burner; the narration says 'about the same heat'.",
+      "text_card, symbolic_steps and comparison_pair are v1 app-registry templates, so the validator does not check their cue targets; the app must confirm them.",
+      "The hook scene's prediction is logged as productive_challenge evidence but is not scored.",
+      "No dependency_application items yet: the downstream lesson (latent heat) does not exist."
+    ]
+  },
+  "assets": [
+    {
+      "id": "phy.containers",
+      "path": "physics/kc.specific_heat_capacity/containers.svg",
+      "sha256": "ceb5c0dc3378898a987aaa28db506d9116c87e57e985a19fb0ad2f61eceedb3b",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "The same amount of water in two containers. In the narrow one the level is high. In the wide one the level is low.",
+        "speak": "The same amount of water in two containers. In the narrow one the level is high. In the wide one the level is low."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Schematic drawing generated by build_lesson.py for Quira; not to scale."
+      }
+    },
+    {
+      "id": "phy.two_pots",
+      "path": "physics/kc.specific_heat_capacity/two_pots.svg",
+      "sha256": "47fb7559f3d3d4cd776c49bc58e71596742cafc489dd42edbcc89785548f3de7",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "Two identical pots on identical burners. One holds one kilogram of water. The other holds one kilogram of groundnut oil.",
+        "speak": "Two identical pots on identical burners. One holds one kilogram of water. The other holds one kilogram of groundnut oil."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Schematic drawing generated by build_lesson.py for Quira; not to scale."
+      }
+    },
+    {
+      "id": "phy.cup_bucket",
+      "path": "physics/kc.specific_heat_capacity/cup_bucket.svg",
+      "sha256": "5c7ce12f0ed3da328a17fe4a04386a2c914aff0ca3e525bfb026a724b2080d7a",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A cup with 0.25 kg of water at 90 °C, and a bucket with 10 kg of water at 40 °C.",
+        "speak": "A cup with a quarter of a kilogram of water at ninety degrees Celsius, and a bucket with ten kilograms of water at forty degrees Celsius."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Schematic drawing generated by build_lesson.py for Quira; not to scale."
+      }
+    },
+    {
+      "id": "phy.mixtures",
+      "path": "physics/kc.specific_heat_capacity/mixtures.svg",
+      "sha256": "893c4a1553f1a67f332a628d0591937be7628a3f206622a77718b1e6159ea7f6",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A hot metal block hangs in cold water in a copper cup. The cup has a lid, a stirrer and a thermometer, and lagging all round it.",
+        "speak": "A hot metal block hangs in cold water in a copper cup. The cup has a lid, a stirrer and a thermometer, and lagging all round it."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Schematic drawing generated by build_lesson.py for Quira; not to scale."
+      }
+    },
+    {
+      "id": "phy.mixtures_plain",
+      "path": "physics/kc.specific_heat_capacity/mixtures_plain.svg",
+      "sha256": "df8028d6ce5d9d37eacbad1ad351f0b3e930b961f500e55cbeaa44f66077c9ac",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "The apparatus for the method of mixtures, with no labels: a cup of water inside a larger container, with four things standing or hanging in the cup.",
+        "speak": "The apparatus for the method of mixtures, with no labels: a cup of water inside a larger container, with four things standing or hanging in the cup."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Schematic drawing generated by build_lesson.py for Quira; not to scale."
+      }
+    },
+    {
+      "id": "phy.electrical",
+      "path": "physics/kc.specific_heat_capacity/electrical.svg",
+      "sha256": "149e09874752141e4f13966d332afebc9c567566da08287294c0b3478220e9a1",
+      "media_type": "image/svg+xml",
+      "alt": {
+        "display": "A lagged metal block with two holes. One holds a heater and the other a thermometer. The heater is joined to a supply, with an ammeter in series and a voltmeter across the heater.",
+        "speak": "A lagged metal block with two holes. One holds a heater and the other a thermometer. The heater is joined to a supply, with an ammeter in series and a voltmeter across the heater."
+      },
+      "source": {
+        "kind": "original",
+        "note": "Schematic drawing generated by build_lesson.py for Quira; not to scale."
+      }
+    }
+  ]
+}
