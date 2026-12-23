@@ -1,0 +1,5328 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "The median of a list and of a frequency table",
+ "lesson_id": "lesson.median_ungrouped",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.median_ungrouped",
+ "prerequisite_kcs": [
+  "kc.fraction_decimal_operations",
+  "kc.data_representation"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 (kc.median_ungrouped, tm.compute_median, method.ordered_middle_rank; syllabus coverage matrix: Median (ungrouped), tagged J,W, Covered)",
+   "GLM exam-frequency count (JAMB: 1 primary of 176 items; WAEC: 1 primary of 32 sub-part items)"
+  ],
+  "note": "Third-party syllabus sources only, through the CDG v0.6 coverage matrix. The official JAMB and WAEC documents have not been checked. Do not present as verified alignment (guideline section 25)."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "assets": [
+  {
+   "id": "maths.median_ungrouped.line_up",
+   "path": "mathematics/kc.median_ungrouped/line_up.svg",
+   "sha256": "dc165e986a4ab3a78493ef04a176c317c3effcc8fce928889382c6762345e82e",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two rows of five students. In any order: 158, 142, 130, 170, 150 cm, and the shortest is in the centre. In order of height: 130, 142, 150, 158, 170 cm, and 150 cm is in the centre.",
+    "speak": "Two rows of five students. In any order: One hundred and fifty eight, one hundred and forty two, one hundred and thirty, one hundred and seventy, one hundred and fifty centimetres, and the shortest is in the centre. In order of height: One hundred and thirty, one hundred and forty two, one hundred and fifty, one hundred and fifty eight, one hundred and seventy centimetres, and one hundred and fifty centimetres is in the centre."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.sort_cards",
+   "path": "mathematics/kc.median_ungrouped/sort_cards.svg",
+   "sha256": "032dc3367f71a3c5c7413d2fe9c4c2ea64d3c26750d0ed13e9dd26dc77b20f7a",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Cards 9, 4, 2, 8, 7 are moved into order: 2, 4, 7, 8, 9. The middle card is 7, with 2 smaller cards before it and 2 larger cards after it.",
+    "speak": "Cards nine, four, two, eight, seven are moved into order: Two, four, seven, eight, nine. The middle card is seven, with two smaller cards before it and two larger cards after it."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.positions",
+   "path": "mathematics/kc.median_ungrouped/positions.svg",
+   "sha256": "45d60b77376557e4577379e39bc0957342f3716551f803c8aac290c95e306a9b",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Nine cards in order: 3, 5, 6, 6, 8, 11, 12, 14, 18, with places 1st to 9th below. The 5th card, 8, is the median. There are 4 values on each side.",
+    "speak": "Nine cards in order: Three, five, six, six, eight, eleven, twelve, fourteen, eighteen, with places first to ninth below. The fifth card, eight, is the median. There are four values on each side."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.two_middles",
+   "path": "mathematics/kc.median_ungrouped/two_middles.svg",
+   "sha256": "48dc2d5fc3242009bb245c8333a5e5f402ef8461cabe1f0de651763b05253958",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Six cards in order: 3, 5, 8, 11, 12, 20. The 3rd and 4th cards, 8 and 11, are the middle pair. The median, 9.5, is halfway between them.",
+    "speak": "Six cards in order: Three, five, eight, eleven, twelve, twenty. The third and fourth cards, eight and eleven, are the middle pair. The median, nine point five, is halfway between them."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.one_large_value",
+   "path": "mathematics/kc.median_ungrouped/one_large_value.svg",
+   "sha256": "c33bc4babe88b15bba282d0e609bc6de6aec0fa8b8f47ca3dcc56ec3f45e08f9",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two number lines from 0 to 40 thousand naira. Monday: dots at 4, 5, 6, 7, 8, with median 6 and mean 6. Tuesday: dots at 4, 5, 6, 7, 38, with median 6 and mean 12.",
+    "speak": "Two number lines from zero to forty thousand naira. Monday: Dots at four, five, six, seven, eight, with median six and mean six. Tuesday: Dots at four, five, six, seven, thirty eight, with median six and mean twelve."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.pairs",
+   "path": "mathematics/kc.median_ungrouped/pairs.svg",
+   "sha256": "279242e1a6e0167d805313dd450ec15941d148234519068a36206dfffa39249b",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Seven cards in order: 4, 6, 9, 13, 15, 18, 21. Curves join 4 to 21, 6 to 18 and 9 to 15. The 4th card, 13, has no partner. It is the median.",
+    "speak": "Seven cards in order: Four, six, nine, thirteen, fifteen, eighteen, twenty one. Curves join four to twenty one, six to eighteen and nine to fifteen. The fourth card, thirteen, has no partner. It is the median."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.halfway",
+   "path": "mathematics/kc.median_ungrouped/halfway.svg",
+   "sha256": "c41105fa3f127bf8ab73a40e728b742aeeaaf47f7c2aeef3192c8f1994c3e6b9",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A number line from 13 to 20 with dots at 14 and 19. The median, 16.5, is 2.5 above 14 and 2.5 below 19.",
+    "speak": "A number line from thirteen to twenty with dots at fourteen and nineteen. The median, sixteen point five, is two point five above fourteen and two point five below nineteen."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.negatives",
+   "path": "mathematics/kc.median_ungrouped/negatives.svg",
+   "sha256": "02a27f75c141a2bfd8ee85c7ca53fdcbd3976372a5ee672fa1ea6c15d6efb545",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A number line from −6 to 5 with dots at −5, −4, −2, 1 and 3. Values increase to the right. The third dot, −2, is the median.",
+    "speak": "A number line from negative six to five with dots at negative five, negative four, negative two, one and three. Values increase to the right. The third dot, negative two, is the median."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.median_ungrouped.books_bar_chart",
+   "path": "mathematics/kc.median_ungrouped/books_bar_chart.svg",
+   "sha256": "712f1c634aee4c7fff266bbd65cee6d43b1a158b8004cdb3094e7bcc4077b427",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A bar chart of books read by 20 students. 0 books: 7 students. 1 book: 2 students. 2 books: 3 students. 3 books: 4 students. 4 books: 3 students. 5 books: 1 student.",
+    "speak": "A bar chart of books read by twenty students. Zero books: Seven students. One book: Two students. Two books: Three students. Three books: Four students. Four books: Three students. Five books: One student."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain the median as the middle value of data in order, and why one very large value does not change it.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Put a list in order and find its median, for an odd or an even number of values.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Find the median from a frequency table of single (ungrouped) values.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Find a missing value in an ordered list when the median is known.",
+   "bloom": "apply"
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "both warm-up probes are correct AND the learner has no earlier evidence on this KC",
+   "skip_when": "any probe is incorrect, OR the learner parked this KC before, OR the learner taps Skip"
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and the middle",
+    "scene_ids": [
+     "sc_probe",
+     "sc_hook",
+     "sc_anchor",
+     "sc_order"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Odd and even lists",
+    "scene_ids": [
+     "sc_position",
+     "sc_even",
+     "sc_deanchor",
+     "sc_worked"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Large values, tables and missing values",
+    "scene_ids": [
+     "sc_extreme",
+     "sc_freq",
+     "sc_worked_missing",
+     "sc_faded"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Check",
+    "scene_ids": [
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.fraction_decimal_operations",
+   "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.data_representation; see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Quick warm-up: halve a sum, and read a table.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_hook",
+   "kind": "hook",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Predict first. Five marks are read out: 9, 4, 2, 8, 7. Is 2 the middle mark?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A teacher reads out five marks: nine, four, two, eight, seven."
+    },
+    {
+     "id": "s2",
+     "speak": "Bola says that the middle mark is two, because it was the third one read out."
+    },
+    {
+     "id": "s3",
+     "speak": "Do you agree? Make a prediction. The next pages will show you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Predict",
+     "lines": [
+      "Marks read out: 9, 4, 2, 8, 7",
+      "Bola: the middle mark is 2",
+      "Do you agree?"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "marks"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "two"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "agree"
+    }
+   ],
+   "optional": true,
+   "predict": {
+    "prompt": {
+     "display": "Is 2 the middle mark of 9, 4, 2, 8, 7?",
+     "speak": "Is two the middle mark of nine, four, two, eight, seven?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "To find the student of middle height, first line the students up in order of height.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Five students stand in a row in any order. The student in the centre is one hundred and thirty centimetres tall. But that is the shortest student."
+    },
+    {
+     "id": "s2",
+     "speak": "Now they line up by height, from shortest to tallest. The student in the centre is one hundred and fifty centimetres tall."
+    },
+    {
+     "id": "s3",
+     "speak": "Two students are shorter and two are taller. This is what we mean by the middle."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.median_ungrouped.line_up",
+     "hotspots": [
+      {
+       "id": "any_order"
+      },
+      {
+       "id": "any_order_centre"
+      },
+      {
+       "id": "in_order"
+      },
+      {
+       "id": "in_order_centre"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "any_order",
+     "on_word": "row"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "any_order_centre",
+     "on_word": "centre"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "in_order",
+     "on_word": "line"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "in_order_centre",
+     "on_word": "centre"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "in_order_centre",
+     "on_word": "middle"
+    }
+   ]
+  },
+  {
+   "id": "sc_order",
+   "kind": "concept",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "The median is the middle value when all the values are in order. For 2, 4, 7, 8, 9 the median is 7.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here are the five marks from before. Two was the third mark read out. But it is the smallest mark, so it is not the middle one."
+    },
+    {
+     "id": "s2",
+     "speak": "Put the marks in order: two, four, seven, eight, nine. Now the middle value is seven. Two marks are smaller and two are larger."
+    },
+    {
+     "id": "s3",
+     "speak": "This middle value is called the median. You can start with the smallest or with the largest. The middle is the same."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.median_ungrouped.sort_cards",
+     "hotspots": [
+      {
+       "id": "read_out"
+      },
+      {
+       "id": "moves"
+      },
+      {
+       "id": "ordered"
+      },
+      {
+       "id": "median"
+      },
+      {
+       "id": "sides"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "read_out",
+     "on_word": "marks"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "moves",
+     "on_word": "order"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "ordered",
+     "on_word": "four"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "median",
+     "on_word": "middle"
+    },
+    {
+     "id": "c5",
+     "segment": "s2",
+     "action": "show",
+     "target": "sides",
+     "on_word": "smaller"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "median",
+     "on_word": "median"
+    }
+   ],
+   "question_ids": [
+    "q_g1"
+   ]
+  },
+  {
+   "id": "sc_position",
+   "kind": "concept",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "With n values in order, the median is at position (n + 1) ÷ 2. For 9 values, that is the 5th value.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Nine bus trips carried these numbers of passengers. They are already in order. There are two sixes, and we count both."
+    },
+    {
+     "id": "s2",
+     "speak": "Which value is in the middle? Add one to the number of values, then divide by two. Nine plus one is ten. Ten divided by two is five."
+    },
+    {
+     "id": "s3",
+     "speak": "Five is a position. It sends you to the fifth value. The fifth value is eight, so the median is eight passengers. There are four values on each side."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.median_ungrouped.positions",
+     "hotspots": [
+      {
+       "id": "cards"
+      },
+      {
+       "id": "places"
+      },
+      {
+       "id": "median"
+      },
+      {
+       "id": "sides"
+      },
+      {
+       "id": "rule"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "cards",
+     "on_word": "passengers"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "places",
+     "on_word": "middle"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "rule",
+     "on_word": "divided"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "median",
+     "on_word": "eight"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "sides",
+     "on_word": "side"
+    }
+   ]
+  },
+  {
+   "id": "sc_even",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "With an even number of values there are two middle values. The median is their mean: (8 + 11) ÷ 2 = 9.5.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now there are six values: three, five, eight, eleven, twelve and twenty. Six plus one is seven. Half of seven is three and a half."
+    },
+    {
+     "id": "s2",
+     "speak": "No value has position three and a half. It is halfway between the third and the fourth. So there are two middle values, eight and eleven."
+    },
+    {
+     "id": "s3",
+     "speak": "Go halfway between them. Add them and divide by two. Nineteen divided by two is nine point five. The median is nine point five."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.median_ungrouped.two_middles",
+     "hotspots": [
+      {
+       "id": "cards"
+      },
+      {
+       "id": "pair"
+      },
+      {
+       "id": "places"
+      },
+      {
+       "id": "halfway"
+      },
+      {
+       "id": "sides"
+      },
+      {
+       "id": "rule"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "cards",
+     "on_word": "values"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "places",
+     "on_word": "position"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "pair",
+     "on_word": "two"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "sides",
+     "on_word": "middle"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "rule",
+     "on_word": "Add"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "show",
+     "target": "halfway",
+     "on_word": "median"
+    }
+   ],
+   "question_ids": [
+    "q_g2"
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "The line of students has limits. The median can be a value that is not in the list.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The line of students helped us see why order matters. But the picture has limits."
+    },
+    {
+     "id": "s2",
+     "speak": "In a line of five, the middle is a real student. With an even number, nobody stands in the centre. So the median can be a value that is not in the list, like nine point five."
+    },
+    {
+     "id": "s3",
+     "speak": "Also, the median is the middle place. It is not halfway between the two ends. For one, two, three, nine and fifteen, the median is three. Halfway between one and fifteen is eight."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_line",
+       "label": "In the line"
+      },
+      {
+       "id": "c_list",
+       "label": "In a list of numbers"
+      }
+     ],
+     "rows": [
+      {
+       "id": "d1",
+       "cells": [
+        "The middle is a real student",
+        "3, 5, 8, 11, 12, 20: the median is 9.5, which is not in the list"
+       ]
+      },
+      {
+       "id": "d2",
+       "cells": [
+        "You look for the middle place",
+        "1, 2, 3, 9, 15: the median is 3. Halfway between 1 and 15 is 8"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "real"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "place"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Worked example: 3, −2, 5, −4, 0, 3, −6, 1. In order, the middle values are 0 and 1. Median 0.5.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Eight school teams have these goal differences. A goal difference is goals scored minus goals let in, so it can be negative. Find the median."
+    },
+    {
+     "id": "s2",
+     "speak": "Put them in order. The smallest is negative six. Then negative four, negative two, zero, one, three, three and five. Count them. There are still eight."
+    },
+    {
+     "id": "s3",
+     "speak": "Eight is even, so there are two middle values, the fourth and the fifth. They are zero and one."
+    },
+    {
+     "id": "s4",
+     "speak": "Add them and halve the sum, as in the warm-up. One divided by two is zero point five. The median is zero point five."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "3, −2, 5, −4, 0, 3, −6, 1",
+       "note": "goal differences of 8 teams"
+      },
+      {
+       "id": "w1",
+       "display": "−6, −4, −2, 0, 1, 3, 3, 5",
+       "note": "in order, still 8 values"
+      },
+      {
+       "id": "w2",
+       "display": "4th value 0, 5th value 1",
+       "note": "two middle values"
+      },
+      {
+       "id": "w3",
+       "display": "(0 + 1) ÷ 2 = 0.5",
+       "note": "median"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "goal"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "order"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "fourth"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w3",
+     "on_word": "halve"
+    }
+   ]
+  },
+  {
+   "id": "sc_extreme",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "One very large value pulls the mean up. The median stays, because the middle place has not changed.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Five traders make four, five, six, seven and eight thousand naira on Monday. The mean is six and the median is six."
+    },
+    {
+     "id": "s2",
+     "speak": "On Tuesday the last trader makes thirty eight thousand. The others make the same as before. What happens to the median?"
+    },
+    {
+     "id": "s3",
+     "speak": "The third value is still six, so the median is still six. But the mean is now twelve. Four of the five traders made less than that."
+    },
+    {
+     "id": "s4",
+     "speak": "So when one value is far from the others, the median often describes the group better than the mean."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.median_ungrouped.one_large_value",
+     "hotspots": [
+      {
+       "id": "monday"
+      },
+      {
+       "id": "monday_median"
+      },
+      {
+       "id": "monday_mean"
+      },
+      {
+       "id": "tuesday"
+      },
+      {
+       "id": "tuesday_median"
+      },
+      {
+       "id": "tuesday_mean"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "monday",
+     "on_word": "Monday"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "monday_mean",
+     "on_word": "mean"
+    },
+    {
+     "id": "c3",
+     "segment": "s1",
+     "action": "show",
+     "target": "monday_median",
+     "on_word": "median"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "tuesday",
+     "on_word": "Tuesday"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "tuesday_median",
+     "on_word": "median"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "show",
+     "target": "tuesday_mean",
+     "on_word": "mean"
+    }
+   ],
+   "question_ids": [
+    "q_g3"
+   ],
+   "predict": {
+    "prompt": {
+     "display": "The largest value goes from 8 to 38. What happens to the median?",
+     "speak": "The largest value goes from eight to thirty eight. What happens to the median?"
+    },
+    "reveal_cue": "c5"
+   }
+  },
+  {
+   "id": "sc_freq",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "In a frequency table, find the middle position first. Then count through the frequencies until you reach it.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "This table shows the goals a team scored in fifteen matches. There are fifteen values. Fifteen plus one is sixteen, and half of that is eight. We need the eighth value."
+    },
+    {
+     "id": "s2",
+     "speak": "Count through the matches. The first six values are zero. Three more take us to nine. So the seventh, eighth and ninth values are all one."
+    },
+    {
+     "id": "s3",
+     "speak": "The median is one goal. It is not the middle row, two, and it is not the most common value, zero."
+    },
+    {
+     "id": "s4",
+     "speak": "If the total is even, find both middle positions in the same way."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Goals"
+      },
+      {
+       "id": "c_f",
+       "label": "Matches"
+      },
+      {
+       "id": "c_r",
+       "label": "Counted so far"
+      },
+      {
+       "id": "c_p",
+       "label": "Places"
+      }
+     ],
+     "rows": [
+      {
+       "id": "g0",
+       "cells": [
+        "0",
+        "6",
+        "6",
+        "1st to 6th"
+       ]
+      },
+      {
+       "id": "g1",
+       "cells": [
+        "1",
+        "3",
+        "9",
+        "7th to 9th"
+       ]
+      },
+      {
+       "id": "g2",
+       "cells": [
+        "2",
+        "2",
+        "11",
+        "10th to 11th"
+       ]
+      },
+      {
+       "id": "g3",
+       "cells": [
+        "3",
+        "3",
+        "14",
+        "12th to 14th"
+       ]
+      },
+      {
+       "id": "g4",
+       "cells": [
+        "4",
+        "1",
+        "15",
+        "15th"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "highlight",
+     "target": "c_f",
+     "on_word": "matches"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "c_r",
+     "on_word": "Count"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "c_p",
+     "on_word": "seventh"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "g1",
+     "on_word": "one"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked_missing",
+   "kind": "worked",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "4, 6, x, 12, 15, 21 are in order and the median is 10. Then (x + 12) ÷ 2 = 10, so x = 8.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Sometimes you know the median and must find a missing value. These six numbers are in order: four, six, x, twelve, fifteen, twenty one. The median is ten."
+    },
+    {
+     "id": "s2",
+     "speak": "Six is even, so there are two middle values, the third and the fourth. They are x and twelve."
+    },
+    {
+     "id": "s3",
+     "speak": "Their mean is ten, so their sum is twenty. x plus twelve is twenty, so x is eight."
+    },
+    {
+     "id": "s4",
+     "speak": "Check. Four, six, eight, twelve, fifteen, twenty one. The numbers are still in order, and halfway between eight and twelve is ten."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "m0",
+       "display": "4, 6, x, 12, 15, 21",
+       "note": "in order, median 10"
+      },
+      {
+       "id": "m1",
+       "display": "(x + 12) ÷ 2 = 10",
+       "note": "mean of the 3rd and 4th values"
+      },
+      {
+       "id": "m2",
+       "display": "x + 12 = 20",
+       "note": "multiply both sides by 2"
+      },
+      {
+       "id": "m3",
+       "display": "x = 8"
+      },
+      {
+       "id": "m4",
+       "display": "4, 6, 8, 12, 15, 21: (8 + 12) ÷ 2 = 10",
+       "note": "check"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "m0",
+     "on_word": "order"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "m1",
+     "on_word": "twelve"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "m2",
+     "on_word": "sum"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "m3",
+     "on_word": "eight"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "m4",
+     "on_word": "Check"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Your turn. The first steps are done. You finish each one.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now it is your turn. In each question the first steps are done for you, and you finish the last part."
+    },
+    {
+     "id": "s2",
+     "speak": "The first question has a list. The second has a table. Use a hint if you need one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "List: use the 3rd and 4th values"
+      },
+      {
+       "id": "f1",
+       "display": "Table: find the 10th and 11th values"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f0",
+     "on_word": "question"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "f0",
+     "on_word": "finish"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "f1",
+     "on_word": "table"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Order first. Then find the middle place and read the value there.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: put all the values in order first. Count repeated values too."
+    },
+    {
+     "id": "s2",
+     "speak": "Two: for an odd number of values, take the middle one. For an even number, take the mean of the two middle ones."
+    },
+    {
+     "id": "s3",
+     "speak": "Three: n plus one, divided by two, gives the place, not the median. Four: in a table, count through the frequencies to that place."
+    },
+    {
+     "id": "s4",
+     "speak": "I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Put all the values in order first",
+      "Odd: the middle value. Even: the mean of the two middle values",
+      "(n + 1) ÷ 2 is the place, not the median",
+      "Table: count through the frequencies"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Work out (3.7 + 4.5) ÷ 2.",
+    "speak": "Work out three point seven plus four point five, all divided by two."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Adds two decimals and halves the total, the last step when there are two middle values."
+   },
+   "hints": [
+    {
+     "display": "Add the two numbers first.",
+     "speak": "Add the two numbers first."
+    },
+    {
+     "display": "3.7 + 4.5 = 8.2",
+     "speak": "Three point seven plus four point five equals eight point two"
+    },
+    {
+     "display": "Halve 8.2.",
+     "speak": "Halve eight point two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the two numbers first. Then divide the total by 2.",
+     "speak": "Not quite. Add the two numbers first. Then divide the total by two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "3.7 + 4.5 = 8.2",
+     "speak": "Three point seven plus four point five equals eight point two"
+    },
+    {
+     "display": "8.2 ÷ 2 = 4.1",
+     "speak": "Eight point two divided by two equals four point one"
+    }
+   ],
+   "calculation": {
+    "expression": "(a+b)/2",
+    "quantities": {
+     "a": {
+      "value": "3.7"
+     },
+     "b": {
+      "value": "4.5"
+     }
+    }
+   },
+   "answer": {
+    "value": "4.1"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "8.2",
+     "speak": "eight point two",
+     "value": "8.2",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added but did not divide by 2."
+     ],
+     "error_expression": "a+b"
+    },
+    {
+     "id": "o2",
+     "display": "5.95",
+     "speak": "five point nine five",
+     "value": "5.95",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: halved only the second number."
+     ],
+     "error_expression": "a+b/2"
+    },
+    {
+     "id": "o3",
+     "display": "4.1",
+     "speak": "four point one",
+     "value": "4.1",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "0.4",
+     "speak": "zero point four",
+     "value": "0.4",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: subtracted before halving."
+     ],
+     "error_expression": "(b-a)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 3,
+   "bloom": "understand",
+   "format": "choose_value",
+   "stem": {
+    "display": "Children in a family: 1, 2, 3, 4. Number of families: 3, 5, 4, 2, in the same order. How many families are there altogether?",
+    "speak": "Children in a family: One, two, three, four. Number of families: Three, five, four, two, in the same order. How many families are there altogether?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads a frequency table and adds the frequencies to find how many values there are."
+   },
+   "hints": [
+    {
+     "display": "Which numbers count families?",
+     "speak": "Which numbers count families?"
+    },
+    {
+     "display": "3 families have 1 child, 5 families have 2 children, and so on.",
+     "speak": "Three families have one child, five families have two children, and so on."
+    },
+    {
+     "display": "3 + 5 + 4 + 2",
+     "speak": "Three plus five plus four plus two"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Each number in the families column counts families. Add that column.",
+     "speak": "Not quite. Each number in the families column counts families. Add that column."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Add the number of families: 3 + 5 + 4 + 2 = 14.",
+     "speak": "Add the number of families: Three plus five plus four plus two equals fourteen."
+    },
+    {
+     "display": "The numbers 1, 2, 3, 4 are sizes of families, not counts of families.",
+     "speak": "The numbers one, two, three, four are sizes of families, not counts of families."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Children"
+      },
+      {
+       "id": "c_f",
+       "label": "Families"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "1",
+        "3"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "2",
+        "5"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "3",
+        "4"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "4",
+        "2"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "p+q+r+s",
+    "quantities": {
+     "a": {
+      "value": "1"
+     },
+     "b": {
+      "value": "2"
+     },
+     "c": {
+      "value": "3"
+     },
+     "d": {
+      "value": "4"
+     },
+     "p": {
+      "value": "3"
+     },
+     "q": {
+      "value": "5"
+     },
+     "r": {
+      "value": "4"
+     },
+     "s": {
+      "value": "2"
+     }
+    }
+   },
+   "answer": {
+    "value": "14"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "14",
+     "speak": "fourteen",
+     "value": "14",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "10",
+     "speak": "ten",
+     "value": "10",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the numbers of children in the first column."
+     ],
+     "error_expression": "a+b+c+d"
+    },
+    {
+     "id": "o3",
+     "display": "33",
+     "speak": "thirty three",
+     "value": "33",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted all the children, not the families."
+     ],
+     "error_expression": "a*p+b*q+c*r+d*s"
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "value": "4",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted the rows of the table."
+     ],
+     "error_expression": "d"
+    }
+   ]
+  },
+  {
+   "id": "q_g1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "order_steps",
+   "stem": {
+    "display": "Put these numbers in order, smallest first: 2.5, −1, 0.9, −4, 2.05.",
+    "speak": "Put these numbers in order, smallest first: Two point five, negative one, zero point nine, negative four, two point zero five."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Orders negative numbers and decimals, the first step of every median."
+   },
+   "hints": [
+    {
+     "display": "Negative numbers are smaller than positive numbers.",
+     "speak": "Negative numbers are smaller than positive numbers."
+    },
+    {
+     "display": "−4 is smaller than −1, because it is further to the left on a number line.",
+     "speak": "Negative four is smaller than negative one, because it is further to the left on a number line."
+    },
+    {
+     "display": "2.05 is smaller than 2.5, because 2.5 is 2.50.",
+     "speak": "Two point zero five is smaller than two point five, because two point five is two point five zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Start with the negative numbers. Then compare the decimals digit by digit.",
+     "speak": "Not quite. Start with the negative numbers. Then compare the decimals digit by digit."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In order: −4, −1, 0.9, 2.05, 2.5.",
+     "speak": "In order: Negative four, negative one, zero point nine, two point zero five, two point five."
+    },
+    {
+     "display": "The middle value is 0.9, so the median of these numbers is 0.9.",
+     "speak": "The middle value is zero point nine, so the median of these numbers is zero point nine."
+    }
+   ],
+   "items": [
+    {
+     "id": "i1",
+     "display": "2.5",
+     "speak": "Two point five"
+    },
+    {
+     "id": "i2",
+     "display": "−1",
+     "speak": "Negative one"
+    },
+    {
+     "id": "i3",
+     "display": "0.9",
+     "speak": "Zero point nine"
+    },
+    {
+     "id": "i4",
+     "display": "−4",
+     "speak": "Negative four"
+    },
+    {
+     "id": "i5",
+     "display": "2.05",
+     "speak": "Two point zero five"
+    }
+   ],
+   "correct_order": [
+    "i4",
+    "i2",
+    "i3",
+    "i5",
+    "i1"
+   ]
+  },
+  {
+   "id": "q_g2",
+   "stage": 3,
+   "bloom": "understand",
+   "format": "choose_value",
+   "stem": {
+    "display": "A list has 30 values in order. One of the two middle values is the 15th. What is the position of the other one?",
+    "speak": "A list has thirty values in order. One of the two middle values is the fifteenth. What is the position of the other one?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds both middle positions for an even number of values."
+   },
+   "hints": [
+    {
+     "display": "There must be as many values before the pair as after it.",
+     "speak": "There must be as many values before the pair as after it."
+    },
+    {
+     "display": "There are 14 values before the 15th value.",
+     "speak": "There are fourteen values before the fifteenth value."
+    },
+    {
+     "display": "14 values must also come after the pair. 30 − 14 = 16",
+     "speak": "Fourteen values must also come after the pair. Thirty minus fourteen equals sixteen"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. The two middle values are next to each other, with the same number of values on each side.",
+     "speak": "Not quite. The two middle values are next to each other, with the same number of values on each side."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(30 + 1) ÷ 2 = 15.5, which is halfway between 15 and 16.",
+     "speak": "Thirty plus one, all divided by two equals fifteen point five, which is halfway between fifteen and sixteen."
+    },
+    {
+     "display": "The middle values are the 15th and the 16th, with 14 values on each side.",
+     "speak": "The middle values are the fifteenth and the sixteenth, with fourteen values on each side."
+    }
+   ],
+   "calculation": {
+    "expression": "n/2+1",
+    "quantities": {
+     "n": {
+      "value": "30"
+     },
+     "p": {
+      "value": "15"
+     }
+    }
+   },
+   "answer": {
+    "value": "16"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "14",
+     "speak": "fourteen",
+     "value": "14",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: chose the value before, so the two sides do not match."
+     ],
+     "error_expression": "p-1"
+    },
+    {
+     "id": "o2",
+     "display": "16",
+     "speak": "sixteen",
+     "value": "16",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "15.5",
+     "speak": "fifteen point five",
+     "value": "15.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the halfway position, where there is no value."
+     ],
+     "error_expression": "(n+1)/2"
+    },
+    {
+     "id": "o4",
+     "display": "30",
+     "speak": "thirty",
+     "value": "30",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: paired the middle value with the last one."
+     ],
+     "error_expression": "n"
+    }
+   ]
+  },
+  {
+   "id": "q_g3",
+   "stage": 3,
+   "bloom": "understand",
+   "format": "choose_value",
+   "stem": {
+    "display": "The median of 12, 15, 18, 20 and 25 is 18. The 25 is a mistake. It should be 85. What is the median of the corrected list?",
+    "speak": "The median of twelve, fifteen, eighteen, twenty and twenty five is eighteen. The twenty five is a mistake. It should be eighty five. What is the median of the corrected list?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Sees that a larger last value does not change the middle place."
+   },
+   "hints": [
+    {
+     "display": "Write the new list in order.",
+     "speak": "Write the new list in order."
+    },
+    {
+     "display": "12, 15, 18, 20, 85",
+     "speak": "Twelve, fifteen, eighteen, twenty, eighty five"
+    },
+    {
+     "display": "Which value is 3rd now?",
+     "speak": "Which value is third now?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Write the new list in order and look at the middle place.",
+     "speak": "Not quite. Write the new list in order and look at the middle place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The new list in order is 12, 15, 18, 20, 85.",
+     "speak": "The new list in order is twelve, fifteen, eighteen, twenty, eighty five."
+    },
+    {
+     "display": "The 3rd value is still 18, so the median is still 18.",
+     "speak": "The third value is still eighteen, so the median is still eighteen."
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e)",
+    "quantities": {
+     "a": {
+      "value": "12"
+     },
+     "b": {
+      "value": "15"
+     },
+     "c": {
+      "value": "18"
+     },
+     "d": {
+      "value": "20"
+     },
+     "f": {
+      "value": "25"
+     },
+     "e": {
+      "value": "85"
+     }
+    }
+   },
+   "answer": {
+    "value": "18"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "78",
+     "speak": "seventy eight",
+     "value": "78",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the increase of 60 to the median."
+     ],
+     "error_expression": "c+e-f"
+    },
+    {
+     "id": "o2",
+     "display": "30",
+     "speak": "thirty",
+     "value": "30",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of the new list."
+     ],
+     "error_expression": "mean(a,b,c,d,e)"
+    },
+    {
+     "id": "o3",
+     "display": "48.5",
+     "speak": "forty eight point five",
+     "value": "48.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: went halfway between the smallest and largest values."
+     ],
+     "error_expression": "(a+e)/2"
+    },
+    {
+     "id": "o4",
+     "display": "18",
+     "speak": "eighteen",
+     "value": "18",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the median of 14, 9, 20, 9, 17 and 12. In order they are 9, 9, 12, 14, 17, 20. There are 6 values, so the middle values are the 3rd and the 4th. Finish it.",
+    "speak": "Find the median of fourteen, nine, twenty, nine, seventeen and twelve. In order they are nine, nine, twelve, fourteen, seventeen, twenty. There are six values, so the middle values are the third and the fourth. Finish it."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Reads the two middle values from an ordered list and finds their mean."
+   },
+   "hints": [
+    {
+     "display": "Count to the 3rd and 4th values in the ordered list.",
+     "speak": "Count to the third and fourth values in the ordered list."
+    },
+    {
+     "display": "They are 12 and 14.",
+     "speak": "They are twelve and fourteen."
+    },
+    {
+     "display": "(12 + 14) ÷ 2",
+     "speak": "Twelve plus fourteen, all divided by two"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Use the ordered list. Add the 3rd and 4th values, then divide by 2.",
+     "speak": "Not quite. Use the ordered list. Add the third and fourth values, then divide by two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The 3rd value is 12 and the 4th value is 14.",
+     "speak": "The third value is twelve and the fourth value is fourteen."
+    },
+    {
+     "display": "(12 + 14) ÷ 2 = 26 ÷ 2 = 13",
+     "speak": "Twelve plus fourteen, all divided by two equals twenty six divided by two equals thirteen"
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e,f)",
+    "quantities": {
+     "a": {
+      "value": "14"
+     },
+     "b": {
+      "value": "9"
+     },
+     "c": {
+      "value": "20"
+     },
+     "d": {
+      "value": "9"
+     },
+     "e": {
+      "value": "17"
+     },
+     "f": {
+      "value": "12"
+     }
+    }
+   },
+   "answer": {
+    "value": "13"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "26",
+     "speak": "twenty six",
+     "value": "26",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: added the two middle values but did not divide by 2."
+     ],
+     "error_expression": "f+a"
+    },
+    {
+     "id": "o2",
+     "display": "13",
+     "speak": "thirteen",
+     "value": "13",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "14.5",
+     "speak": "fourteen point five",
+     "value": "14.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the two centre numbers of the list before it was put in order."
+     ],
+     "error_expression": "(c+d)/2"
+    },
+    {
+     "id": "o4",
+     "display": "12",
+     "speak": "twelve",
+     "value": "12",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took only the first of the two middle values."
+     ],
+     "error_expression": "f"
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Shoe size: 38, 39, 40, 41, 42. Students: 8, 4, 2, 3, 3, in the same order. There are 20 students, so the middle values are the 10th and the 11th. Finish it: type the median shoe size.",
+    "speak": "Shoe size: Thirty eight, thirty nine, forty, forty one, forty two. Students: Eight, four, two, three, three, in the same order. There are twenty students, so the middle values are the tenth and the eleventh. Finish it: Type the median shoe size."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Uses running totals to find the values at the two middle positions."
+   },
+   "hints": [
+    {
+     "display": "How many students have size 38?",
+     "speak": "How many students have size thirty eight?"
+    },
+    {
+     "display": "The first 8 values are 38. The next 4 values are 39.",
+     "speak": "The first eight values are thirty eight. The next four values are thirty nine."
+    },
+    {
+     "display": "Values 9 to 12 are all 39.",
+     "speak": "Values nine to twelve are all thirty nine."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Use the column that counts so far. Find the row that holds the 10th and 11th values.",
+     "speak": "Not quite. Use the column that counts so far. Find the row that holds the tenth and eleventh values."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Size 38 fills places 1 to 8. Size 39 fills places 9 to 12.",
+     "speak": "Size thirty eight fills places one to eight. Size thirty nine fills places nine to twelve."
+    },
+    {
+     "display": "The 10th and 11th values are both 39, so the median is 39.",
+     "speak": "The tenth and eleventh values are both thirty nine, so the median is thirty nine."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Shoe size"
+      },
+      {
+       "id": "c_f",
+       "label": "Students"
+      },
+      {
+       "id": "c_r",
+       "label": "Counted so far"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "38",
+        "8",
+        "8"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "39",
+        "4",
+        "12"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "40",
+        "2",
+        "14"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "41",
+        "3",
+        "17"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "42",
+        "3",
+        "20"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "median(v0,v0,v0,v0,v0,v0,v0,v0,v1,v1,v1,v1,v2,v2,v3,v3,v3,v4,v4,v4)",
+    "quantities": {
+     "v0": {
+      "value": "38"
+     },
+     "v1": {
+      "value": "39"
+     },
+     "v2": {
+      "value": "40"
+     },
+     "v3": {
+      "value": "41"
+     },
+     "v4": {
+      "value": "42"
+     }
+    }
+   },
+   "answer": {
+    "value": "39"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Six students scored 8, 2, 17, 14, 6 and 4 in a test. Find the median score.",
+    "speak": "Six students scored eight, two, seventeen, fourteen, six and four in a test. Find the median score."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Orders the values, finds the two middle ones and gives their mean, without hints."
+   },
+   "hints": [
+    {
+     "display": "What must you do before you look for the middle?",
+     "speak": "What must you do before you look for the middle?"
+    },
+    {
+     "display": "In order: 2, 4, 6, 8, 14, 17. There are 6 values.",
+     "speak": "In order: Two, four, six, eight, fourteen, seventeen. There are six values."
+    },
+    {
+     "display": "The middle values are the 3rd and 4th: 6 and 8.",
+     "speak": "The middle values are the third and fourth: Six and eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two.",
+     "speak": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In order: 2, 4, 6, 8, 14, 17.",
+     "speak": "In order: Two, four, six, eight, fourteen, seventeen."
+    },
+    {
+     "display": "There are 6 values, so the middle values are the 3rd and the 4th: 6 and 8.",
+     "speak": "There are six values, so the middle values are the third and the fourth: Six and eight."
+    },
+    {
+     "display": "Median = (6 + 8) ÷ 2 = 14 ÷ 2 = 7.",
+     "speak": "Median equals six plus eight, all divided by two equals fourteen divided by two equals seven."
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e,f)",
+    "quantities": {
+     "a": {
+      "value": "8"
+     },
+     "b": {
+      "value": "2"
+     },
+     "c": {
+      "value": "17"
+     },
+     "d": {
+      "value": "14"
+     },
+     "e": {
+      "value": "6"
+     },
+     "f": {
+      "value": "4"
+     }
+    }
+   },
+   "answer": {
+    "value": "7"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7",
+     "speak": "seven",
+     "value": "7",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "15.5",
+     "speak": "fifteen point five",
+     "value": "15.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the two centre numbers of the list before it was put in order."
+     ],
+     "error_expression": "(c+d)/2"
+    },
+    {
+     "id": "o3",
+     "display": "8.5",
+     "speak": "eight point five",
+     "value": "8.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of all the values."
+     ],
+     "error_expression": "mean(a,b,c,d,e,f)"
+    },
+    {
+     "id": "o4",
+     "display": "6",
+     "speak": "six",
+     "value": "6",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took only one of the two middle values."
+     ],
+     "error_expression": "e"
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Six bags have masses 32 kg, 16 kg, 42 kg, 23 kg, 43 kg and 24 kg. Find the median mass.",
+    "speak": "Six bags have masses thirty two kilograms, sixteen kilograms, forty two kilograms, twenty three kilograms, forty three kilograms and twenty four kilograms. Find the median mass."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Orders the values, finds the two middle ones and gives their mean, without hints."
+   },
+   "hints": [
+    {
+     "display": "What must you do before you look for the middle?",
+     "speak": "What must you do before you look for the middle?"
+    },
+    {
+     "display": "In order: 16, 23, 24, 32, 42, 43. There are 6 values.",
+     "speak": "In order: Sixteen, twenty three, twenty four, thirty two, forty two, forty three. There are six values."
+    },
+    {
+     "display": "The middle values are the 3rd and 4th: 24 and 32.",
+     "speak": "The middle values are the third and fourth: Twenty four and thirty two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two.",
+     "speak": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In order: 16, 23, 24, 32, 42, 43.",
+     "speak": "In order: Sixteen, twenty three, twenty four, thirty two, forty two, forty three."
+    },
+    {
+     "display": "There are 6 values, so the middle values are the 3rd and the 4th: 24 and 32.",
+     "speak": "There are six values, so the middle values are the third and the fourth: Twenty four and thirty two."
+    },
+    {
+     "display": "Median = (24 + 32) ÷ 2 = 56 ÷ 2 = 28 kg.",
+     "speak": "Median equals twenty four plus thirty two, all divided by two equals fifty six divided by two equals twenty eight kilograms."
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e,f)",
+    "quantities": {
+     "a": {
+      "value": "32",
+      "unit": "kg"
+     },
+     "b": {
+      "value": "16",
+      "unit": "kg"
+     },
+     "c": {
+      "value": "42",
+      "unit": "kg"
+     },
+     "d": {
+      "value": "23",
+      "unit": "kg"
+     },
+     "e": {
+      "value": "43",
+      "unit": "kg"
+     },
+     "f": {
+      "value": "24",
+      "unit": "kg"
+     }
+    }
+   },
+   "answer": {
+    "value": "28",
+    "unit": "kg"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "24 kg",
+     "speak": "twenty four kilograms",
+     "value": "24",
+     "unit": "kg",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took only one of the two middle values."
+     ],
+     "error_expression": "f"
+    },
+    {
+     "id": "o2",
+     "display": "30 kg",
+     "speak": "thirty kilograms",
+     "value": "30",
+     "unit": "kg",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of all the values."
+     ],
+     "error_expression": "mean(a,b,c,d,e,f)"
+    },
+    {
+     "id": "o3",
+     "display": "28 kg",
+     "speak": "twenty eight kilograms",
+     "value": "28",
+     "unit": "kg",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "32.5 kg",
+     "speak": "thirty two point five kilograms",
+     "value": "32.5",
+     "unit": "kg",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the two centre numbers of the list before it was put in order."
+     ],
+     "error_expression": "(c+d)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In six rounds of a game, Kemi scored −3, −6, 4, 7, 5 and −1 points. Find the median.",
+    "speak": "In six rounds of a game, Kemi scored negative three, negative six, four, seven, five and negative one points. Find the median."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Orders the values, finds the two middle ones and gives their mean, without hints."
+   },
+   "hints": [
+    {
+     "display": "What must you do before you look for the middle?",
+     "speak": "What must you do before you look for the middle?"
+    },
+    {
+     "display": "In order: −6, −3, −1, 4, 5, 7. There are 6 values.",
+     "speak": "In order: Negative six, negative three, negative one, four, five, seven. There are six values."
+    },
+    {
+     "display": "The middle values are the 3rd and 4th: −1 and 4.",
+     "speak": "The middle values are the third and fourth: Negative one and four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two.",
+     "speak": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In order: −6, −3, −1, 4, 5, 7.",
+     "speak": "In order: Negative six, negative three, negative one, four, five, seven."
+    },
+    {
+     "display": "There are 6 values, so the middle values are the 3rd and the 4th: −1 and 4.",
+     "speak": "There are six values, so the middle values are the third and the fourth: Negative one and four."
+    },
+    {
+     "display": "Median = (−1 + 4) ÷ 2 = 3 ÷ 2 = 1.5.",
+     "speak": "Median equals negative one plus four, all divided by two equals three divided by two equals one point five."
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e,f)",
+    "quantities": {
+     "a": {
+      "value": "-3"
+     },
+     "b": {
+      "value": "-6"
+     },
+     "c": {
+      "value": "4"
+     },
+     "d": {
+      "value": "7"
+     },
+     "e": {
+      "value": "5"
+     },
+     "f": {
+      "value": "-1"
+     }
+    }
+   },
+   "answer": {
+    "value": "1.5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5.5",
+     "speak": "five point five",
+     "value": "5.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the two centre numbers of the list before it was put in order."
+     ],
+     "error_expression": "(c+d)/2"
+    },
+    {
+     "id": "o2",
+     "display": "−1",
+     "speak": "negative one",
+     "value": "-1",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: ordered the negative numbers as −1, −3, −6, so −6 and 4 became the middle pair."
+     ],
+     "error_expression": "(b+c)/2"
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "value": "1",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of all the values."
+     ],
+     "error_expression": "mean(a,b,c,d,e,f)"
+    },
+    {
+     "id": "o4",
+     "display": "1.5",
+     "speak": "one point five",
+     "value": "1.5",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A shop sold 22, 17, 12, 25, 13, 10, 22 and 23 loaves of bread on eight days. Find the median.",
+    "speak": "A shop sold twenty two, seventeen, twelve, twenty five, thirteen, ten, twenty two and twenty three loaves of bread on eight days. Find the median."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Orders the values, finds the two middle ones and gives their mean, without hints."
+   },
+   "hints": [
+    {
+     "display": "What must you do before you look for the middle?",
+     "speak": "What must you do before you look for the middle?"
+    },
+    {
+     "display": "In order: 10, 12, 13, 17, 22, 22, 23, 25. There are 8 values.",
+     "speak": "In order: Ten, twelve, thirteen, seventeen, twenty two, twenty two, twenty three, twenty five. There are eight values."
+    },
+    {
+     "display": "The middle values are the 4th and 5th: 17 and 22.",
+     "speak": "The middle values are the fourth and fifth: Seventeen and twenty two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two.",
+     "speak": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In order: 10, 12, 13, 17, 22, 22, 23, 25.",
+     "speak": "In order: Ten, twelve, thirteen, seventeen, twenty two, twenty two, twenty three, twenty five."
+    },
+    {
+     "display": "There are 8 values, so the middle values are the 4th and the 5th: 17 and 22.",
+     "speak": "There are eight values, so the middle values are the fourth and the fifth: Seventeen and twenty two."
+    },
+    {
+     "display": "Median = (17 + 22) ÷ 2 = 39 ÷ 2 = 19.5.",
+     "speak": "Median equals seventeen plus twenty two, all divided by two equals thirty nine divided by two equals nineteen point five."
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e,f,g,h)",
+    "quantities": {
+     "a": {
+      "value": "22"
+     },
+     "b": {
+      "value": "17"
+     },
+     "c": {
+      "value": "12"
+     },
+     "d": {
+      "value": "25"
+     },
+     "e": {
+      "value": "13"
+     },
+     "f": {
+      "value": "10"
+     },
+     "g": {
+      "value": "22"
+     },
+     "h": {
+      "value": "23"
+     }
+    }
+   },
+   "answer": {
+    "value": "19.5"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "18",
+     "speak": "eighteen",
+     "value": "18",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found the mean of all the values."
+     ],
+     "error_expression": "mean(a,b,c,d,e,f,g,h)"
+    },
+    {
+     "id": "o2",
+     "display": "19.5",
+     "speak": "nineteen point five",
+     "value": "19.5",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "17",
+     "speak": "seventeen",
+     "value": "17",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took only one of the two middle values, or left out the repeated 22."
+     ],
+     "error_expression": "b"
+    },
+    {
+     "id": "o4",
+     "display": "19",
+     "speak": "nineteen",
+     "value": "19",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: used the two centre numbers of the list before it was put in order."
+     ],
+     "error_expression": "(d+e)/2"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The table shows marks in a class test. Mark: 4, 5, 6, 7, 8. Students: 7, 4, 1, 2, 2, in the same order. Find the median mark.",
+    "speak": "The table shows marks in a class test. Mark: Four, five, six, seven, eight. Students: Seven, four, one, two, two, in the same order. Find the median mark."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the two middle positions from the total frequency and counts through the table to the values there, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many values are there altogether? Add the frequencies.",
+     "speak": "How many values are there altogether? Add the frequencies."
+    },
+    {
+     "display": "There are 16 values. The middle ones are the 8th and the 9th.",
+     "speak": "There are sixteen values. The middle ones are the eighth and the ninth."
+    },
+    {
+     "display": "Count through the frequencies: 7, 11, 12, 14, 16. Which rows hold the 8th and the 9th values?",
+     "speak": "Count through the frequencies: Seven, eleven, twelve, fourteen, sixteen. Which rows hold the eighth and the ninth values?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place.",
+     "speak": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Number of values: 7 + 4 + 1 + 2 + 2 = 16. The middle values are the 8th and the 9th.",
+     "speak": "Number of values: Seven plus four plus one plus two plus two equals sixteen. The middle values are the eighth and the ninth."
+    },
+    {
+     "display": "Running totals: 7, 11, 12, 14, 16.",
+     "speak": "Running totals: Seven, eleven, twelve, fourteen, sixteen."
+    },
+    {
+     "display": "The 8th and 9th values are both 5, so the median is 5.",
+     "speak": "The eighth and ninth values are both five, so the median is five."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Mark"
+      },
+      {
+       "id": "c_f",
+       "label": "Students"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "4",
+        "7"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "5",
+        "4"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "6",
+        "1"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "7",
+        "2"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "8",
+        "2"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "median(v0,v0,v0,v0,v0,v0,v0,v1,v1,v1,v1,v2,v3,v3,v4,v4)",
+    "quantities": {
+     "v0": {
+      "value": "4"
+     },
+     "v1": {
+      "value": "5"
+     },
+     "v2": {
+      "value": "6"
+     },
+     "v3": {
+      "value": "7"
+     },
+     "v4": {
+      "value": "8"
+     }
+    }
+   },
+   "answer": {
+    "value": "5"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The table shows the number of phones in some homes. Phones: 0, 1, 2, 3, 4. Homes: 3, 5, 2, 7, 3, in the same order. Find the median number of phones.",
+    "speak": "The table shows the number of phones in some homes. Phones: Zero, one, two, three, four. Homes: Three, five, two, seven, three, in the same order. Find the median number of phones."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the two middle positions from the total frequency and counts through the table to the values there, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many values are there altogether? Add the frequencies.",
+     "speak": "How many values are there altogether? Add the frequencies."
+    },
+    {
+     "display": "There are 20 values. The middle ones are the 10th and the 11th.",
+     "speak": "There are twenty values. The middle ones are the tenth and the eleventh."
+    },
+    {
+     "display": "Count through the frequencies: 3, 8, 10, 17, 20. Which rows hold the 10th and the 11th values?",
+     "speak": "Count through the frequencies: Three, eight, ten, seventeen, twenty. Which rows hold the tenth and the eleventh values?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place.",
+     "speak": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Number of values: 3 + 5 + 2 + 7 + 3 = 20. The middle values are the 10th and the 11th.",
+     "speak": "Number of values: Three plus five plus two plus seven plus three equals twenty. The middle values are the tenth and the eleventh."
+    },
+    {
+     "display": "Running totals: 3, 8, 10, 17, 20.",
+     "speak": "Running totals: Three, eight, ten, seventeen, twenty."
+    },
+    {
+     "display": "The 10th value is 2 and the 11th value is 3. Median = (2 + 3) ÷ 2 = 2.5.",
+     "speak": "The tenth value is two and the eleventh value is three. Median equals two plus three, all divided by two equals two point five."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Phones"
+      },
+      {
+       "id": "c_f",
+       "label": "Homes"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "0",
+        "3"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "1",
+        "5"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "2",
+        "2"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "3",
+        "7"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "4",
+        "3"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "median(v0,v0,v0,v1,v1,v1,v1,v1,v2,v2,v3,v3,v3,v3,v3,v3,v3,v4,v4,v4)",
+    "quantities": {
+     "v0": {
+      "value": "0"
+     },
+     "v1": {
+      "value": "1"
+     },
+     "v2": {
+      "value": "2"
+     },
+     "v3": {
+      "value": "3"
+     },
+     "v4": {
+      "value": "4"
+     }
+    }
+   },
+   "answer": {
+    "value": "2.5"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A trader sells oranges in packs. Oranges in a pack: 2, 4, 6, 8, 10. Packs sold: 7, 2, 1, 6, 8, in the same order. Find the median number of oranges in a pack.",
+    "speak": "A trader sells oranges in packs. Oranges in a pack: Two, four, six, eight, ten. Packs sold: Seven, two, one, six, eight, in the same order. Find the median number of oranges in a pack."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the two middle positions from the total frequency and counts through the table to the values there, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many values are there altogether? Add the frequencies.",
+     "speak": "How many values are there altogether? Add the frequencies."
+    },
+    {
+     "display": "There are 24 values. The middle ones are the 12th and the 13th.",
+     "speak": "There are twenty four values. The middle ones are the twelfth and the thirteenth."
+    },
+    {
+     "display": "Count through the frequencies: 7, 9, 10, 16, 24. Which rows hold the 12th and the 13th values?",
+     "speak": "Count through the frequencies: Seven, nine, ten, sixteen, twenty four. Which rows hold the twelfth and the thirteenth values?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place.",
+     "speak": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Number of values: 7 + 2 + 1 + 6 + 8 = 24. The middle values are the 12th and the 13th.",
+     "speak": "Number of values: Seven plus two plus one plus six plus eight equals twenty four. The middle values are the twelfth and the thirteenth."
+    },
+    {
+     "display": "Running totals: 7, 9, 10, 16, 24.",
+     "speak": "Running totals: Seven, nine, ten, sixteen, twenty four."
+    },
+    {
+     "display": "The 12th and 13th values are both 8, so the median is 8.",
+     "speak": "The twelfth and thirteenth values are both eight, so the median is eight."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Oranges in a pack"
+      },
+      {
+       "id": "c_f",
+       "label": "Packs sold"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "2",
+        "7"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "4",
+        "2"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "6",
+        "1"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "8",
+        "6"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "10",
+        "8"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "median(v0,v0,v0,v0,v0,v0,v0,v1,v1,v2,v3,v3,v3,v3,v3,v3,v4,v4,v4,v4,v4,v4,v4,v4)",
+    "quantities": {
+     "v0": {
+      "value": "2"
+     },
+     "v1": {
+      "value": "4"
+     },
+     "v2": {
+      "value": "6"
+     },
+     "v3": {
+      "value": "8"
+     },
+     "v4": {
+      "value": "10"
+     }
+    }
+   },
+   "answer": {
+    "value": "8"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The table shows the goals a team scored in each match. Goals: 0, 1, 2, 3, 5. Matches: 6, 3, 4, 3, 2, in the same order. Find the median number of goals.",
+    "speak": "The table shows the goals a team scored in each match. Goals: Zero, one, two, three, five. Matches: Six, three, four, three, two, in the same order. Find the median number of goals."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the two middle positions from the total frequency and counts through the table to the values there, without hints."
+   },
+   "hints": [
+    {
+     "display": "How many values are there altogether? Add the frequencies.",
+     "speak": "How many values are there altogether? Add the frequencies."
+    },
+    {
+     "display": "There are 18 values. The middle ones are the 9th and the 10th.",
+     "speak": "There are eighteen values. The middle ones are the ninth and the tenth."
+    },
+    {
+     "display": "Count through the frequencies: 6, 9, 13, 16, 18. Which rows hold the 9th and the 10th values?",
+     "speak": "Count through the frequencies: Six, nine, thirteen, sixteen, eighteen. Which rows hold the ninth and the tenth values?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place.",
+     "speak": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Number of values: 6 + 3 + 4 + 3 + 2 = 18. The middle values are the 9th and the 10th.",
+     "speak": "Number of values: Six plus three plus four plus three plus two equals eighteen. The middle values are the ninth and the tenth."
+    },
+    {
+     "display": "Running totals: 6, 9, 13, 16, 18.",
+     "speak": "Running totals: Six, nine, thirteen, sixteen, eighteen."
+    },
+    {
+     "display": "The 9th value is 1 and the 10th value is 2. Median = (1 + 2) ÷ 2 = 1.5.",
+     "speak": "The ninth value is one and the tenth value is two. Median equals one plus two, all divided by two equals one point five."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "c_v",
+       "label": "Goals"
+      },
+      {
+       "id": "c_f",
+       "label": "Matches"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "0",
+        "6"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "1",
+        "3"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "2",
+        "4"
+       ]
+      },
+      {
+       "id": "r4",
+       "cells": [
+        "3",
+        "3"
+       ]
+      },
+      {
+       "id": "r5",
+       "cells": [
+        "5",
+        "2"
+       ]
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "median(v0,v0,v0,v0,v0,v0,v1,v1,v1,v2,v2,v2,v2,v3,v3,v3,v4,v4)",
+    "quantities": {
+     "v0": {
+      "value": "0"
+     },
+     "v1": {
+      "value": "1"
+     },
+     "v2": {
+      "value": "2"
+     },
+     "v3": {
+      "value": "3"
+     },
+     "v4": {
+      "value": "5"
+     }
+    }
+   },
+   "answer": {
+    "value": "1.5"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Halima worked out a median. Line 1 is the data. Which line has the first mistake?",
+    "speak": "Halima worked out a median. Line one. Data: Six, three, eight, three, nine, five, seven. Line two. In order: Three, five, six, seven, eight, nine. Line three. Six values, so the middle values are six and seven. Line four. Median equals six plus seven, all divided by two equals six point five. Which line has the first mistake?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks the working for a median line by line and finds the first mistake, without hints."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the line above it.",
+     "speak": "Compare each line with the line above it."
+    },
+    {
+     "display": "Check three things: the order, the middle place, and the value at that place.",
+     "speak": "Check three things: The order, the middle place, and the value at that place."
+    },
+    {
+     "display": "Look closely at line 2.",
+     "speak": "Look closely at line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the median yourself. Then compare your working with each line.",
+     "speak": "Not quite. Find the median yourself. Then compare your working with each line."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 has only 6 values. The second 3 is missing.",
+     "speak": "Line two has only six values. The second three is missing."
+    },
+    {
+     "display": "In order: 3, 3, 5, 6, 7, 8, 9. The median is 6.",
+     "speak": "In order: Three, three, five, six, seven, eight, nine. The median is six."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: Data: 6, 3, 8, 3, 9, 5, 7"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: In order: 3, 5, 6, 7, 8, 9"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 6 values, so the middle values are 6 and 7"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: Median = (6 + 7) ÷ 2 = 6.5"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that seven values should have one middle value, but not where a value was lost."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks that a median must be one of the values in the list."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no mistake",
+     "speak": "There is no mistake",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not count the values in line 2."
+     ]
+    }
+   ],
+   "rationale": {
+    "display": "Line 2 has only 6 values. The second 3 is missing. In order: 3, 3, 5, 6, 7, 8, 9. The median is 6.",
+    "speak": "Line two has only six values. The second three is missing. In order: Three, three, five, six, seven, eight, nine. The median is six."
+   }
+  },
+  {
+   "id": "q_c2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Emeka worked out a median. Line 1 is the data. Which line has the first mistake?",
+    "speak": "Emeka worked out a median. Line one. Data: Twelve, five, nine, twenty, seven, eleven, fifteen, eight. Line two. In order: Five, seven, eight, nine, eleven, twelve, fifteen, twenty. Line three. Eight divided by two equals four, so the middle value is the fourth value, nine. Line four. Median equals nine. Which line has the first mistake?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks the working for a median line by line and finds the first mistake, without hints."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the line above it.",
+     "speak": "Compare each line with the line above it."
+    },
+    {
+     "display": "Check three things: the order, the middle place, and the value at that place.",
+     "speak": "Check three things: The order, the middle place, and the value at that place."
+    },
+    {
+     "display": "Look closely at line 3.",
+     "speak": "Look closely at line three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the median yourself. Then compare your working with each line.",
+     "speak": "Not quite. Find the median yourself. Then compare your working with each line."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong. 8 is an even number, so there are two middle values, the 4th and the 5th.",
+     "speak": "Line three is wrong. Eight is an even number, so there are two middle values, the fourth and the fifth."
+    },
+    {
+     "display": "They are 9 and 11. The median is (9 + 11) ÷ 2 = 10.",
+     "speak": "They are nine and eleven. The median is nine plus eleven, all divided by two equals ten."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: Data: 12, 5, 9, 20, 7, 11, 15, 8"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: In order: 5, 7, 8, 9, 11, 12, 15, 20"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 8 ÷ 2 = 4, so the middle value is the 4th value, 9"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: Median = 9"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not check line 2 against the data."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that the median should be 10, but not which line went wrong first."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no mistake",
+     "speak": "There is no mistake",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks that half the number of values gives the middle position."
+     ]
+    }
+   ],
+   "rationale": {
+    "display": "Line 3 is wrong. 8 is an even number, so there are two middle values, the 4th and the 5th. They are 9 and 11. The median is (9 + 11) ÷ 2 = 10.",
+    "speak": "Line three is wrong. Eight is an even number, so there are two middle values, the fourth and the fifth. They are nine and eleven. The median is nine plus eleven, all divided by two equals ten."
+   }
+  },
+  {
+   "id": "q_c3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Zainab worked out a median. Line 1 is the data. Which line has the first mistake?",
+    "speak": "Zainab worked out a median. Line one. Data: Fourteen, three, nine, six, twenty one, ten, five, seventeen, twelve. Line two. In order: Three, five, six, nine, ten, twelve, fourteen, seventeen, twenty one. Line three. Nine values, so the middle position is nine plus one, all divided by two equals five. Line four. Median equals five. Which line has the first mistake?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks the working for a median line by line and finds the first mistake, without hints."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the line above it.",
+     "speak": "Compare each line with the line above it."
+    },
+    {
+     "display": "Check three things: the order, the middle place, and the value at that place.",
+     "speak": "Check three things: The order, the middle place, and the value at that place."
+    },
+    {
+     "display": "Look closely at line 4.",
+     "speak": "Look closely at line four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the median yourself. Then compare your working with each line.",
+     "speak": "Not quite. Find the median yourself. Then compare your working with each line."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong. 5 is the position, not the value.",
+     "speak": "Line four is wrong. Five is the position, not the value."
+    },
+    {
+     "display": "The 5th value is 10, so the median is 10.",
+     "speak": "The fifth value is ten, so the median is ten."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: Data: 14, 3, 9, 6, 21, 10, 5, 17, 12"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: In order: 3, 5, 6, 9, 10, 12, 14, 17, 21"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 9 values, so the middle position is (9 + 1) ÷ 2 = 5"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: Median = 5"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not check line 2 against the data."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: unsure of the rule for the middle position."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "There is no mistake",
+     "speak": "There is no mistake",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: takes the position as the median."
+     ]
+    }
+   ],
+   "rationale": {
+    "display": "Line 4 is wrong. 5 is the position, not the value. The 5th value is 10, so the median is 10.",
+    "speak": "Line four is wrong. Five is the position, not the value. The fifth value is ten, so the median is ten."
+   }
+  },
+  {
+   "id": "q_c4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Tari worked out a median. Line 1 is the data. Which line has the first mistake?",
+    "speak": "Tari worked out a median. Line one. Data: Four, negative one, negative six, two, negative three. Line two. In order: Negative one, negative three, negative six, two, four. Line three. Five values, so the middle value is the third value, negative six. Line four. Median equals negative six. Which line has the first mistake?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "reliability",
+    "expected_evidence": "Checks the working for a median line by line and finds the first mistake, without hints."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the line above it.",
+     "speak": "Compare each line with the line above it."
+    },
+    {
+     "display": "Check three things: the order, the middle place, and the value at that place.",
+     "speak": "Check three things: The order, the middle place, and the value at that place."
+    },
+    {
+     "display": "Look closely at line 2.",
+     "speak": "Look closely at line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the median yourself. Then compare your working with each line.",
+     "speak": "Not quite. Find the median yourself. Then compare your working with each line."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong. −6 is the smallest value, so it must come first.",
+     "speak": "Line two is wrong. Negative six is the smallest value, so it must come first."
+    },
+    {
+     "display": "In order: −6, −3, −1, 2, 4. The median is −1.",
+     "speak": "In order: Negative six, negative three, negative one, two, four. The median is negative one."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: Data: 4, −1, −6, 2, −3"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: In order: −1, −3, −6, 2, 4"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 5 values, so the middle value is the 3rd value, −6"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: Median = −6"
+      }
+     ]
+    }
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that −6 cannot be in the middle, but not which line went wrong first."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks that a median cannot be negative."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no mistake",
+     "speak": "There is no mistake",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: orders negative numbers by their size without the sign."
+     ]
+    }
+   ],
+   "rationale": {
+    "display": "Line 2 is wrong. −6 is the smallest value, so it must come first. In order: −6, −3, −1, 2, 4. The median is −1.",
+    "speak": "Line two is wrong. Negative six is the smallest value, so it must come first. In order: Negative six, negative three, negative one, two, four. The median is negative one."
+   }
+  },
+  {
+   "id": "q_d1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "These numbers are in order: 1, 8, x, 15, 22, 30. Their median is 12. Find x.",
+    "speak": "These numbers are in order: One, eight, x, fifteen, twenty two, thirty. Their median is twelve. Find x."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Uses the two middle positions to work back from the median to a missing value, without hints."
+   },
+   "hints": [
+    {
+     "display": "There are 6 values. Which two are in the middle?",
+     "speak": "There are six values. Which two are in the middle?"
+    },
+    {
+     "display": "The middle values are the 3rd and the 4th. One is x and the other is 15.",
+     "speak": "The middle values are the third and the fourth. One is x and the other is fifteen."
+    },
+    {
+     "display": "(x + 15) ÷ 2 = 12, so x + 15 = 24.",
+     "speak": "x plus fifteen, all divided by two equals twelve, so x plus fifteen equals twenty four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find which two values are in the middle. Their mean must equal the median.",
+     "speak": "Not quite. Find which two values are in the middle. Their mean must equal the median."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The middle values are the 3rd and the 4th: x and 15.",
+     "speak": "The middle values are the third and the fourth: x and fifteen."
+    },
+    {
+     "display": "(x + 15) ÷ 2 = 12, so x + 15 = 24 and x = 9.",
+     "speak": "x plus fifteen, all divided by two equals twelve, so x plus fifteen equals twenty four and x equals nine."
+    },
+    {
+     "display": "Check: 1, 8, 9, 15, 22, 30 is still in order, and the median is 12.",
+     "speak": "Check: One, eight, nine, fifteen, twenty two, thirty is still in order, and the median is twelve."
+    }
+   ],
+   "calculation": {
+    "expression": "2*m-d",
+    "quantities": {
+     "a": {
+      "value": "1"
+     },
+     "b": {
+      "value": "8"
+     },
+     "d": {
+      "value": "15"
+     },
+     "e": {
+      "value": "22"
+     },
+     "f": {
+      "value": "30"
+     },
+     "m": {
+      "value": "12"
+     }
+    }
+   },
+   "answer": {
+    "value": "9"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "12",
+     "speak": "twelve",
+     "value": "12",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the median as x."
+     ],
+     "error_expression": "m"
+    },
+    {
+     "id": "o2",
+     "display": "9",
+     "speak": "nine",
+     "value": "9",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "11.5",
+     "speak": "eleven point five",
+     "value": "11.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: put x halfway between its neighbours, 8 and 15, and did not use the median."
+     ],
+     "error_expression": "(d+b)/2"
+    },
+    {
+     "id": "o4",
+     "display": "16",
+     "speak": "sixteen",
+     "value": "16",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: paired x with 8 instead of 15."
+     ],
+     "error_expression": "2*m-b"
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "These numbers are in order: 4, 7, 10, x, 17, 19. Their median is 12. Find x.",
+    "speak": "These numbers are in order: Four, seven, ten, x, seventeen, nineteen. Their median is twelve. Find x."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Uses the two middle positions to work back from the median to a missing value, without hints."
+   },
+   "hints": [
+    {
+     "display": "There are 6 values. Which two are in the middle?",
+     "speak": "There are six values. Which two are in the middle?"
+    },
+    {
+     "display": "The middle values are the 3rd and the 4th. One is x and the other is 10.",
+     "speak": "The middle values are the third and the fourth. One is x and the other is ten."
+    },
+    {
+     "display": "(10 + x) ÷ 2 = 12, so 10 + x = 24.",
+     "speak": "Ten plus x, all divided by two equals twelve, so ten plus x equals twenty four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find which two values are in the middle. Their mean must equal the median.",
+     "speak": "Not quite. Find which two values are in the middle. Their mean must equal the median."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The middle values are the 3rd and the 4th: 10 and x.",
+     "speak": "The middle values are the third and the fourth: Ten and x."
+    },
+    {
+     "display": "(10 + x) ÷ 2 = 12, so 10 + x = 24 and x = 14.",
+     "speak": "Ten plus x, all divided by two equals twelve, so ten plus x equals twenty four and x equals fourteen."
+    },
+    {
+     "display": "Check: 4, 7, 10, 14, 17, 19 is still in order, and the median is 12.",
+     "speak": "Check: Four, seven, ten, fourteen, seventeen, nineteen is still in order, and the median is twelve."
+    }
+   ],
+   "calculation": {
+    "expression": "2*m-c",
+    "quantities": {
+     "a": {
+      "value": "4"
+     },
+     "b": {
+      "value": "7"
+     },
+     "c": {
+      "value": "10"
+     },
+     "e": {
+      "value": "17"
+     },
+     "f": {
+      "value": "19"
+     },
+     "m": {
+      "value": "12"
+     }
+    }
+   },
+   "answer": {
+    "value": "14"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "12",
+     "speak": "twelve",
+     "value": "12",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the median as x."
+     ],
+     "error_expression": "m"
+    },
+    {
+     "id": "o2",
+     "display": "13.5",
+     "speak": "thirteen point five",
+     "value": "13.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: put x halfway between its neighbours, 10 and 17, and did not use the median."
+     ],
+     "error_expression": "(c+e)/2"
+    },
+    {
+     "id": "o3",
+     "display": "7",
+     "speak": "seven",
+     "value": "7",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: paired x with 17 instead of 10."
+     ],
+     "error_expression": "2*m-e"
+    },
+    {
+     "id": "o4",
+     "display": "14",
+     "speak": "fourteen",
+     "value": "14",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "These numbers are in order: 2, 6, 10, x, 17, 18, 21, 30. Their median is 14. Find x.",
+    "speak": "These numbers are in order: Two, six, ten, x, seventeen, eighteen, twenty one, thirty. Their median is fourteen. Find x."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Uses the two middle positions to work back from the median to a missing value, without hints."
+   },
+   "hints": [
+    {
+     "display": "There are 8 values. Which two are in the middle?",
+     "speak": "There are eight values. Which two are in the middle?"
+    },
+    {
+     "display": "The middle values are the 4th and the 5th. One is x and the other is 17.",
+     "speak": "The middle values are the fourth and the fifth. One is x and the other is seventeen."
+    },
+    {
+     "display": "(x + 17) ÷ 2 = 14, so x + 17 = 28.",
+     "speak": "x plus seventeen, all divided by two equals fourteen, so x plus seventeen equals twenty eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find which two values are in the middle. Their mean must equal the median.",
+     "speak": "Not quite. Find which two values are in the middle. Their mean must equal the median."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The middle values are the 4th and the 5th: x and 17.",
+     "speak": "The middle values are the fourth and the fifth: x and seventeen."
+    },
+    {
+     "display": "(x + 17) ÷ 2 = 14, so x + 17 = 28 and x = 11.",
+     "speak": "x plus seventeen, all divided by two equals fourteen, so x plus seventeen equals twenty eight and x equals eleven."
+    },
+    {
+     "display": "Check: 2, 6, 10, 11, 17, 18, 21, 30 is still in order, and the median is 14.",
+     "speak": "Check: Two, six, ten, eleven, seventeen, eighteen, twenty one, thirty is still in order, and the median is fourteen."
+    }
+   ],
+   "calculation": {
+    "expression": "2*m-e",
+    "quantities": {
+     "a": {
+      "value": "2"
+     },
+     "b": {
+      "value": "6"
+     },
+     "c": {
+      "value": "10"
+     },
+     "e": {
+      "value": "17"
+     },
+     "f": {
+      "value": "18"
+     },
+     "g": {
+      "value": "21"
+     },
+     "h": {
+      "value": "30"
+     },
+     "m": {
+      "value": "14"
+     }
+    }
+   },
+   "answer": {
+    "value": "11"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "14",
+     "speak": "fourteen",
+     "value": "14",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the median as x."
+     ],
+     "error_expression": "m"
+    },
+    {
+     "id": "o2",
+     "display": "13.5",
+     "speak": "thirteen point five",
+     "value": "13.5",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: put x halfway between its neighbours, 10 and 17, and did not use the median."
+     ],
+     "error_expression": "(e+c)/2"
+    },
+    {
+     "id": "o3",
+     "display": "11",
+     "speak": "eleven",
+     "value": "11",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "18",
+     "speak": "eighteen",
+     "value": "18",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: paired x with 10 instead of 17."
+     ],
+     "error_expression": "2*m-c"
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Nine buses carried these numbers of passengers: 31, 17, 40, 22, 17, 35, 26, 19 and 28. Find the median.",
+    "speak": "Nine buses carried these numbers of passengers: Thirty one, seventeen, forty, twenty two, seventeen, thirty five, twenty six, nineteen and twenty eight. Find the median."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Orders an odd number of values and finds the middle one some weeks after the lesson."
+   },
+   "hints": [
+    {
+     "display": "Put the values in order first. Keep both 17s.",
+     "speak": "Put the values in order first. Seventeen is there twice, so keep both."
+    },
+    {
+     "display": "In order: 17, 17, 19, 22, 26, 28, 31, 35, 40.",
+     "speak": "In order: Seventeen, seventeen, nineteen, twenty two, twenty six, twenty eight, thirty one, thirty five, forty."
+    },
+    {
+     "display": "There are 9 values. (9 + 1) ÷ 2 = 5",
+     "speak": "There are nine values. Nine plus one, all divided by two equals five"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two.",
+     "speak": "Not quite. Put all the values in order first. Then find the middle one, or the mean of the middle two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In order: 17, 17, 19, 22, 26, 28, 31, 35, 40.",
+     "speak": "In order: Seventeen, seventeen, nineteen, twenty two, twenty six, twenty eight, thirty one, thirty five, forty."
+    },
+    {
+     "display": "(9 + 1) ÷ 2 = 5, so the median is the 5th value, 26.",
+     "speak": "Nine plus one, all divided by two equals five, so the median is the fifth value, twenty six."
+    }
+   ],
+   "calculation": {
+    "expression": "median(a,b,c,d,e,f,g,h,j)",
+    "quantities": {
+     "a": {
+      "value": "31"
+     },
+     "b": {
+      "value": "17"
+     },
+     "c": {
+      "value": "40"
+     },
+     "d": {
+      "value": "22"
+     },
+     "e": {
+      "value": "17"
+     },
+     "f": {
+      "value": "35"
+     },
+     "g": {
+      "value": "26"
+     },
+     "h": {
+      "value": "19"
+     },
+     "j": {
+      "value": "28"
+     }
+    }
+   },
+   "answer": {
+    "value": "26"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The bar chart shows the number of books each student in a class read last term. Find the median number of books.",
+    "speak": "The bar chart shows the number of books each student in a class read last term. Find the median number of books."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Reads frequencies from a bar chart, a new representation, and finds the median."
+   },
+   "hints": [
+    {
+     "display": "The height of each bar is a number of students. How many students are there altogether?",
+     "speak": "The height of each bar is a number of students. How many students are there altogether?"
+    },
+    {
+     "display": "7 + 2 + 3 + 4 + 3 + 1 = 20. The middle values are the 10th and the 11th.",
+     "speak": "Seven plus two plus three plus four plus three plus one equals twenty. The middle values are the tenth and the eleventh."
+    },
+    {
+     "display": "Count through the bars: 7, 9, 12.",
+     "speak": "Count through the bars: Seven, nine, twelve."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place.",
+     "speak": "Not quite. Add the frequencies to see how many values there are. Then count through them to the middle place."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "7 + 2 + 3 + 4 + 3 + 1 = 20 students, so the middle values are the 10th and the 11th.",
+     "speak": "Seven plus two plus three plus four plus three plus one equals twenty students, so the middle values are the tenth and the eleventh."
+    },
+    {
+     "display": "Running totals: 7, 9, 12, 16, 19, 20.",
+     "speak": "Running totals: Seven, nine, twelve, sixteen, nineteen, twenty."
+    },
+    {
+     "display": "The 10th and 11th values are both 2, so the median is 2 books.",
+     "speak": "The tenth and eleventh values are both two, so the median is two books."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.median_ungrouped.books_bar_chart",
+     "hotspots": [
+      {
+       "id": "bars"
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "median(0,0,0,0,0,0,0,1,1,2,2,2,3,3,3,3,4,4,4,5)",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "2"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Seven rooms in a compound in Enugu have these monthly rents, in thousand naira: 15, 17, 18, 20, 22, 26 and 120. Which answer is close to most of these rents?",
+    "speak": "Seven rooms in a compound in Enugu have these monthly rents, in thousand naira: Fifteen, seventeen, eighteen, twenty, twenty two, twenty six and one hundred and twenty. Which answer is close to most of these rents?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Chooses the median to describe a group that has one very large value, in a new context."
+   },
+   "hints": [
+    {
+     "display": "Which rent is very different from the others?",
+     "speak": "Which rent is very different from the others?"
+    },
+    {
+     "display": "How does that one rent change the mean? Does it change the middle value?",
+     "speak": "How does that one rent change the mean? Does it change the middle value?"
+    },
+    {
+     "display": "The mean is 34 thousand naira. The 4th rent is 20 thousand naira. Compare each with the list.",
+     "speak": "The mean is thirty four thousand naira. The fourth rent is twenty thousand naira. Compare each with the list."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Compare each answer with the seven rents. How many of them are close to it?",
+     "speak": "Not quite. Compare each answer with the seven rents. How many of them are close to it?"
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The rents are in order and the 4th is 20, so the median is 20 thousand naira. Six of the seven rents are within 6 thousand naira of it.",
+     "speak": "The rents are in order and the fourth is twenty, so the median is twenty thousand naira. Six of the seven rents are within six thousand naira of it."
+    },
+    {
+     "display": "The rent of 120 thousand naira pulls the mean up to 34 thousand naira. Six of the seven rents are below that.",
+     "speak": "The rent of one hundred and twenty thousand naira pulls the mean up to thirty four thousand naira. Six of the seven rents are below that."
+    }
+   ],
+   "options": [
+    {
+     "id": "o1",
+     "display": "The mean, 34 thousand naira",
+     "speak": "The mean, thirty four thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks that the mean is always the best answer, because it uses every value."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "The range, 105 thousand naira",
+     "speak": "The range, one hundred and five thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: confuses the spread of the rents with a typical rent."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "The median, 20 thousand naira",
+     "speak": "The median, twenty thousand naira",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "Halfway between the lowest and highest, 67.5 thousand naira",
+     "speak": "Halfway between the lowest and highest, sixty seven point five thousand naira",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: takes the middle as halfway between the two ends."
+     ]
+    }
+   ],
+   "rationale": {
+    "display": "Six of the seven rents are within 6 thousand naira of the median. One very large rent pulls the mean above all the others.",
+    "speak": "Six of the seven rents are within six thousand naira of the median. One very large rent pulls the mean above all the others."
+   }
+  },
+  {
+   "id": "q_r4",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Six farms harvested these numbers of bags of maize, in order: 3, 8, x, x + 6, 19, 25. The median is 13 bags. Find x.",
+    "speak": "Six farms harvested these numbers of bags of maize, in order: Three, eight, x, x plus six, nineteen, twenty five. The median is thirteen bags. Find x."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Writes and solves an equation when both middle values are unknown."
+   },
+   "hints": [
+    {
+     "display": "Which two values are in the middle?",
+     "speak": "Which two values are in the middle?"
+    },
+    {
+     "display": "They are x and x + 6. Their sum is 2 × 13 = 26.",
+     "speak": "They are x and x plus six. Their sum is two times thirteen equals twenty six."
+    },
+    {
+     "display": "x + x + 6 = 26",
+     "speak": "x plus x plus six equals twenty six"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. The two middle values are x and x + 6. Their mean must be 13.",
+     "speak": "Not quite. The two middle values are x and x plus six. Their mean must be thirteen."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(x + x + 6) ÷ 2 = 13, so x + x + 6 = 26.",
+     "speak": "x plus x plus six, all divided by two equals thirteen, so x plus x plus six equals twenty six."
+    },
+    {
+     "display": "2x = 20, so x = 10.",
+     "speak": "Two x equals twenty, so x equals ten."
+    },
+    {
+     "display": "Check: 3, 8, 10, 16, 19, 25 is in order, and (10 + 16) ÷ 2 = 13.",
+     "speak": "Check: Three, eight, ten, sixteen, nineteen, twenty five is in order, and ten plus sixteen, all divided by two equals thirteen."
+    }
+   ],
+   "calculation": {
+    "expression": "(2*m-k)/2",
+    "quantities": {
+     "m": {
+      "value": "13"
+     },
+     "k": {
+      "value": "6"
+     }
+    }
+   },
+   "answer": {
+    "value": "10"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "10",
+     "speak": "ten",
+     "value": "10",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "20",
+     "speak": "twenty",
+     "value": "20",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: found two x and did not halve it."
+     ],
+     "error_expression": "2*m-k"
+    },
+    {
+     "id": "o3",
+     "display": "7",
+     "speak": "seven",
+     "value": "7",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took x + 6 as the median."
+     ],
+     "error_expression": "m-k"
+    },
+    {
+     "id": "o4",
+     "display": "13",
+     "speak": "thirteen",
+     "value": "13",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the median as x."
+     ],
+     "error_expression": "m"
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Median of a list",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Median from a frequency table",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Find the first mistake",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find a missing value from the median",
+   "stage": 6,
+   "format_family": "routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_order_test",
+   "representation": "substitution_test",
+   "targets_scene": "sc_order",
+   "scene": {
+    "id": "sc_rp_order_test",
+    "kind": "repair",
+    "objective_ids": [
+     "O1",
+     "O2"
+    ],
+    "caption": "Test a middle value: count the values smaller than it and larger than it. The two counts should match.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You can test any value to see if it is the middle one. Count how many values are smaller and how many are larger. If no value is repeated, the two counts should match."
+     },
+     {
+      "id": "s2",
+      "speak": "Take twelve, three, ten, five and six. Ten is third in the list. Three values are smaller than ten, but only one is larger. So ten is not the middle."
+     },
+     {
+      "id": "s3",
+      "speak": "Test six. Three and five are smaller. Ten and twelve are larger. Two and two match, so the median is six."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_t",
+        "label": "Test"
+       },
+       {
+        "id": "c_s",
+        "label": "Smaller values"
+       },
+       {
+        "id": "c_l",
+        "label": "Larger values"
+       },
+       {
+        "id": "c_m",
+        "label": "Do the counts match?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "t10",
+        "cells": [
+         "10",
+         "3, 5, 6",
+         "12",
+         "3 and 1: no"
+        ]
+       },
+       {
+        "id": "t6",
+        "cells": [
+         "6",
+         "3, 5",
+         "10, 12",
+         "2 and 2: yes"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "c_t",
+      "on_word": "test"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "t10",
+      "on_word": "Ten"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "t6",
+      "on_word": "six"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_position_pairs",
+   "representation": "diagram",
+   "targets_scene": "sc_position",
+   "scene": {
+    "id": "sc_rp_position_pairs",
+    "kind": "repair",
+    "objective_ids": [
+     "O1",
+     "O2"
+    ],
+    "caption": "Pair the values from the two ends. The value left with no partner is the median.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is a way to find the middle without a formula. These seven values are in order."
+     },
+     {
+      "id": "s2",
+      "speak": "Pair the first value with the last. Pair the second with the second last. Then pair the next two."
+     },
+     {
+      "id": "s3",
+      "speak": "One value has no partner. It is thirteen, the fourth value, so the median is thirteen."
+     },
+     {
+      "id": "s4",
+      "speak": "The formula agrees. Seven plus one is eight, and half of eight is four. Four is the place. Thirteen is the median."
+     }
+    ],
+    "visual": {
+     "template": "labelled_diagram",
+     "params": {
+      "asset": "maths.median_ungrouped.pairs",
+      "hotspots": [
+       {
+        "id": "pair1"
+       },
+       {
+        "id": "pair2"
+       },
+       {
+        "id": "pair3"
+       },
+       {
+        "id": "left_over"
+       },
+       {
+        "id": "place"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "pair1",
+      "on_word": "first"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "pair2",
+      "on_word": "second"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "pair3",
+      "on_word": "next"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "left_over",
+      "on_word": "thirteen"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "show",
+      "target": "place",
+      "on_word": "place"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_even_line",
+   "representation": "number_line",
+   "targets_scene": "sc_even",
+   "scene": {
+    "id": "sc_rp_even_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "The middle values are 14 and 19. The median is the point halfway between them: 16.5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Suppose the two middle values are fourteen and nineteen. Look at them on a number line."
+     },
+     {
+      "id": "s2",
+      "speak": "The gap between them is five. Half of the gap is two point five."
+     },
+     {
+      "id": "s3",
+      "speak": "Start at fourteen and move up two point five. You reach sixteen point five. Start at nineteen and move down two point five. You reach the same point."
+     },
+     {
+      "id": "s4",
+      "speak": "Adding and halving gives this point too. Fourteen plus nineteen is thirty three, and half of that is sixteen point five."
+     }
+    ],
+    "visual": {
+     "template": "labelled_diagram",
+     "params": {
+      "asset": "maths.median_ungrouped.halfway",
+      "hotspots": [
+       {
+        "id": "scale"
+       },
+       {
+        "id": "ends"
+       },
+       {
+        "id": "halves"
+       },
+       {
+        "id": "middle"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "scale",
+      "on_word": "line"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "ends",
+      "on_word": "fourteen"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "halves",
+      "on_word": "Half"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "middle",
+      "on_word": "reach"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_line",
+   "representation": "number_line",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "On a number line, values increase from left to right. So −5 comes before −4, and −4 before −2.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Find the median of negative five, one, negative two, three and negative four. The negative numbers need care."
+     },
+     {
+      "id": "s2",
+      "speak": "Mark each value on a number line. The value furthest to the left is the smallest. That is negative five, then negative four, then negative two."
+     },
+     {
+      "id": "s3",
+      "speak": "Then come one and three. There are five values, so the median is the third one from the left, negative two."
+     }
+    ],
+    "visual": {
+     "template": "labelled_diagram",
+     "params": {
+      "asset": "maths.median_ungrouped.negatives",
+      "hotspots": [
+       {
+        "id": "scale"
+       },
+       {
+        "id": "dots"
+       },
+       {
+        "id": "median"
+       },
+       {
+        "id": "direction"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "scale",
+      "on_word": "line"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "dots",
+      "on_word": "Mark"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "direction",
+      "on_word": "left"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "median",
+      "on_word": "third"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_small",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked_small",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "5, −1, 2, 0. In order: −1, 0, 2, 5. Median (0 + 2) ÷ 2 = 1.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Try a shorter list: five, negative one, two and zero."
+     },
+     {
+      "id": "s2",
+      "speak": "In order, they are negative one, zero, two, five. Zero is a value, so count it. There are four values."
+     },
+     {
+      "id": "s3",
+      "speak": "The two middle values are zero and two. Their sum is two, and half of two is one. The median is one."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "z0",
+        "display": "5, −1, 2, 0"
+       },
+       {
+        "id": "z1",
+        "display": "−1, 0, 2, 5",
+        "note": "in order, 4 values"
+       },
+       {
+        "id": "z2",
+        "display": "(0 + 2) ÷ 2 = 1",
+        "note": "mean of the 2nd and 3rd values"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "z0",
+      "on_word": "list"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "z1",
+      "on_word": "order"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "z2",
+      "on_word": "sum"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_extreme_line",
+   "representation": "concrete_case",
+   "targets_scene": "sc_extreme",
+   "scene": {
+    "id": "sc_rp_extreme_line",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Swap the tallest student for a much taller one. The student in the centre is still the same.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Go back to the five students in order of height. The student in the centre is one hundred and fifty centimetres tall."
+     },
+     {
+      "id": "s2",
+      "speak": "The tallest student leaves. A much taller student takes the same place, at the end of the line."
+     },
+     {
+      "id": "s3",
+      "speak": "Has the student in the centre changed? No. Two are still shorter and two are still taller. So the median height is still one hundred and fifty centimetres."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_w",
+        "label": "When"
+       },
+       {
+        "id": "c_h",
+        "label": "Heights in cm"
+       },
+       {
+        "id": "c_m",
+        "label": "Median"
+       }
+      ],
+      "rows": [
+       {
+        "id": "before",
+        "cells": [
+         "Before",
+         "130, 142, 150, 158, 170",
+         "150"
+        ]
+       },
+       {
+        "id": "after",
+        "cells": [
+         "After",
+         "130, 142, 150, 158, 195",
+         "150"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "before",
+      "on_word": "order"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "after",
+      "on_word": "taller"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "c_m",
+      "on_word": "median"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_freq_list",
+   "representation": "numbers_first",
+   "targets_scene": "sc_freq",
+   "scene": {
+    "id": "sc_rp_freq_list",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Write the table out as a list of 15 values. Then count to the 8th value.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A frequency table is a short way to write a long list. Zero goals in six matches means six zeros. One goal in three matches means three ones."
+     },
+     {
+      "id": "s2",
+      "speak": "Write out all fifteen values. They are already in order."
+     },
+     {
+      "id": "s3",
+      "speak": "The middle is the eighth value. Count along the list. The eighth value is one, so the median is one goal. There are seven values on each side."
+     }
+    ],
+    "visual": {
+     "template": "symbolic_steps",
+     "params": {
+      "steps": [
+       {
+        "id": "x0",
+        "display": "0, 0, 0, 0, 0, 0",
+        "note": "6 matches"
+       },
+       {
+        "id": "x1",
+        "display": "1, 1, 1",
+        "note": "3 matches"
+       },
+       {
+        "id": "x2",
+        "display": "0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3, 3, 4",
+        "note": "all 15 values"
+       },
+       {
+        "id": "x3",
+        "display": "8th value = 1",
+        "note": "7 values on each side"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "x0",
+      "on_word": "zeros"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "x1",
+      "on_word": "ones"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "x2",
+      "on_word": "all"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "x3",
+      "on_word": "eighth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_freq_even",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_freq",
+   "scene": {
+    "id": "sc_rp_freq_even",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "12 homes: the 6th value is 2 and the 7th value is 3. Median (2 + 3) ÷ 2 = 2.5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "This table shows the number of bedrooms in twelve homes. Twelve is even, so we need the sixth and the seventh values."
+     },
+     {
+      "id": "s2",
+      "speak": "One bedroom takes us to three. Two bedrooms take us to six. So the sixth value is two."
+     },
+     {
+      "id": "s3",
+      "speak": "Three bedrooms take us from seven to ten. So the seventh value is three."
+     },
+     {
+      "id": "s4",
+      "speak": "The two middle values are in different rows. Two plus three is five, and half of five is two point five. The median is two point five."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_v",
+        "label": "Bedrooms"
+       },
+       {
+        "id": "c_f",
+        "label": "Homes"
+       },
+       {
+        "id": "c_r",
+        "label": "Counted so far"
+       }
+      ],
+      "rows": [
+       {
+        "id": "h1",
+        "cells": [
+         "1",
+         "3",
+         "3"
+        ]
+       },
+       {
+        "id": "h2",
+        "cells": [
+         "2",
+         "3",
+         "6"
+        ]
+       },
+       {
+        "id": "h3",
+        "cells": [
+         "3",
+         "4",
+         "10"
+        ]
+       },
+       {
+        "id": "h4",
+        "cells": [
+         "4",
+         "2",
+         "12"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "c_f",
+      "on_word": "homes"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "h2",
+      "on_word": "sixth"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "h3",
+      "on_word": "seventh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_missing_try",
+   "representation": "substitution_test",
+   "targets_scene": "sc_worked_missing",
+   "scene": {
+    "id": "sc_rp_missing_try",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Try values of x in 5, 7, x, 13, 16, 18 until the median is 11. Only x = 9 works.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "The numbers five, seven, x, thirteen, sixteen, eighteen are in order. The median is eleven. Try some values of x."
+     },
+     {
+      "id": "s2",
+      "speak": "If x is eight, the middle values are eight and thirteen. The median is ten point five, which is too small."
+     },
+     {
+      "id": "s3",
+      "speak": "If x is eleven, the median is twelve, which is too large. So x is not the median itself."
+     },
+     {
+      "id": "s4",
+      "speak": "If x is nine, nine plus thirteen is twenty two, and half of that is eleven. So x is nine."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "c_x",
+        "label": "Try x"
+       },
+       {
+        "id": "c_p",
+        "label": "Middle values"
+       },
+       {
+        "id": "c_m",
+        "label": "Median"
+       }
+      ],
+      "rows": [
+       {
+        "id": "try8",
+        "cells": [
+         "8",
+         "8 and 13",
+         "10.5: too small"
+        ]
+       },
+       {
+        "id": "try11",
+        "cells": [
+         "11",
+         "11 and 13",
+         "12: too large"
+        ]
+       },
+       {
+        "id": "try9",
+        "cells": [
+         "9",
+         "9 and 13",
+         "11: correct"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "c_x",
+      "on_word": "Try"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "try8",
+      "on_word": "eight"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "try11",
+      "on_word": "eleven"
+     },
+     {
+      "id": "c4",
+      "segment": "s4",
+      "action": "show",
+      "target": "try9",
+      "on_word": "nine"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.median_unsorted_middle",
+   "status": "accepted",
+   "description": "Picking the middle number before sorting data in ascending order.",
+   "source": "GLM_Math_CDG_v0.6 (accepted misconception for kc.median_ungrouped); used in sc_hook, sc_order, q_f1, slot A."
+  },
+  {
+   "id": "misc.cand.median_one_middle_of_two",
+   "status": "candidate",
+   "description": "With an even number of values, takes only one of the two middle values as the median.",
+   "source": "authoring hypothesis, not in the CDG; needs human review; used in q_f1, q_a1, q_a2, q_a4, q_c2."
+  },
+  {
+   "id": "misc.cand.median_position_as_value",
+   "status": "candidate",
+   "description": "Gives the middle position as the median, instead of the value at that position.",
+   "source": "authoring hypothesis, not in the CDG; needs human review; used in sc_position, q_c3."
+  },
+  {
+   "id": "misc.cand.median_table_middle_row",
+   "status": "candidate",
+   "description": "In a frequency table, takes the middle row, or the row with the highest frequency, as the median without counting the values.",
+   "source": "authoring hypothesis, not in the CDG; needs human review; used in sc_freq, slot B (typed answers, so the app should log them)."
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-23"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, words-only speak, every choose_value and numeric_answer key and error_expression, SVG hashes and hotspot ids",
+    "result": "pass",
+    "date": "2026-12-23"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, every key and distractor, SVG drawings",
+    "result": "pending",
+    "date": "2026-12-23"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-23"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read.",
+   "Scope: the median from a frequency table of single values is taught here, as kc.mean_ungrouped_data does for the mean. The CDG row names only the ordered middle rank. A human should confirm the split.",
+   "Not taught here (deferred, never dropped): grouped data with class intervals (kc.grouped_data_measures), the median read from an ogive and quartiles (kc.cumulative_frequency_ogive), and choosing between mean, median and mode in general. sc_extreme and q_r3 treat only the case of one very large value.",
+   "The effect of an extreme value (O1) is practised in q_g3 and asked again in q_r3, but no check slot asks it. O1 is checked by q_c1 and q_c3 only.",
+   "Every slot A list has an even number of values. This includes ordering, but a learner who passes has not found the median of an odd list unaided in the session. q_c1, q_c3 and q_c4 use odd lists, and q_r1 asks for one later.",
+   "Slot B totals are all even. In q_b1 and q_b3 both middle values are in one row. In q_b2 and q_b4 they are in two rows and must be averaged, which is one step more. sc_freq teaches an odd total and only mentions even totals; q_f2 and rp_freq_even practise them.",
+   "Slot B, q_f2, q_r1 and q_r2 are typed, so likely wrong answers cannot be stored. Useful to log the middle row and the most common value: q_b1 6 and 4, q_b2 2 and 3, q_b3 6 and 10, q_b4 2 and 0, q_f2 40 and 38. For q_r1, 17 is the centre of the list before ordering.",
+   "Contract gap: no format can check working that puts data in order, so slot C uses choose_option and the validator lists it as REVIEW. build_lesson.py recomputes the first wrong line from the data.",
+   "The four lines of slot C are on screen in equation_lines. Their spoken form is inside the spoken stem, because equation_lines has no speak field. So stem display and stem speak differ on purpose.",
+   "q_g1 uses order_steps to put numbers in order. The validator lists it as REVIEW; build_lesson.py checks the order with exact fractions.",
+   "Slot C variants test different ideas, so a miss points to a different repair: q_c1 to rp_order_test, q_c2 to rp_even_line, q_c3 to rp_position_pairs, q_c4 to rp_worked_line. The contract has no repair_targets field; the app uses objective_id, which is set per variant.",
+   "prereq_detour names one KC only (kc.fraction_decimal_operations). A wrong q_p2 points to kc.data_representation. Ordering negative numbers is practised in q_g1 but not probed.",
+   "Slot D has 3 variants. All use an even number of values, because with an odd number the missing middle value would be the median itself. Solving x + 12 = 20 is assumed from earlier work.",
+   "The missing value has a worked scene (sc_worked_missing) but no faded question, because the faded scene is kept to two questions.",
+   "Books, goals, marks and passengers have no unit in the contract, so only q_a2 (kg) is unit-checked. The prices, rents and scores are made up.",
+   "9 original SVG drawings are used through labelled_diagram. The app does not draw SVG yet, so q_r2 (bar chart) depends on an SVG renderer. Its alt text gives the bar heights, which do not give the median.",
+   "Misconceptions: the CDG lists one accepted misconception. The other three are author candidates and need human review.",
+   "rp_order_test compares counts of smaller and larger values. This works for its list, which has an odd number of values and no repeats. The narration says so for repeats only.",
+   "No dependency_application item yet: kc.grouped_data_measures and kc.cumulative_frequency_ogive are the downstream KCs. Add one when those lessons are in the repository.",
+   "Independent checker reviews (blind solve, then audit) have not been run. Audio has not been generated."
+  ]
+ }
+}
