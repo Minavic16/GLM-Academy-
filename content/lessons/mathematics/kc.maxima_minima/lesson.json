@@ -1,0 +1,5527 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Maximum and minimum points",
+ "lesson_id": "lesson.maxima_minima",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.maxima_minima",
+ "prerequisite_kcs": [
+  "kc.differentiation_algebraic",
+  "kc.quadratic_roots"
+ ],
+ "exams": [
+  "JAMB"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG (kc.maxima_minima, tm.find_maxima_minima, method.stationary_point_second_deriv; coverage matrix: Calculus, Rate of change; maxima and minima, J, covered)",
+   "GLM_Math_CDG exam-frequency data (JAMB: 2 primary of 176 items; WAEC: 0 of 32 sub-part items in the sample)"
+  ],
+  "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. The CDG tags this topic JAMB only. Do not present as verified alignment."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Say what happens to the gradient at a maximum point and at a minimum point, and why dy/dx = 0 there.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Find x at the turning points of a quadratic or cubic curve by solving dy/dx = 0.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Use the sign of the second derivative to decide if a turning point is a maximum or a minimum.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Find the maximum or minimum value of y, and use it in a word problem.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O5",
+   "text": "Find the first wrong line in the working for a maximum or minimum value.",
+   "bloom": "analyze"
+  }
+ ],
+ "assets": [
+  {
+   "id": "maths.maxima_minima.road",
+   "path": "mathematics/kc.maxima_minima/road.svg",
+   "sha256": "fcbfe515f3df4061bfaee16bc6eaa689d97f0f3f3a32874eb70da72314657214",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Side view of a road. It goes up a hill, down into a valley, then up again. A board lies level at the top of the hill and at the bottom of the valley.",
+    "speak": "Side view of a road. It goes up a hill, down into a valley, then up again. A board lies level at the top of the hill and at the bottom of the valley."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.maxima_minima.level_tangents",
+   "path": "mathematics/kc.maxima_minima/level_tangents.svg",
+   "sha256": "4fd2172b59547feb7fbc8f286de08420cb683beb1dcdcf7cc3866e9d36c77d4f",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A curve that goes up to A, down to B, then up again. Tangents on the rising parts have positive gradient, the tangent on the falling part has negative gradient, and the tangents at A and B are flat, with gradient 0.",
+    "speak": "A curve that goes up to A, down to B, then up again. Tangents on the rising parts have positive gradient, the tangent on the falling part has negative gradient, and the tangents at A and B are flat, with gradient zero."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.maxima_minima.two_kinds",
+   "path": "mathematics/kc.maxima_minima/two_kinds.svg",
+   "sha256": "5f2e189c7d2c857fe4b0ef7adf72f8f9a368d20046e69ab5163ffbfdc820cd06",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Left: a maximum point. The gradient is positive before it, 0 at it, and negative after it. Right: a minimum point. The gradient is negative before it, 0 at it, and positive after it.",
+    "speak": "Left, a maximum point. The gradient is positive before it, zero at it, and negative after it. Right, a minimum point. The gradient is negative before it, zero at it, and positive after it."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.maxima_minima.limits",
+   "path": "mathematics/kc.maxima_minima/limits.svg",
+   "sha256": "7080e951753a51e926fc03bc1c2fc5ae47a0560189fac7f1fb4de00d44f3b765",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Left: a curve with a maximum point that later rises higher than that point. Right: y = x³, which is level at x = 0 but goes up on both sides, so that point is neither a maximum nor a minimum.",
+    "speak": "Left, a curve with a maximum point that later rises higher than that point. Right, y equals x cubed, which is level where x is zero but goes up on both sides, so that point is neither a maximum nor a minimum."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.maxima_minima.fence",
+   "path": "mathematics/kc.maxima_minima/fence.svg",
+   "sha256": "712e45e67118dec59852b182ab5c85e484ca87e4eb0b6befa21b178449bede70",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A rectangular plot with 40 m of wire all round. One side is x and the other is 20 − x. Beside it: A = 20x − x², dA/dx = 20 − 2x = 0, x = 10, greatest area 100 m².",
+    "speak": "A rectangular plot with forty metres of wire all round. One side is x and the other is twenty minus x. Beside it, the area is twenty x minus x squared, the derivative is zero where x is ten, and the greatest area is one hundred square metres."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.maxima_minima.wall_plot",
+   "path": "mathematics/kc.maxima_minima/wall_plot.svg",
+   "sha256": "9b437b2b2ce4f77a30c79c31ba890808acc9987e83efe5bca503de9ec60978b5",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A rectangular garden against a school wall. The wall is one side. Wire makes the other three sides, 60 m in all. The two sides that touch the wall are each x metres long.",
+    "speak": "A rectangular garden against a school wall. The wall is one side. Wire makes the other three sides, sixty metres in all. The two sides that touch the wall are each x metres long."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "This lesson has no separate hook scene. The prediction on sc_kinds is part of that concept scene and is shown to every learner.",
+   "skip_when": "Not applicable: there is no hook scene to skip."
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and turning points",
+    "scene_ids": [
+     "sc_probe",
+     "sc_anchor",
+     "sc_level",
+     "sc_kinds"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Find it, name it, find its value",
+    "scene_ids": [
+     "sc_find_x",
+     "sc_second",
+     "sc_value",
+     "sc_deanchor"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Use the method",
+    "scene_ids": [
+     "sc_worked",
+     "sc_quadratic",
+     "sc_apply",
+     "sc_faded"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Check",
+    "scene_ids": [
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.differentiation_algebraic",
+   "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.quadratic_roots; see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Quick warm-up: one derivative and one quadratic equation.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. They show what you already know, so the lesson can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "At the top of the hill and at the bottom of the valley, the road is level.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Think of a road near Enugu. It climbs a hill, goes down into a valley, then climbs again."
+    },
+    {
+     "id": "s2",
+     "speak": "Before the top, the road slopes up. After the top, it slopes down. At the top itself, the road is level."
+    },
+    {
+     "id": "s3",
+     "speak": "The same happens at the bottom of the valley. At that point, the road is level too."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.maxima_minima.road",
+     "hotspots": [
+      {
+       "id": "road"
+      },
+      {
+       "id": "up"
+      },
+      {
+       "id": "down"
+      },
+      {
+       "id": "up_again"
+      },
+      {
+       "id": "top"
+      },
+      {
+       "id": "bottom"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "road",
+     "on_word": "road"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "up",
+     "on_word": "up"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "down",
+     "on_word": "down"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "top",
+     "on_word": "level"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "up_again",
+     "on_word": "bottom"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "show",
+     "target": "bottom",
+     "on_word": "level"
+    }
+   ]
+  },
+  {
+   "id": "sc_level",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "At the top and at the bottom of a curve, the tangent is flat. So dy/dx = 0 there.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now look at a curve. d y by d x is its gradient. Where the curve goes up, the gradient is positive. Where it goes down, the gradient is negative."
+    },
+    {
+     "id": "s2",
+     "speak": "At A, the curve stops going up and starts going down. The tangent there is flat, so the gradient is zero."
+    },
+    {
+     "id": "s3",
+     "speak": "At B, the curve stops going down and starts going up. The tangent is flat again. A and B are called turning points. At each one, d y by d x is zero."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.maxima_minima.level_tangents",
+     "hotspots": [
+      {
+       "id": "axes"
+      },
+      {
+       "id": "curve"
+      },
+      {
+       "id": "slopes"
+      },
+      {
+       "id": "point_a"
+      },
+      {
+       "id": "point_b"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "axes",
+     "on_word": "look"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "curve",
+     "on_word": "curve"
+    },
+    {
+     "id": "c3",
+     "segment": "s1",
+     "action": "show",
+     "target": "slopes",
+     "on_word": "positive"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "point_a",
+     "on_word": "flat"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "point_b",
+     "on_word": "flat"
+    }
+   ]
+  },
+  {
+   "id": "sc_kinds",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Maximum point: the gradient goes +, 0, −. Minimum point: the gradient goes −, 0, +.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "There are two kinds of turning point. The top of a hill is a maximum point. The bottom of a valley is a minimum point."
+    },
+    {
+     "id": "s2",
+     "speak": "Pass through a maximum point from left to right. The gradient is positive before it, zero at it, and negative after it."
+    },
+    {
+     "id": "s3",
+     "speak": "At a minimum point it is the other way round. The gradient is negative before it, zero at it, and positive after it."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.maxima_minima.two_kinds",
+     "hotspots": [
+      {
+       "id": "maximum"
+      },
+      {
+       "id": "minimum"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "maximum",
+     "on_word": "maximum"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "minimum",
+     "on_word": "minimum"
+    }
+   ],
+   "predict": {
+    "prompt": {
+     "display": "What happens to the gradient as you pass through a minimum point?",
+     "speak": "What happens to the gradient as you pass through a minimum point?"
+    },
+    "reveal_cue": "c2"
+   }
+  },
+  {
+   "id": "sc_find_x",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "To find x at a turning point: differentiate, put dy/dx = 0, then solve.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Take the curve y equals x squared minus six x plus five. Where is its turning point?"
+    },
+    {
+     "id": "s2",
+     "speak": "First, differentiate. d y by d x is two x minus six."
+    },
+    {
+     "id": "s3",
+     "speak": "The gradient is zero at a turning point, so put two x minus six equal to zero. Then two x is six, and x is three."
+    },
+    {
+     "id": "s4",
+     "speak": "Take care. We put d y by d x equal to zero, not y. Putting y equal to zero finds where the curve meets the x axis."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "f0",
+       "display": "y = x² − 6x + 5"
+      },
+      {
+       "id": "f1",
+       "display": "dy/dx = 2x − 6",
+       "note": "differentiate"
+      },
+      {
+       "id": "f2",
+       "display": "2x − 6 = 0",
+       "note": "put dy/dx = 0, not y = 0"
+      },
+      {
+       "id": "f3",
+       "display": "x = 3",
+       "note": "solve"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "f0",
+     "on_word": "curve"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "f1",
+     "on_word": "differentiate"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "f2",
+     "on_word": "put"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "f3",
+     "on_word": "three"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "highlight",
+     "target": "f2",
+     "on_word": "zero"
+    }
+   ]
+  },
+  {
+   "id": "sc_second",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Differentiate again to get d²y/dx². Negative means a maximum. Positive means a minimum.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Which kind of point have you found? Differentiate again to find out. The result is the second derivative. We read it as, d two y by d x squared."
+    },
+    {
+     "id": "s2",
+     "speak": "It tells you how the gradient changes. If the second derivative is negative, the gradient is falling, from positive to negative. So the point is a maximum."
+    },
+    {
+     "id": "s3",
+     "speak": "If the second derivative is positive, the gradient is rising, from negative to positive. So the point is a minimum."
+    },
+    {
+     "id": "s4",
+     "speak": "For our curve, d y by d x is two x minus six. Differentiate again and you get two. Two is positive, so the point is a minimum."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "sign",
+       "label": "d²y/dx² at the point"
+      },
+      {
+       "id": "grad",
+       "label": "The gradient is"
+      },
+      {
+       "id": "kind",
+       "label": "Kind of point"
+      }
+     ],
+     "rows": [
+      {
+       "id": "neg",
+       "cells": [
+        "negative",
+        "falling: +, 0, −",
+        "maximum"
+       ]
+      },
+      {
+       "id": "pos",
+       "cells": [
+        "positive",
+        "rising: −, 0, +",
+        "minimum"
+       ]
+      },
+      {
+       "id": "ours",
+       "cells": [
+        "y = x² − 6x + 5 gives 2",
+        "rising",
+        "minimum"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "sign",
+     "on_word": "second"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "neg",
+     "on_word": "negative"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "pos",
+     "on_word": "positive"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "ours",
+     "on_word": "two"
+    }
+   ],
+   "question_ids": [
+    "q_g1"
+   ]
+  },
+  {
+   "id": "sc_value",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "x = 3 says where the lowest point is. Put x = 3 back into y to find how low it is.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "x is three at the minimum point. That tells you where the point is. It does not tell you how low the curve goes."
+    },
+    {
+     "id": "s2",
+     "speak": "To find that, put x equals three back into y. Nine minus eighteen plus five is negative four. So the minimum value of y is negative four."
+    },
+    {
+     "id": "s3",
+     "speak": "The minimum point is three, negative four. Read the question with care. It may ask for x, for the value of y, or for the point."
+    }
+   ],
+   "visual": {
+    "template": "xy_graph",
+    "params": {
+     "x_axis": {
+      "label": "x",
+      "unit": "",
+      "min": 0,
+      "max": 6
+     },
+     "y_axis": {
+      "label": "y",
+      "unit": "",
+      "min": -6,
+      "max": 6
+     },
+     "series": [
+      {
+       "id": "curve",
+       "label": "y = x² − 6x + 5",
+       "points": [
+        [
+         0,
+         5
+        ],
+        [
+         0.25,
+         3.5625
+        ],
+        [
+         0.5,
+         2.25
+        ],
+        [
+         0.75,
+         1.0625
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         1.25,
+         -0.9375
+        ],
+        [
+         1.5,
+         -1.75
+        ],
+        [
+         1.75,
+         -2.4375
+        ],
+        [
+         2,
+         -3
+        ],
+        [
+         2.25,
+         -3.4375
+        ],
+        [
+         2.5,
+         -3.75
+        ],
+        [
+         2.75,
+         -3.9375
+        ],
+        [
+         3,
+         -4
+        ],
+        [
+         3.25,
+         -3.9375
+        ],
+        [
+         3.5,
+         -3.75
+        ],
+        [
+         3.75,
+         -3.4375
+        ],
+        [
+         4,
+         -3
+        ],
+        [
+         4.25,
+         -2.4375
+        ],
+        [
+         4.5,
+         -1.75
+        ],
+        [
+         4.75,
+         -0.9375
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         5.25,
+         1.0625
+        ],
+        [
+         5.5,
+         2.25
+        ],
+        [
+         5.75,
+         3.5625
+        ],
+        [
+         6,
+         5
+        ]
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "id": "where",
+       "x": 3,
+       "y": 0,
+       "label": "x = 3"
+      },
+      {
+       "id": "lowest",
+       "x": 3,
+       "y": -4,
+       "label": "(3, −4)"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "curve",
+     "on_word": "minimum"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "where",
+     "on_word": "where"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "lowest",
+     "on_word": "negative"
+    }
+   ],
+   "question_ids": [
+    "q_g2"
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1",
+    "O3"
+   ],
+   "caption": "A maximum point is the highest point nearby. A level point is not always a turning point.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The road picture has limits. After a maximum point, a curve can rise again and go even higher. So a maximum point is the highest point nearby, not always the highest of all."
+    },
+    {
+     "id": "s2",
+     "speak": "Also, a curve can be level for a moment and then keep going up. y equals x cubed does this where x is zero. That point is neither a maximum nor a minimum."
+    },
+    {
+     "id": "s3",
+     "speak": "The second derivative is zero there, so it cannot decide. Check the gradient on each side instead."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.maxima_minima.limits",
+     "hotspots": [
+      {
+       "id": "nearby"
+      },
+      {
+       "id": "neither"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "nearby",
+     "on_word": "higher"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "neither",
+     "on_word": "cubed"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "neither",
+     "on_word": "side"
+    }
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Solve dy/dx = 0, test each x with d²y/dx², then put each x back into y.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Find the turning points of y equals x cubed, minus six x squared, plus nine x, plus two."
+    },
+    {
+     "id": "s2",
+     "speak": "Differentiate and put the answer equal to zero. You solved this equation in the warm up. x is one, or x is three."
+    },
+    {
+     "id": "s3",
+     "speak": "Differentiate again to get six x minus twelve. Where x is one, that is negative six, a maximum. Where x is three, it is six, a minimum."
+    },
+    {
+     "id": "s4",
+     "speak": "Now put each x back into y. One gives six, and three gives two. So the maximum point is one, six. The minimum point is three, two."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "y = x³ − 6x² + 9x + 2"
+      },
+      {
+       "id": "w1",
+       "display": "dy/dx = 3x² − 12x + 9 = 0",
+       "note": "differentiate, put equal to 0"
+      },
+      {
+       "id": "w2",
+       "display": "x = 1 or x = 3",
+       "note": "solve"
+      },
+      {
+       "id": "w3",
+       "display": "d²y/dx² = 6x − 12: −6 at x = 1, 6 at x = 3",
+       "note": "negative: maximum; positive: minimum"
+      },
+      {
+       "id": "w4",
+       "display": "x = 1: y = 1 − 6 + 9 + 2 = 6",
+       "note": "maximum point (1, 6)"
+      },
+      {
+       "id": "w5",
+       "display": "x = 3: y = 27 − 54 + 27 + 2 = 2",
+       "note": "minimum point (3, 2)"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "Find"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "Differentiate"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "w2",
+     "on_word": "one"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "w3",
+     "on_word": "again"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "w4",
+     "on_word": "One"
+    },
+    {
+     "id": "c6",
+     "segment": "s4",
+     "action": "show",
+     "target": "w5",
+     "on_word": "three"
+    }
+   ]
+  },
+  {
+   "id": "sc_quadratic",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Quadratic: look at the number in front of x². Positive gives a minimum. Negative gives a maximum.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A quadratic curve has only one turning point. You can tell which kind it is before you do any working."
+    },
+    {
+     "id": "s2",
+     "speak": "If the number in front of x squared is positive, the curve opens upwards and has a minimum. If it is negative, the curve opens downwards and has a maximum."
+    },
+    {
+     "id": "s3",
+     "speak": "The second derivative agrees. Take two plus four x minus x squared. Its second derivative is negative two. So it has a maximum. At that point, x is two and y is six."
+    }
+   ],
+   "visual": {
+    "template": "xy_graph",
+    "params": {
+     "x_axis": {
+      "label": "x",
+      "unit": "",
+      "min": 0,
+      "max": 4
+     },
+     "y_axis": {
+      "label": "y",
+      "unit": "",
+      "min": -4,
+      "max": 7
+     },
+     "series": [
+      {
+       "id": "down",
+       "label": "y = 2 + 4x − x²",
+       "points": [
+        [
+         0,
+         2
+        ],
+        [
+         0.25,
+         2.9375
+        ],
+        [
+         0.5,
+         3.75
+        ],
+        [
+         0.75,
+         4.4375
+        ],
+        [
+         1,
+         5
+        ],
+        [
+         1.25,
+         5.4375
+        ],
+        [
+         1.5,
+         5.75
+        ],
+        [
+         1.75,
+         5.9375
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         2.25,
+         5.9375
+        ],
+        [
+         2.5,
+         5.75
+        ],
+        [
+         2.75,
+         5.4375
+        ],
+        [
+         3,
+         5
+        ],
+        [
+         3.25,
+         4.4375
+        ],
+        [
+         3.5,
+         3.75
+        ],
+        [
+         3.75,
+         2.9375
+        ],
+        [
+         4,
+         2
+        ]
+       ]
+      },
+      {
+       "id": "up",
+       "label": "y = x² − 4x + 1",
+       "points": [
+        [
+         0,
+         1
+        ],
+        [
+         0.25,
+         0.0625
+        ],
+        [
+         0.5,
+         -0.75
+        ],
+        [
+         0.75,
+         -1.4375
+        ],
+        [
+         1,
+         -2
+        ],
+        [
+         1.25,
+         -2.4375
+        ],
+        [
+         1.5,
+         -2.75
+        ],
+        [
+         1.75,
+         -2.9375
+        ],
+        [
+         2,
+         -3
+        ],
+        [
+         2.25,
+         -2.9375
+        ],
+        [
+         2.5,
+         -2.75
+        ],
+        [
+         2.75,
+         -2.4375
+        ],
+        [
+         3,
+         -2
+        ],
+        [
+         3.25,
+         -1.4375
+        ],
+        [
+         3.5,
+         -0.75
+        ],
+        [
+         3.75,
+         0.0625
+        ],
+        [
+         4,
+         1
+        ]
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "id": "top",
+       "x": 2,
+       "y": 6,
+       "label": "maximum (2, 6)"
+      },
+      {
+       "id": "low",
+       "x": 2,
+       "y": -3,
+       "label": "minimum (2, −3)"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "up",
+     "on_word": "positive"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "low",
+     "on_word": "minimum"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "down",
+     "on_word": "negative"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "top",
+     "on_word": "maximum"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "down",
+     "on_word": "minus"
+    }
+   ],
+   "question_ids": [
+    "q_g3"
+   ]
+  },
+  {
+   "id": "sc_apply",
+   "kind": "worked",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "40 m of wire goes round a plot with sides x and 20 − x. The greatest area is 100 m².",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Maximum and minimum points also solve real problems. A farmer has forty metres of wire to go round a rectangular plot. What is the greatest area?"
+    },
+    {
+     "id": "s2",
+     "speak": "Two sides that meet add up to half of forty, which is twenty. If one side is x, the other is twenty minus x. So the area is twenty x minus x squared."
+    },
+    {
+     "id": "s3",
+     "speak": "Differentiate. Twenty minus two x equals zero, so x is ten. The second derivative is negative two, so this is a maximum."
+    },
+    {
+     "id": "s4",
+     "speak": "The other side is ten too. So the greatest area is one hundred square metres."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.maxima_minima.fence",
+     "hotspots": [
+      {
+       "id": "plot"
+      },
+      {
+       "id": "sides"
+      },
+      {
+       "id": "area"
+      },
+      {
+       "id": "slope"
+      },
+      {
+       "id": "best"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "plot",
+     "on_word": "wire"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "sides",
+     "on_word": "side"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "area",
+     "on_word": "area"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "slope",
+     "on_word": "Differentiate"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "best",
+     "on_word": "greatest"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O2",
+    "O4"
+   ],
+   "caption": "Your turn. The first steps are done. You finish each one.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Your turn now. In each question the working has been started, and you finish it."
+    },
+    {
+     "id": "s2",
+     "speak": "In the first, solve for x at the turning points. In the second, choose the x that gives a maximum, then find y."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "h0",
+       "display": "1. Read the working so far"
+      },
+      {
+       "id": "h1",
+       "display": "2. Finish the last step"
+      },
+      {
+       "id": "h2",
+       "display": "3. Check what is asked: x or y"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "h0",
+     "on_word": "started"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "h1",
+     "on_word": "finish"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "h2",
+     "on_word": "choose"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O2",
+    "O3",
+    "O4",
+    "O5"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Solve dy/dx = 0. Test with d²y/dx². Put x back into y for the value.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: at a turning point, d y by d x is zero. Solve that to find x. Two: differentiate again. Negative means a maximum, positive means a minimum."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: put x back into y to get the maximum or minimum value. Four: read what the question asks for, x, the value, or the point."
+    },
+    {
+     "id": "s3",
+     "speak": "I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "dy/dx = 0 at a turning point",
+      "d²y/dx² negative: maximum. Positive: minimum.",
+      "Put x back into y for the value",
+      "Read what is asked: x, the value or the point"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "y = 4x³ − 7x² + 2, so dy/dx = 12x² + kx. Find k.",
+    "speak": "y equals four x cubed minus seven x squared plus two, so d y by d x is twelve x squared plus k x. Find k."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates a term with a negative number in front."
+   },
+   "hints": [
+    {
+     "display": "Look at the term −7x².",
+     "speak": "Look at the term negative seven x squared."
+    },
+    {
+     "display": "Multiply by the power, then take 1 from the power.",
+     "speak": "Multiply by the power, then take one from the power."
+    },
+    {
+     "display": "−7 × 2",
+     "speak": "Negative seven times two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate −7x²: multiply by the power, 2, and keep the minus sign.",
+     "speak": "Not quite. Differentiate negative seven x squared. Multiply by the power, two, and keep the minus sign."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "−7x² gives −7 × 2 × x = −14x",
+     "speak": "Negative seven x squared gives negative seven times two times x, which is negative fourteen x."
+    },
+    {
+     "display": "k = −14",
+     "speak": "k is negative fourteen."
+    }
+   ],
+   "calculation": {
+    "expression": "-2*b",
+    "quantities": {
+     "b": {
+      "value": "7",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-14",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−7",
+     "speak": "negative seven",
+     "correct": false,
+     "value": "-7",
+     "error_expression": "-b",
+     "possible_interpretations": [
+      "Possible: took 1 from the power but did not multiply by 2."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": false,
+     "value": "-5",
+     "error_expression": "2-b",
+     "possible_interpretations": [
+      "Possible: added the power to −7 instead of multiplying by it."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−14",
+     "speak": "negative fourteen",
+     "correct": true,
+     "value": "-14"
+    },
+    {
+     "id": "o4",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "value": "14",
+     "error_expression": "2*b",
+     "possible_interpretations": [
+      "Possible: lost the minus sign."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "solve_equation",
+   "stem": {
+    "display": "Solve 3x² − 12x + 9 = 0.",
+    "speak": "Solve three x squared minus twelve x plus nine equals zero."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds both roots of a quadratic equation."
+   },
+   "hints": [
+    {
+     "display": "Divide every term by 3 first.",
+     "speak": "Divide every term by three first."
+    },
+    {
+     "display": "x² − 4x + 3 = 0",
+     "speak": "x squared minus four x plus three equals zero."
+    },
+    {
+     "display": "(x − 1)(x − 3) = 0",
+     "speak": "The bracket x minus one, times the bracket x minus three, equals zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by 3, factorise, then find both roots.",
+     "speak": "Not quite. Divide by three, factorise, then find both roots."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² − 4x + 3 = 0",
+     "speak": "Divide by three. x squared minus four x plus three equals zero."
+    },
+    {
+     "display": "(x − 1)(x − 3) = 0",
+     "speak": "The bracket x minus one, times the bracket x minus three, equals zero."
+    },
+    {
+     "display": "x = 1 or x = 3",
+     "speak": "x equals one or x equals three."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "equations": [
+    {
+     "display": "3x² − 12x + 9 = 0",
+     "lhs": "3*x**2-12*x+9",
+     "rhs": "0"
+    }
+   ],
+   "options": [
+    {
+     "id": "o1",
+     "display": "x = 1 or x = 9",
+     "speak": "x equals one or x equals nine",
+     "correct": false,
+     "solutions": [
+      {
+       "x": "1"
+      },
+      {
+       "x": "9"
+      }
+     ],
+     "possible_interpretations": [
+      "Possible: looked for two numbers that multiply to 9 without dividing by 3."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "x = 1 or x = 3",
+     "speak": "x equals one or x equals three",
+     "correct": true,
+     "solutions": [
+      {
+       "x": "1"
+      },
+      {
+       "x": "3"
+      }
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "x = −1 or x = −3",
+     "speak": "x equals negative one or x equals negative three",
+     "correct": false,
+     "solutions": [
+      {
+       "x": "-1"
+      },
+      {
+       "x": "-3"
+      }
+     ],
+     "possible_interpretations": [
+      "Possible: copied the signs from the brackets."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "x = 3",
+     "speak": "x equals three",
+     "correct": false,
+     "solutions": [
+      {
+       "x": "3"
+      }
+     ],
+     "possible_interpretations": [
+      "Possible: gave only one of the two roots."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "y = x³ − 4x². Find the value of d²y/dx² when x = 3.",
+    "speak": "y equals x cubed minus four x squared. Find the value of d two y by d x squared when x is three."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates twice, then substitutes."
+   },
+   "hints": [
+    {
+     "display": "Differentiate, then differentiate the answer again.",
+     "speak": "Differentiate, then differentiate the answer again."
+    },
+    {
+     "display": "dy/dx = 3x² − 8x",
+     "speak": "d y by d x is three x squared minus eight x."
+    },
+    {
+     "display": "d²y/dx² = 6x − 8. Now put x = 3.",
+     "speak": "The second derivative is six x minus eight. Now put x equals three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate twice before you put in x = 3.",
+     "speak": "Not quite. Differentiate twice before you put in x equals three."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 3x² − 8x",
+     "speak": "d y by d x is three x squared minus eight x."
+    },
+    {
+     "display": "d²y/dx² = 6x − 8",
+     "speak": "The second derivative is six x minus eight."
+    },
+    {
+     "display": "6 × 3 − 8 = 10",
+     "speak": "Six times three, minus eight, is ten."
+    }
+   ],
+   "calculation": {
+    "expression": "6*q-2*b",
+    "quantities": {
+     "b": {
+      "value": "4",
+      "unit": ""
+     },
+     "q": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "10",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "error_expression": "3*q**2-2*b*q",
+     "possible_interpretations": [
+      "Possible: differentiated only once."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−9",
+     "speak": "negative nine",
+     "correct": false,
+     "value": "-9",
+     "error_expression": "q**3-b*q**2",
+     "possible_interpretations": [
+      "Possible: put x = 3 into y without differentiating."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "18",
+     "speak": "eighteen",
+     "correct": false,
+     "value": "18",
+     "error_expression": "6*q",
+     "possible_interpretations": [
+      "Possible: dropped the 8 in the second derivative."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "10",
+     "speak": "ten",
+     "correct": true,
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "id": "q_g2",
+   "stage": 3,
+   "bloom": "understand",
+   "format": "choose_value",
+   "stem": {
+    "display": "The graph shows y = 1 + 4x − x². What is the maximum value of y?",
+    "speak": "The graph shows y equals one plus four x minus x squared. What is the maximum value of y?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads the height of the maximum point, not its position."
+   },
+   "hints": [
+    {
+     "display": "Find the highest point on the curve.",
+     "speak": "Find the highest point on the curve."
+    },
+    {
+     "display": "The question asks for y, not x.",
+     "speak": "The question asks for y, not x."
+    },
+    {
+     "display": "From the highest point, read across to the y-axis.",
+     "speak": "From the highest point, read across to the y axis."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. The maximum value is how high the curve goes. Read it on the y-axis.",
+     "speak": "Not quite. The maximum value is how high the curve goes. Read it on the y axis."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The highest point is where x = 2.",
+     "speak": "The highest point is where x is two."
+    },
+    {
+     "display": "There, y = 1 + 8 − 4 = 5.",
+     "speak": "There, y is one plus eight minus four, which is five."
+    },
+    {
+     "display": "The maximum value of y is 5. The number 2 is where it happens.",
+     "speak": "The maximum value of y is five. The number two is where it happens."
+    }
+   ],
+   "visual": {
+    "template": "xy_graph",
+    "params": {
+     "x_axis": {
+      "label": "x",
+      "unit": "",
+      "min": 0,
+      "max": 4
+     },
+     "y_axis": {
+      "label": "y",
+      "unit": "",
+      "min": 0,
+      "max": 6
+     },
+     "series": [
+      {
+       "id": "c",
+       "label": "y = 1 + 4x − x²",
+       "points": [
+        [
+         0,
+         1
+        ],
+        [
+         0.25,
+         1.9375
+        ],
+        [
+         0.5,
+         2.75
+        ],
+        [
+         0.75,
+         3.4375
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         1.25,
+         4.4375
+        ],
+        [
+         1.5,
+         4.75
+        ],
+        [
+         1.75,
+         4.9375
+        ],
+        [
+         2,
+         5
+        ],
+        [
+         2.25,
+         4.9375
+        ],
+        [
+         2.5,
+         4.75
+        ],
+        [
+         2.75,
+         4.4375
+        ],
+        [
+         3,
+         4
+        ],
+        [
+         3.25,
+         3.4375
+        ],
+        [
+         3.5,
+         2.75
+        ],
+        [
+         3.75,
+         1.9375
+        ],
+        [
+         4,
+         1
+        ]
+       ]
+      }
+     ],
+     "markers": []
+    }
+   },
+   "calculation": {
+    "expression": "read_y('c', 2)",
+    "quantities": {}
+   },
+   "answer": {
+    "value": "5",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "4",
+     "possible_interpretations": [
+      "Possible: gave the greatest x on the graph."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "correct": true,
+     "value": "5"
+    },
+    {
+     "id": "o3",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "error_expression": "2",
+     "possible_interpretations": [
+      "Possible: gave the value of x at the highest point."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "read_y('c', 0)",
+     "possible_interpretations": [
+      "Possible: read y where the curve meets the y-axis."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g3",
+   "stage": 1,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which curve has a maximum point?",
+    "speak": "Which curve has a maximum point?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Uses the sign of the number in front of x squared to name the kind of point."
+   },
+   "hints": [
+    {
+     "display": "Find the x² term in each equation.",
+     "speak": "Find the x squared term in each equation."
+    },
+    {
+     "display": "Look only at the number in front of x².",
+     "speak": "Look only at the number in front of x squared."
+    },
+    {
+     "display": "A maximum needs a negative number in front of x².",
+     "speak": "A maximum needs a negative number in front of x squared."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look only at the number in front of x². A maximum needs it to be negative.",
+     "speak": "Not quite. Look only at the number in front of x squared. A maximum needs it to be negative."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "In y = 7 + 2x − 3x², the number in front of x² is −3.",
+     "speak": "In y equals seven plus two x minus three x squared, the number in front of x squared is negative three."
+    },
+    {
+     "display": "So d²y/dx² = −6, which is negative. The point is a maximum.",
+     "speak": "So the second derivative is negative six. The point is a maximum."
+    },
+    {
+     "display": "In the other three, the number in front of x² is positive.",
+     "speak": "In the other three, the number in front of x squared is positive."
+    }
+   ],
+   "rationale": {
+    "display": "Only this curve has a negative number in front of x².",
+    "speak": "Only this curve has a negative number in front of x squared."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "y = 3x² − 8x",
+     "speak": "y equals three x squared minus eight x",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: looked at the sign of the x term, not the x² term."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "y = −5 + 2x²",
+     "speak": "y equals negative five plus two x squared",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: looked at the first sign in the equation, not the x² term."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "y = 7 + 2x − 3x²",
+     "speak": "y equals seven plus two x minus three x squared",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "y = x² − 9",
+     "speak": "y equals x squared minus nine",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: looked at the sign of the number alone, not the x² term."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "solve_equation",
+   "stem": {
+    "display": "y = x³ − 3x² − 9x + 1\ndy/dx = 3x² − 6x − 9\nAt a turning point, 3x² − 6x − 9 = 0\nFinish it: find x at the turning points.",
+    "speak": "y equals x cubed minus three x squared minus nine x plus one. d y by d x is three x squared minus six x minus nine. At a turning point, three x squared minus six x minus nine equals zero. Finish it. Find x at the turning points."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Solves the equation dy/dx = 0 and keeps both roots."
+   },
+   "hints": [
+    {
+     "display": "Divide every term by 3.",
+     "speak": "Divide every term by three."
+    },
+    {
+     "display": "x² − 2x − 3 = 0",
+     "speak": "x squared minus two x minus three equals zero."
+    },
+    {
+     "display": "(x − 3)(x + 1) = 0",
+     "speak": "The bracket x minus three, times the bracket x plus one, equals zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Divide by 3 and factorise. Check the sign of each root.",
+     "speak": "Not quite. Divide by three and factorise. Check the sign of each root."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² − 2x − 3 = 0",
+     "speak": "Divide by three. x squared minus two x minus three equals zero."
+    },
+    {
+     "display": "(x − 3)(x + 1) = 0",
+     "speak": "The bracket x minus three, times the bracket x plus one, equals zero."
+    },
+    {
+     "display": "x = 3 or x = −1",
+     "speak": "x equals three or x equals negative one."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "equations": [
+    {
+     "display": "3x² − 6x − 9 = 0",
+     "lhs": "3*x**2-6*x-9",
+     "rhs": "0"
+    }
+   ],
+   "options": [
+    {
+     "id": "o1",
+     "display": "x = −3 or x = 1",
+     "speak": "x equals negative three or x equals one",
+     "correct": false,
+     "solutions": [
+      {
+       "x": "-3"
+      },
+      {
+       "x": "1"
+      }
+     ],
+     "possible_interpretations": [
+      "Possible: copied the signs from the brackets."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "x = 3",
+     "speak": "x equals three",
+     "correct": false,
+     "solutions": [
+      {
+       "x": "3"
+      }
+     ],
+     "possible_interpretations": [
+      "Possible: kept only the positive root."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "x = 3 or x = 1",
+     "speak": "x equals three or x equals one",
+     "correct": false,
+     "solutions": [
+      {
+       "x": "3"
+      },
+      {
+       "x": "1"
+      }
+     ],
+     "possible_interpretations": [
+      "Possible: lost the minus sign on one root."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "x = 3 or x = −1",
+     "speak": "x equals three or x equals negative one",
+     "correct": true,
+     "solutions": [
+      {
+       "x": "3"
+      },
+      {
+       "x": "-1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "y = x³ − 27x + 4\nTurning points: x = 3 or x = −3\nd²y/dx² = 6x\nFinish it: type the value of y at the maximum point.",
+    "speak": "y equals x cubed minus twenty seven x plus four. The turning points are where x is three or x is negative three. The second derivative is six x. Finish it. Type the value of y at the maximum point."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the second derivative to choose x, then substitutes into y."
+   },
+   "hints": [
+    {
+     "display": "Put x = 3 and x = −3 into 6x. Which one is negative?",
+     "speak": "Put x equals three and x equals negative three into six x. Which one is negative?"
+    },
+    {
+     "display": "The maximum is at x = −3.",
+     "speak": "The maximum is where x is negative three."
+    },
+    {
+     "display": "y = (−3)³ − 27 × (−3) + 4",
+     "speak": "y is negative three cubed, minus twenty seven times negative three, plus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. A maximum needs d²y/dx² to be negative. Then put that x into y.",
+     "speak": "Not quite. A maximum needs a negative second derivative. Then put that x into y."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6 × (−3) = −18, so the maximum is at x = −3.",
+     "speak": "Six times negative three is negative eighteen, so the maximum is where x is negative three."
+    },
+    {
+     "display": "y = −27 + 81 + 4 = 58",
+     "speak": "y is negative twenty seven plus eighty one plus four, which is fifty eight."
+    },
+    {
+     "display": "Likely slips are −50, from using x = 3, and −3, which is x and not y.",
+     "speak": "Likely slips are negative fifty, from using x equals three, and negative three, which is x and not y."
+    }
+   ],
+   "calculation": {
+    "expression": "r**3-b*r+c",
+    "quantities": {
+     "b": {
+      "value": "27",
+      "unit": ""
+     },
+     "c": {
+      "value": "4",
+      "unit": ""
+     },
+     "r": {
+      "value": "-3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "58",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_a1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The curve y = 3x² − 12x + 5 has a minimum point. Find the value of x there.",
+    "speak": "The curve y equals three x squared minus twelve x plus five has a minimum point. Find the value of x there."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates, puts the derivative equal to zero and solves, without help."
+   },
+   "hints": [
+    {
+     "display": "What is the gradient at a turning point?",
+     "speak": "What is the gradient at a turning point?"
+    },
+    {
+     "display": "dy/dx = 6x − 12",
+     "speak": "d y by d x is six x minus twelve."
+    },
+    {
+     "display": "Solve 6x − 12 = 0.",
+     "speak": "Solve six x minus twelve equals zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate, put dy/dx = 0, then solve for x.",
+     "speak": "Not quite. Differentiate, put d y by d x equal to zero, then solve for x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 6x − 12",
+     "speak": "d y by d x is six x minus twelve."
+    },
+    {
+     "display": "6x − 12 = 0",
+     "speak": "Put six x minus twelve equal to zero."
+    },
+    {
+     "display": "6x = 12, so x = 2",
+     "speak": "Six x is twelve, so x is two."
+    }
+   ],
+   "calculation": {
+    "expression": "-(-b)/(2*(a))",
+    "quantities": {
+     "a": {
+      "value": "3",
+      "unit": ""
+     },
+     "b": {
+      "value": "12",
+      "unit": ""
+     },
+     "c": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "2",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−7",
+     "speak": "negative seven",
+     "correct": false,
+     "value": "-7",
+     "error_expression": "(c)-(-b)**2/(4*(a))",
+     "possible_interpretations": [
+      "Possible: gave the value of y at the point, not x."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2",
+     "speak": "two",
+     "correct": true,
+     "value": "2"
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "-(-b)/(a)",
+     "possible_interpretations": [
+      "Possible: differentiated the x² term without multiplying by the power 2."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "value": "-2",
+     "error_expression": "(-b)/(2*(a))",
+     "possible_interpretations": [
+      "Possible: lost a sign when solving."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The curve y = 1 + 12x − 2x² has a maximum point. Find the value of x there.",
+    "speak": "The curve y equals one plus twelve x minus two x squared has a maximum point. Find the value of x there."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates, puts the derivative equal to zero and solves, without help."
+   },
+   "hints": [
+    {
+     "display": "What is the gradient at a turning point?",
+     "speak": "What is the gradient at a turning point?"
+    },
+    {
+     "display": "dy/dx = 12 − 4x",
+     "speak": "d y by d x is twelve minus four x."
+    },
+    {
+     "display": "Solve 12 − 4x = 0.",
+     "speak": "Solve twelve minus four x equals zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate, put dy/dx = 0, then solve for x.",
+     "speak": "Not quite. Differentiate, put d y by d x equal to zero, then solve for x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 12 − 4x",
+     "speak": "d y by d x is twelve minus four x."
+    },
+    {
+     "display": "12 − 4x = 0",
+     "speak": "Put twelve minus four x equal to zero."
+    },
+    {
+     "display": "−4x = −12, so x = 3",
+     "speak": "Negative four x is negative twelve, so x is three."
+    }
+   ],
+   "calculation": {
+    "expression": "-(b)/(2*(-a))",
+    "quantities": {
+     "a": {
+      "value": "2",
+      "unit": ""
+     },
+     "b": {
+      "value": "12",
+      "unit": ""
+     },
+     "c": {
+      "value": "1",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "error_expression": "-(b)/(-a)",
+     "possible_interpretations": [
+      "Possible: differentiated the x² term without multiplying by the power 2."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": false,
+     "value": "-3",
+     "error_expression": "(b)/(2*(-a))",
+     "possible_interpretations": [
+      "Possible: lost a sign when solving."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "19",
+     "speak": "nineteen",
+     "correct": false,
+     "value": "19",
+     "error_expression": "(c)-(b)**2/(4*(-a))",
+     "possible_interpretations": [
+      "Possible: gave the value of y at the point, not x."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The curve y = x² + 10x + 7 has a minimum point. Find the value of x there.",
+    "speak": "The curve y equals x squared plus ten x plus seven has a minimum point. Find the value of x there."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates, puts the derivative equal to zero and solves, without help."
+   },
+   "hints": [
+    {
+     "display": "What is the gradient at a turning point?",
+     "speak": "What is the gradient at a turning point?"
+    },
+    {
+     "display": "dy/dx = 2x + 10",
+     "speak": "d y by d x is two x plus ten."
+    },
+    {
+     "display": "Solve 2x + 10 = 0.",
+     "speak": "Solve two x plus ten equals zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate, put dy/dx = 0, then solve for x.",
+     "speak": "Not quite. Differentiate, put d y by d x equal to zero, then solve for x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 2x + 10",
+     "speak": "d y by d x is two x plus ten."
+    },
+    {
+     "display": "2x + 10 = 0",
+     "speak": "Put two x plus ten equal to zero."
+    },
+    {
+     "display": "2x = −10, so x = −5",
+     "speak": "Two x is negative ten, so x is negative five."
+    }
+   ],
+   "calculation": {
+    "expression": "-(b)/(2*(1))",
+    "quantities": {
+     "b": {
+      "value": "10",
+      "unit": ""
+     },
+     "c": {
+      "value": "7",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-5",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": true,
+     "value": "-5"
+    },
+    {
+     "id": "o2",
+     "display": "−10",
+     "speak": "negative ten",
+     "correct": false,
+     "value": "-10",
+     "error_expression": "-(b)/(1)",
+     "possible_interpretations": [
+      "Possible: differentiated the x² term without multiplying by the power 2."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "error_expression": "(b)/(2*(1))",
+     "possible_interpretations": [
+      "Possible: lost a sign when solving."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−18",
+     "speak": "negative eighteen",
+     "correct": false,
+     "value": "-18",
+     "error_expression": "(c)-(b)**2/(4*(1))",
+     "possible_interpretations": [
+      "Possible: gave the value of y at the point, not x."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "The curve y = 4 − 6x − x² has a maximum point. Find the value of x there.",
+    "speak": "The curve y equals four minus six x minus x squared has a maximum point. Find the value of x there."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Differentiates, puts the derivative equal to zero and solves, without help."
+   },
+   "hints": [
+    {
+     "display": "What is the gradient at a turning point?",
+     "speak": "What is the gradient at a turning point?"
+    },
+    {
+     "display": "dy/dx = −6 − 2x",
+     "speak": "d y by d x is negative six minus two x."
+    },
+    {
+     "display": "Solve −6 − 2x = 0.",
+     "speak": "Solve negative six minus two x equals zero."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate, put dy/dx = 0, then solve for x.",
+     "speak": "Not quite. Differentiate, put d y by d x equal to zero, then solve for x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = −6 − 2x",
+     "speak": "d y by d x is negative six minus two x."
+    },
+    {
+     "display": "−6 − 2x = 0",
+     "speak": "Put negative six minus two x equal to zero."
+    },
+    {
+     "display": "−2x = 6, so x = −3",
+     "speak": "Negative two x is six, so x is negative three."
+    }
+   ],
+   "calculation": {
+    "expression": "-(-b)/(2*(-1))",
+    "quantities": {
+     "b": {
+      "value": "6",
+      "unit": ""
+     },
+     "c": {
+      "value": "4",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "error_expression": "(-b)/(2*(-1))",
+     "possible_interpretations": [
+      "Possible: lost a sign when solving."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "13",
+     "speak": "thirteen",
+     "correct": false,
+     "value": "13",
+     "error_expression": "(c)-(-b)**2/(4*(-1))",
+     "possible_interpretations": [
+      "Possible: gave the value of y at the point, not x."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": true,
+     "value": "-3"
+    },
+    {
+     "id": "o4",
+     "display": "−6",
+     "speak": "negative six",
+     "correct": false,
+     "value": "-6",
+     "error_expression": "-(-b)/(-1)",
+     "possible_interpretations": [
+      "Possible: differentiated the x² term without multiplying by the power 2."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the value of y at the maximum point of the curve y = x³ − 12x + 5.",
+    "speak": "Find the value of y at the maximum point of the curve y equals x cubed minus twelve x plus five."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds both turning points, picks the right kind, then finds y, without help."
+   },
+   "hints": [
+    {
+     "display": "Find x at both turning points first.",
+     "speak": "Find x at both turning points first."
+    },
+    {
+     "display": "dy/dx = 3x² − 12 and d²y/dx² = 6x",
+     "speak": "d y by d x is three x squared minus twelve, and the second derivative is six x."
+    },
+    {
+     "display": "x = −2 or x = 2. Use the one that makes d²y/dx² negative.",
+     "speak": "x is negative two or two. Use the one that makes the second derivative negative."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Solve dy/dx = 0, test each x with d²y/dx², then put the right x into y.",
+     "speak": "Not quite. Solve d y by d x equals zero, test each x with the second derivative, then put the right x into y."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 3x² − 12 = 0, so x = −2 or x = 2",
+     "speak": "Put three x squared minus twelve equal to zero. x is negative two or two."
+    },
+    {
+     "display": "d²y/dx² = 6x. At x = −2 it is −12, so this is the maximum.",
+     "speak": "The second derivative is six x. Where x is negative two, it is negative twelve, so this is the maximum."
+    },
+    {
+     "display": "y = −8 + 24 + 5 = 21",
+     "speak": "y is negative eight plus twenty four plus five, which is twenty one."
+    }
+   ],
+   "calculation": {
+    "expression": "(1)*((-0-sqrt(0**2-3*(1)*(-c)))/(3*(1)))**3+0*((-0-sqrt(0**2-3*(1)*(-c)))/(3*(1)))**2+(-c)*((-0-sqrt(0**2-3*(1)*(-c)))/(3*(1)))+(k)",
+    "quantities": {
+     "c": {
+      "value": "12",
+      "unit": ""
+     },
+     "k": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "21",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "value": "-2",
+     "error_expression": "((-0-sqrt(0**2-3*(1)*(-c)))/(3*(1)))",
+     "possible_interpretations": [
+      "Possible: gave the value of x at the point, not y."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "37",
+     "speak": "thirty seven",
+     "correct": false,
+     "value": "37",
+     "error_expression": "-(1)*((-0-sqrt(0**2-3*(1)*(-c)))/(3*(1)))**3+(-c)*((-0-sqrt(0**2-3*(1)*(-c)))/(3*(1)))+(k)",
+     "possible_interpretations": [
+      "Possible: lost the minus sign when cubing a negative number."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "21",
+     "speak": "twenty one",
+     "correct": true,
+     "value": "21"
+    },
+    {
+     "id": "o4",
+     "display": "−11",
+     "speak": "negative eleven",
+     "correct": false,
+     "value": "-11",
+     "error_expression": "(1)*((-0+sqrt(0**2-3*(1)*(-c)))/(3*(1)))**3+0*((-0+sqrt(0**2-3*(1)*(-c)))/(3*(1)))**2+(-c)*((-0+sqrt(0**2-3*(1)*(-c)))/(3*(1)))+(k)",
+     "possible_interpretations": [
+      "Possible: used the other turning point."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the value of y at the minimum point of the curve y = x³ + 3x² − 9x + 2.",
+    "speak": "Find the value of y at the minimum point of the curve y equals x cubed plus three x squared minus nine x plus two."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds both turning points, picks the right kind, then finds y, without help."
+   },
+   "hints": [
+    {
+     "display": "Find x at both turning points first.",
+     "speak": "Find x at both turning points first."
+    },
+    {
+     "display": "dy/dx = 3x² + 6x − 9 and d²y/dx² = 6x + 6",
+     "speak": "d y by d x is three x squared plus six x minus nine, and the second derivative is six x plus six."
+    },
+    {
+     "display": "x = −3 or x = 1. Use the one that makes d²y/dx² positive.",
+     "speak": "x is negative three or one. Use the one that makes the second derivative positive."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Solve dy/dx = 0, test each x with d²y/dx², then put the right x into y.",
+     "speak": "Not quite. Solve d y by d x equals zero, test each x with the second derivative, then put the right x into y."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 3x² + 6x − 9 = 0, so x = −3 or x = 1",
+     "speak": "Put three x squared plus six x minus nine equal to zero. x is negative three or one."
+    },
+    {
+     "display": "d²y/dx² = 6x + 6. At x = 1 it is 12, so this is the minimum.",
+     "speak": "The second derivative is six x plus six. Where x is one, it is twelve, so this is the minimum."
+    },
+    {
+     "display": "y = 1 + 3 − 9 + 2 = −3",
+     "speak": "y is one plus three minus nine plus two, which is negative three."
+    }
+   ],
+   "calculation": {
+    "expression": "(1)*((-(b)+sqrt((b)**2-3*(1)*(-c)))/(3*(1)))**3+(b)*((-(b)+sqrt((b)**2-3*(1)*(-c)))/(3*(1)))**2+(-c)*((-(b)+sqrt((b)**2-3*(1)*(-c)))/(3*(1)))+(k)",
+    "quantities": {
+     "b": {
+      "value": "3",
+      "unit": ""
+     },
+     "c": {
+      "value": "9",
+      "unit": ""
+     },
+     "k": {
+      "value": "2",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": true,
+     "value": "-3"
+    },
+    {
+     "id": "o2",
+     "display": "29",
+     "speak": "twenty nine",
+     "correct": false,
+     "value": "29",
+     "error_expression": "(1)*((-(b)-sqrt((b)**2-3*(1)*(-c)))/(3*(1)))**3+(b)*((-(b)-sqrt((b)**2-3*(1)*(-c)))/(3*(1)))**2+(-c)*((-(b)-sqrt((b)**2-3*(1)*(-c)))/(3*(1)))+(k)",
+     "possible_interpretations": [
+      "Possible: used the other turning point."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "((-(b)+sqrt((b)**2-3*(1)*(-c)))/(3*(1)))",
+     "possible_interpretations": [
+      "Possible: gave the value of x at the point, not y."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "12",
+     "speak": "twelve",
+     "correct": false,
+     "value": "12",
+     "error_expression": "6*(1)*((-(b)+sqrt((b)**2-3*(1)*(-c)))/(3*(1)))+2*(b)",
+     "possible_interpretations": [
+      "Possible: put x into the second derivative instead of into y."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the value of y at the maximum point of the curve y = 2x³ − 9x² + 12x + 1.",
+    "speak": "Find the value of y at the maximum point of the curve y equals two x cubed minus nine x squared plus twelve x plus one."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds both turning points, picks the right kind, then finds y, without help."
+   },
+   "hints": [
+    {
+     "display": "Find x at both turning points first.",
+     "speak": "Find x at both turning points first."
+    },
+    {
+     "display": "dy/dx = 6x² − 18x + 12 and d²y/dx² = 12x − 18",
+     "speak": "d y by d x is six x squared minus eighteen x plus twelve, and the second derivative is twelve x minus eighteen."
+    },
+    {
+     "display": "x = 1 or x = 2. Use the one that makes d²y/dx² negative.",
+     "speak": "x is one or two. Use the one that makes the second derivative negative."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Solve dy/dx = 0, test each x with d²y/dx², then put the right x into y.",
+     "speak": "Not quite. Solve d y by d x equals zero, test each x with the second derivative, then put the right x into y."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 6x² − 18x + 12 = 0, so x = 1 or x = 2",
+     "speak": "Put six x squared minus eighteen x plus twelve equal to zero. x is one or two."
+    },
+    {
+     "display": "d²y/dx² = 12x − 18. At x = 1 it is −6, so this is the maximum.",
+     "speak": "The second derivative is twelve x minus eighteen. Where x is one, it is negative six, so this is the maximum."
+    },
+    {
+     "display": "y = 2 − 9 + 12 + 1 = 6",
+     "speak": "y is two minus nine plus twelve plus one, which is six."
+    }
+   ],
+   "calculation": {
+    "expression": "(a)*((-(-b)-sqrt((-b)**2-3*(a)*(c)))/(3*(a)))**3+(-b)*((-(-b)-sqrt((-b)**2-3*(a)*(c)))/(3*(a)))**2+(c)*((-(-b)-sqrt((-b)**2-3*(a)*(c)))/(3*(a)))+(k)",
+    "quantities": {
+     "a": {
+      "value": "2",
+      "unit": ""
+     },
+     "b": {
+      "value": "9",
+      "unit": ""
+     },
+     "c": {
+      "value": "12",
+      "unit": ""
+     },
+     "k": {
+      "value": "1",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "6",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−6",
+     "speak": "negative six",
+     "correct": false,
+     "value": "-6",
+     "error_expression": "6*(a)*((-(-b)-sqrt((-b)**2-3*(a)*(c)))/(3*(a)))+2*(-b)",
+     "possible_interpretations": [
+      "Possible: put x into the second derivative instead of into y."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "6",
+     "speak": "six",
+     "correct": true,
+     "value": "6"
+    },
+    {
+     "id": "o3",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "error_expression": "(a)*((-(-b)+sqrt((-b)**2-3*(a)*(c)))/(3*(a)))**3+(-b)*((-(-b)+sqrt((-b)**2-3*(a)*(c)))/(3*(a)))**2+(c)*((-(-b)+sqrt((-b)**2-3*(a)*(c)))/(3*(a)))+(k)",
+     "possible_interpretations": [
+      "Possible: used the other turning point."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "((-(-b)-sqrt((-b)**2-3*(a)*(c)))/(3*(a)))",
+     "possible_interpretations": [
+      "Possible: gave the value of x at the point, not y."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the value of y at the minimum point of the curve y = x³ − 9x² + 24x − 13.",
+    "speak": "Find the value of y at the minimum point of the curve y equals x cubed minus nine x squared plus twenty four x minus thirteen."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds both turning points, picks the right kind, then finds y, without help."
+   },
+   "hints": [
+    {
+     "display": "Find x at both turning points first.",
+     "speak": "Find x at both turning points first."
+    },
+    {
+     "display": "dy/dx = 3x² − 18x + 24 and d²y/dx² = 6x − 18",
+     "speak": "d y by d x is three x squared minus eighteen x plus twenty four, and the second derivative is six x minus eighteen."
+    },
+    {
+     "display": "x = 2 or x = 4. Use the one that makes d²y/dx² positive.",
+     "speak": "x is two or four. Use the one that makes the second derivative positive."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Solve dy/dx = 0, test each x with d²y/dx², then put the right x into y.",
+     "speak": "Not quite. Solve d y by d x equals zero, test each x with the second derivative, then put the right x into y."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 3x² − 18x + 24 = 0, so x = 2 or x = 4",
+     "speak": "Put three x squared minus eighteen x plus twenty four equal to zero. x is two or four."
+    },
+    {
+     "display": "d²y/dx² = 6x − 18. At x = 4 it is 6, so this is the minimum.",
+     "speak": "The second derivative is six x minus eighteen. Where x is four, it is six, so this is the minimum."
+    },
+    {
+     "display": "y = 64 − 144 + 96 − 13 = 3",
+     "speak": "y is sixty four minus one hundred and forty four plus ninety six minus thirteen, which is three."
+    }
+   ],
+   "calculation": {
+    "expression": "(1)*((-(-b)+sqrt((-b)**2-3*(1)*(c)))/(3*(1)))**3+(-b)*((-(-b)+sqrt((-b)**2-3*(1)*(c)))/(3*(1)))**2+(c)*((-(-b)+sqrt((-b)**2-3*(1)*(c)))/(3*(1)))+(-k)",
+    "quantities": {
+     "b": {
+      "value": "9",
+      "unit": ""
+     },
+     "c": {
+      "value": "24",
+      "unit": ""
+     },
+     "k": {
+      "value": "13",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "7",
+     "speak": "seven",
+     "correct": false,
+     "value": "7",
+     "error_expression": "(1)*((-(-b)-sqrt((-b)**2-3*(1)*(c)))/(3*(1)))**3+(-b)*((-(-b)-sqrt((-b)**2-3*(1)*(c)))/(3*(1)))**2+(c)*((-(-b)-sqrt((-b)**2-3*(1)*(c)))/(3*(1)))+(-k)",
+     "possible_interpretations": [
+      "Possible: used the other turning point."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "((-(-b)+sqrt((-b)**2-3*(1)*(c)))/(3*(1)))",
+     "possible_interpretations": [
+      "Possible: gave the value of x at the point, not y."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "error_expression": "6*(1)*((-(-b)+sqrt((-b)**2-3*(1)*(c)))/(3*(1)))+2*(-b)",
+     "possible_interpretations": [
+      "Possible: put x into the second derivative instead of into y."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "The curve y = x³ − 3x² − 24x + 7 has a turning point at x = 4. What is d²y/dx² there, and what kind of point is it?",
+    "speak": "The curve y equals x cubed minus three x squared minus twenty four x plus seven has a turning point where x is four. What is d two y by d x squared there, and what kind of point is it?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the second derivative at a point and reads the kind from its sign, without help."
+   },
+   "hints": [
+    {
+     "display": "Differentiate twice.",
+     "speak": "Differentiate twice."
+    },
+    {
+     "display": "dy/dx = 3x² − 6x − 24, so d²y/dx² = 6x − 6",
+     "speak": "d y by d x is three x squared minus six x minus twenty four, so the second derivative is six x minus six."
+    },
+    {
+     "display": "Put x = 4 into 6x − 6. Then look at the sign.",
+     "speak": "Put x equals four into six x minus six. Then look at the sign."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate twice, put in x, then look at the sign. Negative means a maximum.",
+     "speak": "Not quite. Differentiate twice, put in x, then look at the sign. Negative means a maximum."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 3x² − 6x − 24",
+     "speak": "d y by d x is three x squared minus six x minus twenty four."
+    },
+    {
+     "display": "d²y/dx² = 6x − 6, which is 18 at x = 4",
+     "speak": "The second derivative is six x minus six. Where x is four, that is eighteen."
+    },
+    {
+     "display": "It is positive, so the point is a minimum.",
+     "speak": "It is positive, so the point is a minimum."
+    }
+   ],
+   "rationale": {
+    "display": "d²y/dx² = 6x − 6 is 18 at x = 4. It is positive, so the point is a minimum.",
+    "speak": "The second derivative is eighteen where x is four. It is positive, so the point is a minimum."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "18, so a maximum point",
+     "speak": "Eighteen, so a maximum point",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took a positive second derivative to mean a maximum."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "0, so the test cannot decide",
+     "speak": "Zero, so the test cannot decide",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: put x into dy/dx instead of d²y/dx²."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−18, so a maximum point",
+     "speak": "Negative eighteen, so a maximum point",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: lost a sign, or tested the other turning point."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "18, so a minimum point",
+     "speak": "Eighteen, so a minimum point",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "The curve y = 2x³ + 3x² − 12x + 1 has a turning point at x = −2. What is d²y/dx² there, and what kind of point is it?",
+    "speak": "The curve y equals two x cubed plus three x squared minus twelve x plus one has a turning point where x is negative two. What is d two y by d x squared there, and what kind of point is it?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the second derivative at a point and reads the kind from its sign, without help."
+   },
+   "hints": [
+    {
+     "display": "Differentiate twice.",
+     "speak": "Differentiate twice."
+    },
+    {
+     "display": "dy/dx = 6x² + 6x − 12, so d²y/dx² = 12x + 6",
+     "speak": "d y by d x is six x squared plus six x minus twelve, so the second derivative is twelve x plus six."
+    },
+    {
+     "display": "Put x = −2 into 12x + 6. Then look at the sign.",
+     "speak": "Put x equals negative two into twelve x plus six. Then look at the sign."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate twice, put in x, then look at the sign. Negative means a maximum.",
+     "speak": "Not quite. Differentiate twice, put in x, then look at the sign. Negative means a maximum."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 6x² + 6x − 12",
+     "speak": "d y by d x is six x squared plus six x minus twelve."
+    },
+    {
+     "display": "d²y/dx² = 12x + 6, which is −18 at x = −2",
+     "speak": "The second derivative is twelve x plus six. Where x is negative two, that is negative eighteen."
+    },
+    {
+     "display": "It is negative, so the point is a maximum.",
+     "speak": "It is negative, so the point is a maximum."
+    }
+   ],
+   "rationale": {
+    "display": "d²y/dx² = 12x + 6 is −18 at x = −2. It is negative, so the point is a maximum.",
+    "speak": "The second derivative is negative eighteen where x is negative two. It is negative, so the point is a maximum."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "18, so a minimum point",
+     "speak": "Eighteen, so a minimum point",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: lost a sign, or tested the other turning point."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−18, so a maximum point",
+     "speak": "Negative eighteen, so a maximum point",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "−18, so a minimum point",
+     "speak": "Negative eighteen, so a minimum point",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took a negative second derivative to mean a minimum."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "0, so the test cannot decide",
+     "speak": "Zero, so the test cannot decide",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: put x into dy/dx instead of d²y/dx²."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "choose_option",
+   "stem": {
+    "display": "The curve y = x³ + 6x² + 9x − 4 has a turning point at x = −1. What is d²y/dx² there, and what kind of point is it?",
+    "speak": "The curve y equals x cubed plus six x squared plus nine x minus four has a turning point where x is negative one. What is d two y by d x squared there, and what kind of point is it?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the second derivative at a point and reads the kind from its sign, without help."
+   },
+   "hints": [
+    {
+     "display": "Differentiate twice.",
+     "speak": "Differentiate twice."
+    },
+    {
+     "display": "dy/dx = 3x² + 12x + 9, so d²y/dx² = 6x + 12",
+     "speak": "d y by d x is three x squared plus twelve x plus nine, so the second derivative is six x plus twelve."
+    },
+    {
+     "display": "Put x = −1 into 6x + 12. Then look at the sign.",
+     "speak": "Put x equals negative one into six x plus twelve. Then look at the sign."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Differentiate twice, put in x, then look at the sign. Negative means a maximum.",
+     "speak": "Not quite. Differentiate twice, put in x, then look at the sign. Negative means a maximum."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 3x² + 12x + 9",
+     "speak": "d y by d x is three x squared plus twelve x plus nine."
+    },
+    {
+     "display": "d²y/dx² = 6x + 12, which is 6 at x = −1",
+     "speak": "The second derivative is six x plus twelve. Where x is negative one, that is six."
+    },
+    {
+     "display": "It is positive, so the point is a minimum.",
+     "speak": "It is positive, so the point is a minimum."
+    }
+   ],
+   "rationale": {
+    "display": "d²y/dx² = 6x + 12 is 6 at x = −1. It is positive, so the point is a minimum.",
+    "speak": "The second derivative is six where x is negative one. It is positive, so the point is a minimum."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0, so the test cannot decide",
+     "speak": "Zero, so the test cannot decide",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: put x into dy/dx instead of d²y/dx²."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−6, so a maximum point",
+     "speak": "Negative six, so a maximum point",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: lost a sign, or tested the other turning point."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "6, so a minimum point",
+     "speak": "Six, so a minimum point",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "6, so a maximum point",
+     "speak": "Six, so a maximum point",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took a positive second derivative to mean a maximum."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Does y = 1 + 8x − 2x² have a maximum or a minimum value, and what is it? Musa worked it out. Which line is the first wrong one?",
+    "speak": "Does y equals one plus eight x minus two x squared have a maximum or a minimum value, and what is it? Musa worked it out. Line one is the curve. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line that is not true in the working for a maximum or minimum value."
+   },
+   "hints": [
+    {
+     "display": "Work it out yourself, one line at a time.",
+     "speak": "Work it out yourself, one line at a time."
+    },
+    {
+     "display": "Check the derivative, then what was put equal to 0, then the sign test, then the value.",
+     "speak": "Check the derivative, then what was put equal to zero, then the sign test, then the value."
+    },
+    {
+     "display": "Look closely at line 4.",
+     "speak": "Look closely at line four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out yourself and compare one line at a time.",
+     "speak": "Not quite. Work it out yourself and compare one line at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong: −4 is negative, so the point is a maximum.",
+     "speak": "Line four is wrong. Negative four is negative, so the point is a maximum."
+    },
+    {
+     "display": "The maximum value of y is 9.",
+     "speak": "The maximum value of y is nine."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: y = 1 + 8x − 2x²"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: dy/dx = 8 − 4x"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 8 − 4x = 0, so x = 2"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: d²y/dx² = −4, so it is a minimum"
+      },
+      {
+       "id": "l5",
+       "display": "Line 5: the minimum value is 1 + 16 − 8 = 9"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 4 is wrong: −4 is negative, so the point is a maximum.",
+    "speak": "Line four is wrong. Negative four is negative, so the point is a maximum."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected the 1 to stay in the derivative."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: unsure how to solve 8 − 4x = 0."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "Line 5",
+     "speak": "Line five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw the wrong word minimum in line 5 but not where it started."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Does y = 9 + 4x − x² have a maximum or a minimum value, and what is it? Ngozi worked it out. Which line is the first wrong one?",
+    "speak": "Does y equals nine plus four x minus x squared have a maximum or a minimum value, and what is it? Ngozi worked it out. Line one is the curve. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line that is not true in the working for a maximum or minimum value."
+   },
+   "hints": [
+    {
+     "display": "Work it out yourself, one line at a time.",
+     "speak": "Work it out yourself, one line at a time."
+    },
+    {
+     "display": "Check the derivative, then what was put equal to 0, then the sign test, then the value.",
+     "speak": "Check the derivative, then what was put equal to zero, then the sign test, then the value."
+    },
+    {
+     "display": "Look closely at line 5.",
+     "speak": "Look closely at line five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out yourself and compare one line at a time.",
+     "speak": "Not quite. Work it out yourself and compare one line at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 5 is wrong: 2 is the value of x, not the maximum value of y.",
+     "speak": "Line five is wrong. Two is the value of x, not the maximum value of y."
+    },
+    {
+     "display": "Put x = 2 into y: 9 + 8 − 4 = 13. The maximum value is 13.",
+     "speak": "Put x equals two into y. Nine plus eight minus four is thirteen. The maximum value is thirteen."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: y = 9 + 4x − x²"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: dy/dx = 4 − 2x"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 4 − 2x = 0, so x = 2"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: d²y/dx² = −2, so it is a maximum"
+      },
+      {
+       "id": "l5",
+       "display": "Line 5: the maximum value is 2"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 5 is wrong: 2 is the value of x, not the maximum value of y.",
+    "speak": "Line five is wrong. Two is the value of x, not the maximum value of y."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected the 9 to stay in the derivative."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: unsure how to solve 4 − 2x = 0."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took a negative second derivative to mean a minimum."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 5",
+     "speak": "Line five",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Does y = x² − 4x − 5 have a maximum or a minimum value, and what is it? Tunde worked it out. Which line is the first wrong one?",
+    "speak": "Does y equals x squared minus four x minus five have a maximum or a minimum value, and what is it? Tunde worked it out. Line one is the curve. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line that is not true in the working for a maximum or minimum value."
+   },
+   "hints": [
+    {
+     "display": "Work it out yourself, one line at a time.",
+     "speak": "Work it out yourself, one line at a time."
+    },
+    {
+     "display": "Check the derivative, then what was put equal to 0, then the sign test, then the value.",
+     "speak": "Check the derivative, then what was put equal to zero, then the sign test, then the value."
+    },
+    {
+     "display": "Look closely at line 3.",
+     "speak": "Look closely at line three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out yourself and compare one line at a time.",
+     "speak": "Not quite. Work it out yourself and compare one line at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong: it puts y equal to 0. At a turning point, dy/dx is 0.",
+     "speak": "Line three is wrong. It puts y equal to zero. At a turning point, d y by d x is zero."
+    },
+    {
+     "display": "2x − 4 = 0 gives x = 2, and y = 4 − 8 − 5 = −9. The minimum value is −9.",
+     "speak": "Two x minus four equals zero gives x equals two. Then y is four minus eight minus five, which is negative nine."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: y = x² − 4x − 5"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: dy/dx = 2x − 4"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: x² − 4x − 5 = 0, so x = 5 or x = −1"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: d²y/dx² = 2, so it is a minimum"
+      },
+      {
+       "id": "l5",
+       "display": "Line 5: the minimum value is 0"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 3 is wrong: it puts y equal to 0. At a turning point, dy/dx is 0.",
+    "speak": "Line three is wrong. It puts y equal to zero. At a turning point, d y by d x is zero."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected the −5 to stay in the derivative."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took a positive second derivative to mean a maximum."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 5",
+     "speak": "Line five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: noticed that the value is wrong but not where the working first went wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Does y = 2x² − 12x + 4 have a maximum or a minimum value, and what is it? Amina worked it out. Which line is the first wrong one?",
+    "speak": "Does y equals two x squared minus twelve x plus four have a maximum or a minimum value, and what is it? Amina worked it out. Line one is the curve. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line that is not true in the working for a maximum or minimum value."
+   },
+   "hints": [
+    {
+     "display": "Work it out yourself, one line at a time.",
+     "speak": "Work it out yourself, one line at a time."
+    },
+    {
+     "display": "Check the derivative, then what was put equal to 0, then the sign test, then the value.",
+     "speak": "Check the derivative, then what was put equal to zero, then the sign test, then the value."
+    },
+    {
+     "display": "Look closely at line 2.",
+     "speak": "Look closely at line two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Work it out yourself and compare one line at a time.",
+     "speak": "Not quite. Work it out yourself and compare one line at a time."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: the derivative of the number 4 is 0, so dy/dx = 4x − 12.",
+     "speak": "Line two is wrong. The derivative of the number four is zero, so d y by d x is four x minus twelve."
+    },
+    {
+     "display": "4x − 12 = 0 gives x = 3, and y = 18 − 36 + 4 = −14.",
+     "speak": "Four x minus twelve equals zero gives x equals three. Then y is eighteen minus thirty six plus four, which is negative fourteen."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: y = 2x² − 12x + 4"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: dy/dx = 4x − 12 + 4 = 4x − 8"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: 4x − 8 = 0, so x = 2"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: d²y/dx² = 4, so it is a minimum"
+      },
+      {
+       "id": "l5",
+       "display": "Line 5: the minimum value is 8 − 24 + 4 = −12"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 2 is wrong: the derivative of the number 4 is 0, so dy/dx = 4x − 12.",
+    "speak": "Line two is wrong. The derivative of the number four is zero, so d y by d x is four x minus twelve."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that x should be 3 but not that the slip came earlier."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took a positive second derivative to mean a maximum."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 5",
+     "speak": "Line five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: checked only the last piece of arithmetic."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the minimum value of y = x² + 8x + 3. Type the number.",
+    "speak": "Find the minimum value of y equals x squared plus eight x plus three. Type the number."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds x from the derivative and gives the value of y after a delay."
+   },
+   "hints": [
+    {
+     "display": "Find x at the turning point first.",
+     "speak": "Find x at the turning point first."
+    },
+    {
+     "display": "2x + 8 = 0, so x = −4",
+     "speak": "Two x plus eight equals zero, so x is negative four."
+    },
+    {
+     "display": "Put x = −4 into y.",
+     "speak": "Put x equals negative four into y."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Solve dy/dx = 0, then put that x back into y.",
+     "speak": "Not quite. Solve d y by d x equals zero, then put that x back into y."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dy/dx = 2x + 8 = 0, so x = −4",
+     "speak": "d y by d x is two x plus eight. Put it equal to zero. x is negative four."
+    },
+    {
+     "display": "y = 16 − 32 + 3 = −13",
+     "speak": "y is sixteen minus thirty two plus three, which is negative thirteen."
+    },
+    {
+     "display": "A likely slip is −4, which is x and not y.",
+     "speak": "A likely slip is negative four, which is x and not y."
+    }
+   ],
+   "calculation": {
+    "expression": "c-b**2/4",
+    "quantities": {
+     "b": {
+      "value": "8",
+      "unit": ""
+     },
+     "c": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-13",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the value of x at the maximum point of the curve y = 2x³ + 3x² − 36x + 4.",
+    "speak": "Find the value of x at the maximum point of the curve y equals two x cubed plus three x squared minus thirty six x plus four."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Finds both turning points and picks the maximum after a delay."
+   },
+   "hints": [
+    {
+     "display": "Solve dy/dx = 0.",
+     "speak": "Solve d y by d x equals zero."
+    },
+    {
+     "display": "6x² + 6x − 36 = 0",
+     "speak": "Six x squared plus six x minus thirty six equals zero."
+    },
+    {
+     "display": "x = −3 or x = 2. Test each one with 12x + 6.",
+     "speak": "x is negative three or two. Test each one with twelve x plus six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find both turning points, then test each one with d²y/dx².",
+     "speak": "Not quite. Find both turning points, then test each one with the second derivative."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "6x² + 6x − 36 = 0, so (x + 3)(x − 2) = 0",
+     "speak": "Six x squared plus six x minus thirty six equals zero. So the bracket x plus three, times the bracket x minus two, equals zero."
+    },
+    {
+     "display": "d²y/dx² = 12x + 6. It is −30 at x = −3 and 30 at x = 2.",
+     "speak": "The second derivative is twelve x plus six. It is negative thirty where x is negative three, and thirty where x is two."
+    },
+    {
+     "display": "The maximum is at x = −3.",
+     "speak": "The maximum is where x is negative three."
+    }
+   ],
+   "calculation": {
+    "expression": "((-b-sqrt(b**2+3*a*c))/(3*a))",
+    "quantities": {
+     "a": {
+      "value": "2",
+      "unit": ""
+     },
+     "b": {
+      "value": "3",
+      "unit": ""
+     },
+     "c": {
+      "value": "36",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "error_expression": "((-b+sqrt(b**2+3*a*c))/(3*a))",
+     "possible_interpretations": [
+      "Possible: chose the minimum point."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "3",
+     "speak": "three",
+     "correct": false,
+     "value": "3",
+     "error_expression": "-((-b-sqrt(b**2+3*a*c))/(3*a))",
+     "possible_interpretations": [
+      "Possible: lost the sign of the root."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "85",
+     "speak": "eighty five",
+     "correct": false,
+     "value": "85",
+     "error_expression": "a*((-b-sqrt(b**2+3*a*c))/(3*a))**3+b*((-b-sqrt(b**2+3*a*c))/(3*a))**2-c*((-b-sqrt(b**2+3*a*c))/(3*a))+4",
+     "possible_interpretations": [
+      "Possible: gave the value of y, not x."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": true,
+     "value": "-3"
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A trader in Onitsha sells x crates of drinks in a day. The profit for the day, in naira, is P = 600x − 10x² − 2000. Find the greatest profit in a day.",
+    "speak": "A trader in Onitsha sells x crates of drinks in a day. The profit for the day, in naira, is P equals six hundred x minus ten x squared minus two thousand. Find the greatest profit in a day."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Uses a derivative with a new letter and gives the greatest value, not the number of crates."
+   },
+   "hints": [
+    {
+     "display": "Differentiate P with respect to x.",
+     "speak": "Differentiate P with respect to x."
+    },
+    {
+     "display": "600 − 20x = 0",
+     "speak": "Six hundred minus twenty x equals zero."
+    },
+    {
+     "display": "x = 30. Put it back into P.",
+     "speak": "x is thirty. Put it back into P."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Solve dP/dx = 0 for x, then put x back into P.",
+     "speak": "Not quite. Solve d P by d x equals zero, then put x back into P."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "dP/dx = 600 − 20x = 0, so x = 30",
+     "speak": "d P by d x is six hundred minus twenty x. Put it equal to zero. x is thirty."
+    },
+    {
+     "display": "The second derivative is −20, so this is a maximum.",
+     "speak": "The second derivative is negative twenty, so this is a maximum."
+    },
+    {
+     "display": "P = 18000 − 9000 − 2000 = 7000 naira",
+     "speak": "P is eighteen thousand minus nine thousand minus two thousand, which is seven thousand naira."
+    }
+   ],
+   "calculation": {
+    "expression": "b**2/(4*a)-s",
+    "quantities": {
+     "a": {
+      "value": "10",
+      "unit": ""
+     },
+     "b": {
+      "value": "600",
+      "unit": ""
+     },
+     "s": {
+      "value": "2000",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "7000",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "16000",
+     "speak": "sixteen thousand",
+     "correct": false,
+     "value": "16000",
+     "error_expression": "b*b/(2*a)-s",
+     "possible_interpretations": [
+      "Possible: left out the x² term when working out P."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "7000",
+     "speak": "seven thousand",
+     "correct": true,
+     "value": "7000"
+    },
+    {
+     "id": "o3",
+     "display": "30",
+     "speak": "thirty",
+     "correct": false,
+     "value": "30",
+     "error_expression": "b/(2*a)",
+     "possible_interpretations": [
+      "Possible: gave the number of crates, not the profit."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "9000",
+     "speak": "nine thousand",
+     "correct": false,
+     "value": "9000",
+     "error_expression": "b**2/(4*a)",
+     "possible_interpretations": [
+      "Possible: left out the 2000."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A school has 60 m of wire to make a rectangular garden. A wall is one side, so the wire makes only the other three sides. Find the greatest area.",
+    "speak": "A school has sixty metres of wire to make a rectangular garden. A wall is one side, so the wire makes only the other three sides. Find the greatest area."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Builds the area as a function of one side, then finds its greatest value in a new set-up."
+   },
+   "hints": [
+    {
+     "display": "Call each side that touches the wall x. Write the third side using x.",
+     "speak": "Call each side that touches the wall x. Write the third side using x."
+    },
+    {
+     "display": "Third side = 60 − 2x, so A = 60x − 2x²",
+     "speak": "The third side is sixty minus two x, so the area is sixty x minus two x squared."
+    },
+    {
+     "display": "60 − 4x = 0, so x = 15",
+     "speak": "Sixty minus four x equals zero, so x is fifteen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Two sides are x, so the third side is 60 − 2x. Write the area, then differentiate.",
+     "speak": "Not quite. Two sides are x, so the third side is sixty minus two x. Write the area, then differentiate."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "A = x(60 − 2x) = 60x − 2x²",
+     "speak": "The area is x times sixty minus two x, which is sixty x minus two x squared."
+    },
+    {
+     "display": "dA/dx = 60 − 4x = 0, so x = 15. The second derivative is −4, so this is a maximum.",
+     "speak": "Sixty minus four x equals zero, so x is fifteen. The second derivative is negative four, so this is a maximum."
+    },
+    {
+     "display": "The third side is 30 m. A = 15 × 30 = 450 m²",
+     "speak": "The third side is thirty metres. The area is fifteen times thirty, which is four hundred and fifty square metres."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.maxima_minima.wall_plot",
+     "hotspots": [
+      {
+       "id": "wall"
+      },
+      {
+       "id": "wire"
+      },
+      {
+       "id": "sides_x"
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "L**2/8",
+    "quantities": {
+     "L": {
+      "value": "60",
+      "unit": "m"
+     }
+    }
+   },
+   "answer": {
+    "value": "450",
+    "unit": "m²"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "400 m²",
+     "speak": "four hundred square metres",
+     "correct": false,
+     "value": "400",
+     "unit": "m²",
+     "error_expression": "(L/3)**2",
+     "possible_interpretations": [
+      "Possible: made the three sides equal, 20 m each."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "900 m²",
+     "speak": "nine hundred square metres",
+     "correct": false,
+     "value": "900",
+     "unit": "m²",
+     "error_expression": "L/4*L",
+     "possible_interpretations": [
+      "Possible: multiplied 15 by 60 and did not take the two x sides from 60."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "450 m²",
+     "speak": "four hundred and fifty square metres",
+     "correct": true,
+     "value": "450",
+     "unit": "m²"
+    },
+    {
+     "id": "o4",
+     "display": "225 m²",
+     "speak": "two hundred and twenty five square metres",
+     "correct": false,
+     "value": "225",
+     "unit": "m²",
+     "error_expression": "(L/4)**2",
+     "possible_interpretations": [
+      "Possible: shared the wire among four sides, 15 m each."
+     ]
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Find x at a turning point",
+   "stage": 3,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "Find the maximum or minimum value",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Decide the kind of point",
+   "stage": 4,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find the first wrong line",
+   "stage": 6,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_level",
+   "representation": "numbers_first",
+   "targets_scene": "sc_level",
+   "scene": {
+    "id": "sc_rp_level",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "The lowest y is in the row where the gradient is 0.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Look at numbers in place of a picture. The table gives values of y for five values of x."
+     },
+     {
+      "id": "s2",
+      "speak": "Read down the y column. Seven, four, three, four, seven. The lowest value is three, where x is two."
+     },
+     {
+      "id": "s3",
+      "speak": "Now read down the gradient column. It is negative, then zero, then positive. The zero is in the same row as the lowest y. At the lowest point, the gradient is zero."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "y",
+        "label": "y = x² − 4x + 7"
+       },
+       {
+        "id": "g",
+        "label": "dy/dx = 2x − 4"
+       }
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "0",
+         "7",
+         "−4"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "1",
+         "4",
+         "−2"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2",
+         "3",
+         "0"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3",
+         "4",
+         "2"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "4",
+         "7",
+         "4"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "y",
+      "on_word": "values"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "r2",
+      "on_word": "lowest"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "g",
+      "on_word": "gradient"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "r2",
+      "on_word": "zero"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_kinds",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_kinds",
+   "scene": {
+    "id": "sc_rp_kinds",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Both gradients are 0 at x = 2. One goes from + to −. The other goes from − to +.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here are two curves side by side. Each one has gradient zero where x is two."
+     },
+     {
+      "id": "s2",
+      "speak": "Look at the first curve. Its gradient is four before the point and negative four after it. The curve goes up, then down. So the point is a maximum."
+     },
+     {
+      "id": "s3",
+      "speak": "Look at the second curve. Its gradient is negative two before the point and two after it. The curve goes down, then up. So the point is a minimum."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "first",
+        "label": "Gradient of y = 8x − 2x²"
+       },
+       {
+        "id": "second",
+        "label": "Gradient of y = x² − 4x"
+       }
+      ],
+      "rows": [
+       {
+        "id": "k1",
+        "cells": [
+         "1",
+         "4",
+         "−2"
+        ]
+       },
+       {
+        "id": "k2",
+        "cells": [
+         "2",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "id": "k3",
+        "cells": [
+         "3",
+         "−4",
+         "2"
+        ]
+       },
+       {
+        "id": "kind",
+        "cells": [
+         "Kind",
+         "maximum",
+         "minimum"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "k2",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "first",
+      "on_word": "first"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "second",
+      "on_word": "second"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "kind",
+      "on_word": "minimum"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_find_x",
+   "representation": "substitution_test",
+   "targets_scene": "sc_find_x",
+   "scene": {
+    "id": "sc_rp_find_x",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "x = 2 and x = 8 make y = 0. Only x = 5 makes dy/dx = 0, so the turning point is there.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Take a new curve, y equals x squared minus ten x plus sixteen. Its gradient is two x minus ten. Test three values of x."
+     },
+     {
+      "id": "s2",
+      "speak": "When x is two, y is zero but the gradient is negative six. The curve is still going down. It only meets the x axis there."
+     },
+     {
+      "id": "s3",
+      "speak": "When x is five, the gradient is zero. This is the turning point. When x is eight, y is zero again, but the gradient is six."
+     },
+     {
+      "id": "s4",
+      "speak": "So to find a turning point, make the gradient zero, not y."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "y",
+        "label": "y = x² − 10x + 16"
+       },
+       {
+        "id": "g",
+        "label": "dy/dx = 2x − 10"
+       },
+       {
+        "id": "m",
+        "label": "What is there"
+       }
+      ],
+      "rows": [
+       {
+        "id": "t2",
+        "cells": [
+         "2",
+         "0",
+         "−6",
+         "meets the x-axis"
+        ]
+       },
+       {
+        "id": "t5",
+        "cells": [
+         "5",
+         "−9",
+         "0",
+         "turning point"
+        ]
+       },
+       {
+        "id": "t8",
+        "cells": [
+         "8",
+         "0",
+         "6",
+         "meets the x-axis"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "g",
+      "on_word": "gradient"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "t2",
+      "on_word": "two"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "t5",
+      "on_word": "five"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "t8",
+      "on_word": "eight"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "t5",
+      "on_word": "turning"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_second",
+   "representation": "graph",
+   "targets_scene": "sc_second",
+   "scene": {
+    "id": "sc_rp_second",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "These lines show dy/dx, not y. Falling through 0: maximum. Rising through 0: minimum.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "This graph shows the gradient, d y by d x, of two different curves. Both gradients are zero where x is three."
+     },
+     {
+      "id": "s2",
+      "speak": "The first line falls. The gradient goes from positive, through zero, to negative. So the curve goes up, then down. It has a maximum. The slope of this line is negative two."
+     },
+     {
+      "id": "s3",
+      "speak": "The second line rises. The gradient goes from negative, through zero, to positive. So that curve has a minimum. The slope of this line is two."
+     },
+     {
+      "id": "s4",
+      "speak": "The second derivative is the slope of these lines. Negative slope, maximum. Positive slope, minimum."
+     }
+    ],
+    "visual": {
+     "template": "xy_graph",
+     "params": {
+      "x_axis": {
+       "label": "x",
+       "unit": "",
+       "min": 0,
+       "max": 6
+      },
+      "y_axis": {
+       "label": "dy/dx",
+       "unit": "",
+       "min": -6,
+       "max": 6
+      },
+      "series": [
+       {
+        "id": "falling",
+        "label": "dy/dx = 6 − 2x",
+        "points": [
+         [
+          0,
+          6
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          6,
+          -6
+         ]
+        ]
+       },
+       {
+        "id": "rising",
+        "label": "dy/dx = 2x − 6",
+        "points": [
+         [
+          0,
+          -6
+         ],
+         [
+          3,
+          0
+         ],
+         [
+          6,
+          6
+         ]
+        ]
+       }
+      ],
+      "markers": [
+       {
+        "id": "zero",
+        "x": 3,
+        "y": 0,
+        "label": "x = 3"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "zero",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "falling",
+      "on_word": "falls"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "rising",
+      "on_word": "rises"
+     },
+     {
+      "id": "c4",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "falling",
+      "on_word": "Negative"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "rising",
+      "on_word": "Positive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_value",
+   "representation": "concrete_case",
+   "targets_scene": "sc_value",
+   "scene": {
+    "id": "sc_rp_value",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Where is the top? That is x. How high is the top? That is y.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Think of a hill near a school. Someone asks, where is the top? You say, three kilometres from the gate. That is a place, like x."
+     },
+     {
+      "id": "s2",
+      "speak": "Then they ask, how high is the top? You say, four hundred metres. That is a height, like y. Three kilometres would not answer this question."
+     },
+     {
+      "id": "s3",
+      "speak": "Now take the curve y equals five plus eight x minus x squared. The top is where x is four. Put four into y. Five plus thirty two minus sixteen is twenty one. That is the maximum value."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "ask",
+        "label": "Question"
+       },
+       {
+        "id": "hill",
+        "label": "The hill"
+       },
+       {
+        "id": "curve",
+        "label": "y = 5 + 8x − x²"
+       }
+      ],
+      "rows": [
+       {
+        "id": "place",
+        "cells": [
+         "Where is the top?",
+         "3 km from the gate",
+         "x = 4"
+        ]
+       },
+       {
+        "id": "height",
+        "cells": [
+         "How high is the top?",
+         "400 m",
+         "maximum value of y = 21"
+        ]
+       },
+       {
+        "id": "both",
+        "cells": [
+         "What is the point?",
+         "3 km along, 400 m high",
+         "(4, 21)"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "place",
+      "on_word": "where"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "height",
+      "on_word": "high"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "curve",
+      "on_word": "curve"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "both",
+      "on_word": "maximum"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked",
+    "kind": "repair",
+    "objective_ids": [
+     "O2",
+     "O3",
+     "O4"
+    ],
+    "caption": "y = 2x³ − 6x² + 1. dy/dx = 6x² − 12x = 0 gives x = 0 or x = 2. Use one row for each x.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is a new curve. y equals two x cubed, minus six x squared, plus one. d y by d x is six x squared minus twelve x."
+     },
+     {
+      "id": "s2",
+      "speak": "Put it equal to zero and factorise. Six x times the bracket x minus two is zero. So x is zero or x is two. Do not lose the zero."
+     },
+     {
+      "id": "s3",
+      "speak": "First row. When x is zero, the second derivative is negative twelve, so this is a maximum. y is one."
+     },
+     {
+      "id": "s4",
+      "speak": "Second row. When x is two, the second derivative is twelve, so this is a minimum. y is sixteen minus twenty four plus one, which is negative seven."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "s",
+        "label": "d²y/dx² = 12x − 12"
+       },
+       {
+        "id": "k",
+        "label": "Kind"
+       },
+       {
+        "id": "v",
+        "label": "y"
+       }
+      ],
+      "rows": [
+       {
+        "id": "v0",
+        "cells": [
+         "0",
+         "−12",
+         "maximum",
+         "1"
+        ]
+       },
+       {
+        "id": "v2",
+        "cells": [
+         "2",
+         "12",
+         "minimum",
+         "−7"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "x",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s3",
+      "action": "show",
+      "target": "v0",
+      "on_word": "row"
+     },
+     {
+      "id": "c3",
+      "segment": "s4",
+      "action": "show",
+      "target": "v2",
+      "on_word": "row"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_quadratic",
+   "representation": "substitution_test",
+   "targets_scene": "sc_quadratic",
+   "scene": {
+    "id": "sc_rp_quadratic",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Far from the middle, the x² part decides. Both ends high: a minimum. Both ends low: a maximum.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Take two curves. One has plus x squared and the other has minus x squared. Put in negative ten, zero and ten."
+     },
+     {
+      "id": "s2",
+      "speak": "For x squared minus three x, both ends are high and the middle is low. That is the shape of a valley, so there is a minimum."
+     },
+     {
+      "id": "s3",
+      "speak": "For three x minus x squared, both ends are low and the middle is higher. That is the shape of a hill, so there is a maximum."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "up",
+        "label": "y = x² − 3x"
+       },
+       {
+        "id": "down",
+        "label": "y = 3x − x²"
+       }
+      ],
+      "rows": [
+       {
+        "id": "e0",
+        "cells": [
+         "−10",
+         "130",
+         "−130"
+        ]
+       },
+       {
+        "id": "e1",
+        "cells": [
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "id": "e2",
+        "cells": [
+         "10",
+         "70",
+         "−70"
+        ]
+       },
+       {
+        "id": "shape",
+        "cells": [
+         "Shape",
+         "valley: minimum",
+         "hill: maximum"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "e0",
+      "on_word": "ten"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "up",
+      "on_word": "high"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "down",
+      "on_word": "low"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "shape",
+      "on_word": "shape"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_apply",
+   "representation": "numbers_first",
+   "targets_scene": "sc_apply",
+   "scene": {
+    "id": "sc_rp_apply",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Two sides that meet add up to 20 m. The area rises to 100 m², then falls.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Forty metres of wire goes round the plot, so two sides that meet add up to twenty metres. Try some sizes."
+     },
+     {
+      "id": "s2",
+      "speak": "Four by sixteen is sixty four. Eight by twelve is ninety six. Ten by ten is one hundred."
+     },
+     {
+      "id": "s3",
+      "speak": "Go on to twelve by eight, and the area falls back to ninety six. So the greatest area comes when both sides are ten. Differentiating finds this without trying every size."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "a",
+        "label": "One side (m)"
+       },
+       {
+        "id": "b",
+        "label": "Other side (m)"
+       },
+       {
+        "id": "area",
+        "label": "Area (m²)"
+       }
+      ],
+      "rows": [
+       {
+        "id": "a4",
+        "cells": [
+         "4",
+         "16",
+         "64"
+        ]
+       },
+       {
+        "id": "a8",
+        "cells": [
+         "8",
+         "12",
+         "96"
+        ]
+       },
+       {
+        "id": "a10",
+        "cells": [
+         "10",
+         "10",
+         "100"
+        ]
+       },
+       {
+        "id": "a12",
+        "cells": [
+         "12",
+         "8",
+         "96"
+        ]
+       },
+       {
+        "id": "a16",
+        "cells": [
+         "16",
+         "4",
+         "64"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "b",
+      "on_word": "sides"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "a4",
+      "on_word": "Four"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "a8",
+      "on_word": "Eight"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "a10",
+      "on_word": "Ten"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "a12",
+      "on_word": "twelve"
+     },
+     {
+      "id": "c6",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "a10",
+      "on_word": "greatest"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.turning_point_y_zero",
+   "description": "Putting y = 0 instead of dy/dx = 0 to find a turning point, so the x-axis crossings are found.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.maxima_minima; needs human review"
+  },
+  {
+   "id": "misc.extreme_value_gives_x",
+   "description": "Giving the value of x at the turning point when the maximum or minimum value of y is asked for.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.maxima_minima; needs human review"
+  },
+  {
+   "id": "misc.second_derivative_sign_swapped",
+   "description": "Taking a positive second derivative to mean a maximum and a negative one to mean a minimum.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.maxima_minima; needs human review"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-24"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, words-only speak, every choose_value and numeric_answer key and error_expression, solve_equation, graph ranges, asset hashes and hotspots",
+    "result": "pass",
+    "date": "2026-12-24"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-24"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-24"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read. The CDG tags this topic JAMB only, so exams lists only JAMB. A human should check whether WAEC General Mathematics also needs it.",
+   "All three misconceptions are author candidates (the CDG lists none for this KC). They need human review.",
+   "Contract gap: no question format states a function and checks its turning point or its kind. slot_c and slot_d use choose_option, so the validator lists them as REVIEW. build_lesson.py works out every turning point, kind and value with sympy and tests each line of slot_d. In slot_a, slot_b and q_r2 the validator proves the number from a formula for the roots of dy/dx = 0, and the build script proves that the formula uses the right turning point.",
+   "In these items a minus sign is printed with a space, so each quantity is the size of the number and the sign is inside the calculation expression.",
+   "Not taught here, proposed for follow-up: the name point of inflexion (sc_deanchor shows y = x³ only as a level point of neither kind), greatest and least values on a closed interval where an end point can win, turning points of functions with 1/x or trigonometric terms (kc.trig_calculus), minimum value by completing the square, and curve sketching.",
+   "Range of x where a function is increasing or decreasing is a common exam item. The CDG gives it no separate KC. sc_level and sc_kinds show the idea, but no question checks it. Decide if it needs its own lesson.",
+   "sc_apply and q_r4 do not state the allowed values of x (for example 0 < x < 20). The turning point is the greatest value there because each area is a quadratic that opens downwards.",
+   "O1 has no question of its own. The prediction on sc_kinds has no evidence block; the app logs it as productive_challenge.",
+   "The word problems have guided teaching (sc_apply) and transfer items (q_r3, q_r4) but no check slot.",
+   "Six original SVGs are used through labelled_diagram. CONTRACT_V1_1 section 5 says the app does not draw SVG yet, so sc_anchor, sc_level, sc_kinds, sc_deanchor, sc_apply and q_r4 need that renderer. xy_graph curves are given as many short points; the app should join them smoothly and show each series label.",
+   "Only one prereq_detour fits the schema. A wrong q_p2 really points to kc.quadratic_roots.",
+   "q_f2 and q_r1 are typed answers, so likely slips have no logged hypotheses; they are named in the walkthroughs.",
+   "The figures in q_r3 (drinks trader in Onitsha) are made up.",
+   "No dependency_application item yet. kc.rate_of_change has no lesson to link to.",
+   "TTS: 'd y by d x', 'd two y by d x squared' and 'd P by d x' need a listening check. Audio is not generated. Independent checker reviews have not been run."
+  ]
+ }
+}
