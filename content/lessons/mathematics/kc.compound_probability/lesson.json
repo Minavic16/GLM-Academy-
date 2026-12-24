@@ -1,0 +1,5310 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Combining probabilities",
+ "lesson_id": "lesson.compound_probability",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.compound_probability",
+ "prerequisite_kcs": [
+  "kc.theoretical_probability",
+  "kc.sets_operations"
+ ],
+ "exams": [
+  "JAMB",
+  "WAEC"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG_v0.6 (kc.compound_probability, tm.compound_probability_problems, method.mutually_exclusive_independent_rules; coverage matrix: addition and multiplication rules, J,W)",
+   "GLM exam-frequency count (JAMB: 3 primary of 176 items; WAEC: 0 of 32 sub-part items in the sample)"
+  ],
+  "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Decide whether two events can happen together, and whether one changes the chances of the other.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Find P(A or B), taking away the overlap when both can happen.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "Multiply the probabilities of independent events to find the probability that both happen.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "Find the probability of exactly one and of at least one of two independent events.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O5",
+   "text": "Find the first wrong line in probability working.",
+   "bloom": "analyze"
+  }
+ ],
+ "assets": [
+  {
+   "id": "maths.compound_probability.traffic_lights",
+   "path": "mathematics/kc.compound_probability/traffic_lights.svg",
+   "sha256": "6e9d8310ce449d468dd3d946f771b7caa400cb2ecb3c8fb612efadc0bbd09fcc",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two traffic lights, each with its own timer. First light: red 0.4, yellow 0.1, green 0.5. Second light: red 0.3, yellow 0.1, green 0.6. A bracket marks green or yellow on the first light. A dashed line joins the two green lamps.",
+    "speak": "Two traffic lights, each with its own timer. First light: red zero point four, yellow zero point one, green zero point five. Second light: red zero point three, yellow zero point one, green zero point six. A bracket marks green or yellow on the first light. A dashed line joins the two green lamps."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.compound_probability.two_venns",
+   "path": "mathematics/kc.compound_probability/two_venns.svg",
+   "sha256": "954f0f4425eb56d57380163ae86c0b8aa0ec602bc29032b48e62ab867d8ea16c",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two diagrams for one throw of a die. On the left, the circle for even holds 2, 4 and 6 and the circle for a 5 holds 5. The circles do not touch. On the right, the circles for even and for greater than 3 overlap, and 4 and 6 are in both.",
+    "speak": "Two diagrams for one throw of a die. On the left, the circle for even holds two, four and six and the circle for a five holds five. The circles do not touch. On the right, the circles for even and for greater than three overlap, and four and six are in both."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.compound_probability.overlap_twice",
+   "path": "mathematics/kc.compound_probability/overlap_twice.svg",
+   "sha256": "7b2d1c8eea6db8fef4bd3c86dfca364f066df8d2ee2ba004e2a4a6e27881fa3c",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two overlapping circles for one throw of a die. Even holds 2, 4 and 6. Greater than 3 holds 4, 5 and 6. The overlap, 4 and 6, is counted twice. 1 and 3 are outside. Below: 3/6 + 3/6 − 2/6 = 4/6.",
+    "speak": "Two overlapping circles for one throw of a die. Even holds two, four and six. Greater than three holds four, five and six. The overlap, four and six, is counted twice. One and three are outside. Below: three over six plus three over six minus two over six equals four over six."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.compound_probability.hundred_trips",
+   "path": "mathematics/kc.compound_probability/hundred_trips.svg",
+   "sha256": "c22ed8e975b029185476d41244260c12c53cb17c1fe6bfbbecd32052e0375dd7",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A grid of 100 squares, one for each trip. The first light is green in 5 columns out of 10. The second light is green in 6 rows out of 10. 30 squares are in both. Below: 0.5 × 0.6 = 0.3.",
+    "speak": "A grid of one hundred squares, one for each trip. The first light is green in five columns out of ten. The second light is green in six rows out of ten. Thirty squares are in both. Below: zero point five times zero point six equals zero point three."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.compound_probability.pass_grid",
+   "path": "mathematics/kc.compound_probability/pass_grid.svg",
+   "sha256": "bfec60a0d9f80fbd80cbfc051ddcda72fa8b84750e26cc29864f1b668013fcf4",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A grid of 12 equal squares. Ada passes in 3 columns out of 4. Bola passes in 2 rows out of 3. Both pass in 6 squares, only Ada in 3, only Bola in 2, and neither in 1.",
+    "speak": "A grid of twelve equal squares. Ada passes in three columns out of four. Bola passes in two rows out of three. Both pass in six squares, only Ada in three, only Bola in two, and neither in one."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.compound_probability.shots_grid",
+   "path": "mathematics/kc.compound_probability/shots_grid.svg",
+   "sha256": "5d40f3b9dee501ceda8cf5b5cac97c87f374cce4ab76e5e34d43b4fed38a4d90",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A grid of 10 equal squares. The columns show Chidi: scores in the first 3, misses in the last 2. The rows show Dayo: scores in the top row, misses in the bottom row. The four parts are marked W, X, Y and Z.",
+    "speak": "A grid of ten equal squares. The columns show Chidi: scores in the first three, misses in the last two. The rows show Dayo: scores in the top row, misses in the bottom row. The four parts are marked W, X, Y and Z."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.compound_probability.class_venn",
+   "path": "mathematics/kc.compound_probability/class_venn.svg",
+   "sha256": "be3540e922f4805b1d2da7bc3a130834f9d58f31d8934891344d60cc489f7d89",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A diagram of 30 students. 10 offer Biology only, 8 offer both subjects, 6 offer Geography only, and 6 offer neither.",
+    "speak": "A diagram of thirty students. Ten offer Biology only, eight offer both subjects, six offer Geography only, and six offer neither."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "This lesson has no separate hook scene. The prediction on sc_overlap is part of that concept scene and is shown to every learner.",
+   "skip_when": "Not applicable: there is no hook scene to skip."
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Or: events that cannot happen together",
+    "scene_ids": [
+     "sc_probe",
+     "sc_anchor",
+     "sc_exclusive",
+     "sc_add"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "The overlap, and separate events",
+    "scene_ids": [
+     "sc_overlap",
+     "sc_worked_or",
+     "sc_independent",
+     "sc_deanchor"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Exactly one, at least one",
+    "scene_ids": [
+     "sc_exactly_one",
+     "sc_at_least_one",
+     "sc_which_rule"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Practise and check",
+    "scene_ids": [
+     "sc_faded",
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.theoretical_probability",
+   "trigger": "warm-up probe q_p1 incorrect (q_p2 incorrect points to kc.sets_operations; see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O1",
+    "O2"
+   ],
+   "caption": "Quick warm-up: one probability and one count.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Green or yellow is more likely than green alone. Both lights green is less likely than one green light.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A school bus passes two traffic lights. At the first light, the probability of green is zero point five, yellow is zero point one, and red is zero point four."
+    },
+    {
+     "id": "s2",
+     "speak": "How likely is it that the first light is green or yellow? There are more ways to get what we want. So the answer is bigger than the probability of green alone."
+    },
+    {
+     "id": "s3",
+     "speak": "How likely is it that the first light is green and the second light is green? Now two things must happen. So the answer is smaller than for one green light."
+    },
+    {
+     "id": "s4",
+     "speak": "The word or made the probability bigger. The word and made it smaller. Next, the rule for each word."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.compound_probability.traffic_lights",
+     "hotspots": [
+      {
+       "id": "first_light"
+      },
+      {
+       "id": "second_light"
+      },
+      {
+       "id": "or_bracket"
+      },
+      {
+       "id": "and_link"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "first_light",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "second_light",
+     "on_word": "two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "or_bracket",
+     "on_word": "yellow"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "and_link",
+     "on_word": "second"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "pulse",
+     "target": "or_bracket",
+     "on_word": "bigger"
+    },
+    {
+     "id": "c6",
+     "segment": "s4",
+     "action": "pulse",
+     "target": "and_link",
+     "on_word": "smaller"
+    }
+   ]
+  },
+  {
+   "id": "sc_exclusive",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Mutually exclusive events cannot happen together. Test: can both happen at the same time?",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Throw one fair die. Can the number be even and also be a five? No. No number is in both circles. We say that these events are mutually exclusive. They cannot happen together."
+    },
+    {
+     "id": "s2",
+     "speak": "Now try an even number, and a number greater than three. Four and six are in both circles. These events can happen together, so they are not mutually exclusive."
+    },
+    {
+     "id": "s3",
+     "speak": "To test two events, ask one question. Can both happen at the same time?"
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.compound_probability.two_venns",
+     "hotspots": [
+      {
+       "id": "apart"
+      },
+      {
+       "id": "together"
+      },
+      {
+       "id": "overlap"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "apart",
+     "on_word": "even"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "together",
+     "on_word": "greater"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "overlap",
+     "on_word": "Four"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "pulse",
+     "target": "overlap",
+     "on_word": "both"
+    }
+   ],
+   "question_ids": [
+    "q_g1"
+   ]
+  },
+  {
+   "id": "sc_add",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "For mutually exclusive events, P(A or B) = P(A) + P(B).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Go back to the first traffic light. It shows one colour at a time, so green and yellow are mutually exclusive."
+    },
+    {
+     "id": "s2",
+     "speak": "Nothing is counted twice, so add. Zero point five plus zero point one is zero point six."
+    },
+    {
+     "id": "s3",
+     "speak": "The rule works for the die too. An even number has probability three over six. A five has probability one over six. Add them to get four over six, which is two over three."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "a0",
+       "display": "P(A or B) = P(A) + P(B)",
+       "note": "only if A and B are mutually exclusive"
+      },
+      {
+       "id": "a1",
+       "display": "P(green or yellow) = 0.5 + 0.1 = 0.6"
+      },
+      {
+       "id": "a2",
+       "display": "P(even or 5) = 3/6 + 1/6 = 4/6 = 2/3"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "a0",
+     "on_word": "exclusive"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "a1",
+     "on_word": "add"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "a2",
+     "on_word": "die"
+    }
+   ]
+  },
+  {
+   "id": "sc_overlap",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "If both can happen, take away the overlap once: P(A or B) = P(A) + P(B) − P(A and B).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Find the probability of an even number, or a number greater than three. Each event has probability three over six. If we add, we get six over six, which is one."
+    },
+    {
+     "id": "s2",
+     "speak": "But one and three are outside both circles, so the event is not certain. What went wrong? Four and six were counted twice, once in each circle."
+    },
+    {
+     "id": "s3",
+     "speak": "Take the overlap away once. Three over six, plus three over six, minus two over six, is four over six. Check by listing: two, four, five and six. Four numbers."
+    },
+    {
+     "id": "s4",
+     "speak": "In maths, A or B includes the case where both happen."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.compound_probability.overlap_twice",
+     "hotspots": [
+      {
+       "id": "even"
+      },
+      {
+       "id": "greater"
+      },
+      {
+       "id": "outside"
+      },
+      {
+       "id": "twice"
+      },
+      {
+       "id": "sum"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "even",
+     "on_word": "even"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "greater",
+     "on_word": "greater"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "outside",
+     "on_word": "outside"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "twice",
+     "on_word": "twice"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "sum",
+     "on_word": "away"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "even",
+     "on_word": "listing"
+    },
+    {
+     "id": "c7",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "greater",
+     "on_word": "listing"
+    }
+   ],
+   "predict": {
+    "prompt": {
+     "display": "P(even) = 3/6. The probability of a number greater than 3 is also 3/6. Can you add them to find the probability of one or the other?",
+     "speak": "The probability of an even number equals three over six. The probability of a number greater than three is also three over six. Can you add them to find the probability of one or the other?"
+    },
+    "reveal_cue": "c3"
+   }
+  },
+  {
+   "id": "sc_worked_or",
+   "kind": "worked",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "30 students: 18 offer Biology, 14 offer Geography, 8 offer both. Find P(Biology or Geography).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is the class from the warm-up. There are thirty students. Eighteen offer Biology, fourteen offer Geography, and eight offer both. One student is picked at random. Find the probability of Biology or Geography."
+    },
+    {
+     "id": "s2",
+     "speak": "First, can both happen together? Yes, eight students offer both. So take away the overlap."
+    },
+    {
+     "id": "s3",
+     "speak": "Eighteen over thirty, plus fourteen over thirty, minus eight over thirty, is twenty four over thirty. That is four over five."
+    },
+    {
+     "id": "s4",
+     "speak": "The warm-up gave the same twenty four students. For neither subject, take the answer from one. That is one over five."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "Biology 18, Geography 14, both 8, total 30",
+       "note": "both can happen, so there is an overlap"
+      },
+      {
+       "id": "w1",
+       "display": "P(Biology or Geography) = 18/30 + 14/30 − 8/30"
+      },
+      {
+       "id": "w2",
+       "display": "= 24/30 = 4/5"
+      },
+      {
+       "id": "w3",
+       "display": "P(neither) = 1 − 4/5 = 1/5"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "thirty"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "w1",
+     "on_word": "plus"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "four"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w3",
+     "on_word": "neither"
+    }
+   ]
+  },
+  {
+   "id": "sc_independent",
+   "kind": "concept",
+   "objective_ids": [
+    "O1",
+    "O3"
+   ],
+   "caption": "Independent events do not affect each other. Then P(A and B) = P(A) × P(B).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Now both traffic lights. Each has its own timer, so the colour of one does not change the chances of the other. We say that the events are independent."
+    },
+    {
+     "id": "s2",
+     "speak": "Picture one hundred trips. We expect the first light to be green on fifty of them. On those fifty, the second light is still green six times out of ten. Six tenths of fifty is thirty."
+    },
+    {
+     "id": "s3",
+     "speak": "So both lights are green on about thirty trips in one hundred. Zero point five times zero point six is zero point three."
+    },
+    {
+     "id": "s4",
+     "speak": "For independent events, and means multiply."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.compound_probability.hundred_trips",
+     "hotspots": [
+      {
+       "id": "all_trips"
+      },
+      {
+       "id": "first_green"
+      },
+      {
+       "id": "second_green"
+      },
+      {
+       "id": "both_green"
+      },
+      {
+       "id": "first_label"
+      },
+      {
+       "id": "second_label"
+      },
+      {
+       "id": "product"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "all_trips",
+     "on_word": "hundred"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "first_label",
+     "on_word": "first"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "first_green",
+     "on_word": "fifty"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "second_label",
+     "on_word": "second"
+    },
+    {
+     "id": "c5",
+     "segment": "s2",
+     "action": "show",
+     "target": "second_green",
+     "on_word": "six"
+    },
+    {
+     "id": "c6",
+     "segment": "s2",
+     "action": "show",
+     "target": "both_green",
+     "on_word": "thirty"
+    },
+    {
+     "id": "c7",
+     "segment": "s3",
+     "action": "show",
+     "target": "product",
+     "on_word": "times"
+    }
+   ]
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Check for an overlap before you add. Check for independence before you multiply.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The traffic lights helped, but the picture has limits."
+    },
+    {
+     "id": "s2",
+     "speak": "One light never shows two colours at once. Many other events can overlap, like two school subjects. So look for an overlap before you add."
+    },
+    {
+     "id": "s3",
+     "speak": "Our two lights had separate timers. If one timer ran both lights, the first would change the chances of the second. Then this multiplication would not work."
+    },
+    {
+     "id": "s4",
+     "speak": "It is the same with a bag of balls. Put the first ball back, and the chances stay the same. Keep it out, and they change. You meet that case in a later topic."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "simple",
+       "label": "The simple rule works"
+      },
+      {
+       "id": "care",
+       "label": "Take care"
+      }
+     ],
+     "rows": [
+      {
+       "id": "d1",
+       "cells": [
+        "One light shows one colour at a time",
+        "Two school subjects can overlap"
+       ]
+      },
+      {
+       "id": "d2",
+       "cells": [
+        "Separate timers: independent",
+        "One timer for both lights: not independent"
+       ]
+      },
+      {
+       "id": "d3",
+       "cells": [
+        "Ball put back: independent",
+        "Ball kept out: not independent"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "overlap"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "timer"
+    },
+    {
+     "id": "c3",
+     "segment": "s4",
+     "action": "show",
+     "target": "d3",
+     "on_word": "bag"
+    }
+   ]
+  },
+  {
+   "id": "sc_exactly_one",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Exactly one can happen in two ways. Multiply inside each way, then add.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Ada passes a test with probability three over four. Bola passes with probability two over three. The results are independent. The grid has twelve equal squares."
+    },
+    {
+     "id": "s2",
+     "speak": "When does exactly one of them pass? There are two ways. Ada passes and Bola fails: three over four, times one over three. That is three squares."
+    },
+    {
+     "id": "s3",
+     "speak": "Or Ada fails and Bola passes: one over four, times two over three. That is two squares."
+    },
+    {
+     "id": "s4",
+     "speak": "The two ways cannot happen together, so add them. Three over twelve plus two over twelve is five over twelve."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.compound_probability.pass_grid",
+     "hotspots": [
+      {
+       "id": "ada"
+      },
+      {
+       "id": "bola"
+      },
+      {
+       "id": "part_both"
+      },
+      {
+       "id": "part_ada"
+      },
+      {
+       "id": "part_bola"
+      },
+      {
+       "id": "part_none"
+      },
+      {
+       "id": "total"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "ada",
+     "on_word": "Ada"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "bola",
+     "on_word": "Bola"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "highlight",
+     "target": "part_ada",
+     "on_word": "three"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "part_bola",
+     "on_word": "two"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "total",
+     "on_word": "add"
+    }
+   ],
+   "question_ids": [
+    "q_g2"
+   ]
+  },
+  {
+   "id": "sc_at_least_one",
+   "kind": "worked",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "At least one means one or both. P(at least one) = 1 − P(none).",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Use the same two students. Find the probability that at least one passes. At least one means one of them, or both."
+    },
+    {
+     "id": "s2",
+     "speak": "There is a short way. The only other result is that neither passes, so find that first. Ada fails with probability one over four. Bola fails with probability one over three."
+    },
+    {
+     "id": "s3",
+     "speak": "Multiply. One over four times one over three is one over twelve."
+    },
+    {
+     "id": "s4",
+     "speak": "Take it away from one. That leaves eleven over twelve. In the grid, eleven of the twelve squares have at least one pass."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "n0",
+       "display": "P(at least one) = 1 − P(none)"
+      },
+      {
+       "id": "n1",
+       "display": "P(none) = 1/4 × 1/3 = 1/12",
+       "note": "Ada fails and Bola fails"
+      },
+      {
+       "id": "n2",
+       "display": "P(at least one) = 1 − 1/12 = 11/12"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "n0",
+     "on_word": "neither"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "n1",
+     "on_word": "Multiply"
+    },
+    {
+     "id": "c3",
+     "segment": "s4",
+     "action": "show",
+     "target": "n2",
+     "on_word": "leaves"
+    }
+   ]
+  },
+  {
+   "id": "sc_which_rule",
+   "kind": "concept",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Let the words in the question point to the rule. Then check that the rule is allowed.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The words in a question point to the rule. Or means add, then take away the overlap if both can happen."
+    },
+    {
+     "id": "s2",
+     "speak": "Both means multiply, but only if the events are independent. At least one means one minus the probability of none. Exactly one means add the two ways."
+    },
+    {
+     "id": "s3",
+     "speak": "Do not mix up two terms. Mutually exclusive events cannot happen together. Independent events can happen together, but one does not change the chances of the other."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "see",
+       "label": "Words"
+      },
+      {
+       "id": "do",
+       "label": "Rule"
+      },
+      {
+       "id": "check",
+       "label": "Check first"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r_or",
+       "cells": [
+        "A or B",
+        "P(A) + P(B) − P(A and B)",
+        "Can both happen? If not, the overlap is 0"
+       ]
+      },
+      {
+       "id": "r_and",
+       "cells": [
+        "both, A and B",
+        "P(A) × P(B)",
+        "Are they independent?"
+       ]
+      },
+      {
+       "id": "r_least",
+       "cells": [
+        "at least one",
+        "1 − P(none)",
+        "None: every event fails to happen"
+       ]
+      },
+      {
+       "id": "r_one",
+       "cells": [
+        "exactly one",
+        "Add the two ways",
+        "One happens and the other does not"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r_or",
+     "on_word": "Or"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_and",
+     "on_word": "multiply"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_least",
+     "on_word": "minus"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "r_one",
+     "on_word": "ways"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "highlight",
+     "target": "check",
+     "on_word": "terms"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O3",
+    "O4"
+   ],
+   "caption": "The first steps are done. You finish each one.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Your turn now. In each question the first steps are done, and you finish the last one."
+    },
+    {
+     "id": "s2",
+     "speak": "First, two picks from a bag, with the ball put back. Then, at least one goal from two players. Use a hint if you need one."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "h0",
+       "display": "1. Read the steps already done"
+      },
+      {
+       "id": "h1",
+       "display": "2. Finish the last step"
+      },
+      {
+       "id": "h2",
+       "display": "3. Check: is the answer between 0 and 1?"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "h0",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "h1",
+     "on_word": "finish"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "h2",
+     "on_word": "Then"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O2",
+    "O4",
+    "O5"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Remember these four points.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: for A or B, add the probabilities. If both can happen, take away the overlap once."
+    },
+    {
+     "id": "s2",
+     "speak": "Two: for A and B, multiply, if the events are independent."
+    },
+    {
+     "id": "s3",
+     "speak": "Three: at least one is one minus the probability of none."
+    },
+    {
+     "id": "s4",
+     "speak": "Four: exactly one has two ways. Multiply inside each way, then add. I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "A or B: add, then take away the overlap",
+      "A and B: multiply, if independent",
+      "At least one: 1 − P(none)",
+      "Exactly one: add the two ways"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "One card is picked at random from ten cards numbered 1 to 10. What is the probability that its number is a multiple of 3?",
+    "speak": "One card is picked at random from ten cards numbered one to ten. What is the probability that its number is a multiple of three?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts favourable outcomes and divides by the total."
+   },
+   "hints": [
+    {
+     "display": "Which numbers from 1 to 10 are multiples of 3?",
+     "speak": "Which numbers from one to ten are multiples of three?"
+    },
+    {
+     "display": "They are 3, 6 and 9.",
+     "speak": "They are three, six and nine."
+    },
+    {
+     "display": "3 favourable numbers out of 10.",
+     "speak": "Three favourable numbers out of ten."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. List the multiples of 3, count them, then divide by 10.",
+     "speak": "Not quite. List the multiples of three, count them, then divide by ten."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Multiples of 3: 3, 6 and 9. That is 3 numbers.",
+     "speak": "Multiples of three: three, six and nine. That is three numbers."
+    },
+    {
+     "display": "3/10 = 0.3.",
+     "speak": "Three over ten equals zero point three."
+    }
+   ],
+   "calculation": {
+    "expression": "3/t",
+    "quantities": {
+     "t": {
+      "value": "10"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.3"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0.7",
+     "speak": "Zero point seven",
+     "correct": false,
+     "value": "0.7",
+     "possible_interpretations": [
+      "Possible: gave the probability of not getting a multiple of 3."
+     ],
+     "error_expression": "1-3/t"
+    },
+    {
+     "id": "o2",
+     "display": "0.4",
+     "speak": "Zero point four",
+     "correct": false,
+     "value": "0.4",
+     "possible_interpretations": [
+      "Possible: counted one number too many, such as 1 or 10."
+     ],
+     "error_expression": "4/t"
+    },
+    {
+     "id": "o3",
+     "display": "0.3",
+     "speak": "Zero point three",
+     "correct": true,
+     "value": "0.3"
+    },
+    {
+     "id": "o4",
+     "display": "0.1",
+     "speak": "Zero point one",
+     "correct": false,
+     "value": "0.1",
+     "possible_interpretations": [
+      "Possible: counted only the number 3."
+     ],
+     "error_expression": "1/t"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "In a class, 18 students offer Biology and 14 offer Geography. Of these, 8 students offer both. How many students offer Biology or Geography or both?",
+    "speak": "In a class, eighteen students offer Biology and fourteen offer Geography. Of these, eight students offer both. How many students offer Biology or Geography or both?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Counts a union by taking the overlap away once."
+   },
+   "hints": [
+    {
+     "display": "Which students are in both lists?",
+     "speak": "Which students are in both lists?"
+    },
+    {
+     "display": "18 + 14 counts those 8 students twice.",
+     "speak": "Eighteen plus fourteen counts those eight students twice."
+    },
+    {
+     "display": "18 + 14 = 32. Take 8 away once.",
+     "speak": "Eighteen plus fourteen equals thirty two. Take eight away once."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add the two groups, then take away the 8 students who were counted twice.",
+     "speak": "Not quite. Add the two groups, then take away the eight students who were counted twice."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "18 + 14 = 32.",
+     "speak": "Eighteen plus fourteen equals thirty two."
+    },
+    {
+     "display": "The 8 students in both were counted twice. 32 − 8 = 24.",
+     "speak": "The eight students in both were counted twice. Thirty two minus eight equals twenty four."
+    }
+   ],
+   "calculation": {
+    "expression": "b+g-c",
+    "quantities": {
+     "b": {
+      "value": "18"
+     },
+     "g": {
+      "value": "14"
+     },
+     "c": {
+      "value": "8"
+     }
+    }
+   },
+   "answer": {
+    "value": "24"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "32",
+     "speak": "Thirty two",
+     "correct": false,
+     "value": "32",
+     "possible_interpretations": [
+      "Possible: added the groups and left the overlap counted twice."
+     ],
+     "error_expression": "b+g"
+    },
+    {
+     "id": "o2",
+     "display": "40",
+     "speak": "Forty",
+     "correct": false,
+     "value": "40",
+     "possible_interpretations": [
+      "Possible: added all three numbers."
+     ],
+     "error_expression": "b+g+c"
+    },
+    {
+     "id": "o3",
+     "display": "16",
+     "speak": "Sixteen",
+     "correct": false,
+     "value": "16",
+     "possible_interpretations": [
+      "Possible: took the overlap away twice."
+     ],
+     "error_expression": "b+g-2*c"
+    },
+    {
+     "id": "o4",
+     "display": "24",
+     "speak": "Twenty four",
+     "correct": true,
+     "value": "24"
+    }
+   ]
+  },
+  {
+   "id": "q_g1",
+   "stage": 1,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "One whole number from 1 to 10 is picked. Which pair of events is mutually exclusive?",
+    "speak": "One whole number from one to ten is picked. Which pair of events is mutually exclusive?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Tests a pair of events by looking for an outcome that fits both."
+   },
+   "hints": [
+    {
+     "display": "Mutually exclusive means the two events cannot happen together.",
+     "speak": "Mutually exclusive means the two events cannot happen together."
+    },
+    {
+     "display": "For each pair, look for one number that fits both events.",
+     "speak": "For each pair, look for one number that fits both events."
+    },
+    {
+     "display": "Check the numbers 2, 4 and 6 in each pair.",
+     "speak": "Check the numbers two, four and six in each pair."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look for a number that fits both events. If you find one, the pair is not mutually exclusive.",
+     "speak": "Not quite. Look for a number that fits both events. If you find one, the pair is not mutually exclusive."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The multiples of 4 are 4 and 8. Both are even, so no odd number is a multiple of 4.",
+     "speak": "The multiples of four are four and eight. Both are even, so no odd number is a multiple of four."
+    },
+    {
+     "display": "In the other pairs, 2, 6 and 4 fit both events.",
+     "speak": "In the other pairs, two, six and four fit both events."
+    }
+   ],
+   "rationale": {
+    "display": "No number from 1 to 10 is both odd and a multiple of 4. Each other pair shares a number: 2, 6 and 4.",
+    "speak": "No number from one to ten is both odd and a multiple of four. Each other pair shares a number: two, six and four."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "A prime number; an even number",
+     "speak": "A prime number and an even number",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: forgot that 2 is both prime and even."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "A multiple of 3; an even number",
+     "speak": "A multiple of three and an even number",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not notice that 6 is in both lists."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "A number less than 5; a multiple of 4",
+     "speak": "A number less than five and a multiple of four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: did not notice that 4 is in both lists."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "A multiple of 4; an odd number",
+     "speak": "A multiple of four and an odd number",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_g2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "label_diagram",
+   "stem": {
+    "display": "Chidi scores a penalty with probability 3/5. Dayo scores with probability 1/2. The two results are independent. Put each label on its part of the grid. One label is not needed.",
+    "speak": "Chidi scores a penalty with probability three over five. Dayo scores with probability one over two. The two results are independent. Put each label on its part of the grid. One label is not needed."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads each part of an area grid as a combined event."
+   },
+   "hints": [
+    {
+     "display": "Read down from the top for Chidi. Read across from the left for Dayo.",
+     "speak": "Read down from the top for Chidi. Read across from the left for Dayo."
+    },
+    {
+     "display": "Part W is under Chidi scores and beside Dayo scores. What happened there?",
+     "speak": "Part W is under Chidi scores and beside Dayo scores. What happened there?"
+    },
+    {
+     "display": "W means both score. X is in the same row, but under Chidi misses.",
+     "speak": "W means both score. X is in the same row, but under Chidi misses."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. For each part, read the column heading and the row heading.",
+     "speak": "Not quite. For each part, read the column heading and the row heading."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "W: Chidi scores and Dayo scores, so both score.",
+     "speak": "W: Chidi scores and Dayo scores, so both score."
+    },
+    {
+     "display": "X: Chidi misses and Dayo scores, so only Dayo scores.",
+     "speak": "X: Chidi misses and Dayo scores, so only Dayo scores."
+    },
+    {
+     "display": "Y: Chidi scores and Dayo misses, so only Chidi scores.",
+     "speak": "Y: Chidi scores and Dayo misses, so only Chidi scores."
+    },
+    {
+     "display": "Z: both miss, so neither scores.",
+     "speak": "Z: both miss, so neither scores."
+    },
+    {
+     "display": "At least one scores covers W, X and Y together, so that label is not needed.",
+     "speak": "At least one scores covers W, X and Y together, so that label is not needed."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.compound_probability.shots_grid",
+     "hotspots": [
+      {
+       "id": "part_w"
+      },
+      {
+       "id": "part_x"
+      },
+      {
+       "id": "part_y"
+      },
+      {
+       "id": "part_z"
+      }
+     ]
+    }
+   },
+   "labels": [
+    {
+     "id": "l1",
+     "display": "Only Chidi scores",
+     "speak": "Only Chidi scores",
+     "hotspot": "part_y"
+    },
+    {
+     "id": "l2",
+     "display": "Neither scores",
+     "speak": "Neither scores",
+     "hotspot": "part_z"
+    },
+    {
+     "id": "l3",
+     "display": "Both score",
+     "speak": "Both score",
+     "hotspot": "part_w"
+    },
+    {
+     "id": "l4",
+     "display": "Only Dayo scores",
+     "speak": "Only Dayo scores",
+     "hotspot": "part_x"
+    }
+   ],
+   "distractor_labels": [
+    {
+     "id": "l5",
+     "display": "At least one scores",
+     "speak": "At least one scores"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Finish the last step. Which value of p is right?",
+    "speak": "Finish the last step. Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Multiplies the probabilities of two independent picks."
+   },
+   "hints": [
+    {
+     "display": "Both picks must be red. Does that mean add or multiply?",
+     "speak": "Both picks must be red. Does that mean add or multiply?"
+    },
+    {
+     "display": "The picks are independent, so multiply.",
+     "speak": "The picks are independent, so multiply."
+    },
+    {
+     "display": "3/5 × 3/5. Multiply the tops, then multiply the bottoms.",
+     "speak": "Three over five times three over five. Multiply the tops, then multiply the bottoms."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Both must happen, and the picks are independent. So multiply 3/5 by 3/5.",
+     "speak": "Not quite. Both must happen, and the picks are independent. So multiply three over five by three over five."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "p = 3/5 × 3/5 = 9/25.",
+     "speak": "P equals three over five times three over five, which is nine over twenty five."
+    },
+    {
+     "display": "Check: 9/25 is less than 3/5, as it should be for two things together.",
+     "speak": "Check: nine over twenty five is less than three over five, as it should be for two things together."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "A bag holds 3 red balls and 2 blue balls. One ball is picked at random and put back. Then a ball is picked again. Each time, P(red) = 3/5. The two picks are independent. Let p be the probability that both balls are red.",
+    "speak": "A bag holds three red balls and two blue balls. One ball is picked at random and put back. Then a ball is picked again. Each time, the probability of red equals three over five. The two picks are independent. Let p be the probability that both balls are red."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "25",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "9"
+   },
+   "answer": "9/25",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 6/25",
+     "speak": "P equals six over twenty five",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "6/25"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability of a red ball and then a blue ball."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 9/25",
+     "speak": "P equals nine over twenty five",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "9/25"
+     }
+    },
+    {
+     "id": "o3",
+     "display": "p = 6/5",
+     "speak": "P equals six over five",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "6/5"
+     },
+     "possible_interpretations": [
+      "Possible: added, and did not notice that the answer is more than 1."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 3/10",
+     "speak": "P equals three over ten",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "3/10"
+     },
+     "possible_interpretations": [
+      "Possible: treated the first ball as kept out, using 2 out of 4 for the second pick."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_f2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Kemi scores a penalty with probability 0.7. Uche scores with probability 0.6. The two are independent. P(neither scores) = 0.3 × 0.4 = 0.12. Finish the last step: find the probability that at least one scores. Type a decimal.",
+    "speak": "Kemi scores a penalty with probability zero point seven. Uche scores with probability zero point six. The two are independent. The probability that neither scores equals zero point three times zero point four, which is zero point one two. Finish the last step: find the probability that at least one scores. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Uses one minus the probability of none for at least one."
+   },
+   "hints": [
+    {
+     "display": "Either nobody scores, or at least one scores.",
+     "speak": "Either nobody scores, or at least one scores."
+    },
+    {
+     "display": "The two probabilities add up to 1.",
+     "speak": "The two probabilities add up to one."
+    },
+    {
+     "display": "1 − 0.12.",
+     "speak": "One minus zero point one two."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. P(neither scores) and P(at least one scores) add up to 1.",
+     "speak": "Not quite. The probability that neither scores and the probability that at least one scores add up to one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "P(at least one scores) = 1 − 0.12 = 0.88.",
+     "speak": "The probability that at least one scores equals one minus zero point one two, which is zero point eight eight."
+    },
+    {
+     "display": "A likely slip is 1.3, from 0.7 + 0.6. No probability is more than 1.",
+     "speak": "A likely slip is one point three, from zero point seven plus zero point six. No probability is more than one."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(1-a)*(1-b)",
+    "quantities": {
+     "a": {
+      "value": "0.7"
+     },
+     "b": {
+      "value": "0.6"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.88"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_a1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the overlap of two events and takes it away once, without hints."
+   },
+   "hints": [
+    {
+     "display": "Is there a number that is even and also a multiple of 5?",
+     "speak": "Is there a number that is even and also a multiple of five?"
+    },
+    {
+     "display": "There are 7 numbers that are even, and 3 that are multiples of 5.",
+     "speak": "There are seven numbers that are even, and three that are multiples of five."
+    },
+    {
+     "display": "In both lists: 10. So work out 7 + 3 − 1, then divide by 15.",
+     "speak": "In both lists: ten. So work out seven plus three minus one, then divide by fifteen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total.",
+     "speak": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Numbers that are even: 2, 4, 6, 8, 10, 12 and 14. That is 7.",
+     "speak": "Numbers that are even: two, four, six, eight, ten, twelve and fourteen. That is seven."
+    },
+    {
+     "display": "Numbers that are multiples of 5: 5, 10 and 15. That is 3.",
+     "speak": "Numbers that are multiples of five: five, ten and fifteen. That is three."
+    },
+    {
+     "display": "In both: 10. So 7 + 3 − 1 = 9.",
+     "speak": "In both: ten. So seven plus three minus one equals nine."
+    },
+    {
+     "display": "p = 9/15 = 3/5.",
+     "speak": "P equals nine over fifteen, which is three over five."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "There are 15 raffle tickets in a box, numbered 1 to 15. One ticket is picked at random. Let p be the probability that the number is even or a multiple of 5.",
+    "speak": "There are fifteen raffle tickets in a box, numbered one to fifteen. One ticket is picked at random. Let p be the probability that the number is even or a multiple of five."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "15",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "9"
+   },
+   "answer": "3/5",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 2/3",
+     "speak": "P equals two over three",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "2/3"
+     },
+     "possible_interpretations": [
+      "Possible: added the two counts and left the overlap counted twice."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 1/15",
+     "speak": "P equals one over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/15"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability of both events, not of one or the other."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 8/15",
+     "speak": "P equals eight over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "8/15"
+     },
+     "possible_interpretations": [
+      "Possible: took the overlap away twice, so numbers in both lists were lost."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 3/5",
+     "speak": "P equals three over five",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "3/5"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the overlap of two events and takes it away once, without hints."
+   },
+   "hints": [
+    {
+     "display": "Is there a number that is a multiple of 4 and also a multiple of 6?",
+     "speak": "Is there a number that is a multiple of four and also a multiple of six?"
+    },
+    {
+     "display": "There are 5 numbers that are multiples of 4, and 3 that are multiples of 6.",
+     "speak": "There are five numbers that are multiples of four, and three that are multiples of six."
+    },
+    {
+     "display": "In both lists: 12. So work out 5 + 3 − 1, then divide by 20.",
+     "speak": "In both lists: twelve. So work out five plus three minus one, then divide by twenty."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total.",
+     "speak": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Numbers that are multiples of 4: 4, 8, 12, 16 and 20. That is 5.",
+     "speak": "Numbers that are multiples of four: four, eight, twelve, sixteen and twenty. That is five."
+    },
+    {
+     "display": "Numbers that are multiples of 6: 6, 12 and 18. That is 3.",
+     "speak": "Numbers that are multiples of six: six, twelve and eighteen. That is three."
+    },
+    {
+     "display": "In both: 12. So 5 + 3 − 1 = 7.",
+     "speak": "In both: twelve. So five plus three minus one equals seven."
+    },
+    {
+     "display": "p = 7/20.",
+     "speak": "P equals seven over twenty."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "A bus has 20 seats, numbered 1 to 20. One seat is picked at random. Let p be the probability that the number is a multiple of 4 or a multiple of 6.",
+    "speak": "A bus has twenty seats, numbered one to twenty. One seat is picked at random. Let p be the probability that the number is a multiple of four or a multiple of six."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "20",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "7"
+   },
+   "answer": "7/20",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 3/10",
+     "speak": "P equals three over ten",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "3/10"
+     },
+     "possible_interpretations": [
+      "Possible: took the overlap away twice, so numbers in both lists were lost."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 7/20",
+     "speak": "P equals seven over twenty",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "7/20"
+     }
+    },
+    {
+     "id": "o3",
+     "display": "p = 2/5",
+     "speak": "P equals two over five",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "2/5"
+     },
+     "possible_interpretations": [
+      "Possible: added the two counts and left the overlap counted twice."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 1/20",
+     "speak": "P equals one over twenty",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/20"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability of both events, not of one or the other."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the overlap of two events and takes it away once, without hints."
+   },
+   "hints": [
+    {
+     "display": "Is there a number that is a multiple of 3 and also greater than 12?",
+     "speak": "Is there a number that is a multiple of three and also greater than twelve?"
+    },
+    {
+     "display": "There are 6 numbers that are multiples of 3, and 6 that are greater than 12.",
+     "speak": "There are six numbers that are multiples of three, and six that are greater than twelve."
+    },
+    {
+     "display": "In both lists: 15 and 18. So work out 6 + 6 − 2, then divide by 18.",
+     "speak": "In both lists: fifteen and eighteen. So work out six plus six minus two, then divide by eighteen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total.",
+     "speak": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Numbers that are multiples of 3: 3, 6, 9, 12, 15 and 18. That is 6.",
+     "speak": "Numbers that are multiples of three: three, six, nine, twelve, fifteen and eighteen. That is six."
+    },
+    {
+     "display": "Numbers that are greater than 12: 13, 14, 15, 16, 17 and 18. That is 6.",
+     "speak": "Numbers that are greater than twelve: thirteen, fourteen, fifteen, sixteen, seventeen and eighteen. That is six."
+    },
+    {
+     "display": "In both: 15 and 18. So 6 + 6 − 2 = 10.",
+     "speak": "In both: fifteen and eighteen. So six plus six minus two equals ten."
+    },
+    {
+     "display": "p = 10/18 = 5/9.",
+     "speak": "P equals ten over eighteen, which is five over nine."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "A school has 18 lockers, numbered 1 to 18. One locker is picked at random. Let p be the probability that the number is a multiple of 3 or greater than 12.",
+    "speak": "A school has eighteen lockers, numbered one to eighteen. One locker is picked at random. Let p be the probability that the number is a multiple of three or greater than twelve."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "18",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "10"
+   },
+   "answer": "5/9",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 5/9",
+     "speak": "P equals five over nine",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "5/9"
+     }
+    },
+    {
+     "id": "o2",
+     "display": "p = 2/3",
+     "speak": "P equals two over three",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "2/3"
+     },
+     "possible_interpretations": [
+      "Possible: added the two counts and left the overlap counted twice."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 1/9",
+     "speak": "P equals one over nine",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/9"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability of both events, not of one or the other."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 4/9",
+     "speak": "P equals four over nine",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "4/9"
+     },
+     "possible_interpretations": [
+      "Possible: took the overlap away twice, so numbers in both lists were lost."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds the overlap of two events and takes it away once, without hints."
+   },
+   "hints": [
+    {
+     "display": "Is there a number that is odd and also less than 6?",
+     "speak": "Is there a number that is odd and also less than six?"
+    },
+    {
+     "display": "There are 6 numbers that are odd, and 5 that are less than 6.",
+     "speak": "There are six numbers that are odd, and five that are less than six."
+    },
+    {
+     "display": "In both lists: 1, 3 and 5. So work out 6 + 5 − 3, then divide by 12.",
+     "speak": "In both lists: one, three and five. So work out six plus five minus three, then divide by twelve."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total.",
+     "speak": "Not quite. Some numbers are in both lists. Count each number once, then divide by the total."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Numbers that are odd: 1, 3, 5, 7, 9 and 11. That is 6.",
+     "speak": "Numbers that are odd: one, three, five, seven, nine and eleven. That is six."
+    },
+    {
+     "display": "Numbers that are less than 6: 1, 2, 3, 4 and 5. That is 5.",
+     "speak": "Numbers that are less than six: one, two, three, four and five. That is five."
+    },
+    {
+     "display": "In both: 1, 3 and 5. So 6 + 5 − 3 = 8.",
+     "speak": "In both: one, three and five. So six plus five minus three equals eight."
+    },
+    {
+     "display": "p = 8/12 = 2/3.",
+     "speak": "P equals eight over twelve, which is two over three."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "A team has 12 shirts, numbered 1 to 12. One shirt is picked at random. Let p be the probability that the number is odd or less than 6.",
+    "speak": "A team has twelve shirts, numbered one to twelve. One shirt is picked at random. Let p be the probability that the number is odd or less than six."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "12",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "8"
+   },
+   "answer": "2/3",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 1/4",
+     "speak": "P equals one over four",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/4"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability of both events, not of one or the other."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 5/12",
+     "speak": "P equals five over twelve",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "5/12"
+     },
+     "possible_interpretations": [
+      "Possible: took the overlap away twice, so numbers in both lists were lost."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 2/3",
+     "speak": "P equals two over three",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "2/3"
+     }
+    },
+    {
+     "id": "o4",
+     "display": "p = 11/12",
+     "speak": "P equals eleven over twelve",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "11/12"
+     },
+     "possible_interpretations": [
+      "Possible: added the two counts and left the overlap counted twice."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "The probability that a bus is late is 0.2. The probability that a train is late is 0.1. The two events are independent. Find the probability that at least one of them is late. Type a decimal.",
+    "speak": "The probability that a bus is late is zero point two. The probability that a train is late is zero point one. The two events are independent. Find the probability that at least one of them is late. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Multiplies the two probabilities of not happening and takes the result from one, without hints."
+   },
+   "hints": [
+    {
+     "display": "At least one means one of them or both. What is the only other result?",
+     "speak": "At least one means one of them or both. What is the only other result?"
+    },
+    {
+     "display": "First find the probability that neither is late.",
+     "speak": "First find the probability that neither is late."
+    },
+    {
+     "display": "0.8 × 0.9 = 0.72. Take this away from 1.",
+     "speak": "Zero point eight times zero point nine equals zero point seven two. Take this away from one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability that neither is late. Then take it away from 1.",
+     "speak": "Not quite. Find the probability that neither is late. Then take it away from one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The bus is not late: 1 − 0.2 = 0.8. The train is not late: 1 − 0.1 = 0.9.",
+     "speak": "The bus is not late: one minus zero point two equals zero point eight. The train is not late: one minus zero point one equals zero point nine."
+    },
+    {
+     "display": "Neither: 0.8 × 0.9 = 0.72.",
+     "speak": "Neither: zero point eight times zero point nine equals zero point seven two."
+    },
+    {
+     "display": "At least one: 1 − 0.72 = 0.28.",
+     "speak": "At least one: one minus zero point seven two equals zero point two eight."
+    },
+    {
+     "display": "A likely slip is 0.3, from adding. That counts the case of both twice.",
+     "speak": "A likely slip is zero point three, from adding. That counts the case of both twice."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(1-a)*(1-b)",
+    "quantities": {
+     "a": {
+      "value": "0.2"
+     },
+     "b": {
+      "value": "0.1"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.28"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A room has two bulbs. The probability that the first bulb fails this year is 0.3. For the second bulb it is 0.1. The two events are independent. Find the probability that at least one bulb fails. Type a decimal.",
+    "speak": "A room has two bulbs. The probability that the first bulb fails this year is zero point three. For the second bulb it is zero point one. The two events are independent. Find the probability that at least one bulb fails. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Multiplies the two probabilities of not happening and takes the result from one, without hints."
+   },
+   "hints": [
+    {
+     "display": "At least one means one of them or both. What is the only other result?",
+     "speak": "At least one means one of them or both. What is the only other result?"
+    },
+    {
+     "display": "First find the probability that neither bulb fails.",
+     "speak": "First find the probability that neither bulb fails."
+    },
+    {
+     "display": "0.7 × 0.9 = 0.63. Take this away from 1.",
+     "speak": "Zero point seven times zero point nine equals zero point six three. Take this away from one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability that neither bulb fails. Then take it away from 1.",
+     "speak": "Not quite. Find the probability that neither bulb fails. Then take it away from one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The first bulb does not fail: 1 − 0.3 = 0.7. The second bulb does not fail: 1 − 0.1 = 0.9.",
+     "speak": "The first bulb does not fail: one minus zero point three equals zero point seven. The second bulb does not fail: one minus zero point one equals zero point nine."
+    },
+    {
+     "display": "Neither: 0.7 × 0.9 = 0.63.",
+     "speak": "Neither: zero point seven times zero point nine equals zero point six three."
+    },
+    {
+     "display": "At least one: 1 − 0.63 = 0.37.",
+     "speak": "At least one: one minus zero point six three equals zero point three seven."
+    },
+    {
+     "display": "A likely slip is 0.4, from adding. That counts the case of both twice.",
+     "speak": "A likely slip is zero point four, from adding. That counts the case of both twice."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(1-a)*(1-b)",
+    "quantities": {
+     "a": {
+      "value": "0.3"
+     },
+     "b": {
+      "value": "0.1"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.37"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Two goalkeepers each face one penalty. Ebele saves with probability 0.4. Zainab saves with probability 0.25. The two events are independent. Find the probability that at least one penalty is saved. Type a decimal.",
+    "speak": "Two goalkeepers each face one penalty. Ebele saves with probability zero point four. Zainab saves with probability zero point two five. The two events are independent. Find the probability that at least one penalty is saved. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Multiplies the two probabilities of not happening and takes the result from one, without hints."
+   },
+   "hints": [
+    {
+     "display": "At least one means one of them or both. What is the only other result?",
+     "speak": "At least one means one of them or both. What is the only other result?"
+    },
+    {
+     "display": "First find the probability that neither penalty is saved.",
+     "speak": "First find the probability that neither penalty is saved."
+    },
+    {
+     "display": "0.6 × 0.75 = 0.45. Take this away from 1.",
+     "speak": "Zero point six times zero point seven five equals zero point four five. Take this away from one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability that neither penalty is saved. Then take it away from 1.",
+     "speak": "Not quite. Find the probability that neither penalty is saved. Then take it away from one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Ebele does not save: 1 − 0.4 = 0.6. Zainab does not save: 1 − 0.25 = 0.75.",
+     "speak": "Ebele does not save: one minus zero point four equals zero point six. Zainab does not save: one minus zero point two five equals zero point seven five."
+    },
+    {
+     "display": "Neither: 0.6 × 0.75 = 0.45.",
+     "speak": "Neither: zero point six times zero point seven five equals zero point four five."
+    },
+    {
+     "display": "At least one: 1 − 0.45 = 0.55.",
+     "speak": "At least one: one minus zero point four five equals zero point five five."
+    },
+    {
+     "display": "A likely slip is 0.65, from adding. That counts the case of both twice.",
+     "speak": "A likely slip is zero point six five, from adding. That counts the case of both twice."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(1-a)*(1-b)",
+    "quantities": {
+     "a": {
+      "value": "0.4"
+     },
+     "b": {
+      "value": "0.25"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.55"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_b4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A farmer plants one old maize seed and one old bean seed. The maize seed grows with probability 0.5. The bean seed grows with probability 0.3. The two events are independent. Find the probability that at least one seed grows. Type a decimal.",
+    "speak": "A farmer plants one old maize seed and one old bean seed. The maize seed grows with probability zero point five. The bean seed grows with probability zero point three. The two events are independent. Find the probability that at least one seed grows. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Multiplies the two probabilities of not happening and takes the result from one, without hints."
+   },
+   "hints": [
+    {
+     "display": "At least one means one of them or both. What is the only other result?",
+     "speak": "At least one means one of them or both. What is the only other result?"
+    },
+    {
+     "display": "First find the probability that neither seed grows.",
+     "speak": "First find the probability that neither seed grows."
+    },
+    {
+     "display": "0.5 × 0.7 = 0.35. Take this away from 1.",
+     "speak": "Zero point five times zero point seven equals zero point three five. Take this away from one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability that neither seed grows. Then take it away from 1.",
+     "speak": "Not quite. Find the probability that neither seed grows. Then take it away from one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "The maize seed does not grow: 1 − 0.5 = 0.5. The bean seed does not grow: 1 − 0.3 = 0.7.",
+     "speak": "The maize seed does not grow: one minus zero point five equals zero point five. The bean seed does not grow: one minus zero point three equals zero point seven."
+    },
+    {
+     "display": "Neither: 0.5 × 0.7 = 0.35.",
+     "speak": "Neither: zero point five times zero point seven equals zero point three five."
+    },
+    {
+     "display": "At least one: 1 − 0.35 = 0.65.",
+     "speak": "At least one: one minus zero point three five equals zero point six five."
+    },
+    {
+     "display": "A likely slip is 0.8, from adding. That counts the case of both twice.",
+     "speak": "A likely slip is zero point eight, from adding. That counts the case of both twice."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(1-a)*(1-b)",
+    "quantities": {
+     "a": {
+      "value": "0.5"
+     },
+     "b": {
+      "value": "0.3"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.65"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Splits exactly one into two ways, multiplies inside each way and adds, without hints."
+   },
+   "hints": [
+    {
+     "display": "Exactly one can happen in two ways. What are they?",
+     "speak": "Exactly one can happen in two ways. What are they?"
+    },
+    {
+     "display": "Way 1: Ngozi passes and Sani fails. Way 2: Ngozi fails and Sani passes.",
+     "speak": "Way one: Ngozi passes and Sani fails. Way two: Ngozi fails and Sani passes."
+    },
+    {
+     "display": "Way 1: 2/3 × 2/5 = 4/15. Way 2: 1/3 × 3/5 = 3/15. Add them.",
+     "speak": "Way one: two over three times two over five equals four over fifteen. Way two: one over three times three over five equals three over fifteen. Add them."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add.",
+     "speak": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Way 1: Ngozi passes and Sani fails. 2/3 × 2/5 = 4/15.",
+     "speak": "Way one: Ngozi passes and Sani fails. Two over three times two over five equals four over fifteen."
+    },
+    {
+     "display": "Way 2: Ngozi fails and Sani passes. 1/3 × 3/5 = 3/15.",
+     "speak": "Way two: Ngozi fails and Sani passes. One over three times three over five equals three over fifteen."
+    },
+    {
+     "display": "p = 4/15 + 3/15 = 7/15.",
+     "speak": "P equals four over fifteen plus three over fifteen, which is seven over fifteen."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "Ngozi passes a test with probability 2/3. Sani passes with probability 3/5. The two results are independent. Let p be the probability that exactly one of them passes.",
+    "speak": "Ngozi passes a test with probability two over three. Sani passes with probability three over five. The two results are independent. Let p be the probability that exactly one of them passes."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "15",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "7"
+   },
+   "answer": "7/15",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 4/15",
+     "speak": "P equals four over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "4/15"
+     },
+     "possible_interpretations": [
+      "Possible: counted only one of the two ways."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 7/15",
+     "speak": "P equals seven over fifteen",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "7/15"
+     }
+    },
+    {
+     "id": "o3",
+     "display": "p = 2/5",
+     "speak": "P equals two over five",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "2/5"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability that both happen."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 13/15",
+     "speak": "P equals thirteen over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "13/15"
+     },
+     "possible_interpretations": [
+      "Possible: found at least one, so the case of both is included."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Splits exactly one into two ways, multiplies inside each way and adds, without hints."
+   },
+   "hints": [
+    {
+     "display": "Exactly one can happen in two ways. What are they?",
+     "speak": "Exactly one can happen in two ways. What are they?"
+    },
+    {
+     "display": "Way 1: Femi scores and Gozie misses. Way 2: Femi misses and Gozie scores.",
+     "speak": "Way one: Femi scores and Gozie misses. Way two: Femi misses and Gozie scores."
+    },
+    {
+     "display": "Way 1: 3/4 × 3/5 = 9/20. Way 2: 1/4 × 2/5 = 2/20. Add them.",
+     "speak": "Way one: three over four times three over five equals nine over twenty. Way two: one over four times two over five equals two over twenty. Add them."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add.",
+     "speak": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Way 1: Femi scores and Gozie misses. 3/4 × 3/5 = 9/20.",
+     "speak": "Way one: Femi scores and Gozie misses. Three over four times three over five equals nine over twenty."
+    },
+    {
+     "display": "Way 2: Femi misses and Gozie scores. 1/4 × 2/5 = 2/20.",
+     "speak": "Way two: Femi misses and Gozie scores. One over four times two over five equals two over twenty."
+    },
+    {
+     "display": "p = 9/20 + 2/20 = 11/20.",
+     "speak": "P equals nine over twenty plus two over twenty, which is eleven over twenty."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "Femi scores a penalty with probability 3/4. Gozie scores with probability 2/5. The two results are independent. Let p be the probability that exactly one of them scores.",
+    "speak": "Femi scores a penalty with probability three over four. Gozie scores with probability two over five. The two results are independent. Let p be the probability that exactly one of them scores."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "20",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "11"
+   },
+   "answer": "11/20",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 3/10",
+     "speak": "P equals three over ten",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "3/10"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability that both happen."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 17/20",
+     "speak": "P equals seventeen over twenty",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "17/20"
+     },
+     "possible_interpretations": [
+      "Possible: found at least one, so the case of both is included."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 9/20",
+     "speak": "P equals nine over twenty",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "9/20"
+     },
+     "possible_interpretations": [
+      "Possible: counted only one of the two ways."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 11/20",
+     "speak": "P equals eleven over twenty",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "11/20"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_c3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Splits exactly one into two ways, multiplies inside each way and adds, without hints."
+   },
+   "hints": [
+    {
+     "display": "Exactly one can happen in two ways. What are they?",
+     "speak": "Exactly one can happen in two ways. What are they?"
+    },
+    {
+     "display": "Way 1: A starts and B does not start. Way 2: A does not start and B starts.",
+     "speak": "Way one: A starts and B does not start. Way two: A does not start and B starts."
+    },
+    {
+     "display": "Way 1: 1/3 × 1/4 = 1/12. Way 2: 2/3 × 3/4 = 6/12. Add them.",
+     "speak": "Way one: one over three times one over four equals one over twelve. Way two: two over three times three over four equals six over twelve. Add them."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add.",
+     "speak": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Way 1: A starts and B does not start. 1/3 × 1/4 = 1/12.",
+     "speak": "Way one: A starts and B does not start. One over three times one over four equals one over twelve."
+    },
+    {
+     "display": "Way 2: A does not start and B starts. 2/3 × 3/4 = 6/12.",
+     "speak": "Way two: A does not start and B starts. Two over three times three over four equals six over twelve."
+    },
+    {
+     "display": "p = 1/12 + 6/12 = 7/12.",
+     "speak": "P equals one over twelve plus six over twelve, which is seven over twelve."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "Two generators are switched on. Generator A starts at the first try with probability 1/3. Generator B does so with probability 3/4. The two results are independent. Let p be the probability that exactly one of them starts at the first try.",
+    "speak": "Two generators are switched on. Generator A starts at the first try with probability one over three. Generator B does so with probability three over four. The two results are independent. Let p be the probability that exactly one of them starts at the first try."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "12",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "7"
+   },
+   "answer": "7/12",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 5/6",
+     "speak": "P equals five over six",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "5/6"
+     },
+     "possible_interpretations": [
+      "Possible: found at least one, so the case of both is included."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 1/2",
+     "speak": "P equals one over two",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/2"
+     },
+     "possible_interpretations": [
+      "Possible: counted only one of the two ways."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 7/12",
+     "speak": "P equals seven over twelve",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "7/12"
+     }
+    },
+    {
+     "id": "o4",
+     "display": "p = 1/4",
+     "speak": "P equals one over four",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/4"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability that both happen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "session_check",
+    "dimension": "application",
+    "expected_evidence": "Splits exactly one into two ways, multiplies inside each way and adds, without hints."
+   },
+   "hints": [
+    {
+     "display": "Exactly one can happen in two ways. What are they?",
+     "speak": "Exactly one can happen in two ways. What are they?"
+    },
+    {
+     "display": "Way 1: Musa opens early and Halima does not open early. Way 2: Musa does not open early and Halima opens early.",
+     "speak": "Way one: Musa opens early and Halima does not open early. Way two: Musa does not open early and Halima opens early."
+    },
+    {
+     "display": "Way 1: 4/5 × 2/3 = 8/15. Way 2: 1/5 × 1/3 = 1/15. Add them.",
+     "speak": "Way one: four over five times two over three equals eight over fifteen. Way two: one over five times one over three equals one over fifteen. Add them."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add.",
+     "speak": "Not quite. Find the probability of each way. In each way, one event happens and the other does not. Then add."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Way 1: Musa opens early and Halima does not open early. 4/5 × 2/3 = 8/15.",
+     "speak": "Way one: Musa opens early and Halima does not open early. Four over five times two over three equals eight over fifteen."
+    },
+    {
+     "display": "Way 2: Musa does not open early and Halima opens early. 1/5 × 1/3 = 1/15.",
+     "speak": "Way two: Musa does not open early and Halima opens early. One over five times one over three equals one over fifteen."
+    },
+    {
+     "display": "p = 8/15 + 1/15 = 9/15 = 3/5.",
+     "speak": "P equals eight over fifteen plus one over fifteen, which is nine over fifteen, which is three over five."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "Two traders open their shops separately. Musa opens before 7 with probability 4/5. Halima does so with probability 1/3. The two results are independent. Let p be the probability that exactly one of them opens before 7.",
+    "speak": "Two traders open their shops separately. Musa opens before seven with probability four over five. Halima does so with probability one over three. The two results are independent. Let p be the probability that exactly one of them opens before seven."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "15",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "9"
+   },
+   "answer": "3/5",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 3/5",
+     "speak": "P equals three over five",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "3/5"
+     }
+    },
+    {
+     "id": "o2",
+     "display": "p = 4/15",
+     "speak": "P equals four over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "4/15"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability that both happen."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 13/15",
+     "speak": "P equals thirteen over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "13/15"
+     },
+     "possible_interpretations": [
+      "Possible: found at least one, so the case of both is included."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 8/15",
+     "speak": "P equals eight over fifteen",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "8/15"
+     },
+     "possible_interpretations": [
+      "Possible: counted only one of the two ways."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d1",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Alarm A rings with probability 0.9 and alarm B with probability 0.8. The alarms are independent. Musa works out the probability that at least one alarm rings. Which line is the first wrong one?",
+    "speak": "Alarm A rings with probability zero point nine and alarm B with probability zero point eight. The alarms are independent. Musa works out the probability that at least one alarm rings. Line one: The probability that A does not ring is one minus zero point nine, which is zero point one. Line two: The probability that B does not ring is one minus zero point eight, which is zero point two. Line three: The probability that neither rings is zero point one plus zero point two, which is zero point three. Line four: The probability that at least one rings is one minus zero point three, which is zero point seven. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of probability working that does not follow from the facts, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line in order. Ask what rule it uses.",
+     "speak": "Check each line in order. Ask what rule it uses."
+    },
+    {
+     "display": "Check that the rule is allowed. Can both events happen together? Are the events independent?",
+     "speak": "Check that the rule is allowed. Can both events happen together? Are the events independent?"
+    },
+    {
+     "display": "Look closely at line 3. Work it out yourself.",
+     "speak": "Look closely at line three. Work it out yourself."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed.",
+     "speak": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 3 is wrong. Neither rings means A does not ring and B does not ring, so multiply: 0.1 × 0.2 = 0.02.",
+     "speak": "Line three is wrong. Neither rings means A does not ring and B does not ring, so multiply: zero point one times zero point two equals zero point zero two."
+    },
+    {
+     "display": "Then P(at least one rings) = 1 − 0.02 = 0.98.",
+     "speak": "Then the probability that at least one rings equals one minus zero point zero two, which is zero point nine eight."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: P(A does not ring) = 1 − 0.9 = 0.1"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: P(B does not ring) = 1 − 0.8 = 0.2"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: P(neither rings) = 0.1 + 0.2 = 0.3"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: P(at least one rings) = 1 − 0.3 = 0.7"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 3 is wrong. Neither rings means A does not ring and B does not ring, so multiply: 0.1 × 0.2 = 0.02.",
+    "speak": "Line three is wrong. Neither rings means A does not ring and B does not ring, so multiply: zero point one times zero point two equals zero point zero two."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: is unsure that a probability of not happening is one minus the probability of happening."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: is unsure that a probability of not happening is one minus the probability of happening."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that the final answer looks low but did not trace it back to line 3."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "One whole number from 1 to 10 is picked at random. Ngozi works out the probability that the number is even or a multiple of 3. Which line is the first wrong one?",
+    "speak": "One whole number from one to ten is picked at random. Ngozi works out the probability that the number is even or a multiple of three. Line one: The probability of an even number is five over ten. Line two: The probability of a multiple of three is three over ten. Line three: The probability of an even number that is also a multiple of three is one over ten. Line four: The probability of an even number or a multiple of three is five over ten plus three over ten, which is eight over ten. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of probability working that does not follow from the facts, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line in order. Ask what rule it uses.",
+     "speak": "Check each line in order. Ask what rule it uses."
+    },
+    {
+     "display": "Check that the rule is allowed. Can both events happen together? Are the events independent?",
+     "speak": "Check that the rule is allowed. Can both events happen together? Are the events independent?"
+    },
+    {
+     "display": "Look closely at line 4. Work it out yourself.",
+     "speak": "Look closely at line four. Work it out yourself."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed.",
+     "speak": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong. The number 6 is even and a multiple of 3, so it was counted twice. Take away 1/10.",
+     "speak": "Line four is wrong. The number six is even and a multiple of three, so it was counted twice. Take away one over ten."
+    },
+    {
+     "display": "The right working is 5/10 + 3/10 − 1/10, which gives 7/10.",
+     "speak": "The right working is five over ten plus three over ten minus one over ten, which gives seven over ten."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: P(even) = 5/10"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: P(multiple of 3) = 3/10"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: P(even and a multiple of 3) = 1/10"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: P(even or a multiple of 3) = 5/10 + 3/10 = 8/10"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 4 is wrong. The number 6 is even and a multiple of 3, so it was counted twice. Take away 1/10.",
+    "speak": "Line four is wrong. The number six is even and a multiple of three, so it was counted twice. Take away one over ten."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: miscounted the even numbers from 1 to 10."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: miscounted the multiples of 3 from 1 to 10."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected 5/10 × 3/10, although the two events are about the same number and are not independent."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "Efe passes a test with probability 4/5 and Sade with probability 2/3. The results are independent. Tunde works out the probability that exactly one of them passes. Which line is the first wrong one?",
+    "speak": "Efe passes a test with probability four over five and Sade with probability two over three. The results are independent. Tunde works out the probability that exactly one of them passes. Line one: The probability that Efe passes and Sade fails is four over five times one over three, which is four over fifteen. Line two: The probability that Efe fails and Sade passes is four over five times two over three, which is eight over fifteen. Line three: The probability that exactly one passes is four over fifteen plus eight over fifteen. Line four: That is twelve over fifteen, or four over five. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of probability working that does not follow from the facts, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line in order. Ask what rule it uses.",
+     "speak": "Check each line in order. Ask what rule it uses."
+    },
+    {
+     "display": "Check that the rule is allowed. Can both events happen together? Are the events independent?",
+     "speak": "Check that the rule is allowed. Can both events happen together? Are the events independent?"
+    },
+    {
+     "display": "Look closely at line 2. Work it out yourself.",
+     "speak": "Look closely at line two. Work it out yourself."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed.",
+     "speak": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong. Efe fails with probability 1/5, not 4/5. So the line should be 1/5 × 2/3, which gives 2/15.",
+     "speak": "Line two is wrong. Efe fails with probability one over five, not four over five. So the line should be one over five times two over three, which gives two over fifteen."
+    },
+    {
+     "display": "Then P(exactly one passes) = 4/15 + 2/15 = 6/15 = 2/5.",
+     "speak": "Then the probability that exactly one passes equals four over fifteen plus two over fifteen, which is six over fifteen, which is two over five."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: P(Efe passes and Sade fails) = 4/5 × 1/3 = 4/15"
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: P(Efe fails and Sade passes) = 4/5 × 2/3 = 8/15"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: P(exactly one passes) = 4/15 + 8/15"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: P(exactly one passes) = 12/15 = 4/5"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 2 is wrong. Efe fails with probability 1/5, not 4/5. So the line should be 1/5 × 2/3, which gives 2/15.",
+    "speak": "Line two is wrong. Efe fails with probability one over five, not four over five. So the line should be one over five times two over three, which gives two over fifteen."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: expected 2/3 in this line and missed that Sade fails here."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks the two ways should be multiplied, not added."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw that the total looks high but did not trace it back to line 2."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "One whole number from 1 to 12 is picked at random. Amina works out the probability that the number is even or greater than 8. Which line is the first wrong one?",
+    "speak": "One whole number from one to twelve is picked at random. Amina works out the probability that the number is even or greater than eight. Line one: Even and greater than eight are mutually exclusive. Line two: The probability of an even number is six over twelve. Line three: The probability of a number greater than eight is four over twelve. Line four: The probability of an even number or a number greater than eight is six over twelve plus four over twelve, which is ten over twelve. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O5",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Finds the first line of probability working that does not follow from the facts, without hints."
+   },
+   "hints": [
+    {
+     "display": "Check each line in order. Ask what rule it uses.",
+     "speak": "Check each line in order. Ask what rule it uses."
+    },
+    {
+     "display": "Check that the rule is allowed. Can both events happen together? Are the events independent?",
+     "speak": "Check that the rule is allowed. Can both events happen together? Are the events independent?"
+    },
+    {
+     "display": "Look closely at line 1. Work it out yourself.",
+     "speak": "Look closely at line one. Work it out yourself."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed.",
+     "speak": "Not quite. Check each line in order. Ask which rule it uses, and whether that rule is allowed."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 1 is wrong. The numbers 10 and 12 are even and greater than 8, so both events can happen together.",
+     "speak": "Line one is wrong. The numbers ten and twelve are even and greater than eight, so both events can happen together."
+    },
+    {
+     "display": "Take away the overlap: 6/12 + 4/12 − 2/12 = 8/12 = 2/3.",
+     "speak": "Take away the overlap: six over twelve plus four over twelve minus two over twelve equals eight over twelve, which is two over three."
+    }
+   ],
+   "visual": {
+    "template": "equation_lines",
+    "params": {
+     "lines": [
+      {
+       "id": "l1",
+       "display": "Line 1: Even and greater than 8 are mutually exclusive."
+      },
+      {
+       "id": "l2",
+       "display": "Line 2: P(even) = 6/12"
+      },
+      {
+       "id": "l3",
+       "display": "Line 3: P(greater than 8) = 4/12"
+      },
+      {
+       "id": "l4",
+       "display": "Line 4: P(even or greater than 8) = 6/12 + 4/12 = 10/12"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Line 1 is wrong. The numbers 10 and 12 are even and greater than 8, so both events can happen together.",
+    "speak": "Line one is wrong. The numbers ten and twelve are even and greater than eight, so both events can happen together."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "Line 1",
+     "speak": "Line one",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "Line 2",
+     "speak": "Line two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: miscounted the even numbers from 1 to 12."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "Line 3",
+     "speak": "Line three",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: counted 8 as greater than 8."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "Line 4",
+     "speak": "Line four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: saw the missing overlap in the last line but did not question the first line."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 6,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "For two events A and B, P(A) = 0.6, P(B) = 0.3 and P(A or B) = 0.8. Find P(A and B). Type a decimal.",
+    "speak": "For two events A and B, the probability of A equals zero point six, the probability of B equals zero point three and the probability of A or B equals zero point eight. Find the probability of A and B. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Uses the addition rule in reverse to find the overlap."
+   },
+   "hints": [
+    {
+     "display": "Write the addition rule for two events that can overlap.",
+     "speak": "Write the addition rule for two events that can overlap."
+    },
+    {
+     "display": "0.8 = 0.6 + 0.3 − P(A and B).",
+     "speak": "Zero point eight equals zero point six plus zero point three minus the probability of A and B."
+    },
+    {
+     "display": "0.6 + 0.3 = 0.9. How much too big is that?",
+     "speak": "Zero point six plus zero point three equals zero point nine. How much too big is that?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Add 0.6 and 0.3. The extra above 0.8 is the overlap.",
+     "speak": "Not quite. Add zero point six and zero point three. The extra above zero point eight is the overlap."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "0.6 + 0.3 = 0.9.",
+     "speak": "Zero point six plus zero point three equals zero point nine."
+    },
+    {
+     "display": "0.9 − 0.8 = 0.1, so P(A and B) = 0.1.",
+     "speak": "Zero point nine minus zero point eight equals zero point one, so the probability of A and B equals zero point one."
+    },
+    {
+     "display": "A likely slip is 0.18, from 0.6 × 0.3. The question does not say that A and B are independent.",
+     "speak": "A likely slip is zero point one eight, from zero point six times zero point three. The question does not say that A and B are independent."
+    }
+   ],
+   "calculation": {
+    "expression": "a+b-u",
+    "quantities": {
+     "a": {
+      "value": "0.6"
+     },
+     "b": {
+      "value": "0.3"
+     },
+     "u": {
+      "value": "0.8"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.1"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "formulate_relation",
+   "stem": {
+    "display": "Which value of p is right?",
+    "speak": "Which value of p is right?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Multiplies the probabilities of two independent events after a delay."
+   },
+   "hints": [
+    {
+     "display": "Does one die affect the other?",
+     "speak": "Does one die affect the other?"
+    },
+    {
+     "display": "Find the probability for each die by itself.",
+     "speak": "Find the probability for each die by itself."
+    },
+    {
+     "display": "1/2 for the first die and 2/6 for the second. Both must happen.",
+     "speak": "One over two for the first die and two over six for the second. Both must happen."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. The dice are independent and both events must happen, so multiply.",
+     "speak": "Not quite. The dice are independent and both events must happen, so multiply."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "First die: 3/6 = 1/2. Second die: 5 or 6, so 2/6 = 1/3.",
+     "speak": "First die: three over six equals one over two. Second die: five or six, so two over six equals one over three."
+    },
+    {
+     "display": "p = 1/2 × 1/3 = 1/6.",
+     "speak": "P equals one over two times one over three, which is one over six."
+    }
+   ],
+   "variable": "p",
+   "context": {
+    "display": "Two fair dice are thrown. Let p be the probability of an even number on the first die and a number greater than 4 on the second die.",
+    "speak": "Two fair dice are thrown. Let p be the probability of an even number on the first die and a number greater than four on the second die."
+   },
+   "math_spec": {
+    "lhs": {
+     "a": "36",
+     "b": "0"
+    },
+    "op": "=",
+    "rhs": "6"
+   },
+   "answer": "1/6",
+   "options": [
+    {
+     "id": "o1",
+     "display": "p = 5/6",
+     "speak": "P equals five over six",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "5/6"
+     },
+     "possible_interpretations": [
+      "Possible: added the two probabilities."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "p = 2/3",
+     "speak": "P equals two over three",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "2/3"
+     },
+     "possible_interpretations": [
+      "Possible: found the probability of one or the other."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "p = 1/36",
+     "speak": "P equals one over thirty six",
+     "correct": false,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/36"
+     },
+     "possible_interpretations": [
+      "Possible: counted one pair of numbers only."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "p = 1/6",
+     "speak": "P equals one over six",
+     "correct": true,
+     "relation": {
+      "lhs": {
+       "a": "1",
+       "b": "0"
+      },
+      "op": "=",
+      "rhs": "1/6"
+     }
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "A clinic has a generator, a solar lamp and a torch. Tonight each works with probability 0.9, 0.8 and 0.5, in that order. They are independent. Find the probability that at least one works. Type a decimal.",
+    "speak": "A clinic has a generator, a solar lamp and a torch. Tonight each works with probability zero point nine, zero point eight and zero point five, in that order. They are independent. Find the probability that at least one works. Type a decimal."
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Extends one minus none to three independent events in a new context."
+   },
+   "hints": [
+    {
+     "display": "Suppose it is false that at least one works. How many of the three work?",
+     "speak": "Suppose it is false that at least one works. How many of the three work?"
+    },
+    {
+     "display": "Find the probability that each one does not work: 0.1, 0.2 and 0.5.",
+     "speak": "Find the probability that each one does not work: zero point one, zero point two and zero point five."
+    },
+    {
+     "display": "0.1 × 0.2 × 0.5 = 0.01. Take this away from 1.",
+     "speak": "Zero point one times zero point two times zero point five equals zero point zero one. Take this away from one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability that none of the three works. Then take it away from 1.",
+     "speak": "Not quite. Find the probability that none of the three works. Then take it away from one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "None works: 0.1 × 0.2 × 0.5 = 0.01.",
+     "speak": "None works: zero point one times zero point two times zero point five equals zero point zero one."
+    },
+    {
+     "display": "At least one works: 1 − 0.01 = 0.99.",
+     "speak": "At least one works: one minus zero point zero one equals zero point nine nine."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(1-a)*(1-b)*(1-c)",
+    "quantities": {
+     "a": {
+      "value": "0.9"
+     },
+     "b": {
+      "value": "0.8"
+     },
+     "c": {
+      "value": "0.5"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.99"
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "analyze",
+   "format": "choose_value",
+   "stem": {
+    "display": "At a kiosk in Enugu, a customer buys bread with probability 0.5, milk with probability 0.3, and both with probability 0.2. What is the probability that a customer buys neither?",
+    "speak": "At a kiosk in Enugu, a customer buys bread with probability zero point five, milk with probability zero point three, and both with probability zero point two. What is the probability that a customer buys neither?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Chooses the addition rule with overlap, then one minus, when the events are not stated to be independent."
+   },
+   "hints": [
+    {
+     "display": "Neither is everything outside bread or milk.",
+     "speak": "Neither is everything outside bread or milk."
+    },
+    {
+     "display": "Find the probability of bread or milk first. Both can happen, so there is an overlap.",
+     "speak": "Find the probability of bread or milk first. Both can happen, so there is an overlap."
+    },
+    {
+     "display": "0.5 + 0.3 − 0.2 = 0.6. Take this away from 1.",
+     "speak": "Zero point five plus zero point three minus zero point two equals zero point six. Take this away from one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the probability of bread or milk, with the overlap taken away once. Then take the result from 1.",
+     "speak": "Not quite. Find the probability of bread or milk, with the overlap taken away once. Then take the result from one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Bread or milk: 0.5 + 0.3 − 0.2 = 0.6.",
+     "speak": "Bread or milk: zero point five plus zero point three minus zero point two equals zero point six."
+    },
+    {
+     "display": "Neither: 1 − 0.6 = 0.4.",
+     "speak": "Neither: one minus zero point six equals zero point four."
+    },
+    {
+     "display": "Here 0.5 × 0.3 is 0.15, not 0.2. So the events are not independent, and 0.5 × 0.7 is not the answer.",
+     "speak": "Here zero point five times zero point three is zero point one five, not zero point two. So the events are not independent, and zero point five times zero point seven is not the answer."
+    }
+   ],
+   "calculation": {
+    "expression": "1-(b+m-c)",
+    "quantities": {
+     "b": {
+      "value": "0.5"
+     },
+     "m": {
+      "value": "0.3"
+     },
+     "c": {
+      "value": "0.2"
+     }
+    }
+   },
+   "answer": {
+    "value": "0.4"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0.35",
+     "speak": "Zero point three five",
+     "correct": false,
+     "value": "0.35",
+     "possible_interpretations": [
+      "Possible: multiplied 0.5 by 0.7 as if the events were independent."
+     ],
+     "error_expression": "(1-b)*(1-m)"
+    },
+    {
+     "id": "o2",
+     "display": "0.6",
+     "speak": "Zero point six",
+     "correct": false,
+     "value": "0.6",
+     "possible_interpretations": [
+      "Possible: stopped at the probability of bread or milk."
+     ],
+     "error_expression": "b+m-c"
+    },
+    {
+     "id": "o3",
+     "display": "0.4",
+     "speak": "Zero point four",
+     "correct": true,
+     "value": "0.4"
+    },
+    {
+     "id": "o4",
+     "display": "0.2",
+     "speak": "Zero point two",
+     "correct": false,
+     "value": "0.2",
+     "possible_interpretations": [
+      "Possible: added 0.5 and 0.3 and did not take away the overlap."
+     ],
+     "error_expression": "1-(b+m)"
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "A or B with an overlap",
+   "stage": 3,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "At least one",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "Exactly one",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Find the first wrong line",
+   "stage": 4,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_exclusive",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_exclusive",
+   "scene": {
+    "id": "sc_rp_exclusive",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Look for one result that fits both events. If there is none, the events are mutually exclusive.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Compare four pairs of events. For each pair, look for one result that fits both."
+     },
+     {
+      "id": "s2",
+      "speak": "One student is picked. Can the student be in S S one and also in S S two? No. So these are mutually exclusive."
+     },
+     {
+      "id": "s3",
+      "speak": "Can the student be in S S one and also play football? Yes. So these are not mutually exclusive."
+     },
+     {
+      "id": "s4",
+      "speak": "Now throw a die. Odd and even never fit the same number. But one and three are odd, and they are also less than four."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "pair",
+        "label": "Two events"
+       },
+       {
+        "id": "both",
+        "label": "A result that fits both"
+       },
+       {
+        "id": "ans",
+        "label": "Mutually exclusive?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "x1",
+        "cells": [
+         "in SS1; in SS2",
+         "none",
+         "Yes"
+        ]
+       },
+       {
+        "id": "x2",
+        "cells": [
+         "in SS1; plays football",
+         "an SS1 footballer",
+         "No"
+        ]
+       },
+       {
+        "id": "x3",
+        "cells": [
+         "odd; even",
+         "none",
+         "Yes"
+        ]
+       },
+       {
+        "id": "x4",
+        "cells": [
+         "odd; less than 4",
+         "1 and 3",
+         "No"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "pair",
+      "on_word": "pairs"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "x1",
+      "on_word": "No"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "show",
+      "target": "x2",
+      "on_word": "Yes"
+     },
+     {
+      "id": "c4",
+      "segment": "s4",
+      "action": "show",
+      "target": "x3",
+      "on_word": "never"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "show",
+      "target": "x4",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_add",
+   "representation": "concrete_case",
+   "targets_scene": "sc_add",
+   "scene": {
+    "id": "sc_rp_add",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "10 balls: 5 green, 1 yellow, 4 red. Green or yellow is 6 balls out of 10.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "A bag holds ten balls. Five are green, one is yellow and four are red. One ball is picked at random."
+     },
+     {
+      "id": "s2",
+      "speak": "Which balls count as green or yellow? Five green balls and one yellow ball. That is six balls out of ten."
+     },
+     {
+      "id": "s3",
+      "speak": "Now add the probabilities. Five over ten plus one over ten is six over ten. It is the same count. No ball has two colours, so nothing is counted twice."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "col",
+        "label": "Colour"
+       },
+       {
+        "id": "num",
+        "label": "Balls"
+       },
+       {
+        "id": "pr",
+        "label": "Probability"
+       }
+      ],
+      "rows": [
+       {
+        "id": "b_green",
+        "cells": [
+         "Green",
+         "5",
+         "5/10"
+        ]
+       },
+       {
+        "id": "b_yellow",
+        "cells": [
+         "Yellow",
+         "1",
+         "1/10"
+        ]
+       },
+       {
+        "id": "b_gy",
+        "cells": [
+         "Green or yellow",
+         "6",
+         "6/10 = 3/5"
+        ]
+       },
+       {
+        "id": "b_red",
+        "cells": [
+         "Red",
+         "4",
+         "4/10"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "num",
+      "on_word": "ten"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "b_green",
+      "on_word": "Five"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "b_yellow",
+      "on_word": "yellow"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "b_gy",
+      "on_word": "six"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "pr",
+      "on_word": "add"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_overlap",
+   "representation": "numbers_first",
+   "targets_scene": "sc_overlap",
+   "scene": {
+    "id": "sc_rp_overlap",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "Six ticks, but only four numbers have a tick. 4 and 6 have two ticks each.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Go through the six numbers on a die. Give a tick for even, and a tick for greater than three."
+     },
+     {
+      "id": "s2",
+      "speak": "Count the ticks. Three in one column and three in the other make six."
+     },
+     {
+      "id": "s3",
+      "speak": "Now count the numbers that have a tick. There are only four: two, four, five and six. Four and six have two ticks each."
+     },
+     {
+      "id": "s4",
+      "speak": "We want numbers, not ticks. So take away the two extra ticks. Six minus two is four, and the probability is four over six."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "n",
+        "label": "Number"
+       },
+       {
+        "id": "e",
+        "label": "Even"
+       },
+       {
+        "id": "m",
+        "label": "Greater than 3"
+       }
+      ],
+      "rows": [
+       {
+        "id": "n1",
+        "cells": [
+         "1",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "n2",
+        "cells": [
+         "2",
+         "✓",
+         ""
+        ]
+       },
+       {
+        "id": "n3",
+        "cells": [
+         "3",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "n4",
+        "cells": [
+         "4",
+         "✓",
+         "✓"
+        ]
+       },
+       {
+        "id": "n5",
+        "cells": [
+         "5",
+         "",
+         "✓"
+        ]
+       },
+       {
+        "id": "n6",
+        "cells": [
+         "6",
+         "✓",
+         "✓"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "e",
+      "on_word": "even"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "m",
+      "on_word": "greater"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "n4",
+      "on_word": "each"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "n6",
+      "on_word": "each"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "pulse",
+      "target": "n4",
+      "on_word": "extra"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked_or",
+   "representation": "diagram",
+   "targets_scene": "sc_worked_or",
+   "scene": {
+    "id": "sc_rp_worked_or",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "10 + 8 + 6 = 24 students offer at least one of the subjects. 24 out of 30 is 4/5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Put the thirty students in a diagram. Start with the overlap. Eight offer both."
+     },
+     {
+      "id": "s2",
+      "speak": "Eighteen offer Biology, and eight of them are already in the overlap. So ten offer Biology only. In the same way, six offer Geography only."
+     },
+     {
+      "id": "s3",
+      "speak": "Now each student is in one place. Ten plus eight plus six is twenty four. So the probability of Biology or Geography is twenty four over thirty, or four over five."
+     },
+     {
+      "id": "s4",
+      "speak": "Six students are outside. That is six over thirty, or one over five."
+     }
+    ],
+    "visual": {
+     "template": "labelled_diagram",
+     "params": {
+      "asset": "maths.compound_probability.class_venn",
+      "hotspots": [
+       {
+        "id": "everyone"
+       },
+       {
+        "id": "biology"
+       },
+       {
+        "id": "geography"
+       },
+       {
+        "id": "offer_both"
+       },
+       {
+        "id": "offer_none"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "everyone",
+      "on_word": "thirty"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "offer_both",
+      "on_word": "Eight"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "biology",
+      "on_word": "Biology"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "geography",
+      "on_word": "Geography"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "show",
+      "target": "offer_none",
+      "on_word": "outside"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_independent",
+   "representation": "numbers_first",
+   "targets_scene": "sc_independent",
+   "scene": {
+    "id": "sc_rp_independent",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "A head and a 6 is 1 of 12 equally likely results. 1/2 × 1/6 = 1/12.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Throw a fair coin and a fair die. The coin does not affect the die, so the events are independent. The table lists all twelve results."
+     },
+     {
+      "id": "s2",
+      "speak": "Find the probability of a head and a six. The head row is one half of the table. The six column is one sixth of the table."
+     },
+     {
+      "id": "s3",
+      "speak": "One square is in that row and in that column. One result out of twelve."
+     },
+     {
+      "id": "s4",
+      "speak": "Now multiply. One over two times one over six is one over twelve. The rule gives the same answer as the list."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "coin",
+        "label": "Coin"
+       },
+       {
+        "id": "k1",
+        "label": "1"
+       },
+       {
+        "id": "k2",
+        "label": "2"
+       },
+       {
+        "id": "k3",
+        "label": "3"
+       },
+       {
+        "id": "k4",
+        "label": "4"
+       },
+       {
+        "id": "k5",
+        "label": "5"
+       },
+       {
+        "id": "k6",
+        "label": "6"
+       }
+      ],
+      "rows": [
+       {
+        "id": "head",
+        "cells": [
+         "Head",
+         "H1",
+         "H2",
+         "H3",
+         "H4",
+         "H5",
+         "H6"
+        ]
+       },
+       {
+        "id": "tail",
+        "cells": [
+         "Tail",
+         "T1",
+         "T2",
+         "T3",
+         "T4",
+         "T5",
+         "T6"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "head",
+      "on_word": "coin"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "tail",
+      "on_word": "twelve"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "head",
+      "on_word": "head"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "k6",
+      "on_word": "column"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "pulse",
+      "target": "k6",
+      "on_word": "One"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_exactly_one",
+   "representation": "process_flow",
+   "targets_scene": "sc_exactly_one",
+   "scene": {
+    "id": "sc_rp_exactly_one",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Multiply along each path. Then add the ends: 3/20 + 4/20 = 7/20.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Two buses run separately. Bus one is late with probability one over five. Bus two is late with probability one over four. Find the probability that exactly one is late."
+     },
+     {
+      "id": "s2",
+      "speak": "Path one: bus one is late and bus two is on time. One over five times three over four is three over twenty."
+     },
+     {
+      "id": "s3",
+      "speak": "Path two: bus one is on time and bus two is late. Four over five times one over four is four over twenty."
+     },
+     {
+      "id": "s4",
+      "speak": "Both events change from path to path. Add the two ends. Seven over twenty."
+     }
+    ],
+    "visual": {
+     "template": "process_flow",
+     "params": {
+      "nodes": [
+       {
+        "id": "start",
+        "label": "Exactly one bus is late"
+       },
+       {
+        "id": "p1a",
+        "label": "Bus 1 late: 1/5"
+       },
+       {
+        "id": "p1b",
+        "label": "Bus 2 on time: 3/4"
+       },
+       {
+        "id": "p1",
+        "label": "1/5 × 3/4 = 3/20"
+       },
+       {
+        "id": "p2a",
+        "label": "Bus 1 on time: 4/5"
+       },
+       {
+        "id": "p2b",
+        "label": "Bus 2 late: 1/4"
+       },
+       {
+        "id": "p2",
+        "label": "4/5 × 1/4 = 4/20"
+       },
+       {
+        "id": "end",
+        "label": "3/20 + 4/20 = 7/20"
+       }
+      ],
+      "edges": [
+       {
+        "id": "e1",
+        "from": "start",
+        "to": "p1a"
+       },
+       {
+        "id": "e2",
+        "from": "p1a",
+        "to": "p1b"
+       },
+       {
+        "id": "e3",
+        "from": "p1b",
+        "to": "p1"
+       },
+       {
+        "id": "e4",
+        "from": "start",
+        "to": "p2a"
+       },
+       {
+        "id": "e5",
+        "from": "p2a",
+        "to": "p2b"
+       },
+       {
+        "id": "e6",
+        "from": "p2b",
+        "to": "p2"
+       },
+       {
+        "id": "e7",
+        "from": "p1",
+        "to": "end"
+       },
+       {
+        "id": "e8",
+        "from": "p2",
+        "to": "end"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "start",
+      "on_word": "exactly"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "p1a",
+      "on_word": "late"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "p1b",
+      "on_word": "time"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "p1",
+      "on_word": "twenty"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "p2a",
+      "on_word": "time"
+     },
+     {
+      "id": "c6",
+      "segment": "s3",
+      "action": "show",
+      "target": "p2b",
+      "on_word": "late"
+     },
+     {
+      "id": "c7",
+      "segment": "s3",
+      "action": "show",
+      "target": "p2",
+      "on_word": "twenty"
+     },
+     {
+      "id": "c8",
+      "segment": "s4",
+      "action": "show",
+      "target": "end",
+      "on_word": "Add"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_at_least_one",
+   "representation": "numbers_first",
+   "targets_scene": "sc_at_least_one",
+   "scene": {
+    "id": "sc_rp_at_least_one",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "The four results add up to 1. At least one pass is every row except the last.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Two students can give four results. The table shows the probability of each one."
+     },
+     {
+      "id": "s2",
+      "speak": "Add the four probabilities. Six, three, two and one make twelve over twelve, which is one."
+     },
+     {
+      "id": "s3",
+      "speak": "At least one passes in the first three rows. Six plus three plus two is eleven over twelve."
+     },
+     {
+      "id": "s4",
+      "speak": "It is quicker to take the last row away from one. One minus one over twelve is also eleven over twelve."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "res",
+        "label": "Result"
+       },
+       {
+        "id": "pr",
+        "label": "Probability"
+       },
+       {
+        "id": "al",
+        "label": "At least one passes?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "g_both",
+        "cells": [
+         "Both pass",
+         "6/12",
+         "Yes"
+        ]
+       },
+       {
+        "id": "g_ada",
+        "cells": [
+         "Only Ada passes",
+         "3/12",
+         "Yes"
+        ]
+       },
+       {
+        "id": "g_bola",
+        "cells": [
+         "Only Bola passes",
+         "2/12",
+         "Yes"
+        ]
+       },
+       {
+        "id": "g_none",
+        "cells": [
+         "Neither passes",
+         "1/12",
+         "No"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "res",
+      "on_word": "results"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "pr",
+      "on_word": "Add"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "g_both",
+      "on_word": "Six"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "g_ada",
+      "on_word": "three"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "g_bola",
+      "on_word": "two"
+     },
+     {
+      "id": "c6",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "g_none",
+      "on_word": "last"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_which_rule",
+   "representation": "substitution_test",
+   "targets_scene": "sc_which_rule",
+   "scene": {
+    "id": "sc_rp_which_rule",
+    "kind": "repair",
+    "objective_ids": [
+     "O1",
+     "O2",
+     "O3"
+    ],
+    "caption": "A and B is never more likely than A alone. A or B is never less likely than A alone.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "You can test an answer by its size. Let A have probability zero point five and B have zero point four. They are independent."
+     },
+     {
+      "id": "s2",
+      "speak": "Someone adds to find A and B, and gets zero point nine. But both cannot be more likely than A alone. So adding was wrong. Multiplying gives zero point two."
+     },
+     {
+      "id": "s3",
+      "speak": "Someone multiplies to find A or B, and gets zero point two. But A or B cannot be less likely than A alone. So that was wrong."
+     },
+     {
+      "id": "s4",
+      "speak": "Add, then take away the overlap. That gives zero point seven."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "want",
+        "label": "Wanted"
+       },
+       {
+        "id": "work",
+        "label": "Working"
+       },
+       {
+        "id": "test",
+        "label": "Size test"
+       }
+      ],
+      "rows": [
+       {
+        "id": "t1",
+        "cells": [
+         "A and B",
+         "0.5 + 0.4 = 0.9",
+         "More than 0.5, so wrong"
+        ]
+       },
+       {
+        "id": "t2",
+        "cells": [
+         "A and B",
+         "0.5 × 0.4 = 0.2",
+         "Less than 0.4, so possible"
+        ]
+       },
+       {
+        "id": "t3",
+        "cells": [
+         "A or B",
+         "0.5 × 0.4 = 0.2",
+         "Less than 0.5, so wrong"
+        ]
+       },
+       {
+        "id": "t4",
+        "cells": [
+         "A or B",
+         "0.5 + 0.4 − 0.2 = 0.7",
+         "More than 0.5, so possible"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "test",
+      "on_word": "size"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "t1",
+      "on_word": "adds"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "t2",
+      "on_word": "Multiplying"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "t3",
+      "on_word": "multiplies"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "show",
+      "target": "t4",
+      "on_word": "overlap"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.cand.overlap_counted_twice",
+   "description": "Adds P(A) and P(B) when both events can happen together, so the overlap is counted twice.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.compound_probability; needs human review. Items: slot A, q_d2, q_d4, q_r4."
+  },
+  {
+   "id": "misc.cand.add_for_both",
+   "description": "Adds probabilities when both events (or neither) must happen, when multiplication is needed.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.compound_probability; needs human review. Items: q_f1, q_d1, q_r2, slot B walkthroughs."
+  },
+  {
+   "id": "misc.cand.one_way_only",
+   "description": "For exactly one, counts only one of the two ways, or forgets that the other event must not happen.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.compound_probability; needs human review. Items: slot C, q_d3."
+  },
+  {
+   "id": "misc.cand.multiply_without_independence",
+   "description": "Multiplies probabilities of two events without checking that they are independent.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.compound_probability; needs human review. Items: q_r1 walkthrough, q_r4, q_d2."
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-24"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, words-only speak, every choose_value and numeric_answer key and error_expression, every formulate_relation key and distractor, asset hashes and hotspots",
+    "result": "pass",
+    "date": "2026-12-24"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-24"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-24"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read.",
+   "All four misconceptions are author candidates (the CDG lists none for this KC). They need human review.",
+   "Left for kc.conditional_independent_probability, as the CDG places it there: picking without putting back, conditional probability and tree diagrams. sc_deanchor names the case and says it comes later. Exam items often use it.",
+   "Not taught here, proposed for follow-up: a pack of playing cards, the addition rule for three events, exactly one of three events, and probabilities that need permutations or combinations. A human should decide if playing-card items are wanted.",
+   "Contract gap: no question format holds a line of probability working. slot_d uses choose_option with equation_lines, so the validator lists it as REVIEW. build_lesson.py recomputes the value of every line and proves which line is the first wrong one.",
+   "Contract gap: choose_value and numeric_answer do not take fractions. Fraction answers use formulate_relation with a letter p, and the other items use exact decimals.",
+   "slot_d covers four different errors, one in each variant. One correct answer gives evidence for that error only.",
+   "O3 (multiply for both) has no check slot of its own. It is tested inside slot B, slot C and q_d1, and directly in q_f1 and q_r2.",
+   "slot_b has typed answers, so likely slips appear only in the walkthrough.",
+   "slot A finds the overlap by listing numbers. The version with given probabilities is tested in q_r1 and q_r4.",
+   "All probabilities in the stories (traffic lights, buses, bulbs, penalties, seeds, kiosk) are made up. Independence is stated in every item that needs it. Real events of this kind may not be independent.",
+   "sc_which_rule says that independent events can happen together. This is true when both probabilities are above zero.",
+   "prereq_detour names one KC only (kc.theoretical_probability). A wrong q_p2 points to kc.sets_operations.",
+   "No dependency_application item: a kc.conditional_independent_probability lesson was not in the repo when this was written.",
+   "Six original SVGs in main scenes and questions and one in a repair use labelled_diagram, which needs the app's SVG renderer (CONTRACT_V1_1 section 5).",
+   "Contract gap: it does not say that an element with a show cue starts hidden. sc_exclusive, sc_overlap (the prediction) and sc_independent need this, or the drawing gives the answer early.",
+   "TTS: the words or, and, both when they are named as words (sc_anchor, sc_independent, sc_which_rule, sc_rp_which_rule), the event names A and B, S S one, and fractions read as three over four need a listening check. Audio is not generated. Independent checker reviews have not been run."
+  ]
+ }
+}
