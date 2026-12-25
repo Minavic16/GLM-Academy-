@@ -1,0 +1,5161 @@
+{
+ "contract": "quira.lesson.v1.1",
+ "subject": "mathematics",
+ "title": "Limits of functions",
+ "lesson_id": "lesson.limits_of_functions",
+ "version": "0.1.0",
+ "status": "DRAFT",
+ "kc": "kc.limits_of_functions",
+ "prerequisite_kcs": [
+  "kc.function_concept",
+  "kc.factorisation_patterns"
+ ],
+ "exams": [
+  "JAMB"
+ ],
+ "alignment": {
+  "level": "provisional_third_party",
+  "sources": [
+   "GLM_Math_CDG (kc.limits_of_functions, tm.evaluate_limit, method.substitute_or_factor_cancel; coverage matrix: Calculus, Limits of functions, J, added in v0.3)",
+   "GLM_Math_CDG exam-frequency data (JAMB: 2 primary of 176 items; WAEC: 0 of 32 sub-part items in the sample)"
+  ],
+  "note": "Third-party and CDG sources only. The official JAMB and WAEC syllabus documents have not been read. Do not present as verified alignment."
+ },
+ "voice": {
+  "profile": "neutral",
+  "locale": "en"
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain a limit as the number that f(x) heads for from both sides, and read it from a table or graph, whatever happens at the point itself.",
+   "bloom": "understand"
+  },
+  {
+   "id": "O2",
+   "text": "Substitute first, and say what a number, 0/0, or another number over 0 means for the limit.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O3",
+   "text": "When substitution gives 0/0, factorise, cancel and substitute again to find the limit.",
+   "bloom": "apply"
+  },
+  {
+   "id": "O4",
+   "text": "See the gradient of a line joining two points on a curve, or an average speed, as a limit when the two points come together.",
+   "bloom": "apply"
+  }
+ ],
+ "assets": [
+  {
+   "id": "maths.limits_of_functions.ramp",
+   "path": "mathematics/kc.limits_of_functions/ramp.svg",
+   "sha256": "c28deed6b4e8e75275ae425ee2b1a300fcc8d328181e27841007de93b0de33e7",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A wooden staircase. Planks 3 and 4 are 30 cm and 40 cm high. Plank 5 is missing. Planks 6 and 7 are 60 cm and 70 cm high. The gap is marked 50 cm.",
+    "speak": "A wooden staircase. Planks three and four are thirty and forty centimetres high. Plank five is missing. Planks six and seven are sixty and seventy centimetres high. The gap is marked fifty centimetres."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.closing_in",
+   "path": "mathematics/kc.limits_of_functions/closing_in.svg",
+   "sha256": "1f8c5d16da4e8e4311994792102d7b151d89de329c73a66a2374586e3fab4d4c",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Values of (x² − 4)/(x − 2). At x = 1.9, 1.99, 1.999 they are 3.9, 3.99, 3.999. At x = 2 you get 0/0. At x = 2.001, 2.01, 2.1 they are 4.001, 4.01, 4.1. Below: the limit as x approaches 2 is 4.",
+    "speak": "Values of x squared minus four, all over x minus two. For x a little less than two they are three point nine, three point nine nine, and three point nine nine nine. At two you get zero over zero. For x a little more than two they are four point zero zero one, four point zero one, and four point one. Below, the limit as x approaches two is four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.three_graphs",
+   "path": "mathematics/kc.limits_of_functions/three_graphs.svg",
+   "sha256": "98d3d3e3957138d75a220a5137fd66e73906e71343b548522e8c448f98fcea91",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Three graphs near x = 2. First: a line with a hole at height 4, limit 4. Second: the same line and hole, with a dot at height 1, limit still 4. Third: the left piece ends at height 2 and the right piece starts at height 5, no limit.",
+    "speak": "Three graphs near x equals two. First, a line with a hole at height four. The limit is four. Second, the same line and hole, with a dot at height one. The limit is still four. Third, the left piece ends at height two and the right piece starts at height five. There is no limit."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.sliding_q",
+   "path": "mathematics/kc.limits_of_functions/sliding_q.svg",
+   "sha256": "8292a216b05797caa7b20d0c9127882ae06875546d0499769253a44354f9acbd",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "The curve y = x² with P at (2, 4). The line from P to Q at x = 3 has gradient 5. With Q at x = 2.5 the gradient is 4.5. A dashed line through P has gradient 4.",
+    "speak": "The curve y equals x squared, with P at two, four. The line from P to Q at x equals three has gradient five. With Q at x equals two point five, the gradient is four point five. A dashed line through P has gradient four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.two_lines",
+   "path": "mathematics/kc.limits_of_functions/two_lines.svg",
+   "sha256": "f2a9bedc50ff557925511a78b2803b8c0034429f774fe3c4f3c8da8a2b539cf9",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two number lines. On the top line, x moves from 1.9 and from 2.1 towards an open circle at 2. On the lower line, f(x) moves from 3.9 and from 4.1 towards an open circle at 4.",
+    "speak": "Two number lines. On the top line, x moves from one point nine and from two point one towards an open circle at two. On the lower line, f of x moves from three point nine and from four point one towards an open circle at four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.graph_line",
+   "path": "mathematics/kc.limits_of_functions/graph_line.svg",
+   "sha256": "3a6310a27aa3beb4546c61e7243958430c6224a14abc543119d1e3f76eb75530",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A rising straight line with an open circle at (2, 3) and a filled dot at (2, 5).",
+    "speak": "A rising straight line with an open circle at the point two, three, and a filled dot at the point two, five."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.graph_hill",
+   "path": "mathematics/kc.limits_of_functions/graph_hill.svg",
+   "sha256": "7caf18b8340e0eb55ba5f70e343c58cd643b50edfc4fee98ab7fdd40ff19f936",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A hill-shaped curve with an open circle at its top, (1, 4).",
+    "speak": "A hill-shaped curve with an open circle at its top, the point one, four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.graph_jump",
+   "path": "mathematics/kc.limits_of_functions/graph_jump.svg",
+   "sha256": "4bed7e2777f9324e8f8fc156d55c5ee0e2df53e443f4fcaa6df61687f4a61fa2",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "Two straight pieces. The left piece ends at an open circle at (2, 1). The right piece starts at a filled dot at (2, 4).",
+    "speak": "Two straight pieces. The left piece ends at an open circle at the point two, one. The right piece starts at a filled dot at the point two, four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  },
+  {
+   "id": "maths.limits_of_functions.graph_valley",
+   "path": "mathematics/kc.limits_of_functions/graph_valley.svg",
+   "sha256": "898088057ae005751ad1c84cb95ee9a8d196ad2fd4b2a761ffa9aa717a9c93d0",
+   "media_type": "image/svg+xml",
+   "alt": {
+    "display": "A valley-shaped curve with an open circle at its lowest point, (−1, 1), and a filled dot at (−1, 4).",
+    "speak": "A valley-shaped curve with an open circle at its lowest point, negative one, one, and a filled dot at the point negative one, four."
+   },
+   "source": {
+    "kind": "original",
+    "note": "Drawn by build_lesson.py for this lesson."
+   }
+  }
+ ],
+ "flow": {
+  "loop_cap": 2,
+  "hook_policy": {
+   "optional": true,
+   "show_when": "This lesson has no separate hook scene. The prediction on sc_graph is part of that concept scene and is shown to every learner.",
+   "skip_when": "Not applicable: there is no hook scene to skip."
+  },
+  "batches": [
+   {
+    "id": "b1",
+    "title": "Warm-up and the idea",
+    "scene_ids": [
+     "sc_probe",
+     "sc_anchor",
+     "sc_close_in",
+     "sc_graph"
+    ]
+   },
+   {
+    "id": "b2",
+    "title": "Substitute, then cancel",
+    "scene_ids": [
+     "sc_deanchor",
+     "sc_substitute",
+     "sc_zero_zero",
+     "sc_cancel"
+    ]
+   },
+   {
+    "id": "b3",
+    "title": "Use the method",
+    "scene_ids": [
+     "sc_worked",
+     "sc_three_terms",
+     "sc_gradient",
+     "sc_faded"
+    ]
+   },
+   {
+    "id": "b4",
+    "title": "Check",
+    "scene_ids": [
+     "sc_check",
+     "sc_summary"
+    ]
+   }
+  ],
+  "session_pass": {
+   "questions_required": 4,
+   "hints_allowed": false,
+   "require_non_routine_format": true,
+   "capture_confidence": true
+  },
+  "status_labels": {
+   "on_session_pass": "checked_today",
+   "mastered_requires": [
+    "retention_check",
+    "transfer_check"
+   ]
+  },
+  "retention_schedule": "config",
+  "prereq_detour": {
+   "kc": "kc.factorisation_patterns",
+   "trigger": "warm-up probe q_p2 incorrect (q_p1 incorrect points to kc.function_concept; see qa.outstanding_issues)",
+   "return_to": "sc_anchor"
+  }
+ },
+ "scenes": [
+  {
+   "id": "sc_probe",
+   "kind": "probe",
+   "objective_ids": [
+    "O2",
+    "O3"
+   ],
+   "caption": "Quick warm-up: put a number into a function, then factorise.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Before we start, here are two quick questions. They show me what you already know, so I can begin in the right place."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Warm-up",
+     "body": "Two quick questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "questions"
+    }
+   ],
+   "question_ids": [
+    "q_p1",
+    "q_p2"
+   ]
+  },
+  {
+   "id": "sc_anchor",
+   "kind": "anchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Plank 5 is missing. The planks on both sides point to its height: 50 cm.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "A wooden staircase leads up to a footbridge. Each plank is ten centimetres higher than the one before it. Plank three is thirty centimetres high, and plank four is forty."
+    },
+    {
+     "id": "s2",
+     "speak": "Plank five is missing, so you cannot measure it. But plank six is sixty centimetres high, and plank seven is seventy."
+    },
+    {
+     "id": "s3",
+     "speak": "From the left, the heights go up towards fifty. From the right, they come down towards fifty. So the new plank should be fifty centimetres high. The planks near the gap tell you, even though the gap is empty."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.ramp",
+     "hotspots": [
+      {
+       "id": "ground"
+      },
+      {
+       "id": "left"
+      },
+      {
+       "id": "gap"
+      },
+      {
+       "id": "right"
+      },
+      {
+       "id": "answer"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "ground",
+     "on_word": "staircase"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "left",
+     "on_word": "three"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "gap",
+     "on_word": "missing"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "right",
+     "on_word": "six"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "answer",
+     "on_word": "new"
+    }
+   ]
+  },
+  {
+   "id": "sc_close_in",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "At x = 2 you get 0/0. Near x = 2 the values close in on 4. We call 4 the limit.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Take f of x equals x squared minus four, over x minus two. Put in two, and you get zero over zero. That is not a number. f of two is our missing plank."
+    },
+    {
+     "id": "s2",
+     "speak": "So look near two. At one point nine, the value is three point nine. Go closer, and it gets closer to four."
+    },
+    {
+     "id": "s3",
+     "speak": "Now come from the other side. At two point one, the value is four point one. Go closer, and again it gets closer to four."
+    },
+    {
+     "id": "s4",
+     "speak": "Both sides close in on four. We say: the limit of f of x, as x approaches two, is four. We write lim, with x arrow two below it."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.closing_in",
+     "hotspots": [
+      {
+       "id": "rule"
+      },
+      {
+       "id": "at"
+      },
+      {
+       "id": "below"
+      },
+      {
+       "id": "above"
+      },
+      {
+       "id": "four"
+      },
+      {
+       "id": "notation"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "rule",
+     "on_word": "squared"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "at",
+     "on_word": "zero"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "below",
+     "on_word": "nine"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "above",
+     "on_word": "one"
+    },
+    {
+     "id": "c5",
+     "segment": "s4",
+     "action": "show",
+     "target": "four",
+     "on_word": "Both"
+    },
+    {
+     "id": "c6",
+     "segment": "s4",
+     "action": "show",
+     "target": "notation",
+     "on_word": "write"
+    }
+   ]
+  },
+  {
+   "id": "sc_graph",
+   "kind": "concept",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "The limit is the height both sides head for. A hole or a dot at the point does not change it.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is the same idea on a graph. The open circle is a hole, a point that is not on the graph. Follow the line from the left, then from the right. Both sides head for height four. The limit is four."
+    },
+    {
+     "id": "s2",
+     "speak": "In the second graph, the filled dot shows that f of two is one. The line beside it has not changed. Both sides still head for four, so the limit is still four."
+    },
+    {
+     "id": "s3",
+     "speak": "In the third graph, the left side heads for two and the right side heads for five. They do not agree, so there is no limit."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.three_graphs",
+     "hotspots": [
+      {
+       "id": "hole"
+      },
+      {
+       "id": "hole_answer"
+      },
+      {
+       "id": "dot"
+      },
+      {
+       "id": "dot_answer"
+      },
+      {
+       "id": "jump"
+      },
+      {
+       "id": "jump_answer"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "hole",
+     "on_word": "graph"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "hole_answer",
+     "on_word": "limit"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "dot",
+     "on_word": "second"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "dot_answer",
+     "on_word": "limit"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "jump",
+     "on_word": "third"
+    },
+    {
+     "id": "c6",
+     "segment": "s3",
+     "action": "show",
+     "target": "jump_answer",
+     "on_word": "no"
+    }
+   ],
+   "question_ids": [
+    "q_g1"
+   ],
+   "predict": {
+    "prompt": {
+     "display": "In the second graph, f(2) = 1. What is the limit as x → 2?",
+     "speak": "In the second graph, f of two is one. What is the limit as x approaches two?"
+    },
+    "reveal_cue": "c4"
+   }
+  },
+  {
+   "id": "sc_deanchor",
+   "kind": "deanchor",
+   "objective_ids": [
+    "O1"
+   ],
+   "caption": "Where the staircase stops helping: x can get as close as you like, and the point may have a value.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "The staircase helped us see what a limit is. But it stops helping in two places."
+    },
+    {
+     "id": "s2",
+     "speak": "On the staircase, the nearest plank is a full step away. For a limit, there is no nearest number. x can be one point nine, then one point nine nine, and closer still."
+    },
+    {
+     "id": "s3",
+     "speak": "On the staircase, the gap was empty. A function may have a value at the point, or it may not. The limit does not use that value. It uses only the values nearby."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "stairs",
+       "label": "Staircase"
+      },
+      {
+       "id": "limit",
+       "label": "Limit"
+      }
+     ],
+     "rows": [
+      {
+       "id": "d1",
+       "cells": [
+        "The nearest plank is one step away",
+        "x can be as close as you like"
+       ]
+      },
+      {
+       "id": "d2",
+       "cells": [
+        "The gap is empty",
+        "f(x) may have a value there. The limit does not use it."
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "d1",
+     "on_word": "nearest"
+    },
+    {
+     "id": "c2",
+     "segment": "s3",
+     "action": "show",
+     "target": "d2",
+     "on_word": "empty"
+    }
+   ]
+  },
+  {
+   "id": "sc_substitute",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "Substitute first. If you get a number, that number is the limit.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "You do not need a table every time. Start by putting the number in."
+    },
+    {
+     "id": "s2",
+     "speak": "Find the limit of x squared plus two x minus four, as x approaches three. This graph has no hole and no jump. So the values head for the value at three. Nine plus six minus four is eleven."
+    },
+    {
+     "id": "s3",
+     "speak": "A fraction works too, if the bottom does not become zero. Take three x plus four, over x plus three, as x approaches two. You get ten over five. The limit is two."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "t0",
+       "display": "x² + 2x − 4, as x → 3"
+      },
+      {
+       "id": "t1",
+       "display": "3² + 2(3) − 4 = 9 + 6 − 4 = 11",
+       "note": "limit 11"
+      },
+      {
+       "id": "t2",
+       "display": "(3x + 4)/(x + 3), as x → 2"
+      },
+      {
+       "id": "t3",
+       "display": "(6 + 4)/(2 + 3) = 10/5 = 2",
+       "note": "limit 2"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s2",
+     "action": "show",
+     "target": "t0",
+     "on_word": "limit"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "t1",
+     "on_word": "Nine"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "t2",
+     "on_word": "Take"
+    },
+    {
+     "id": "c4",
+     "segment": "s3",
+     "action": "show",
+     "target": "t3",
+     "on_word": "ten"
+    }
+   ]
+  },
+  {
+   "id": "sc_zero_zero",
+   "kind": "concept",
+   "objective_ids": [
+    "O2"
+   ],
+   "caption": "A number is the limit. 0/0 means factorise. Another number over 0 means there is no limit.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "When you substitute into a fraction, look at what you get. A number, like ten over five, is the limit. Zero over six is a number too. It is zero."
+    },
+    {
+     "id": "s2",
+     "speak": "Zero over zero is different. It is not zero, it is not one, and it does not mean there is no limit. The answer is still hidden. Factorise, cancel, then substitute again."
+    },
+    {
+     "id": "s3",
+     "speak": "The last case is another number over zero, like five over zero. Near that point, the values grow in size without stopping. They do not head for any number, so there is no limit."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "get",
+       "label": "You get"
+      },
+      {
+       "id": "means",
+       "label": "What it means"
+      },
+      {
+       "id": "do",
+       "label": "What to do"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "cells": [
+        "10/5 or 0/6",
+        "The limit is 2, or 0",
+        "Stop"
+       ]
+      },
+      {
+       "id": "r2",
+       "cells": [
+        "0/0",
+        "The limit is hidden",
+        "Factorise, cancel, substitute again"
+       ]
+      },
+      {
+       "id": "r3",
+       "cells": [
+        "5/0",
+        "The values grow without end",
+        "Write: no limit"
+       ]
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "r1",
+     "on_word": "number"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "r2",
+     "on_word": "different"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "r3",
+     "on_word": "last"
+    }
+   ],
+   "question_ids": [
+    "q_g2"
+   ]
+  },
+  {
+   "id": "sc_cancel",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "x gets close to 3 but never equals 3. So x − 3 is not 0, and you can cancel it.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Find the limit of x squared minus nine, over x minus three, as x approaches three. Substitute, and you get zero over zero. So factorise."
+    },
+    {
+     "id": "s2",
+     "speak": "The top is a difference of two squares. It is x plus three, times x minus three. The bottom is x minus three."
+    },
+    {
+     "id": "s3",
+     "speak": "Can we cancel x minus three? Yes. x gets close to three, but it never equals three. So x minus three is not zero, and we can divide by it."
+    },
+    {
+     "id": "s4",
+     "speak": "That leaves x plus three. Substitute again. Three plus three is six. The limit is six."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "z0",
+       "display": "(x² − 9)/(x − 3), as x → 3",
+       "note": "substitute: 0/0"
+      },
+      {
+       "id": "z1",
+       "display": "= (x + 3)(x − 3)/(x − 3)",
+       "note": "factorise"
+      },
+      {
+       "id": "z2",
+       "display": "= x + 3",
+       "note": "cancel, since x is not 3"
+      },
+      {
+       "id": "z3",
+       "display": "3 + 3 = 6",
+       "note": "limit 6"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "z0",
+     "on_word": "limit"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "z1",
+     "on_word": "squares"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "z2",
+     "on_word": "divide"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "z3",
+     "on_word": "six"
+    }
+   ],
+   "question_ids": [
+    "q_g3"
+   ]
+  },
+  {
+   "id": "sc_worked",
+   "kind": "worked",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Four steps: substitute, factorise, cancel, substitute again. Then check with a number close by.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Find the limit of five x squared minus twenty, over x squared minus two x, as x approaches two. Step one, substitute. You get zero over zero."
+    },
+    {
+     "id": "s2",
+     "speak": "Step two, factorise both. In the warm up, the top became five, times x plus two, times x minus two. The bottom is x, times x minus two."
+    },
+    {
+     "id": "s3",
+     "speak": "Step three, cancel x minus two. That leaves five times x plus two, all over x."
+    },
+    {
+     "id": "s4",
+     "speak": "Step four, substitute again. Five times four is twenty. Twenty over two is ten. The limit is ten."
+    },
+    {
+     "id": "s5",
+     "speak": "Check with a number near two. At two point zero zero one, the fraction is about nine point nine nine eight. That is close to ten."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "w0",
+       "display": "(5x² − 20)/(x² − 2x), as x → 2",
+       "note": "substitute: 0/0"
+      },
+      {
+       "id": "w1",
+       "display": "= 5(x + 2)(x − 2)/(x(x − 2))",
+       "note": "factorise both"
+      },
+      {
+       "id": "w2",
+       "display": "= 5(x + 2)/x",
+       "note": "cancel x − 2"
+      },
+      {
+       "id": "w3",
+       "display": "5 × 4/2 = 10",
+       "note": "limit 10"
+      },
+      {
+       "id": "w4",
+       "display": "x = 2.001 gives about 9.998 ✓",
+       "note": "check"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "w0",
+     "on_word": "limit"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "w1",
+     "on_word": "factorise"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "w2",
+     "on_word": "cancel"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "w3",
+     "on_word": "again"
+    },
+    {
+     "id": "c5",
+     "segment": "s5",
+     "action": "show",
+     "target": "w4",
+     "on_word": "Check"
+    }
+   ]
+  },
+  {
+   "id": "sc_three_terms",
+   "kind": "concept",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "If the top is 0 at x = 2, then (x − 2) is a factor of the top.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "This top has three terms: x squared plus x minus six, over x minus two, as x approaches two. Four plus two minus six is zero, and the bottom is zero."
+    },
+    {
+     "id": "s2",
+     "speak": "The zero is a clue. If the top is zero when x is two, then x minus two is a factor of the top. So you know one bracket."
+    },
+    {
+     "id": "s3",
+     "speak": "For the other bracket, look at the ends. x times x is x squared. Negative two times three is negative six. So it is x plus three. The middle is three x minus two x, which is x."
+    },
+    {
+     "id": "s4",
+     "speak": "Cancel, and x plus three is left. Two plus three is five. The limit is five."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "n0",
+       "display": "(x² + x − 6)/(x − 2), as x → 2",
+       "note": "substitute: 0/0"
+      },
+      {
+       "id": "n1",
+       "display": "x² + x − 6 = (x − 2)( … )",
+       "note": "x − 2 is a factor"
+      },
+      {
+       "id": "n2",
+       "display": "= (x − 2)(x + 3)",
+       "note": "−2 × 3 = −6, and 3x − 2x = x ✓"
+      },
+      {
+       "id": "n3",
+       "display": "cancel: x + 3, then 2 + 3 = 5",
+       "note": "limit 5"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "n0",
+     "on_word": "three"
+    },
+    {
+     "id": "c2",
+     "segment": "s2",
+     "action": "show",
+     "target": "n1",
+     "on_word": "factor"
+    },
+    {
+     "id": "c3",
+     "segment": "s3",
+     "action": "show",
+     "target": "n2",
+     "on_word": "plus"
+    },
+    {
+     "id": "c4",
+     "segment": "s4",
+     "action": "show",
+     "target": "n3",
+     "on_word": "Cancel"
+    }
+   ]
+  },
+  {
+   "id": "sc_gradient",
+   "kind": "concept",
+   "objective_ids": [
+    "O4"
+   ],
+   "caption": "Line PQ has gradient (x² − 4)/(x − 2). As Q slides to P, the gradient heads for 4.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Here is one use of limits. On the curve y equals x squared, P is the point two, four. Q is another point on the curve. A straight line joins them."
+    },
+    {
+     "id": "s2",
+     "speak": "The gradient of the line is rise over run: x squared minus four, over x minus two. With Q at three, it is five. With Q at two point five, it is four point five."
+    },
+    {
+     "id": "s3",
+     "speak": "Q cannot sit on P, because the run would be zero. But the gradient has a limit. It is four, as in our first table. A later lesson uses this idea to find how steep a curve is at one point."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.sliding_q",
+     "hotspots": [
+      {
+       "id": "curve"
+      },
+      {
+       "id": "p"
+      },
+      {
+       "id": "q_far"
+      },
+      {
+       "id": "q_near"
+      },
+      {
+       "id": "heading"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "curve",
+     "on_word": "curve"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "p",
+     "on_word": "P"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "q_far",
+     "on_word": "five"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "q_near",
+     "on_word": "point"
+    },
+    {
+     "id": "c5",
+     "segment": "s3",
+     "action": "show",
+     "target": "heading",
+     "on_word": "four"
+    }
+   ]
+  },
+  {
+   "id": "sc_faded",
+   "kind": "faded",
+   "objective_ids": [
+    "O3"
+   ],
+   "caption": "Your turn. The first steps are done. You finish each one.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Your turn now. In each question the first steps are done, and you finish it."
+    },
+    {
+     "id": "s2",
+     "speak": "In the first, substitute into what is left. In the second, find the bracket that is left after you cancel."
+    }
+   ],
+   "visual": {
+    "template": "symbolic_steps",
+    "params": {
+     "steps": [
+      {
+       "id": "h0",
+       "display": "1. Read the working so far"
+      },
+      {
+       "id": "h1",
+       "display": "2. Finish the last step"
+      },
+      {
+       "id": "h2",
+       "display": "3. Check with a number close by"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "h0",
+     "on_word": "first"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "enable_input",
+     "target": "h1",
+     "on_word": "finish"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "h2",
+     "on_word": "left"
+    }
+   ],
+   "question_ids": [
+    "q_f1",
+    "q_f2"
+   ]
+  },
+  {
+   "id": "sc_check",
+   "kind": "check",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3"
+   ],
+   "caption": "Four questions. The check counts if you use no hints.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "Four questions now, to check what you can do on your own. Hints are there if you need them, but the check only counts if you do not use any."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Check",
+     "body": "Four questions"
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "title",
+     "on_word": "Four"
+    }
+   ]
+  },
+  {
+   "id": "sc_summary",
+   "kind": "summary",
+   "objective_ids": [
+    "O1",
+    "O2",
+    "O3",
+    "O4"
+   ],
+   "caption": "Substitute first. If you get 0/0, factorise, cancel, and substitute again.",
+   "narration": [
+    {
+     "id": "s1",
+     "speak": "One: the limit is the number that both sides head for. What happens at the point itself does not change it. Two: substitute first. If you get a number, that is the limit."
+    },
+    {
+     "id": "s2",
+     "speak": "Three: zero over zero means factorise, cancel, and substitute again. Four: if you get another number over zero, or the two sides do not agree, there is no limit."
+    },
+    {
+     "id": "s3",
+     "speak": "I will bring this back later, so it stays with you."
+    }
+   ],
+   "visual": {
+    "template": "text_card",
+    "params": {
+     "title": "Remember",
+     "lines": [
+      "Limit: the number both sides head for",
+      "Substitute first. A number is the limit.",
+      "0/0: factorise, cancel, substitute again",
+      "5/0, or sides that disagree: no limit"
+     ]
+    }
+   },
+   "cues": [
+    {
+     "id": "c1",
+     "segment": "s1",
+     "action": "show",
+     "target": "line1",
+     "on_word": "One"
+    },
+    {
+     "id": "c2",
+     "segment": "s1",
+     "action": "show",
+     "target": "line2",
+     "on_word": "Two"
+    },
+    {
+     "id": "c3",
+     "segment": "s2",
+     "action": "show",
+     "target": "line3",
+     "on_word": "Three"
+    },
+    {
+     "id": "c4",
+     "segment": "s2",
+     "action": "show",
+     "target": "line4",
+     "on_word": "Four"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_p1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "f(x) = (x² − 1)/(x + 5). Find f(−3).",
+    "speak": "f of x equals x squared minus one, all over x plus five. Find f of negative three."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Substitutes a negative number into a function written as a fraction."
+   },
+   "hints": [
+    {
+     "display": "Put −3 in place of each x, in brackets.",
+     "speak": "Put negative three in place of each x, in brackets."
+    },
+    {
+     "display": "(−3)² = 9",
+     "speak": "Negative three, squared, is nine."
+    },
+    {
+     "display": "The top is 9 − 1. The bottom is −3 + 5.",
+     "speak": "The top is nine minus one. The bottom is negative three plus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put −3 in brackets, then work out the top and the bottom.",
+     "speak": "Not quite. Put negative three in brackets, then work out the top and the bottom."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Top: (−3)² − 1 = 9 − 1 = 8",
+     "speak": "Top. Negative three squared, minus one, is nine minus one, which is eight."
+    },
+    {
+     "display": "Bottom: −3 + 5 = 2",
+     "speak": "Bottom. Negative three plus five is two."
+    },
+    {
+     "display": "f(−3) = 8/2 = 4",
+     "speak": "f of negative three is eight over two, which is four."
+    }
+   ],
+   "calculation": {
+    "expression": "(a**2-b)/(a+c)",
+    "quantities": {
+     "a": {
+      "value": "-3",
+      "unit": ""
+     },
+     "b": {
+      "value": "1",
+      "unit": ""
+     },
+     "c": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "4",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−5",
+     "speak": "negative five",
+     "correct": false,
+     "value": "-5",
+     "error_expression": "(-a**2-b)/(a+c)",
+     "possible_interpretations": [
+      "Possible: wrote (−3)² as −9."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "(a**2-b)/(-a+c)",
+     "possible_interpretations": [
+      "Possible: used 3 instead of −3."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "value": "8",
+     "error_expression": "a**2-b",
+     "possible_interpretations": [
+      "Possible: worked out the top only."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "correct": true,
+     "value": "4"
+    }
+   ]
+  },
+  {
+   "id": "q_p2",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "Factorise 5x² − 20 fully.",
+    "speak": "Factorise five x squared minus twenty fully."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "prerequisite_check",
+    "dimension": "procedural",
+    "expected_evidence": "Takes out a common factor, then factorises a difference of two squares."
+   },
+   "hints": [
+    {
+     "display": "Take out the common factor first.",
+     "speak": "Take out the common factor first."
+    },
+    {
+     "display": "5(x² − 4)",
+     "speak": "Five times, x squared minus four."
+    },
+    {
+     "display": "x² − 4 is a difference of two squares: x² − 2².",
+     "speak": "x squared minus four is a difference of two squares: x squared minus two squared."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Take out 5 first. Then use the difference of two squares.",
+     "speak": "Not quite. Take out five first. Then use the difference of two squares."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "5x² − 20 = 5(x² − 4)",
+     "speak": "Five x squared minus twenty is five times, x squared minus four."
+    },
+    {
+     "display": "= 5(x + 2)(x − 2)",
+     "speak": "That is five, times x plus two, times x minus two."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "5x² − 20",
+    "expression": "5*x**2-20"
+   },
+   "require_form": "factorised",
+   "options": [
+    {
+     "id": "o1",
+     "display": "5(x − 2)(x − 2)",
+     "speak": "five, times x minus two, times x minus two",
+     "correct": false,
+     "expression": "5*(x-2)*(x-2)",
+     "possible_interpretations": [
+      "Possible: gave both brackets the same sign."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "5(x² − 20)",
+     "speak": "five times, x squared minus twenty",
+     "correct": false,
+     "expression": "5*(x**2-20)",
+     "possible_interpretations": [
+      "Possible: divided only the first term by 5."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "5(x + 2)(x − 2)",
+     "speak": "five, times x plus two, times x minus two",
+     "correct": true,
+     "expression": "5*(x+2)*(x-2)"
+    },
+    {
+     "id": "o4",
+     "display": "5(x + 4)(x − 4)",
+     "speak": "five, times x plus four, times x minus four",
+     "correct": false,
+     "expression": "5*(x+4)*(x-4)",
+     "possible_interpretations": [
+      "Possible: used 4 in the brackets instead of its square root, 2."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g1",
+   "stage": 3,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "The table shows f(x) for some values of x near 2. What is the limit of f(x) as x → 2?",
+    "speak": "The table shows f of x for some values of x near two. What is the limit of f of x as x approaches two?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads a limit from a table and does not use the value at the point."
+   },
+   "hints": [
+    {
+     "display": "Cover the row for x = 2.",
+     "speak": "Cover the row for x equals two."
+    },
+    {
+     "display": "Read down towards 2, then up towards 2.",
+     "speak": "Read down towards two, then up towards two."
+    },
+    {
+     "display": "5.1, 5.01, … and 4.9, 4.99, …",
+     "speak": "Five point one, five point zero one, and so on. Four point nine, four point nine nine, and so on."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Look at the values near x = 2, not the value at x = 2.",
+     "speak": "Not quite. Look at the values near x equals two, not the value at x equals two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Below 2: 5.1, 5.01. Above 2: 4.99, 4.9.",
+     "speak": "Below two, the values are five point one and five point zero one. Above two, they are four point nine nine and four point nine."
+    },
+    {
+     "display": "Both sides close in on 5, so the limit is 5. The value f(2) = 8 is not used.",
+     "speak": "Both sides close in on five, so the limit is five. The value of f at two, which is eight, is not used."
+    }
+   ],
+   "visual": {
+    "template": "table",
+    "params": {
+     "columns": [
+      {
+       "id": "x",
+       "label": "x"
+      },
+      {
+       "id": "fx",
+       "label": "f(x)"
+      }
+     ],
+     "rows": [
+      {
+       "id": "k1",
+       "cells": [
+        "1.9",
+        "5.1"
+       ]
+      },
+      {
+       "id": "k2",
+       "cells": [
+        "1.99",
+        "5.01"
+       ]
+      },
+      {
+       "id": "k3",
+       "cells": [
+        "2",
+        "8"
+       ]
+      },
+      {
+       "id": "k4",
+       "cells": [
+        "2.01",
+        "4.99"
+       ]
+      },
+      {
+       "id": "k5",
+       "cells": [
+        "2.1",
+        "4.9"
+       ]
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "From both sides the values close in on 5. The limit does not depend on f(2).",
+    "speak": "From both sides the values close in on five. The limit does not depend on the value at two."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "There is no limit",
+     "speak": "There is no limit",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks there is no limit when the value at the point does not fit the pattern."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the value at x = 2 instead of the limit."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the number that x approaches."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g2",
+   "stage": 3,
+   "bloom": "understand",
+   "format": "choose_option",
+   "stem": {
+    "display": "Which of these has no limit as x → 2?",
+    "speak": "Which of these has no limit as x approaches two?"
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Tells apart a number, zero over zero, and another number over zero after substituting."
+   },
+   "hints": [
+    {
+     "display": "Put x = 2 into the top and the bottom of each one.",
+     "speak": "Put x equals two into the top and the bottom of each one."
+    },
+    {
+     "display": "Sort what you get: a number, 0/0, or another number over 0.",
+     "speak": "Sort what you get. It is a number, zero over zero, or another number over zero."
+    },
+    {
+     "display": "There is no limit when the bottom is 0 but the top is not.",
+     "speak": "There is no limit when the bottom is zero but the top is not."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put x = 2 into each one. Look for a number that is not 0, over 0.",
+     "speak": "Not quite. Put x equals two into each one. Look for a number that is not zero, over zero."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(x + 3)/(x − 2) gives 5/0. Near x = 2 its values grow without end, so there is no limit.",
+     "speak": "x plus three, over x minus two, gives five over zero. Near two, its values grow in size without end, so there is no limit."
+    },
+    {
+     "display": "(x² − 4)/(x − 2) gives 0/0. Its limit is 4, from our first table.",
+     "speak": "x squared minus four, over x minus two, gives zero over zero. Its limit is four, from our first table."
+    },
+    {
+     "display": "The other two give 0/6 = 0 and 6/3 = 2. Those are numbers, so they are the limits.",
+     "speak": "The other two give zero over six, which is zero, and six over three, which is two. Those are numbers, so they are the limits."
+    }
+   ],
+   "rationale": {
+    "display": "Only (x + 3)/(x − 2) gives a number that is not 0, over 0. The other limits are 4, 0 and 2.",
+    "speak": "Only x plus three, over x minus two, gives a number that is not zero, over zero. The other limits are four, zero and two."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "(x − 2)/(x + 4)",
+     "speak": "x minus two, over x plus four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: mixed up 0/6 with 6/0."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "(x + 4)/(x + 1)",
+     "speak": "x plus four, over x plus one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: looked at the form of the fraction and did not substitute."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "(x + 3)/(x − 2)",
+     "speak": "x plus three, over x minus two",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "(x² − 4)/(x − 2)",
+     "speak": "x squared minus four, over x minus two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks 0/0 means there is no limit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_g3",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Tunde simplifies a fraction before finding its limit as x → −6. Each line should equal the line above it. Which line is the first wrong one?",
+    "speak": "Tunde simplifies a fraction before finding its limit as x approaches negative six. Each line should equal the line above it. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "conceptual",
+    "expected_evidence": "Cancels only common factors, not terms."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "You can cancel a factor of the whole top and the whole bottom.",
+     "speak": "You can cancel a factor of the whole top and the whole bottom."
+    },
+    {
+     "display": "In line 3, is x a factor of x − 6?",
+     "speak": "In line three, is x a factor of x minus six?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Check what was cancelled each time. It must be a factor of the whole top and the whole bottom.",
+     "speak": "Not quite. Check what was cancelled each time. It must be a factor of the whole top and the whole bottom."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 4 is wrong. In x − 6, the x is a term, not a factor, so it cannot be cancelled.",
+     "speak": "Line four is wrong. In x minus six, the x is a term, not a factor, so it cannot be cancelled."
+    },
+    {
+     "display": "Stop at x/(x − 6) and substitute: −6/(−12) = 1/2.",
+     "speak": "Stop at x over x minus six, and substitute. Negative six over negative twelve is one half."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 4,
+   "steps": [
+    {
+     "display": "(x² + 6x)/(x² − 36)",
+     "speak": "x squared plus six x, all over x squared minus thirty six",
+     "expr": "(x**2+6*x)/(x**2-36)"
+    },
+    {
+     "display": "= x(x + 6)/((x + 6)(x − 6))",
+     "speak": "equals x times x plus six, all over x plus six times x minus six",
+     "expr": "x*(x+6)/((x+6)*(x-6))"
+    },
+    {
+     "display": "= x/(x − 6)",
+     "speak": "equals x, over x minus six",
+     "expr": "x/(x-6)"
+    },
+    {
+     "display": "= 1/(−6)",
+     "speak": "equals one over negative six",
+     "expr": "1/(-6)"
+    }
+   ]
+  },
+  {
+   "id": "q_f1",
+   "stage": 3,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "(4x² − 36)/(x² − 3x) = 4(x + 3)(x − 3)/(x(x − 3)) = 4(x + 3)/x. Finish it: type the limit as x → 3.",
+    "speak": "Four x squared minus thirty six, all over x squared minus three x, has been factorised. After cancelling x minus three, it is four times x plus three, all over x. Finish it. Type the limit as x approaches three."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Substitutes into the simplified fraction to finish a limit."
+   },
+   "hints": [
+    {
+     "display": "Use the last form, 4(x + 3)/x.",
+     "speak": "Use the last form, four times x plus three, over x."
+    },
+    {
+     "display": "Put x = 3 in both places.",
+     "speak": "Put x equals three in both places."
+    },
+    {
+     "display": "4 × 6 ÷ 3",
+     "speak": "Four times six, divided by three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put x = 3 into 4(x + 3)/x.",
+     "speak": "Not quite. Put x equals three into four times x plus three, over x."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "4(3 + 3)/3 = 24/3 = 8",
+     "speak": "Four times six is twenty four. Twenty four over three is eight."
+    },
+    {
+     "display": "A likely slip is 24, from forgetting to divide by x.",
+     "speak": "A likely slip is twenty four, from forgetting to divide by x."
+    }
+   ],
+   "calculation": {
+    "expression": "k*(a+a)/a",
+    "quantities": {
+     "k": {
+      "value": "4",
+      "unit": ""
+     },
+     "a": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "8",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_f2",
+   "stage": 4,
+   "bloom": "apply",
+   "format": "expression_equivalence",
+   "stem": {
+    "display": "You want the limit of (x² − 3x − 10)/(x − 5) as x → 5. The top is 0 at x = 5, so (x − 5) is a factor of the top. Finish it: cancel (x − 5). What is left?",
+    "speak": "You want the limit of x squared minus three x minus ten, all over x minus five, as x approaches five. The top is zero when x is five, so x minus five is a factor of the top. Finish it. Cancel x minus five. What is left?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "guided_practice",
+    "dimension": "procedural",
+    "expected_evidence": "Uses a known factor to find the other bracket of a three-term expression."
+   },
+   "hints": [
+    {
+     "display": "Write the top as (x − 5) times another bracket.",
+     "speak": "Write the top as x minus five, times another bracket."
+    },
+    {
+     "display": "What times −5 gives −10?",
+     "speak": "What number times negative five gives negative ten?"
+    },
+    {
+     "display": "−5 × 2 = −10, and 2x − 5x = −3x",
+     "speak": "Negative five times two is negative ten. Two x minus five x is negative three x."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. The end numbers must multiply to give −10. Then check the middle term.",
+     "speak": "Not quite. The end numbers must multiply to give negative ten. Then check the middle term."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² − 3x − 10 = (x − 5)(x + 2)",
+     "speak": "x squared minus three x minus ten is x minus five, times x plus two."
+    },
+    {
+     "display": "Cancel (x − 5): x + 2 is left.",
+     "speak": "Cancel x minus five. x plus two is left."
+    },
+    {
+     "display": "The limit is 5 + 2 = 7.",
+     "speak": "The limit is five plus two, which is seven."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "target": {
+    "display": "(x² − 3x − 10)/(x − 5)",
+    "expression": "(x**2-3*x-10)/(x-5)"
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "x − 2",
+     "speak": "x minus two",
+     "correct": false,
+     "expression": "x-2",
+     "possible_interpretations": [
+      "Possible: found 2 but gave it the wrong sign."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "x − 3",
+     "speak": "x minus three",
+     "correct": false,
+     "expression": "x-3",
+     "possible_interpretations": [
+      "Possible: used the number from the middle term."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "x + 5",
+     "speak": "x plus five",
+     "correct": false,
+     "expression": "x+5",
+     "possible_interpretations": [
+      "Possible: treated the top as x² − 25."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "x + 2",
+     "speak": "x plus two",
+     "correct": true,
+     "expression": "x+2"
+    }
+   ]
+  },
+  {
+   "id": "q_a1",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of x² − 3x + 5 as x → 4.",
+    "speak": "Find the limit of x squared minus three x plus five as x approaches four."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds a limit by substituting, without help."
+   },
+   "hints": [
+    {
+     "display": "Try the first step for any limit: substitute.",
+     "speak": "Try the first step for any limit: substitute."
+    },
+    {
+     "display": "There is no fraction, so nothing can become 0/0.",
+     "speak": "There is no fraction, so nothing can become zero over zero."
+    },
+    {
+     "display": "16 − 12 + 5",
+     "speak": "Sixteen minus twelve plus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put x = 4 in place of each x and work carefully.",
+     "speak": "Not quite. Put x equals four in place of each x and work carefully."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "4² − 3 × 4 + 5 = 16 − 12 + 5",
+     "speak": "Four squared, minus three times four, plus five, is sixteen minus twelve plus five."
+    },
+    {
+     "display": "The limit is 9.",
+     "speak": "The limit is nine."
+    }
+   ],
+   "calculation": {
+    "expression": "a**2-b*a+c",
+    "quantities": {
+     "a": {
+      "value": "4",
+      "unit": ""
+     },
+     "b": {
+      "value": "3",
+      "unit": ""
+     },
+     "c": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "9",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "a*2-b*a+c",
+     "possible_interpretations": [
+      "Possible: worked out 4² as 4 × 2."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "33",
+     "speak": "thirty three",
+     "correct": false,
+     "value": "33",
+     "error_expression": "a**2+b*a+c",
+     "possible_interpretations": [
+      "Possible: added 3x instead of subtracting it."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "9",
+     "speak": "nine",
+     "correct": true,
+     "value": "9"
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "a**2-b*a",
+     "possible_interpretations": [
+      "Possible: left out the + 5."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a2",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of (x² − 1)/(x + 3) as x → 5.",
+    "speak": "Find the limit of x squared minus one, all over x plus three, as x approaches five."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds a limit by substituting, without help."
+   },
+   "hints": [
+    {
+     "display": "Try the first step for any limit: substitute.",
+     "speak": "Try the first step for any limit: substitute."
+    },
+    {
+     "display": "Work out the top and the bottom separately.",
+     "speak": "Work out the top and the bottom separately."
+    },
+    {
+     "display": "The top is 24. The bottom is 8.",
+     "speak": "The top is twenty four. The bottom is eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put x = 5 in place of each x and work carefully.",
+     "speak": "Not quite. Put x equals five in place of each x and work carefully."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Top: 25 − 1 = 24. Bottom: 5 + 3 = 8.",
+     "speak": "The top is twenty five minus one, which is twenty four. The bottom is five plus three, which is eight."
+    },
+    {
+     "display": "24/8 = 3, so the limit is 3.",
+     "speak": "Twenty four over eight is three, so the limit is three."
+    }
+   ],
+   "calculation": {
+    "expression": "(a**2-b)/(a+c)",
+    "quantities": {
+     "a": {
+      "value": "5",
+      "unit": ""
+     },
+     "b": {
+      "value": "1",
+      "unit": ""
+     },
+     "c": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "3",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3",
+     "speak": "three",
+     "correct": true,
+     "value": "3"
+    },
+    {
+     "id": "o2",
+     "display": "24",
+     "speak": "twenty four",
+     "correct": false,
+     "value": "24",
+     "error_expression": "a**2-b",
+     "possible_interpretations": [
+      "Possible: worked out the top only."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "8",
+     "speak": "eight",
+     "correct": false,
+     "value": "8",
+     "error_expression": "a+c",
+     "possible_interpretations": [
+      "Possible: worked out the bottom only."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "a-b",
+     "possible_interpretations": [
+      "Possible: cancelled brackets that are not equal, x + 1 and x + 3."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a3",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of (x² − 9)/(x + 2) as x → 3.",
+    "speak": "Find the limit of x squared minus nine, all over x plus two, as x approaches three."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds a limit by substituting, without help."
+   },
+   "hints": [
+    {
+     "display": "Try the first step for any limit: substitute.",
+     "speak": "Try the first step for any limit: substitute."
+    },
+    {
+     "display": "Work out the top and the bottom separately.",
+     "speak": "Work out the top and the bottom separately."
+    },
+    {
+     "display": "You get 0/5. Is that a number?",
+     "speak": "You get zero over five. Is that a number?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put x = 3 in place of each x and work carefully.",
+     "speak": "Not quite. Put x equals three in place of each x and work carefully."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Top: 9 − 9 = 0. Bottom: 3 + 2 = 5.",
+     "speak": "The top is nine minus nine, which is zero. The bottom is three plus two, which is five."
+    },
+    {
+     "display": "0/5 = 0, so the limit is 0.",
+     "speak": "Zero over five is zero, so the limit is zero."
+    }
+   ],
+   "calculation": {
+    "expression": "(a**2-c)/(a+d)",
+    "quantities": {
+     "a": {
+      "value": "3",
+      "unit": ""
+     },
+     "c": {
+      "value": "9",
+      "unit": ""
+     },
+     "d": {
+      "value": "2",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "0",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "3.6",
+     "speak": "three point six",
+     "correct": false,
+     "value": "3.6",
+     "error_expression": "(a**2+c)/(a+d)",
+     "possible_interpretations": [
+      "Possible: added 9 instead of subtracting it."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "0",
+     "speak": "zero",
+     "correct": true,
+     "value": "0"
+    },
+    {
+     "id": "o3",
+     "display": "6",
+     "speak": "six",
+     "correct": false,
+     "value": "6",
+     "error_expression": "a+sqrt(c)",
+     "possible_interpretations": [
+      "Possible: cancelled as if the bottom were x − 3."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "error_expression": "a+d",
+     "possible_interpretations": [
+      "Possible: gave the value of the bottom."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_a4",
+   "stage": 2,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of x³ + 4x as x → −2.",
+    "speak": "Find the limit of x cubed plus four x as x approaches negative two."
+   },
+   "evidence": {
+    "objective_id": "O2",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Finds a limit by substituting, without help."
+   },
+   "hints": [
+    {
+     "display": "Try the first step for any limit: substitute.",
+     "speak": "Try the first step for any limit: substitute."
+    },
+    {
+     "display": "Put −2 in brackets each time.",
+     "speak": "Put negative two in brackets each time."
+    },
+    {
+     "display": "(−2)³ = −8 and 4 × (−2) = −8",
+     "speak": "Negative two cubed is negative eight. Four times negative two is negative eight."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Put x = −2 in place of each x and work carefully.",
+     "speak": "Not quite. Put x equals negative two in place of each x and work carefully."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "(−2)³ + 4(−2) = −8 − 8",
+     "speak": "Negative two cubed, plus four times negative two, is negative eight minus eight."
+    },
+    {
+     "display": "The limit is −16.",
+     "speak": "The limit is negative sixteen."
+    }
+   ],
+   "calculation": {
+    "expression": "a**3+b*a",
+    "quantities": {
+     "a": {
+      "value": "-2",
+      "unit": ""
+     },
+     "b": {
+      "value": "4",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-16",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "16",
+     "speak": "sixteen",
+     "correct": false,
+     "value": "16",
+     "error_expression": "-(a**3+b*a)",
+     "possible_interpretations": [
+      "Possible: ignored the minus signs."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "a**3-b*a",
+     "possible_interpretations": [
+      "Possible: took 4 × (−2) as + 8."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−14",
+     "speak": "negative fourteen",
+     "correct": false,
+     "value": "-14",
+     "error_expression": "3*a+b*a",
+     "possible_interpretations": [
+      "Possible: worked out (−2)³ as 3 × (−2)."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "−16",
+     "speak": "negative sixteen",
+     "correct": true,
+     "value": "-16"
+    }
+   ]
+  },
+  {
+   "id": "q_b1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of (x² − 49)/(4x − 28) as x → 7.",
+    "speak": "Find the limit of x squared minus forty nine, all over four x minus twenty eight, as x approaches seven."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Recognises zero over zero, factorises, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "You get 0/0, so factorise the top and the bottom.",
+     "speak": "You get zero over zero, so factorise the top and the bottom."
+    },
+    {
+     "display": "(x + 7)(x − 7)/(4(x − 7))",
+     "speak": "x plus seven times x minus seven, all over four times x minus seven."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top and the bottom, cancel, then substitute again.",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top and the bottom, cancel, then substitute again."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "At x = 7 you get 0/0. Factorise: (x + 7)(x − 7)/(4(x − 7))",
+     "speak": "When x is seven, you get zero over zero. Factorise. x plus seven times x minus seven, all over four times x minus seven."
+    },
+    {
+     "display": "Cancel x − 7: (x + 7)/4",
+     "speak": "Cancel x minus seven. That leaves x plus seven, over four."
+    },
+    {
+     "display": "14/4 = 3.5",
+     "speak": "Fourteen over four is three point five."
+    }
+   ],
+   "calculation": {
+    "expression": "(a+a)/k",
+    "quantities": {
+     "a": {
+      "value": "7",
+      "unit": ""
+     },
+     "k": {
+      "value": "4",
+      "unit": ""
+     },
+     "c": {
+      "value": "49",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "3.5",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "14",
+     "speak": "fourteen",
+     "correct": false,
+     "value": "14",
+     "error_expression": "a+a",
+     "possible_interpretations": [
+      "Possible: lost the 4 below the line."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "a**2-c",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 0."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "56",
+     "speak": "fifty six",
+     "correct": false,
+     "value": "56",
+     "error_expression": "(a+a)*k",
+     "possible_interpretations": [
+      "Possible: multiplied by 4 instead of dividing."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "3.5",
+     "speak": "three point five",
+     "correct": true,
+     "value": "3.5"
+    }
+   ]
+  },
+  {
+   "id": "q_b2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of (x² − 6x)/(x² − 36) as x → 6.",
+    "speak": "Find the limit of x squared minus six x, all over x squared minus thirty six, as x approaches six."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Recognises zero over zero, factorises, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "You get 0/0, so factorise the top and the bottom.",
+     "speak": "You get zero over zero, so factorise the top and the bottom."
+    },
+    {
+     "display": "x(x − 6)/((x + 6)(x − 6))",
+     "speak": "x times x minus six, all over x plus six times x minus six."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top and the bottom, cancel, then substitute again.",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top and the bottom, cancel, then substitute again."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "At x = 6 you get 0/0. Factorise: x(x − 6)/((x + 6)(x − 6))",
+     "speak": "When x is six, you get zero over zero. Factorise. x times x minus six, all over x plus six times x minus six."
+    },
+    {
+     "display": "Cancel x − 6: x/(x + 6)",
+     "speak": "Cancel x minus six. That leaves x, over x plus six."
+    },
+    {
+     "display": "6/12 = 0.5",
+     "speak": "Six over twelve is zero point five."
+    }
+   ],
+   "calculation": {
+    "expression": "a/(a+a)",
+    "quantities": {
+     "a": {
+      "value": "6",
+      "unit": ""
+     },
+     "c": {
+      "value": "36",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "0.5",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "error_expression": "(a+a)/a",
+     "possible_interpretations": [
+      "Possible: wrote the fraction upside down."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "0.5",
+     "speak": "zero point five",
+     "correct": true,
+     "value": "0.5"
+    },
+    {
+     "id": "o3",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "value": "1",
+     "error_expression": "a/a",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 1."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "a**2-c",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 0."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of (3x² − 75)/(x − 5) as x → 5.",
+    "speak": "Find the limit of three x squared minus seventy five, all over x minus five, as x approaches five."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Recognises zero over zero, factorises, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "You get 0/0, so factorise the top and the bottom.",
+     "speak": "You get zero over zero, so factorise the top and the bottom."
+    },
+    {
+     "display": "3(x + 5)(x − 5)/(x − 5)",
+     "speak": "Three times x plus five times x minus five, all over x minus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top and the bottom, cancel, then substitute again.",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top and the bottom, cancel, then substitute again."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "At x = 5 you get 0/0. Factorise: 3(x + 5)(x − 5)/(x − 5)",
+     "speak": "When x is five, you get zero over zero. Factorise. Three times x plus five times x minus five, all over x minus five."
+    },
+    {
+     "display": "Cancel x − 5: 3(x + 5)",
+     "speak": "Cancel x minus five. That leaves three times x plus five."
+    },
+    {
+     "display": "3 × 10 = 30",
+     "speak": "Three times ten is thirty."
+    }
+   ],
+   "calculation": {
+    "expression": "k*(a+a)",
+    "quantities": {
+     "a": {
+      "value": "5",
+      "unit": ""
+     },
+     "k": {
+      "value": "3",
+      "unit": ""
+     },
+     "c": {
+      "value": "75",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "30",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "30",
+     "speak": "thirty",
+     "correct": true,
+     "value": "30"
+    },
+    {
+     "id": "o2",
+     "display": "10",
+     "speak": "ten",
+     "correct": false,
+     "value": "10",
+     "error_expression": "a+a",
+     "possible_interpretations": [
+      "Possible: lost the common factor 3."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "k*a**2-c",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 0."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "15",
+     "speak": "fifteen",
+     "correct": false,
+     "value": "15",
+     "error_expression": "k*a",
+     "possible_interpretations": [
+      "Possible: put 5 for x + 5."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_b4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "Find the limit of (x² − 16)/(x² + 4x) as x → −4.",
+    "speak": "Find the limit of x squared minus sixteen, all over x squared plus four x, as x approaches negative four."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Recognises zero over zero, factorises, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "You get 0/0, so factorise the top and the bottom.",
+     "speak": "You get zero over zero, so factorise the top and the bottom."
+    },
+    {
+     "display": "(x + 4)(x − 4)/(x(x + 4))",
+     "speak": "x plus four times x minus four, all over x times x plus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top and the bottom, cancel, then substitute again.",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top and the bottom, cancel, then substitute again."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "At x = −4 you get 0/0. Factorise: (x + 4)(x − 4)/(x(x + 4))",
+     "speak": "When x is negative four, you get zero over zero. Factorise. x plus four times x minus four, all over x times x plus four."
+    },
+    {
+     "display": "Cancel x + 4: (x − 4)/x",
+     "speak": "Cancel x plus four. That leaves x minus four, over x."
+    },
+    {
+     "display": "−8/(−4) = 2",
+     "speak": "Negative eight over negative four is two."
+    }
+   ],
+   "calculation": {
+    "expression": "(a-b)/a",
+    "quantities": {
+     "a": {
+      "value": "-4",
+      "unit": ""
+     },
+     "b": {
+      "value": "4",
+      "unit": ""
+     },
+     "c": {
+      "value": "16",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "2",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "a**2-c",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 0."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "−8",
+     "speak": "negative eight",
+     "correct": false,
+     "value": "-8",
+     "error_expression": "a-b",
+     "possible_interpretations": [
+      "Possible: left out the x below the line."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "2",
+     "speak": "two",
+     "correct": true,
+     "value": "2"
+    },
+    {
+     "id": "o4",
+     "display": "−2",
+     "speak": "negative two",
+     "correct": false,
+     "value": "-2",
+     "error_expression": "-(a-b)/a",
+     "possible_interpretations": [
+      "Possible: lost a minus sign when dividing −8 by −4."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_c1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the limit of (x² + 5x − 14)/(x − 2) as x → 2. Type the number.",
+    "speak": "Find the limit of x squared plus five x minus fourteen, all over x minus two, as x approaches two. Type the number."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the zero at the point to factorise a three-term top, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "The top is 0 at x = 2, so (x − 2) is a factor of the top.",
+     "speak": "The top is zero when x is two, so x minus two is a factor of the top."
+    },
+    {
+     "display": "x² + 5x − 14 = (x − 2)(x + 7)",
+     "speak": "X squared plus five x minus fourteen is x minus two, times x plus seven."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top. One bracket is (x − 2).",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top. One bracket is x minus two."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² + 5x − 14 = (x − 2)(x + 7)",
+     "speak": "X squared plus five x minus fourteen is x minus two, times x plus seven."
+    },
+    {
+     "display": "Cancel (x − 2): x + 7 is left.",
+     "speak": "Cancel x minus two. X plus seven is left."
+    },
+    {
+     "display": "The limit is 2 + 7 = 9.",
+     "speak": "The limit is two plus seven, which is nine."
+    },
+    {
+     "display": "Likely slips are 0, from 0/0, and −5, from the wrong sign in the bracket.",
+     "speak": "Likely slips are zero, from zero over zero, and negative five, from the wrong sign in the bracket."
+    }
+   ],
+   "calculation": {
+    "expression": "a+c/a",
+    "quantities": {
+     "a": {
+      "value": "2",
+      "unit": ""
+     },
+     "c": {
+      "value": "14",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "9",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c2",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the limit of (x² − 7x + 12)/(x − 4) as x → 4. Type the number.",
+    "speak": "Find the limit of x squared minus seven x plus twelve, all over x minus four, as x approaches four. Type the number."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the zero at the point to factorise a three-term top, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "The top is 0 at x = 4, so (x − 4) is a factor of the top.",
+     "speak": "The top is zero when x is four, so x minus four is a factor of the top."
+    },
+    {
+     "display": "x² − 7x + 12 = (x − 4)(x − 3)",
+     "speak": "X squared minus seven x plus twelve is x minus four, times x minus three."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top. One bracket is (x − 4).",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top. One bracket is x minus four."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² − 7x + 12 = (x − 4)(x − 3)",
+     "speak": "X squared minus seven x plus twelve is x minus four, times x minus three."
+    },
+    {
+     "display": "Cancel (x − 4): x − 3 is left.",
+     "speak": "Cancel x minus four. X minus three is left."
+    },
+    {
+     "display": "The limit is 4 − 3 = 1.",
+     "speak": "The limit is four minus three, which is one."
+    },
+    {
+     "display": "Likely slips are 0, from 0/0, and 7, from the wrong sign in the bracket.",
+     "speak": "Likely slips are zero, from zero over zero, and seven, from the wrong sign in the bracket."
+    }
+   ],
+   "calculation": {
+    "expression": "a-c/a",
+    "quantities": {
+     "a": {
+      "value": "4",
+      "unit": ""
+     },
+     "c": {
+      "value": "12",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "1",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c3",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the limit of (x² + 2x − 3)/(x + 3) as x → −3. Type the number.",
+    "speak": "Find the limit of x squared plus two x minus three, all over x plus three, as x approaches negative three. Type the number."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the zero at the point to factorise a three-term top, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "The top is 0 at x = −3, so (x + 3) is a factor of the top.",
+     "speak": "The top is zero when x is negative three, so x plus three is a factor of the top."
+    },
+    {
+     "display": "x² + 2x − 3 = (x + 3)(x − 1)",
+     "speak": "X squared plus two x minus three is x plus three, times x minus one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top. One bracket is (x + 3).",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top. One bracket is x plus three."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² + 2x − 3 = (x + 3)(x − 1)",
+     "speak": "X squared plus two x minus three is x plus three, times x minus one."
+    },
+    {
+     "display": "Cancel (x + 3): x − 1 is left.",
+     "speak": "Cancel x plus three. X minus one is left."
+    },
+    {
+     "display": "The limit is −3 − 1 = −4.",
+     "speak": "The limit is negative three minus one, which is negative four."
+    },
+    {
+     "display": "Likely slips are 0, from 0/0, and −2, from the wrong sign in the bracket.",
+     "speak": "Likely slips are zero, from zero over zero, and negative two, from the wrong sign in the bracket."
+    }
+   ],
+   "calculation": {
+    "expression": "a+c/a",
+    "quantities": {
+     "a": {
+      "value": "-3",
+      "unit": ""
+     },
+     "c": {
+      "value": "3",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-4",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_c4",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the limit of (x² − 4x − 5)/(x + 1) as x → −1. Type the number.",
+    "speak": "Find the limit of x squared minus four x minus five, all over x plus one, as x approaches negative one. Type the number."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "session_check",
+    "dimension": "procedural",
+    "expected_evidence": "Uses the zero at the point to factorise a three-term top, cancels and substitutes, without help."
+   },
+   "hints": [
+    {
+     "display": "Substitute first. What do you get?",
+     "speak": "Substitute first. What do you get?"
+    },
+    {
+     "display": "The top is 0 at x = −1, so (x + 1) is a factor of the top.",
+     "speak": "The top is zero when x is negative one, so x plus one is a factor of the top."
+    },
+    {
+     "display": "x² − 4x − 5 = (x + 1)(x − 5)",
+     "speak": "X squared minus four x minus five is x plus one, times x minus five."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top. One bracket is (x + 1).",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top. One bracket is x plus one."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² − 4x − 5 = (x + 1)(x − 5)",
+     "speak": "X squared minus four x minus five is x plus one, times x minus five."
+    },
+    {
+     "display": "Cancel (x + 1): x − 5 is left.",
+     "speak": "Cancel x plus one. X minus five is left."
+    },
+    {
+     "display": "The limit is −1 − 5 = −6.",
+     "speak": "The limit is negative one minus five, which is negative six."
+    },
+    {
+     "display": "Likely slips are 0, from 0/0, and 4, from the wrong sign in the bracket.",
+     "speak": "Likely slips are zero, from zero over zero, and four, from the wrong sign in the bracket."
+    }
+   ],
+   "calculation": {
+    "expression": "a+c/a",
+    "quantities": {
+     "a": {
+      "value": "-1",
+      "unit": ""
+     },
+     "c": {
+      "value": "5",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "-6",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_d1",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "The graph shows f(x). What is the limit of f(x) as x → 2?",
+    "speak": "The graph shows f of x. What is the limit of f of x as x approaches two?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads a limit from a graph by following it from both sides, without using the value at the point."
+   },
+   "hints": [
+    {
+     "display": "Cover the graph at x = 2. Look only at the parts on each side.",
+     "speak": "Cover the graph at x equals two. Look only at the parts on each side."
+    },
+    {
+     "display": "Follow the graph from the left, then from the right. Compare the heights.",
+     "speak": "Follow the graph from the left, then from the right. Compare the heights."
+    },
+    {
+     "display": "From the left, the height heads for 3. Does the right side agree?",
+     "speak": "From the left, the height heads for three. Does the right side agree?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Follow the graph from each side. Look at the height it heads for.",
+     "speak": "Not quite. Follow the graph from each side. Look at the height it heads for."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "From the left the height heads for 3. From the right it heads for 3.",
+     "speak": "From the left the height heads for three. From the right it heads for three."
+    },
+    {
+     "display": "Both sides agree, so the limit is 3. The dot at height 5 is not used.",
+     "speak": "Both sides agree, so the limit is three. The dot at height five is not used."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.graph_line",
+     "hotspots": [
+      {
+       "id": "axes"
+      },
+      {
+       "id": "graph"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Both sides of the line head for height 3. The dot at height 5 is f(2), not the limit.",
+    "speak": "Both sides of the line head for height three. The dot at height five is the value at two, not the limit."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the height of the filled dot, f(2)."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the number that x approaches."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "There is no limit",
+     "speak": "There is no limit",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks there is no limit when the point is missing or moved."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "3",
+     "speak": "three",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "id": "q_d2",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "The graph shows f(x). What is the limit of f(x) as x → 1?",
+    "speak": "The graph shows f of x. What is the limit of f of x as x approaches one?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads a limit from a graph by following it from both sides, without using the value at the point."
+   },
+   "hints": [
+    {
+     "display": "Cover the graph at x = 1. Look only at the parts on each side.",
+     "speak": "Cover the graph at x equals one. Look only at the parts on each side."
+    },
+    {
+     "display": "Follow the graph from the left, then from the right. Compare the heights.",
+     "speak": "Follow the graph from the left, then from the right. Compare the heights."
+    },
+    {
+     "display": "From the left, the height heads for 4. Does the right side agree?",
+     "speak": "From the left, the height heads for four. Does the right side agree?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Follow the graph from each side. Look at the height it heads for.",
+     "speak": "Not quite. Follow the graph from each side. Look at the height it heads for."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "From the left the height heads for 4. From the right it heads for 4.",
+     "speak": "From the left the height heads for four. From the right it heads for four."
+    },
+    {
+     "display": "Both sides agree, so the limit is 4. The hole means only that f(1) has no value.",
+     "speak": "Both sides agree, so the limit is four. The hole means only that there is no value at one."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.graph_hill",
+     "hotspots": [
+      {
+       "id": "axes"
+      },
+      {
+       "id": "graph"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Both sides of the curve head for height 4. The hole does not change that.",
+    "speak": "Both sides of the curve head for height four. The hole does not change that."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the number that x approaches."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "There is no limit",
+     "speak": "There is no limit",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks there is no limit when the point is missing or moved."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": true
+    },
+    {
+     "id": "o4",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks a missing point counts as 0."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d3",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "The graph shows f(x). What is the limit of f(x) as x → 2?",
+    "speak": "The graph shows f of x. What is the limit of f of x as x approaches two?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads a limit from a graph by following it from both sides, without using the value at the point."
+   },
+   "hints": [
+    {
+     "display": "Cover the graph at x = 2. Look only at the parts on each side.",
+     "speak": "Cover the graph at x equals two. Look only at the parts on each side."
+    },
+    {
+     "display": "Follow the graph from the left, then from the right. Compare the heights.",
+     "speak": "Follow the graph from the left, then from the right. Compare the heights."
+    },
+    {
+     "display": "From the left, the height heads for 1. Does the right side agree?",
+     "speak": "From the left, the height heads for one. Does the right side agree?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Follow the graph from each side. Look at the height it heads for.",
+     "speak": "Not quite. Follow the graph from each side. Look at the height it heads for."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "From the left the height heads for 1. From the right it heads for 4.",
+     "speak": "From the left the height heads for one. From the right it heads for four."
+    },
+    {
+     "display": "The two sides do not agree, so there is no limit.",
+     "speak": "The two sides do not agree, so there is no limit."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.graph_jump",
+     "hotspots": [
+      {
+       "id": "axes"
+      },
+      {
+       "id": "graph"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "The left side heads for 1 and the right side heads for 4. They do not agree, so there is no limit.",
+    "speak": "The left side heads for one and the right side heads for four. They do not agree, so there is no limit."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "2.5",
+     "speak": "two point five",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: took the middle of 1 and 4."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "There is no limit",
+     "speak": "There is no limit",
+     "correct": true
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: followed the right side only, or used the filled dot."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "1",
+     "speak": "one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: followed the left side only."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_d4",
+   "stage": 6,
+   "bloom": "analyze",
+   "format": "choose_option",
+   "stem": {
+    "display": "The graph shows f(x). What is the limit of f(x) as x → −1?",
+    "speak": "The graph shows f of x. What is the limit of f of x as x approaches negative one?"
+   },
+   "evidence": {
+    "objective_id": "O1",
+    "purpose": "session_check",
+    "dimension": "conceptual",
+    "expected_evidence": "Reads a limit from a graph by following it from both sides, without using the value at the point."
+   },
+   "hints": [
+    {
+     "display": "Cover the graph at x = −1. Look only at the parts on each side.",
+     "speak": "Cover the graph at x equals negative one. Look only at the parts on each side."
+    },
+    {
+     "display": "Follow the graph from the left, then from the right. Compare the heights.",
+     "speak": "Follow the graph from the left, then from the right. Compare the heights."
+    },
+    {
+     "display": "From the left, the height heads for 1. Does the right side agree?",
+     "speak": "From the left, the height heads for one. Does the right side agree?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Follow the graph from each side. Look at the height it heads for.",
+     "speak": "Not quite. Follow the graph from each side. Look at the height it heads for."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "From the left the height heads for 1. From the right it heads for 1.",
+     "speak": "From the left the height heads for one. From the right it heads for one."
+    },
+    {
+     "display": "Both sides agree, so the limit is 1. The dot at height 4 is not used.",
+     "speak": "Both sides agree, so the limit is one. The dot at height four is not used."
+    }
+   ],
+   "visual": {
+    "template": "labelled_diagram",
+    "params": {
+     "asset": "maths.limits_of_functions.graph_valley",
+     "hotspots": [
+      {
+       "id": "axes"
+      },
+      {
+       "id": "graph"
+      }
+     ]
+    }
+   },
+   "rationale": {
+    "display": "Both sides of the curve head for height 1. The dot at height 4 is f(−1), not the limit.",
+    "speak": "Both sides of the curve head for height one. The dot at height four is the value at negative one, not the limit."
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "1",
+     "speak": "one",
+     "correct": true
+    },
+    {
+     "id": "o2",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the height of the filled dot, f(−1)."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "−1",
+     "speak": "negative one",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: gave the number that x approaches."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "There is no limit",
+     "speak": "There is no limit",
+     "correct": false,
+     "possible_interpretations": [
+      "Possible: thinks there is no limit when the point is missing or moved."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r1",
+   "stage": 5,
+   "bloom": "apply",
+   "format": "numeric_answer",
+   "stem": {
+    "display": "Find the limit of (2x² − 32)/(x − 4) as x → 4. Type the number.",
+    "speak": "Find the limit of two x squared minus thirty two, all over x minus four, as x approaches four. Type the number."
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Recalls the factorise and cancel method after a delay."
+   },
+   "hints": [
+    {
+     "display": "Substitute first.",
+     "speak": "Substitute first."
+    },
+    {
+     "display": "You get 0/0. Take out 2, then use the difference of two squares.",
+     "speak": "You get zero over zero. Take out two, then use the difference of two squares."
+    },
+    {
+     "display": "2(x + 4)(x − 4)/(x − 4)",
+     "speak": "Two times x plus four times x minus four, all over x minus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top, cancel, then substitute again.",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top, cancel, then substitute again."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "2x² − 32 = 2(x + 4)(x − 4)",
+     "speak": "Two x squared minus thirty two is two, times x plus four, times x minus four."
+    },
+    {
+     "display": "Cancel x − 4: 2(x + 4) is left.",
+     "speak": "Cancel x minus four. Two times x plus four is left."
+    },
+    {
+     "display": "2 × 8 = 16. Likely slips are 0, from 0/0, and 8, from losing the 2.",
+     "speak": "Two times eight is sixteen. Likely slips are zero, from zero over zero, and eight, from losing the two."
+    }
+   ],
+   "calculation": {
+    "expression": "k*(a+a)",
+    "quantities": {
+     "k": {
+      "value": "2",
+      "unit": ""
+     },
+     "a": {
+      "value": "4",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "16",
+    "unit": ""
+   },
+   "input_tolerance": "0"
+  },
+  {
+   "id": "q_r2",
+   "stage": 4,
+   "bloom": "analyze",
+   "format": "step_error_spotting",
+   "stem": {
+    "display": "Halima simplifies a fraction before finding its limit as x → 3. Each line should equal the line above it. Which line is the first wrong one?",
+    "speak": "Halima simplifies a fraction before finding its limit as x approaches three. Each line should equal the line above it. Which line is the first wrong one?"
+   },
+   "evidence": {
+    "objective_id": "O3",
+    "purpose": "retention_check",
+    "dimension": "retention",
+    "expected_evidence": "Checks the factorising in a limit line by line after a delay."
+   },
+   "hints": [
+    {
+     "display": "Compare each line with the one above it.",
+     "speak": "Compare each line with the one above it."
+    },
+    {
+     "display": "Multiply the brackets to test the factorising.",
+     "speak": "Multiply the brackets to test the factorising."
+    },
+    {
+     "display": "−3 × (−5) = 15. Does the top end in 15 or −15?",
+     "speak": "Negative three times negative five is fifteen. Does the top end in fifteen or negative fifteen?"
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Multiply out the brackets and compare with the line above.",
+     "speak": "Not quite. Multiply out the brackets and compare with the line above."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "Line 2 is wrong: (x − 3)(x − 5) = x² − 8x + 15.",
+     "speak": "Line two is wrong. x minus three, times x minus five, is x squared minus eight x plus fifteen."
+    },
+    {
+     "display": "The top is (x − 3)(x + 5), so (x + 5)/x is left. The limit is 8/3.",
+     "speak": "The top is x minus three, times x plus five. So x plus five, over x, is left. The limit is eight over three."
+    }
+   ],
+   "variables": [
+    "x"
+   ],
+   "step_kind": "expression",
+   "first_wrong_step": 2,
+   "steps": [
+    {
+     "display": "(x² + 2x − 15)/(x² − 3x)",
+     "speak": "x squared plus two x minus fifteen, all over x squared minus three x",
+     "expr": "(x**2+2*x-15)/(x**2-3*x)"
+    },
+    {
+     "display": "= (x − 3)(x − 5)/(x(x − 3))",
+     "speak": "equals x minus three times x minus five, all over x times x minus three",
+     "expr": "(x-3)*(x-5)/(x*(x-3))"
+    },
+    {
+     "display": "= (x − 5)/x",
+     "speak": "equals x minus five, over x",
+     "expr": "(x-5)/x"
+    }
+   ]
+  },
+  {
+   "id": "q_r3",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "A mango falls from a tree. In t seconds it falls 5t² metres. Its average speed from 1 second to t seconds is (5t² − 5)/(t − 1) metres per second. What number does this speed approach as t → 1?",
+    "speak": "A mango falls from a tree. In t seconds it falls five t squared metres. Its average speed from one second to t seconds is five t squared minus five, all over t minus one, in metres per second. What number does this speed approach as t approaches one?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Finds a limit in a new context and with a new letter."
+   },
+   "hints": [
+    {
+     "display": "This is a limit. Substitute t = 1 first.",
+     "speak": "This is a limit. Substitute t equals one first."
+    },
+    {
+     "display": "You get 0/0. Take out 5 from the top.",
+     "speak": "You get zero over zero. Take out five from the top."
+    },
+    {
+     "display": "5(t + 1)(t − 1)/(t − 1)",
+     "speak": "Five times t plus one times t minus one, all over t minus one."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Substituting gives 0/0. Factorise the top, cancel, then substitute again.",
+     "speak": "Not quite. Substituting gives zero over zero. Factorise the top, cancel, then substitute again."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "5t² − 5 = 5(t + 1)(t − 1)",
+     "speak": "Five t squared minus five is five, times t plus one, times t minus one."
+    },
+    {
+     "display": "Cancel t − 1: 5(t + 1) is left.",
+     "speak": "Cancel t minus one. Five times t plus one is left."
+    },
+    {
+     "display": "5 × 2 = 10. The speed approaches 10 metres per second.",
+     "speak": "Five times two is ten. The speed approaches ten metres per second."
+    }
+   ],
+   "calculation": {
+    "expression": "k*(a+a)",
+    "quantities": {
+     "k": {
+      "value": "5",
+      "unit": ""
+     },
+     "a": {
+      "value": "1",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "10",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "k*a**2-k",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 0."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "2",
+     "speak": "two",
+     "correct": false,
+     "value": "2",
+     "error_expression": "a+a",
+     "possible_interpretations": [
+      "Possible: lost the common factor 5."
+     ]
+    },
+    {
+     "id": "o3",
+     "display": "10",
+     "speak": "ten",
+     "correct": true,
+     "value": "10"
+    },
+    {
+     "id": "o4",
+     "display": "5",
+     "speak": "five",
+     "correct": false,
+     "value": "5",
+     "error_expression": "k*a**2",
+     "possible_interpretations": [
+      "Possible: gave the distance fallen in 1 second."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q_r4",
+   "stage": 7,
+   "bloom": "apply",
+   "format": "choose_value",
+   "stem": {
+    "display": "On the curve y = x² + 3x, P is the point (1, 4) and Q is another point. Line PQ has gradient (x² + 3x − 4)/(x − 1), where x is the x-value of Q. As Q slides to P, what number does the gradient approach?",
+    "speak": "On the curve y equals x squared plus three x, P is the point one, four, and Q is another point. Line P Q has gradient x squared plus three x minus four, all over x minus one, where x is the x value of Q. As Q slides to P, what number does the gradient approach?"
+   },
+   "evidence": {
+    "objective_id": "O4",
+    "purpose": "transfer_check",
+    "dimension": "transfer",
+    "expected_evidence": "Sees the gradient of a line joining two points on a new curve as a limit and finds it."
+   },
+   "hints": [
+    {
+     "display": "As Q slides to P, x approaches 1.",
+     "speak": "As Q slides to P, x approaches one."
+    },
+    {
+     "display": "At x = 1 you get 0/0, so (x − 1) is a factor of the top.",
+     "speak": "When x is one, you get zero over zero, so x minus one is a factor of the top."
+    },
+    {
+     "display": "x² + 3x − 4 = (x − 1)(x + 4)",
+     "speak": "x squared plus three x minus four is x minus one, times x plus four."
+    }
+   ],
+   "feedback": {
+    "correct": {
+     "display": "Correct.",
+     "speak": "Correct."
+    },
+    "incorrect": {
+     "display": "Not quite. Find the limit of the gradient as x → 1. Factorise the top first.",
+     "speak": "Not quite. Find the limit of the gradient as x approaches one. Factorise the top first."
+    }
+   },
+   "walkthrough": [
+    {
+     "display": "x² + 3x − 4 = (x − 1)(x + 4)",
+     "speak": "x squared plus three x minus four is x minus one, times x plus four."
+    },
+    {
+     "display": "Cancel x − 1: x + 4 is left.",
+     "speak": "Cancel x minus one. x plus four is left."
+    },
+    {
+     "display": "The gradient approaches 1 + 4 = 5.",
+     "speak": "The gradient approaches one plus four, which is five."
+    }
+   ],
+   "visual": {
+    "template": "xy_graph",
+    "params": {
+     "x_axis": {
+      "label": "x",
+      "unit": "",
+      "min": 0,
+      "max": 3
+     },
+     "y_axis": {
+      "label": "y",
+      "unit": "",
+      "min": 0,
+      "max": 18
+     },
+     "series": [
+      {
+       "id": "curve",
+       "label": "y = x² + 3x",
+       "points": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.25,
+         0.8125
+        ],
+        [
+         0.5,
+         1.75
+        ],
+        [
+         0.75,
+         2.8125
+        ],
+        [
+         1.0,
+         4.0
+        ],
+        [
+         1.25,
+         5.3125
+        ],
+        [
+         1.5,
+         6.75
+        ],
+        [
+         1.75,
+         8.3125
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.25,
+         11.8125
+        ],
+        [
+         2.5,
+         13.75
+        ],
+        [
+         2.75,
+         15.8125
+        ],
+        [
+         3.0,
+         18.0
+        ]
+       ]
+      },
+      {
+       "id": "line_pq",
+       "label": "Line PQ",
+       "points": [
+        [
+         0.5,
+         1
+        ],
+        [
+         1,
+         4
+        ],
+        [
+         2,
+         10
+        ],
+        [
+         3,
+         16
+        ]
+       ]
+      }
+     ],
+     "markers": [
+      {
+       "id": "m_p",
+       "x": 1,
+       "y": 4,
+       "label": "P"
+      },
+      {
+       "id": "m_q",
+       "x": 2,
+       "y": 10,
+       "label": "Q"
+      }
+     ]
+    }
+   },
+   "calculation": {
+    "expression": "a+c/a",
+    "quantities": {
+     "a": {
+      "value": "1",
+      "unit": ""
+     },
+     "c": {
+      "value": "4",
+      "unit": ""
+     }
+    }
+   },
+   "answer": {
+    "value": "5",
+    "unit": ""
+   },
+   "options": [
+    {
+     "id": "o1",
+     "display": "−3",
+     "speak": "negative three",
+     "correct": false,
+     "value": "-3",
+     "error_expression": "a-c",
+     "possible_interpretations": [
+      "Possible: used x − 4 as the other bracket."
+     ]
+    },
+    {
+     "id": "o2",
+     "display": "5",
+     "speak": "five",
+     "correct": true,
+     "value": "5"
+    },
+    {
+     "id": "o3",
+     "display": "4",
+     "speak": "four",
+     "correct": false,
+     "value": "4",
+     "error_expression": "c",
+     "possible_interpretations": [
+      "Possible: gave the height of P, or the number in the bracket."
+     ]
+    },
+    {
+     "id": "o4",
+     "display": "0",
+     "speak": "zero",
+     "correct": false,
+     "value": "0",
+     "error_expression": "a+3*a-c",
+     "possible_interpretations": [
+      "Possible: took 0/0 to be 0."
+     ]
+    }
+   ]
+  }
+ ],
+ "check_slots": [
+  {
+   "id": "slot_a",
+   "label": "Substitute and get a number",
+   "stage": 2,
+   "format_family": "routine",
+   "variants": [
+    "q_a1",
+    "q_a2",
+    "q_a3",
+    "q_a4"
+   ]
+  },
+  {
+   "id": "slot_b",
+   "label": "0/0: factorise and cancel",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_b1",
+    "q_b2",
+    "q_b3",
+    "q_b4"
+   ]
+  },
+  {
+   "id": "slot_c",
+   "label": "0/0 with three terms on top",
+   "stage": 5,
+   "format_family": "routine",
+   "variants": [
+    "q_c1",
+    "q_c2",
+    "q_c3",
+    "q_c4"
+   ]
+  },
+  {
+   "id": "slot_d",
+   "label": "Read a limit from a graph",
+   "stage": 6,
+   "format_family": "non_routine",
+   "variants": [
+    "q_d1",
+    "q_d2",
+    "q_d3",
+    "q_d4"
+   ]
+  }
+ ],
+ "repair_library": [
+  {
+   "id": "rp_close_in",
+   "representation": "diagram",
+   "targets_scene": "sc_close_in",
+   "scene": {
+    "id": "sc_rp_close_in",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "As x closes in on 2, f(x) closes in on 4. Neither has to arrive.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Look at two number lines. The top one shows x. The lower one shows the value of f of x."
+     },
+     {
+      "id": "s2",
+      "speak": "Move x towards two from both ends. It goes from one point nine to one point nine five. From the other end, it goes from two point one to two point zero five."
+     },
+     {
+      "id": "s3",
+      "speak": "Now watch the lower line. The values move towards four from both ends too. The open circles show that x never has to be two. The limit is still four."
+     }
+    ],
+    "visual": {
+     "template": "labelled_diagram",
+     "params": {
+      "asset": "maths.limits_of_functions.two_lines",
+      "hotspots": [
+       {
+        "id": "x_line"
+       },
+       {
+        "id": "x_line_arrows"
+       },
+       {
+        "id": "f_line"
+       },
+       {
+        "id": "f_line_arrows"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "x_line",
+      "on_word": "top"
+     },
+     {
+      "id": "c2",
+      "segment": "s1",
+      "action": "show",
+      "target": "f_line",
+      "on_word": "lower"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "x_line_arrows",
+      "on_word": "Move"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "f_line_arrows",
+      "on_word": "values"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_graph",
+   "representation": "numbers_first",
+   "targets_scene": "sc_graph",
+   "scene": {
+    "id": "sc_rp_graph",
+    "kind": "repair",
+    "objective_ids": [
+     "O1"
+    ],
+    "caption": "Cover the row x = 2. Read the rows above and below it.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here are three functions near x equals two. Cover the middle row and read the other rows."
+     },
+     {
+      "id": "s2",
+      "speak": "For A, the numbers close in on five from both sides. The limit is five. A has no value at two, and that does not matter."
+     },
+     {
+      "id": "s3",
+      "speak": "For B, the numbers near two are the same as for A. The limit is five again. The value nine at two is not used."
+     },
+     {
+      "id": "s4",
+      "speak": "For C, the numbers above the middle row close in on five. The numbers below it close in on eight. They do not agree, so C has no limit."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "a",
+        "label": "A"
+       },
+       {
+        "id": "b",
+        "label": "B"
+       },
+       {
+        "id": "c",
+        "label": "C"
+       }
+      ],
+      "rows": [
+       {
+        "id": "v1",
+        "cells": [
+         "1.9",
+         "4.9",
+         "4.9",
+         "4.9"
+        ]
+       },
+       {
+        "id": "v2",
+        "cells": [
+         "1.99",
+         "4.99",
+         "4.99",
+         "4.99"
+        ]
+       },
+       {
+        "id": "v3",
+        "cells": [
+         "2",
+         "none",
+         "9",
+         "8"
+        ]
+       },
+       {
+        "id": "v4",
+        "cells": [
+         "2.01",
+         "5.01",
+         "5.01",
+         "8.01"
+        ]
+       },
+       {
+        "id": "v5",
+        "cells": [
+         "2.1",
+         "5.1",
+         "5.1",
+         "8.1"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "hide",
+      "target": "v3",
+      "on_word": "Cover"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "a",
+      "on_word": "A"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "b",
+      "on_word": "B"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "v3",
+      "on_word": "nine"
+     },
+     {
+      "id": "c5",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "c",
+      "on_word": "C"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_substitute",
+   "representation": "graph",
+   "targets_scene": "sc_substitute",
+   "scene": {
+    "id": "sc_rp_substitute",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "The line y = 2x + 1 has no gap at x = 3. So as x → 3, y heads for the point on the line, 7.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Look at the line y equals two x plus one. You can draw it without lifting your pencil. There is no gap at x equals three."
+     },
+     {
+      "id": "s2",
+      "speak": "Move along the line towards x equals three from the left, then from the right. Both ways you arrive at the same point. Its height is seven."
+     },
+     {
+      "id": "s3",
+      "speak": "Substituting gives the same number: two times three, plus one, is seven. That is why you can substitute when the graph has no gap."
+     }
+    ],
+    "visual": {
+     "template": "xy_graph",
+     "params": {
+      "x_axis": {
+       "label": "x",
+       "unit": "",
+       "min": 0,
+       "max": 6
+      },
+      "y_axis": {
+       "label": "y",
+       "unit": "",
+       "min": 0,
+       "max": 14
+      },
+      "series": [
+       {
+        "id": "line",
+        "label": "y = 2x + 1",
+        "points": [
+         [
+          0,
+          1
+         ],
+         [
+          1,
+          3
+         ],
+         [
+          2,
+          5
+         ],
+         [
+          3,
+          7
+         ],
+         [
+          4,
+          9
+         ],
+         [
+          5,
+          11
+         ],
+         [
+          6,
+          13
+         ]
+        ]
+       }
+      ],
+      "markers": [
+       {
+        "id": "point",
+        "x": 3,
+        "y": 7,
+        "label": "(3, 7)"
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "line",
+      "on_word": "line"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "trace",
+      "target": "line",
+      "on_word": "Move"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "point",
+      "on_word": "arrive"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "point",
+      "on_word": "seven"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_zero_zero",
+   "representation": "contrast_examples",
+   "targets_scene": "sc_zero_zero",
+   "scene": {
+    "id": "sc_rp_zero_zero",
+    "kind": "repair",
+    "objective_ids": [
+     "O2"
+    ],
+    "caption": "All three give 0/0 at x = 0. The limits are 5, 0 and −3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Put x equals zero into these three fractions. Each one gives zero over zero."
+     },
+     {
+      "id": "s2",
+      "speak": "Now cancel x in each. Five x over x is five, so its limit is five. x squared over x is x, so its limit is zero. Negative three x over x is negative three, so its limit is negative three."
+     },
+     {
+      "id": "s3",
+      "speak": "The same zero over zero hid three different answers. So zero over zero is never the answer. It tells you to do more work."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "f",
+        "label": "Fraction"
+       },
+       {
+        "id": "sub",
+        "label": "At x = 0"
+       },
+       {
+        "id": "simple",
+        "label": "Cancel x"
+       },
+       {
+        "id": "lim",
+        "label": "Limit"
+       }
+      ],
+      "rows": [
+       {
+        "id": "e1",
+        "cells": [
+         "5x/x",
+         "0/0",
+         "5",
+         "5"
+        ]
+       },
+       {
+        "id": "e2",
+        "cells": [
+         "x²/x",
+         "0/0",
+         "x",
+         "0"
+        ]
+       },
+       {
+        "id": "e3",
+        "cells": [
+         "−3x/x",
+         "0/0",
+         "−3",
+         "−3"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "highlight",
+      "target": "sub",
+      "on_word": "zero"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "simple",
+      "on_word": "cancel"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "lim",
+      "on_word": "different"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_cancel",
+   "representation": "substitution_test",
+   "targets_scene": "sc_cancel",
+   "scene": {
+    "id": "sc_rp_cancel",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "Test numbers near 3. The two columns agree everywhere except at x = 3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Is it safe to swap the fraction for x plus three? Test some numbers near three."
+     },
+     {
+      "id": "s2",
+      "speak": "At two point nine, both give five point nine. At three point one, both give six point one. They agree at every number except three."
+     },
+     {
+      "id": "s3",
+      "speak": "At three, the fraction gives zero over zero, but x plus three gives six. A limit uses only the numbers near three, where the two agree. So the limit of the fraction is also six."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "x",
+        "label": "x"
+       },
+       {
+        "id": "frac",
+        "label": "(x² − 9)/(x − 3)"
+       },
+       {
+        "id": "simple",
+        "label": "x + 3"
+       }
+      ],
+      "rows": [
+       {
+        "id": "u1",
+        "cells": [
+         "2.9",
+         "5.9",
+         "5.9"
+        ]
+       },
+       {
+        "id": "u2",
+        "cells": [
+         "2.99",
+         "5.99",
+         "5.99"
+        ]
+       },
+       {
+        "id": "u3",
+        "cells": [
+         "3",
+         "0/0",
+         "6"
+        ]
+       },
+       {
+        "id": "u4",
+        "cells": [
+         "3.01",
+         "6.01",
+         "6.01"
+        ]
+       },
+       {
+        "id": "u5",
+        "cells": [
+         "3.1",
+         "6.1",
+         "6.1"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "u1",
+      "on_word": "nine"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "highlight",
+      "target": "u5",
+      "on_word": "one"
+     },
+     {
+      "id": "c3",
+      "segment": "s3",
+      "action": "highlight",
+      "target": "u3",
+      "on_word": "three"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_worked",
+   "representation": "worked_calculation",
+   "targets_scene": "sc_worked",
+   "scene": {
+    "id": "sc_rp_worked",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "A new example, one part at a time: (x² − 5x)/(2x² − 50) as x → 5.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Here is a new example. We work on the top and the bottom one at a time. x is approaching five."
+     },
+     {
+      "id": "s2",
+      "speak": "The top is x squared minus five x. Both terms have x, so it is x times x minus five."
+     },
+     {
+      "id": "s3",
+      "speak": "The bottom is two x squared minus fifty. Take out two first. Then x squared minus twenty five is x plus five, times x minus five."
+     },
+     {
+      "id": "s4",
+      "speak": "Cancel x minus five. The top is x and the bottom is two times x plus five. Now put in five. Five over twenty is one quarter."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "part",
+        "label": "Part"
+       },
+       {
+        "id": "start",
+        "label": "Start"
+       },
+       {
+        "id": "fact",
+        "label": "Factorise"
+       },
+       {
+        "id": "left",
+        "label": "After cancelling"
+       },
+       {
+        "id": "at",
+        "label": "At x = 5"
+       }
+      ],
+      "rows": [
+       {
+        "id": "top",
+        "cells": [
+         "Top",
+         "x² − 5x",
+         "x(x − 5)",
+         "x",
+         "5"
+        ]
+       },
+       {
+        "id": "bottom",
+        "cells": [
+         "Bottom",
+         "2x² − 50",
+         "2(x + 5)(x − 5)",
+         "2(x + 5)",
+         "20"
+        ]
+       },
+       {
+        "id": "limit",
+        "cells": [
+         "Limit",
+         "",
+         "",
+         "",
+         "5/20 = 1/4"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s2",
+      "action": "show",
+      "target": "top",
+      "on_word": "top"
+     },
+     {
+      "id": "c2",
+      "segment": "s3",
+      "action": "show",
+      "target": "bottom",
+      "on_word": "bottom"
+     },
+     {
+      "id": "c3",
+      "segment": "s4",
+      "action": "highlight",
+      "target": "left",
+      "on_word": "Cancel"
+     },
+     {
+      "id": "c4",
+      "segment": "s4",
+      "action": "show",
+      "target": "limit",
+      "on_word": "quarter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_three_terms",
+   "representation": "numbers_first",
+   "targets_scene": "sc_three_terms",
+   "scene": {
+    "id": "sc_rp_three_terms",
+    "kind": "repair",
+    "objective_ids": [
+     "O3"
+    ],
+    "caption": "x² + x − 6: two numbers that multiply to −6 and add to 1 are −2 and 3.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Another way to factorise x squared plus x minus six is to look for two numbers. They must multiply to give negative six and add to give one."
+     },
+     {
+      "id": "s2",
+      "speak": "Try the pairs. One and negative six add to negative five. Negative one and six add to five. Two and negative three add to negative one."
+     },
+     {
+      "id": "s3",
+      "speak": "Negative two and three add to one. So the brackets are x minus two, and x plus three. The bracket x minus two is there, as the clue told us."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "pair",
+        "label": "Multiply to −6"
+       },
+       {
+        "id": "sum",
+        "label": "Add"
+       },
+       {
+        "id": "ok",
+        "label": "Is it 1?"
+       }
+      ],
+      "rows": [
+       {
+        "id": "p1",
+        "cells": [
+         "1 and −6",
+         "−5",
+         "No"
+        ]
+       },
+       {
+        "id": "p2",
+        "cells": [
+         "−1 and 6",
+         "5",
+         "No"
+        ]
+       },
+       {
+        "id": "p3",
+        "cells": [
+         "2 and −3",
+         "−1",
+         "No"
+        ]
+       },
+       {
+        "id": "p4",
+        "cells": [
+         "−2 and 3",
+         "1",
+         "Yes"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "pair",
+      "on_word": "multiply"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "p1",
+      "on_word": "One"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "p2",
+      "on_word": "six"
+     },
+     {
+      "id": "c4",
+      "segment": "s2",
+      "action": "show",
+      "target": "p3",
+      "on_word": "Two"
+     },
+     {
+      "id": "c5",
+      "segment": "s3",
+      "action": "show",
+      "target": "p4",
+      "on_word": "Negative"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rp_gradient",
+   "representation": "concrete_case",
+   "targets_scene": "sc_gradient",
+   "scene": {
+    "id": "sc_rp_gradient",
+    "kind": "repair",
+    "objective_ids": [
+     "O4"
+    ],
+    "caption": "Rise and run both shrink. Rise ÷ run heads for 4.",
+    "narration": [
+     {
+      "id": "s1",
+      "speak": "Work out the gradient with real numbers. P is the point two, four. Start with Q at three, where the height is nine. The rise is five and the run is one. The gradient is five."
+     },
+     {
+      "id": "s2",
+      "speak": "Move Q closer. At two point one, the rise is zero point four one and the run is zero point one. The gradient is four point one."
+     },
+     {
+      "id": "s3",
+      "speak": "Closer still, the gradient is four point zero one. The rise and the run both become very small, but rise over run heads for four."
+     }
+    ],
+    "visual": {
+     "template": "table",
+     "params": {
+      "columns": [
+       {
+        "id": "q",
+        "label": "Q at x ="
+       },
+       {
+        "id": "rise",
+        "label": "Rise"
+       },
+       {
+        "id": "run",
+        "label": "Run"
+       },
+       {
+        "id": "grad",
+        "label": "Rise ÷ run"
+       }
+      ],
+      "rows": [
+       {
+        "id": "m1",
+        "cells": [
+         "3",
+         "5",
+         "1",
+         "5"
+        ]
+       },
+       {
+        "id": "m2",
+        "cells": [
+         "2.5",
+         "2.25",
+         "0.5",
+         "4.5"
+        ]
+       },
+       {
+        "id": "m3",
+        "cells": [
+         "2.1",
+         "0.41",
+         "0.1",
+         "4.1"
+        ]
+       },
+       {
+        "id": "m4",
+        "cells": [
+         "2.01",
+         "0.0401",
+         "0.01",
+         "4.01"
+        ]
+       }
+      ]
+     }
+    },
+    "cues": [
+     {
+      "id": "c1",
+      "segment": "s1",
+      "action": "show",
+      "target": "m1",
+      "on_word": "three"
+     },
+     {
+      "id": "c2",
+      "segment": "s2",
+      "action": "show",
+      "target": "m2",
+      "on_word": "closer"
+     },
+     {
+      "id": "c3",
+      "segment": "s2",
+      "action": "show",
+      "target": "m3",
+      "on_word": "one"
+     },
+     {
+      "id": "c4",
+      "segment": "s3",
+      "action": "show",
+      "target": "m4",
+      "on_word": "Closer"
+     }
+    ]
+   }
+  }
+ ],
+ "retention_items": [
+  {
+   "id": "ret_1",
+   "question_id": "q_r1",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_2",
+   "question_id": "q_r2",
+   "role": "retention_check"
+  },
+  {
+   "id": "ret_3",
+   "question_id": "q_r3",
+   "role": "transfer_check"
+  },
+  {
+   "id": "ret_4",
+   "question_id": "q_r4",
+   "role": "transfer_check"
+  }
+ ],
+ "misconceptions": [
+  {
+   "id": "misc.limit_is_the_value",
+   "description": "Treating the limit as f(a), so a missing or moved point means no limit, or the height of the dot is given as the limit.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.limits_of_functions; needs human review"
+  },
+  {
+   "id": "misc.zero_over_zero_is_an_answer",
+   "description": "Taking 0/0 to be 0, or 1, or proof that there is no limit.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.limits_of_functions; needs human review"
+  },
+  {
+   "id": "misc.cancel_terms_not_factors",
+   "description": "Cancelling terms, such as the x in x/(x − 6), instead of common factors.",
+   "status": "candidate",
+   "source": "authoring hypothesis; the CDG lists no misconceptions for kc.limits_of_functions; needs human review"
+  }
+ ],
+ "qa": {
+  "authoring": {
+   "model": "Claude (authoring model)",
+   "date": "2026-12-25"
+  },
+  "reviews": [
+   {
+    "reviewer": "validate_lesson.py",
+    "scope": "schema, references, cue words and targets, words-only speak, every choose_value and numeric_answer key and error_expression, expression_equivalence, step_error_spotting, graph ranges, asset hashes and hotspots",
+    "result": "pass",
+    "date": "2026-12-25"
+   },
+   {
+    "reviewer": "first independent checker model (blind solve, then audit)",
+    "scope": "pedagogy, language level, narration accuracy, diagram intent",
+    "result": "pending",
+    "date": "2026-12-25"
+   },
+   {
+    "reviewer": "second independent checker model (per LESSON_FLOW_SPEC)",
+    "scope": "independent maths re-derivation and alignment claims",
+    "result": "pending",
+    "date": "2026-12-25"
+   }
+  ],
+  "outstanding_issues": [
+   "Syllabus alignment is provisional: CDG data only; no JAMB or WAEC primary document was read. The CDG tags this topic JAMB only, so exams lists only JAMB.",
+   "All three misconceptions are author candidates (the CDG lists none for this KC). They need human review.",
+   "Contract gap: no question format states a limit. In slot_a, slot_b, slot_c, q_r1, q_r3 and q_r4 the validator proves the number from a formula for the simplified fraction. build_lesson.py proves with sympy that each formula gives the true limit.",
+   "Contract gap: no format reads a limit from a drawn graph with open and filled circles. slot_d, q_g1 and q_g2 use choose_option, so the validator lists them as REVIEW. The slot_d drawings and keys come from the same functions in build_lesson.py, and the four limits in q_g2 are proved there with sympy.",
+   "Not taught here, proposed for follow-up: limits as x goes to infinity, the limit of sin x over x, limits that need a root rationalised, one-sided limit notation, and continuity by name. The CDG method for this KC is substitute, or factorise and cancel. A human should check whether JAMB expects limits at infinity.",
+   "sc_three_terms factorises x² + bx + c by using the known zero. The CDG lists only kc.factorisation_patterns as a prerequisite, not kc.factorisation_quadratic_trinomial. Many exam items on limits need it, so the scene teaches what is needed. Consider adding that edge to the CDG.",
+   "sc_gradient, rp_gradient and q_r4 use rise over run. kc.gradient is not a listed prerequisite of this KC. The scene only points towards the gradient of a curve; it does not teach differentiation. kc.differentiation_algebraic starts again from the same curve, y = x², with its own point.",
+   "The CDG has no KC that depends on limits, so there is no dependency_application item. kc.differentiation_algebraic uses the idea in sc_secant and sc_limit. Consider an optional edge.",
+   "O4 has a scene and two transfer items but no check slot, so a session pass gives no evidence for it.",
+   "The case of another number over 0 is taught in sc_zero_zero and practised in q_g2, but no check slot tests it.",
+   "'Substitute first; a number is the limit' is taught for polynomials and for fractions made from them. It can fail for a function defined in pieces. sc_graph and slot_d show that case from a graph only.",
+   "Stems say 'the limit of ... as x → 3' in words because a line of text cannot show x → 3 under lim. The exam form of the notation is drawn in sc_close_in only. The app should typeset it, and fractions, when it can.",
+   "'No limit' is used for values that grow without end. Some books write infinity for this case. The lesson does not use the infinity sign.",
+   "prereq_detour names one KC only (kc.factorisation_patterns). A wrong q_p1 points to kc.function_concept.",
+   "slot_a covers a polynomial, a fraction, a zero top and a negative number, one in each variant. One correct answer gives evidence for that kind only.",
+   "q_f1, slot_c and q_r1 are typed answers with no options, so likely slips appear only in the walkthrough. The number input must accept a minus sign.",
+   "Nine original SVG drawings use labelled_diagram, which needs the app's SVG renderer (CONTRACT_V1_1 section 5). rp_substitute and q_r4 use xy_graph.",
+   "TTS: 'f of x', 'lim' and fractions read as 'all over' need a listening check. Audio is not generated. Independent checker reviews have not been run."
+  ]
+ }
+}
